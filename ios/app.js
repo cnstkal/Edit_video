@@ -1,18 +1,22 @@
 /* 모션 목록 · 문구/사진 바꾸기 · 저장 (모든 모션 페이지 공용). 페이지마다 window.APP={key,root,fn,ref} 를 먼저 정한다 */
 (function(){
 var $=function(i){return document.getElementById(i)},el=function(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},O=K.O,A=window.APP;
-var set={size:'1080x1920',fps:'60',dark:'',lang:'ko',side:'gray',exit:true,touch:false,edit:{},id:''},store={};
+var set={size:'1080x1920',fps:'60',dark:'',lang:'ko',side:'gray',exit:true,touch:false,edit:{},id:'',part:''},store={};
 try{store=JSON.parse(localStorage.getItem(A.key)||'{}');Object.assign(set,store)}catch(e){}
 var cur=K.clips.find(function(c){return c.id===set.id})||K.clips[0],fold=cur.f,t0=0,busy=false,stop=false,view=$('cv').getContext('2d'),timer;
 function keep(){try{localStorage.setItem(A.key,JSON.stringify(set))}catch(e){}}
 function sync(){O.lang=set.lang;O.dark=!!set.dark;O.tbGray=set.side!=='blue';O.touch=set.touch;O.edit=set.edit}
 function wh(){return set.size.split('x').map(Number)}
+/* 저장·재생할 구간. 모션에 parts=[등장 끝,퇴장 시작]이 있고 페이지에 구간 단추가 있을 때만 나뉨 */
+var SUF={'1':'-intro','2':'-hold','3':'-outro'};
+function span(c){var p=c.parts,q=$('part')&&p?set.part:'',ex=set.exit&&q!=='1'&&q!=='2',T=K.total(c,ex);return q==='1'?{a:0,b:p[0],ex:false}:q==='2'?{a:p[0],b:p[1],ex:false}:{a:q==='3'?p[1]:0,b:T,ex:ex,s:q}}
+function fname(c){return c.id+($('part')&&c.parts?SUF[set.part]||'':'')}
 /* ── 미리보기 ── */
 function fit(){var s=wh(),st=$('stage'),mw=st.clientWidth-32,mh=Math.min(innerHeight*(innerWidth<900?.44:.6),620),k=Math.min(mw/s[0],mh/s[1]),d=Math.min(2,devicePixelRatio||1),c=$('cv');
   c.style.width=s[0]*k+'px';c.style.height=s[1]*k+'px';c.width=Math.round(s[0]*k*d);c.height=Math.round(s[1]*k*d);st.classList.toggle('dk',O.dark||!!cur.ond)}
-function loop(n){requestAnimationFrame(loop);if(busy||document.hidden)return;if(!t0)t0=n;var T=K.total(cur,set.exit),t=(n-t0)/1000;if(t>T+.6){t0=n;t=0}K.render(view,cur,Math.min(t,T),{exit:set.exit})}
+function loop(n){requestAnimationFrame(loop);if(busy||document.hidden)return;if(!t0)t0=n;var s=span(cur),T=s.b-s.a,t=(n-t0)/1000;if(t>T+(set.part==='2'&&cur.parts&&$('part')?0:.6)){t0=n;t=0}K.render(view,cur,s.a+Math.min(t,T),{exit:s.ex})}
 function pick(c){note('');cur=c;set.id=c.id;t0=0;keep();fit();info();edit();[].forEach.call($('list').children,function(b){b.setAttribute('aria-pressed',b.dataset.id===c.id)})}
-function info(){$('nm').textContent=cur.name;$('fn').textContent=cur.id;$('fade').hidden=!!cur.own;var s=cur.spec,d=[['기능 이름',cur.name+' (기능 '+String(cur.no).padStart(2,'0')+')']].concat(A.ref(cur),[['포함한 UI 요소',s.el],['모션 순서',s.steps],['시작',s.enter]],s.hold?[['유지',s.hold]]:[],[['끝',set.exit||cur.own?s.exit:'마지막 상태로 끝남'],['영상 길이',K.total(cur,set.exit).toFixed(1)+'초'],['파일',A.root+'/'+K.FOLD[cur.f]+'/'+cur.id+'.mov · .mp4']]);
+function info(){$('nm').textContent=cur.name;$('fn').textContent=fname(cur);$('fade').hidden=!!cur.own;if($('part'))$('part').hidden=!cur.parts;var s=cur.spec,d=[['기능 이름',cur.name+' (기능 '+String(cur.no).padStart(2,'0')+')']].concat(A.ref(cur),[['포함한 UI 요소',s.el],['모션 순서',s.steps],['시작',s.enter]],s.hold?[['유지',s.hold]]:[],[['끝',set.exit||cur.own?s.exit:'마지막 상태로 끝남'],['영상 길이',(span(cur).b-span(cur).a).toFixed(1)+'초'],['파일',A.root+'/'+K.FOLD[cur.f]+'/'+fname(cur)+'.mov · .mp4']]);
   $('spec').innerHTML='';d.forEach(function(r){var b=el('dd');if(r[2])r[2].forEach(function(u,i){if(i)b.append(' ');var a=el('a','',u[0]);a.href=u[1];a.target='_blank';a.rel='noopener';b.append(a)});else b.textContent=r[1];$('spec').append(el('dt','',r[0]),b)})}
 /* ── 목록 ── */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);thumb(e.target)}})},{rootMargin:'200px'});
@@ -30,14 +34,18 @@ function put(k,v){return db.then(function(d){if(!d)return;var s=d.transaction('i
 function load(f){return createImageBitmap(f).then(function(b){var k=Math.min(1,1600/Math.max(b.width,b.height)),c=el('canvas');c.width=Math.max(1,b.width*k);c.height=Math.max(1,b.height*k);var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0,c.width,c.height);c.alpha=/png|webp|gif/.test(f.type)&&[[0,0],[c.width-1,0],[0,c.height-1],[c.width-1,c.height-1]].some(function(p){return x.getImageData(p[0],p[1],1,1).data[3]<128});return c})}
 function setImg(k,f){return load(f).then(function(c){O.img[k]=c;put(k,{b:f,n:f.name})},function(){note('이 사진은 열 수 없어요. JPG나 PNG로 다시 골라 주세요.')})}
 var names={};
+/* 칸이 많으면 n개만 보이고 나머지는 접어 둠 */
+var open={};
+function more(box,all,n,w){if(all.length<=n+1)return;var r=[].slice.call(all,n),d=el('details','more'),h=w==='문구'?el('div','texts'):d;d.append(el('summary','',w+' '+r.length+'개 더 보기'));if(h!==d)d.append(h);r.forEach(function(e){h.append(e)});d.open=!!open[w];d.ontoggle=function(){open[w]=d.open};box.append(d)}
 function edit(){var u=K.scan(cur),box=$('edit'),tx=Object.keys(u.t),ps=Object.keys(u.p);box.innerHTML='';
   if(!tx.length&&!ps.length){box.append(el('p','none','이 모션에는 바꿀 문구나 사진이 없어요.'));return}
   ps.forEach(function(k){var r=el('div','photo'),th=el('canvas'),d=el('div'),l=el('label','ghost',O.img[k]?'변경':'사진 넣기'),f=el('input'),im=O.img[k];th.width=th.height=112;var x=th.getContext('2d');
     if(im){var s=(im.alpha?Math.min:Math.max)(112/im.width,112/im.height);x.drawImage(im,(112-im.width*s)/2,(112-im.height*s)/2,im.width*s,im.height*s)}else{x.strokeStyle='#8b8c95';x.lineWidth=5;x.lineCap=x.lineJoin='round';x.strokeRect(30,34,52,44);x.beginPath();x.moveTo(32,74);x.lineTo(48,54);x.lineTo(58,66);x.lineTo(66,58);x.lineTo(80,74);x.stroke()}
     d.append(el('b','',u.p[k]),el('span','',im?(names[k]||'넣은 사진'):'기본 그림'));f.type='file';f.accept='image/*';f.onchange=function(){if(f.files[0]){names[k]=f.files[0].name;setImg(k,f.files[0]).then(function(){edit();list()})}};l.append(f);r.append(th,d,l);
     if(im){var b=el('button','ghost','삭제');b.type='button';b.onclick=function(){delete O.img[k];put(k);edit();list()};r.append(b)}box.append(r)});
+  more(box,box.querySelectorAll('.photo'),4,'사진');
   if(ps.length>1){var m=el('label','ghost wide','사진 여러 장 한꺼번에 넣기'),fi=el('input');fi.type='file';fi.accept='image/*';fi.multiple=true;fi.onchange=function(){var fs=[].slice.call(fi.files,0,ps.length);Promise.all(fs.map(function(f,i){names[ps[i]]=f.name;return setImg(ps[i],f)})).then(function(){edit();list()})};m.append(fi);box.append(m)}
-  var g=el('div','texts');tx.forEach(function(k){var i=el('input');i.value=set.edit[k]!=null?set.edit[k]:u.t[k];i.setAttribute('aria-label',u.t[k]+' 문구');i.placeholder='(비움)';i.oninput=function(){if(i.value===u.t[k])delete set.edit[k];else set.edit[k]=i.value;keep();later()};g.append(i)});box.append(g);
+  var g=el('div','texts');tx.forEach(function(k){var i=el('input');i.value=set.edit[k]!=null?set.edit[k]:u.t[k];i.setAttribute('aria-label',u.t[k]+' 문구');i.placeholder='(비움)';i.oninput=function(){if(i.value===u.t[k])delete set.edit[k];else set.edit[k]=i.value;keep();later()};g.append(i)});box.append(g);more(box,g.children,8,'문구');
   if(tx.length){var z=el('button','ghost wide','문구 처음으로 되돌리기');z.type='button';z.onclick=function(){tx.forEach(function(k){delete set.edit[k]});keep();edit();list()};box.append(z)}}
 /* ── 설정 ── */
 function ui(){sync();[].forEach.call(document.querySelectorAll('.seg button'),function(b){b.type='button';b.setAttribute('aria-pressed',String(set[b.parentNode.dataset.k])===b.dataset.v)});fit();info()}
@@ -54,19 +62,19 @@ function key(c){var v=el('canvas'),x=v.getContext('2d',{willReadFrequently:true}
   var res=KEYS.map(function(k){var s=0;for(var a=0;a<360;a++){var e=Math.abs(a-k[2]);e=Math.min(e,360-e);if(e<48)s+=h[a]*(1-e/60)}return s/Math.max(1,n)});
   if(res[0]<.0008)return KEYS[0];return KEYS[res.indexOf(Math.min.apply(0,res))]}
 async function make(c,mov,bg,prog){
-  var s=wh(),W=s[0],H=s[1],fps=+set.fps,n=Math.max(1,Math.round(K.total(c,set.exit)*fps)),cv=el('canvas'),o={exit:set.exit,bg:bg},i;cv.width=W;cv.height=H;
+  var s=wh(),W=s[0],H=s[1],fps=+set.fps,sp=span(c),n=Math.max(1,Math.round((sp.b-sp.a)*fps)),cv=el('canvas'),o={exit:sp.ex,bg:bg},i;cv.width=W;cv.height=H;
   var x=cv.getContext('2d',{willReadFrequently:mov});
-  if(mov){var m=new ProResMov(W,H,fps);for(i=0;i<n;i++){if(stop)throw new Error('stop');K.render(x,c,(i+.5)/fps,o);m.add(x.getImageData(0,0,W,H).data);if(i%3===0){prog(i/n);await wait()}}return m.finish()}
+  if(mov){var m=new ProResMov(W,H,fps);for(i=0;i<n;i++){if(stop)throw new Error('stop');K.render(x,c,sp.a+(i+.5)/fps,o);m.add(x.getImageData(0,0,W,H).data);if(i%3===0){prog(i/n);await wait()}}return m.finish()}
   if(!window.VideoEncoder)throw new Error('mp4');
   var cfg={codec:'avc1.640033',width:W,height:H,bitrate:24e6,framerate:fps,latencyMode:'quality'};if(!(await VideoEncoder.isConfigSupported(cfg)).supported)throw new Error('mp4');
   var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H,frameRate:fps},fastStart:'in-memory'}),bad,en=new VideoEncoder({output:function(a,b){mux.addVideoChunk(a,b)},error:function(e){bad=e}});en.configure(cfg);
-  try{for(i=0;i<n;i++){if(stop)throw new Error('stop');if(bad)throw bad;K.render(x,c,(i+.5)/fps,o);var f=new VideoFrame(cv,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)});en.encode(f,{keyFrame:i%fps===0});f.close();prog(i/n);do{await wait()}while(en.encodeQueueSize>6&&!bad)}
+  try{for(i=0;i<n;i++){if(stop)throw new Error('stop');if(bad)throw bad;K.render(x,c,sp.a+(i+.5)/fps,o);var f=new VideoFrame(cv,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)});en.encode(f,{keyFrame:i%fps===0});f.close();prog(i/n);do{await wait()}while(en.encodeQueueSize>6&&!bad)}
   await en.flush();if(bad)throw bad}finally{if(en.state!=='closed')en.close()}mux.finalize();return new Blob([mux.target.buffer],{type:'video/mp4'});
 }
 function down(b,name){var a=el('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6e4)}
 async function run(mov){
   if(busy)return;busy=true;stop=false;note('');$('prog').hidden=false;$('mov').disabled=$('mp4').disabled=true;document.body.classList.add('busy');
-  try{await fonts;var c=cur,k=mov?null:key(c),b=await make(c,mov,k&&k[1],function(p){$('pb').style.width=p*100+'%';$('pt').textContent='저장 중 '+Math.round(p*100)+'%'});down(b,c.id+(mov?'.mov':'.mp4'));
+  try{await fonts;var c=cur,k=mov?null:key(c),b=await make(c,mov,k&&k[1],function(p){$('pb').style.width=p*100+'%';$('pt').textContent='저장 중 '+Math.round(p*100)+'%'});down(b,fname(c)+(mov?'.mov':'.mp4'));
     note((mov?'투명 MOV를 저장했어요.':'MP4를 저장했어요. 배경은 '+k[0]+'색('+k[1].toUpperCase()+')'+(k===KEYS[0]?'이에요.':'이에요. 모션에 초록이 있어서 바꿨어요.'))+' ('+(b.size/1048576).toFixed(1)+'MB)')}
   catch(e){note(e.message==='stop'?'저장을 멈췄어요.':e.message==='mp4'?'이 브라우저는 MP4 저장을 지원하지 않아요. 크롬을 쓰거나 MOV로 저장해 주세요.':'저장하지 못했어요. 다시 눌러 주세요. ('+e.message+')')}
   busy=false;t0=0;$('prog').hidden=true;$('pb').style.width=0;$('mov').disabled=$('mp4').disabled=false;document.body.classList.remove('busy');

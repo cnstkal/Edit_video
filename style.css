@@ -29,3 +29,4 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:p
 .app+.app{margin-top:8px}
 .busy .side{opacity:.5;pointer-events:none}
 @media(max-width:899px){.top{padding:8px 16px}.grid{grid-template-columns:minmax(0,1fr);padding:0 16px 40px}.view{position:static}.grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.side{display:contents}.view{margin-bottom:16px}.ed{order:1}.chips{order:2}.list{order:3}.side .opt~.opt{order:4}.texts{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{scroll-margin-top:8px}.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 16px;padding:3px 16px;scrollbar-width:none}.chips button{flex:none}.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#part{margin:14px 0 0}.more{margin-top:8px}.more>summary{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--acd);cursor:pointer}

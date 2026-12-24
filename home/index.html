@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>잠금·홈 화면 모션 · Edit Video</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../style.css?v=5"></head>
+<body class="studio">
+<header class="top"><a class="back" href="../index.html">‹ 뒤로</a><h1>잠금·홈 화면 모션</h1></header>
+<div class="grid">
+<section class="view">
+  <div class="stage" id="stage"><canvas id="cv"></canvas></div>
+  <div class="now"><div><b id="nm"></b><span id="fn"></span></div><button id="again" type="button" class="ghost">다시 재생</button></div>
+  <div class="acts"><button id="mov" type="button" class="main">MOV <small>투명</small></button><button id="mp4" type="button" class="main two">MP4 <small>그린스크린</small></button></div>
+  <label class="ln fade" id="fade">끝에 페이드아웃으로 사라지기<input type="checkbox" id="oExit"></label>
+  <div class="prog" id="prog" hidden><div class="bar"><i id="pb"></i></div><p id="pt" role="status"></p><button id="stop" type="button" class="ghost">멈추기</button></div>
+  <p class="msg" id="note" role="status" hidden></p>
+</section>
+<section class="side">
+  <details class="opt ed" open><summary>문구·사진 바꾸기</summary><div id="edit"></div></details>
+  <nav class="chips" id="chips" aria-label="종류"></nav>
+  <div class="list" id="list"></div>
+  <details class="opt"><summary>영상 설정</summary>
+    <div class="f"><span>화면 크기</span><div class="seg" data-k="size"><button data-v="1080x1920">세로 9:16</button><button data-v="1920x1080">가로 16:9</button><button data-v="1080x1080">정사각형</button></div></div>
+    <div class="f"><span>프레임</span><div class="seg" data-k="fps"><button data-v="60">60fps</button><button data-v="30">30fps</button></div></div>
+    <div class="f"><span>화면 모드</span><div class="seg" data-k="dark"><button data-v="">라이트</button><button data-v="1">다크</button></div></div>
+    <div class="f"><span>기본 문구 언어</span><div class="seg" data-k="lang"><button data-v="ko">한국어</button><button data-v="en">English</button></div></div>
+    <label class="ln">손가락 터치 표시<input type="checkbox" id="oTouch"></label>
+  </details>
+  <details class="opt"><summary>제작 정리</summary><dl id="spec"></dl></details>
+</section>
+</div>
+<script src="../ios/kit.js?v=4"></script><script src="../faceid/base.js?v=5"></script><script src="base.js?v=1"></script><script src="lock.js?v=1"></script><script src="home.js?v=1"></script><script src="switch.js?v=1"></script>
+<script>(function(){var G='https://support.apple.com/ko-kr/guide/iphone/',S={'1':['잠금 화면 켜기','iph5a0b5b9c5'],'2':['잠금 화면 사용자화','iph4d0e6c351'],'3':['홈 화면 사용자화','iph385473442'],'4':['위젯','iphb8f1bf206'],'4b':['앱 종료·열기','iph83bfec492'],'5':['앱 전환·빠른 동작','iph1a1f981ad'],'6':['Spotlight 검색','iph3c511548'],'7':['알림','iph6534c01bc'],'8':['앱·위젯 이동','iphd2fc8ce30'],'9':['아이콘 모양','iph385473442'],'10':['앱 가리기','iph00f208d05'],'11':['앱 제거','iph248b543ca'],'12':['폴더','iph822ece7dd'],'13':['손전등','iphf574afb44']};
+window.APP={key:'edit-video-home',root:'LockScreen_HomeScreen_Motion',fn:['켜짐·꺼짐','시계·날짜','잠금 화면 편집','잠금 위젯','알림','손전등·카메라','홈 이동','앱 아이콘','폴더','홈 위젯','검색','앱 전환기','화면 전환'],ref:function(c){var l=(c.src||'').split(',').filter(function(k){return S[k]}).map(function(k){return[S[k][0],G+S[k][1]+'/ios']});return[l.length?['참고 자료','',l]:['참고 자료','맞는 Apple 문서를 찾지 못함'],['실제에서 확인한 것',l.length?'Apple 설명서에 나온 순서와 문구, 그림이 있는 화면의 모양':'없음'],['새로 만든 부분','속도와 튕김 등 움직임 전체, 아이콘·앱 화면·배경 그림 (유튜브 영상은 접근할 수 없어 실제 속도와 비교하지 못함)']]}}})()</script>
+<script src="../ios/prores.js?v=3"></script><script src="../ios/mp4-muxer.min.js"></script><script src="../ios/app.js?v=6"></script>
+</body></html>
