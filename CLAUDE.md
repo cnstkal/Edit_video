@@ -9,9 +9,12 @@
 
 ## 공용 부품
 - `ios/kit.js` 그리기 도구(K), `ios/app.js` 화면·저장, `ios/nozoom.js` 확대 방지(모든 페이지에 필수)
-- `faceid/base.js` FID, `home/base.js` HM, `island/base.js` DI, `control/base.js` CC, `calls/base.js` PH, `keys/base.js` KY, `maps/base.js` MP, `safari/base.js` SF, `music/base.js` MU (`music/clips.js`는 처음 만든 17개, `music/screens.js`는 여러 파일이 같이 쓰는 화면)
+- `faceid/base.js` FID, `home/base.js` HM, `island/base.js` DI, `control/base.js` CC, `calls/base.js` PH, `keys/base.js` KY, `maps/base.js` MP, `safari/base.js` SF, `calendar/base.js` CL, `music/base.js` MU (`music/clips.js`는 처음 만든 17개, `music/screens.js`는 여러 파일이 같이 쓰는 화면)
 
 ## 화면 규칙
+- 상태 막대(시간·아일랜드·신호)는 `PH.bar()`로 그린다. 직접 그릴 때는 `K.sbar()&&`를 앞에 붙여야 끄기가 된다.
+- 영상 길이: 스크롤·넘기기는 자리를 `K.roll(t,자리,한 번 거리,끝)`으로 감싸면 길이만큼 이어진다. 진행 막대류는 `kit.js`의 `STR`에 id를 넣는다. 나머지는 저절로 머문다.
+- 사진 자리(`slot`)에는 영상도 들어간다. 따로 할 일 없음.
 - 글자는 Pretendard, 자간 -2%. 이모지는 아이폰 기본 이모지(`emoji/`).
 - 보이는 글자는 `L(한국어, 영어)`나 `T(글자)`, 사진 자리는 `slot(이름, 설명)`으로 써서 모두 바꿀 수 있게 한다.
 - 저장은 MOV(투명)와 MP4(그린스크린) 두 가지. 끝 페이드아웃은 기본 꺼짐. 비슷한 모션은 따로 만들지 말고 `opts`로 묶는다.

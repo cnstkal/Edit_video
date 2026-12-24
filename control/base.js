@@ -82,7 +82,7 @@ const FAV=[['conn',0,0],['mus',2,0],['rot',0,2],['bell',1,2],['sun',2,2,1],['spk
 const item=(q,x0,y0,o)=>{const n=q[0],x=px(q[1])-34+x0,y=py(q[2])-34+y0,p=(o.pr&&o.pr[n])||0,on=(o.on&&o.on[n])||0;if(n==='conn')conn(x,y,o.con,o.cpr);else if(n==='mus')mus(x,y,o.mus||{none:1});else if(n==='focus')focus(x,y,{on});else if(q[3])slider(n,x,y,(o.v&&o.v[n])||.5);else ctl(n,x+34,y+34,{on,p})};
 const size=q=>q[0]==='conn'||q[0]==='mus'?[M2,M2]:q[0]==='focus'?[M2,S0]:q[3]?[S0,M2]:[S0,S0];
 const fav=(u,o)=>{o=o||{};FAV.forEach((q,i)=>{if(o.skip&&o.skip.includes(q[0]))return;const k=typeof u==='function'?u(i,q):u;if(k<=.002)return;const s=size(q),cx=px(q[1])-34+s[0]/2,cy=py(q[2])-34+s[1]/2;G({a:clamp(k*1.500,0,1),s:lerp(o.s0||.7,1,k),x:cx,y:cy,dy:(1-k)*(o.dy==null?-46:o.dy)+(o.y||0)},()=>item(q,0,0,o))})};
-const top=(k,y)=>G({a:k,dy:(y||0)-(1-k)*20},()=>{[['plus',50],['power',343]].forEach(q=>{mat(q[1]-14,21,28,28,14);I[q[0]](q[1],35,q[0]==='plus'?15:14,W)});I.wifi(50,99,13,W);G({a:1},()=>{txt('100%',318,104,14,500,W,'right');rr(323,92,24,13.500,4.500,W);rr(348.500,96.500,1.800,4.500,1,'rgba(255,255,255,.7)')})});
+const top=(k,y)=>K.sbar()&&G({a:k,dy:(y||0)-(1-k)*20},()=>{[['plus',50],['power',343]].forEach(q=>{mat(q[1]-14,21,28,28,14);I[q[0]](q[1],35,q[0]==='plus'?15:14,W)});I.wifi(50,99,13,W);G({a:1},()=>{txt('100%',318,104,14,500,W,'right');rr(323,92,24,13.500,4.500,W);rr(348.500,96.500,1.800,4.500,1,'rgba(255,255,255,.7)')})});
 /* 오른쪽 쪽 표시. p 현재 쪽 */
 const PG=['heart','note','ant'];
 const dots=(p,o)=>{o=o||{};const l=o.l||PG,x=o.x==null?373:o.x,y0=o.y==null?371:o.y;l.forEach((n,i)=>{const q=clamp(1-Math.abs(i-p),0,1);G({a:lerp(.42,1,q),s:lerp(.92,1.120,q),x,y:y0+i*54},()=>I[n](x,y0+i*54,n==='ant'?20:17,W))})};

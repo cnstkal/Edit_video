@@ -9,10 +9,13 @@ var APPLE=/Mac|iPhone|iPad|iPod/.test(navigator.userAgent),EMF=(APPLE?'"Apple Co
 /* ── 시간 ── */
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function lerp(a,b,k){return a+(b-a)*k}
-function E(t,a,d){var k=clamp((t-a)/d,0,1);return k*k*(3-2*k)}            // 부드러운 가감속
+/* 영상 길이 늘리기. X 늘어난 초, H 그 동안 머무는 자리(null이면 끝에서 이어짐) */
+var X=0,H=null,cur=null;
+function mt(t){return H!=null&&t>H?(t<H+X?H:t-X):t}
+function E(t,a,d){t=mt(t);var k=clamp((t-a)/d,0,1);return k*k*(3-2*k)}            // 부드러운 가감속
 function Lin(t,a,d){return clamp((t-a)/d,0,1)}
 function S(t,a,resp,damp){                                               // iOS 방식 스프링(response, dampingFraction)
-  var u=t-a;if(u<=0)return 0;var w=2*Math.PI/(resp||.45),z=damp||.82;
+  var u=mt(t)-a;if(u<=0)return 0;var w=2*Math.PI/(resp||.45),z=damp||.82;
   if(z>=1)return 1-Math.exp(-w*u)*(1+w*u);
   var wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*u)*(Math.cos(wd*u)+z*w/wd*Math.sin(wd*u));
 }
@@ -26,12 +29,32 @@ function L(ko,en){if(Array.isArray(ko))return ko.map(function(v,i){return L(v,en
   if(used&&d.trim())used.t[ko]=d;var e=O.edit[ko];if(e==null||e===d)return d;e=e===''?' ':e;val[e]=1;return e}
 function T(s){return L(s,s)}
 /* 바꿀 수 있는 사진 자리: 쓰인 자리를 기록하고, 넣은 사진이 있으면 돌려준다 */
-function slot(k,label){if(used)used.p[k]=label;return O.img[k]}
+function slot(k,label){if(used)used.p[k]=label;hit[k]=1;return O.img[k]}
+/* 화면 맨 위 시간·아일랜드·신호 표시. 그려도 되면 true */
+function sbar(){if(used)used.bar=1;return !O.nobar}
+var hit={};
+/* 스크롤을 영상 길이만큼 이어 감. t 시각, p 원래 자리, st 한 번에 가는 거리, mx·mn 끝(닿으면 되돌아옴), o {pg 한 쪽씩, x 옆으로, y 손가락 자리} */
+function roll(t,p,st,mx,mn,o){if(!cur)return p;cur.roll=1;var n=X>.6?Math.max(1,Math.round(X/1.7)):0;if(!n)return p;o=o||{};if(mx==null)mx=1/0;if(mn==null)mn=0;
+  var end=o.p0==null?null:o.p0,d=st<0?-1:1,a=Math.abs(st),q=end==null?p:end,pr=X/n,i,T0=cur.dur-.2;if(end!=null)p=p-end;else p=0;var base=q;
+  for(i=0;i<n;i++){var s=T0+i*pr,u;if(d>0&&q>=mx-1e-3)d=-1;else if(d<0&&q<=mn+1e-3)d=1;var z=clamp(q+d*a,mn,mx),L0=t-s;if(L0<=0)break;var w=Math.min(1,pr/1.5);
+    if(o.pg)u=S(t,s+.1,.5*w,.96);else{var v=clamp(L0/(.55*w),0,1);v=v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;u=.6*v+.4*E(t,s+.42*w,.85*w)}
+    p+=(z-q)*u;var f=clamp(L0/(.5*w),0,1),e=IO(t,s-.1,s+.5*w,.12),g=((o.y||600)-(d>0?1:-1)*(f-.5)*200*(f*f*(3-2*f)>0?1:1));if(o.x)touch(196-d*(f-.5)*180,o.y||600,e);else touch(200,g,e);q=z}
+  return base+p}
 function cover(im,a,b,w,h){var s=Math.max(w/im.width,h/im.height);x.drawImage(im,a+(w-im.width*s)/2,b+(h-im.height*s)/2,im.width*s,im.height*s)}
 /* 투명 PNG는 통째로, 일반 사진은 둥글게 잘라서 */
 function put(im,a,b,s,r){if(im.alpha){var k=s/Math.max(im.width,im.height);x.drawImage(im,a-im.width*k/2,b-im.height*k/2,im.width*k,im.height*k)}else clip(a-s/2,b-s/2,s,s,s*r,function(){cover(im,a-s/2,b-s/2,s,s)})}
 /* 이 모션에 쓰이는 문구와 사진 자리 모으기 */
-function scan(c){var r=used={t:{},p:{}},v=document.createElement('canvas').getContext('2d'),i;v.canvas.width=v.canvas.height=48;for(i=0;i<=36;i++)render(v,c,c.dur*i/36,{exit:false});used=null;return r}
+function scan(c){var r=used={t:{},p:{}},v=document.createElement('canvas').getContext('2d'),i;v.canvas.width=48;v.canvas.height=96;c.roll=0;var F=[];for(i=0;i<=36;i++){render(v,c,c.dur*i/36,{exit:false});F.push(v.getImageData(0,0,48,96).data)}used=null;still(c,F,v);return r}
+function dif(a,b){var s=0,i;for(i=0;i<a.length;i+=4){var p=a[i+3]/255,q=b[i+3]/255;s+=Math.abs(a[i]*p-b[i]*q)+Math.abs(a[i+1]*p-b[i+1]*q)+Math.abs(a[i+2]*p-b[i+2]*q)+Math.abs(a[i+3]-b[i+3])}return s/a.length/255}
+/* 길이를 늘릴 때 머물 자리 찾기: 사라지거나 처음으로 돌아가는 모션은 한가운데, 나머지는 끝 */
+function still(c,F,v){c.hold=null;c.live=0;c.str=STR[c.id];c.loop=/^effect_(ball|conf|fire|cele|shoot|laser|love|echo|spot)/.test(c.id);if(c.roll||c.str||c.loop)return;var n=F.length-1,m=0,i,al=function(d){var s=0;for(var j=3;j<d.length;j+=4)s+=d[j];return s},A=F.map(al),mx=Math.max.apply(0,A),df=F.map(function(f){return dif(f,F[0])});m=Math.max.apply(0,df);
+  if(!(A[n]<mx*.35||m>.012&&df[n]<m*.25))return;
+  var b=null,bs=-1;for(i=2;i<n-1;i++){var z=dif(F[i],F[i-1])+dif(F[i],F[i+1]),s=(A[n]<mx*.35?A[i]/mx:df[i]/m)-z/Math.max(m,.01)*1.5+(c.parts&&i/n*c.dur>=c.parts[0]&&i/n*c.dur<=c.parts[1]?.15:0)+i/n*.05;if(s>bs){bs=s;b=i}}
+  if(b==null)return;c.hold=c.dur*b/n;
+  /* 머무는 동안 시계·파형이 계속 움직여도 되는 모션인지 확인 */
+  var bad=0;c.live=1;[b/n*c.dur+.02].concat([.35,.7,1].map(function(k){return c.hold+(c.dur-c.hold)*k})).forEach(function(t,j){render(v,c,t,{exit:false});var a=v.getImageData(0,0,48,96).data;render(v,c,j?t+3:t+1.5,{exit:false,x:3});if(dif(a,v.getImageData(0,0,48,96).data)>.02)bad=1});if(bad)c.live=0}
+/* 진행 막대나 길 안내처럼 천천히 이어지는 모션: 길이에 맞춰 늘어남 */
+var STR={'maps-navigation-drive':1,'maps-walking-navigation':1,'dynamic-island-maps-progress':1,'airdrop-progress':1,'airdrop-accept-progress':1,'safari-download-progress':1,'safari-asset-page':1,'calendar-now-line':1,'safari-download-list':1};
 /* ── 그룹: 투명도·크기·이동을 묶음 전체에 한 번에 적용 ── */
 function G(o,fn){
   var a=o.a==null?1:clamp(o.a,0,1);if(a<=.003||o.s===0)return;
@@ -195,18 +218,20 @@ var FOLD=['','01_Basic_Bubbles','02_Tapbacks','03_Message_Effects','04_Text_Effe
 /* D(폴더, 기능번호, 파일명, 이름, [폭,높이], 길이, '요소|순서|등장|유지|퇴장', 그리기, 옵션)  옵션: own=퇴장이 이미 포함됨, full=화면 전체 효과 */
 function D(f,no,id,name,box,dur,spec,draw,o){spec=spec.split('|');o=o||{};clips.push({f:f,no:no,id:id,name:name,box:box,dur:dur,own:o.own,full:o.full,spec:{el:spec[0],steps:spec[1],enter:spec[2],hold:spec[3],exit:spec[4]},draw:draw})}
 var OUT=.3;
-function total(c,exit){return c.dur+(exit!==false&&!c.own?OUT:0)}
+function total(c,exit,x){return c.dur+(x||0)+(exit!==false&&!c.own?OUT:0)}
 /* 한 장면 그리기 */
 function render(ctx,c,t,o){
+  var xx=o.x||0;X=0;H=null;cur=c;hit={};
   var W=ctx.canvas.width,H=ctx.canvas.height;x=ctx;dep=0;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);
   O.key=!!o.bg;if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,W,H)}
   var w=typeof c.box[0]==='function'?c.box[0]():c.box[0],h=c.box[1],s;
   if(c.full){s=Math.min(W,H)/393;w=W/s;h=H/s}else s=Math.min(W*.9/w,H*.9/h,Math.min(W,H)/180);
-  box0=w;var k=o.exit!==false&&!c.own?E(t,c.dur,OUT):0,cx=w/2,cy=h/2;
+  box0=w;var k=o.exit!==false&&!c.own?E(t,c.dur+xx,OUT):0,cx=w/2,cy=h/2;
   x.setTransform(s,0,0,s,(W-w*s)/2,(H-h*s)/2);
-  G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){c.draw(Math.min(t,c.dur),w,h)});
+  G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){var q=Math.min(t,c.dur+xx);if(xx){if(c.loop){var T=c.dur+xx,m=Math.max(1,Math.round(T/c.dur));q=q>=T?c.dur:q/T*m*c.dur%c.dur}else if(STR[c.id])q*=c.dur/(c.dur+xx);else if(c.hold==null)X=xx;else if(c.live){X=xx;H=c.hold}else q=q<c.hold?q:q<c.hold+xx?c.hold:q-xx}
+    try{c.draw(q,w,h)}finally{X=0;H=null}});c.hit=hit;
   x.setTransform(1,0,0,1,0,0);
 }
-window.K={flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
+window.K={flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
 clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
 })();
