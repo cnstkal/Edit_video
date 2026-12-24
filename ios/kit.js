@@ -28,6 +28,43 @@ function P(){return O.dark?{gray:'#262629',ink:'#fff',sub:'#98989f',glass:'rgba(
 function L(ko,en){if(Array.isArray(ko))return ko.map(function(v,i){return L(v,en[i])});var d=O.lang==='en'?en:ko;if(typeof ko!=='string')return d;
   if(used&&d.trim())used.t[ko]=d;var e=O.edit[ko];if(e==null||e===d)return d;e=e===''?' ':e;val[e]=1;return e}
 function T(s){return L(s,s)}
+/* ── 무엇이든 바꾸기 ── L·T로 쓰지 않은 글자, 이모지, 색도 그리는 순간에 바꾼다.
+   글자는 O.edit['~'+글자], 색은 O.col['역할:색'] (역할 b 바탕·도형, t 글자, i 선·아이콘) */
+var act=false,inT=0,rawOn=false,colOn=false,hot=null,CP=CanvasRenderingContext2D.prototype,GP=CanvasGradient.prototype;
+O.col={};
+function mark(){rawOn=Object.keys(O.edit).some(function(k){return k[0]==='~'});colOn=Object.keys(O.col).length>0}
+function sub(s){if(!rawOn)return s;var e=O.edit['~'+s];if(e==null)return s;e=e===''?' ':e;val[e]=1;return e}
+function seen(s){s=String(s);if(used&&s.trim()){var q=used.r[s]||(used.r[s]=[]);if(q[q.length-1]!==used.f)q.push(used.f)}}
+/* 색에 새 색 입히기. 비치는 정도는 그대로 */
+function paint(r,c){var e=O.col[r+':'+c];if(!e)return c;var m=/^rgba\(.*,\s*([\d.]+)\)$/.exec(c);return m?'rgba('+parseInt(e.slice(1,3),16)+','+parseInt(e.slice(3,5),16)+','+parseInt(e.slice(5,7),16)+','+m[1]+')':e}
+function tint(r,c,v){if(used&&typeof c==='string'&&!/, 0\)$/.test(c)){var q=used.c[r+':'+c]||(used.c[r+':'+c]={v:0,f:0,n:-1});q.v+=v;if(q.n!==used.f){q.n=used.f;q.f++}}}
+/* 그리기 직전에 색을 바꿔 끼움 */
+function dye(c,prop,r,v,go){if(!act||!(used||colOn)||c.globalCompositeOperation!=='source-over')return go();var o=c[prop];
+  if(typeof o==='string'){tint(r,o,v);if(!colOn)return go();var n=paint(r,o);if(n===o)return go();c[prop]=n;var z=go();c[prop]=o;return z}
+  if(o&&o.st){o.st.forEach(function(q){tint(r,q[1],v*.12)});if(!colOn||!o.st.some(function(q){return O.col[r+':'+q[1]]}))return go();var g=o.mk[0].apply(c,o.mk[1]);o.st.forEach(function(q){g.addColorStop(q[0],paint(r,q[1]))});c[prop]=g;z=go();c[prop]=o;return z}
+  return go()}
+var nrm=document.createElement('canvas').getContext('2d'),NC={};
+function hex(c){if(NC[c])return NC[c];nrm.fillStyle='#000';nrm.fillStyle=c;return NC[c]=nrm.fillStyle}
+['createLinearGradient','createRadialGradient'].forEach(function(n){var f=CP[n];CP[n]=function(){var g=f.apply(this,arguments);if(act){g.mk=[f,arguments];g.st=[]}return g}});
+(function(){var ad=GP.addColorStop,fl=CP.fill,st=CP.stroke,fr=CP.fillRect,ft=CP.fillText,sx=CP.strokeText,ms=CP.measureText;
+GP.addColorStop=function(a,c){if(this.st)this.st.push([a,hex(c)]);return ad.call(this,a,c)};
+CP.fill=function(){var c=this,a=arguments;return dye(c,'fillStyle',a[0]&&typeof a[0]==='object'?'i':'b',area,function(){return fl.apply(c,a)})};
+CP.stroke=function(){var c=this,a=arguments;return dye(c,'strokeStyle','i',60,function(){return st.apply(c,a)})};
+CP.fillRect=function(X,Y,w,h){var c=this;return dye(c,'fillStyle','b',Math.min(Math.abs(w*h),334836),function(){return fr.call(c,X,Y,w,h)})};
+function word(f){return function(s,X,Y,m){var c=this,a=arguments;if(act&&!inT){seen(s);s=sub(s);if(hot)spot(c,s,X,Y)}return dye(c,f===sx?'strokeStyle':'fillStyle','t',200,function(){return a.length>3?f.call(c,s,X,Y,m):f.call(c,s,X,Y)})}}
+CP.fillText=word(ft);CP.strokeText=word(sx);
+CP.measureText=function(s){return ms.call(this,act&&!inT?sub(s):s)}})();
+var area=80;   // 지금 칠하는 도형의 넓이(rr·cir가 알려 줌)
+/* 글자가 그려진 자리 기억(눌러서 고치기) */
+function spot(c,s,X,Y){var w=c.measureText(s).width,z=parseFloat((/(\d+(\.\d+)?)px/.exec(c.font)||[0,16])[1]),m=c.getTransform(),l=c.textAlign,a=X-(l==='center'?w/2:l==='right'||l==='end'?w:0),b=c.textBaseline==='middle'?Y-z*.6:Y-z*.95,P=[[a,b],[a+w,b+z*1.25]].map(function(q){return[m.a*q[0]+m.c*q[1]+m.e,m.b*q[0]+m.d*q[1]+m.f]});hot.push([String(s),Math.min(P[0][0],P[1][0]),Math.min(P[0][1],P[1][1]),Math.max(P[0][0],P[1][0]),Math.max(P[0][1],P[1][1])])}
+function hits(c,ctx,t,o){hot=[];render(ctx,c,t,o);var h=hot;hot=null;return h}
+/* 스캔에서 모은 것 정리: 이미 문구로 등록된 글자, 치는 중인 글자, 계속 바뀌는 숫자는 뺀다 */
+var EJ=/\p{Extended_Pictographic}/u;
+function tidy(r,n){var reg=Object.keys(r.t).map(function(k){return O.edit[k]==null?r.t[k]:O.edit[k]||' '}),raw={},emo=[],grp={};
+  Object.keys(r.r).forEach(function(s){var f=r.r[s],one=Array.from(s).length;if(EJ.test(s)&&one<=8&&!/[가-힣A-Za-z]/.test(s)){if(!reg.some(function(v){return v.indexOf(s)>=0})&&f.length>2)emo.push(s);return}
+    if(one<2||f.length<4)return;var h=s.slice(0,-1);if(reg.some(function(v){return v.length>1&&s.indexOf(v)>=0||v.indexOf(s)>=0||v.indexOf(h)===0&&h}))return;var k=s.replace(/\d+/g,'#');(grp[k]=grp[k]||[]).push([s,f])});
+  Object.keys(grp).forEach(function(k){var g=grp[k];if(k.indexOf('#')>=0&&g.length>2){var c={},m=0;g.forEach(function(e){e[1].forEach(function(i){m=Math.max(m,c[i]=(c[i]||0)+1)})});if(m<2)return}g.forEach(function(e){raw[e[0]]=e[1]})});
+  r.raw=Object.keys(raw);r.emo=emo;r.col={b:[],t:[],i:[]};Object.keys(r.c).forEach(function(k){var q=r.c[k];if(q.f>2)r.col[k[0]].push([k.slice(2),q.v])});['b','t','i'].forEach(function(k){r.col[k]=r.col[k].sort(function(a,b){return b[1]-a[1]}).map(function(e){return e[0]})})}
 /* 바꿀 수 있는 사진 자리: 쓰인 자리를 기록하고, 넣은 사진이 있으면 돌려준다 */
 function slot(k,label){if(used)used.p[k]=label;hit[k]=1;return O.img[k]}
 /* 화면 맨 위 시간·아일랜드·신호 표시. 그려도 되면 true */
@@ -44,7 +81,7 @@ function cover(im,a,b,w,h){var s=Math.max(w/im.width,h/im.height);x.drawImage(im
 /* 투명 PNG는 통째로, 일반 사진은 둥글게 잘라서 */
 function put(im,a,b,s,r){if(im.alpha){var k=s/Math.max(im.width,im.height);x.drawImage(im,a-im.width*k/2,b-im.height*k/2,im.width*k,im.height*k)}else clip(a-s/2,b-s/2,s,s,s*r,function(){cover(im,a-s/2,b-s/2,s,s)})}
 /* 이 모션에 쓰이는 문구와 사진 자리 모으기 */
-function scan(c){var r=used={t:{},p:{}},v=document.createElement('canvas').getContext('2d'),i;v.canvas.width=48;v.canvas.height=96;c.roll=0;var F=[];for(i=0;i<=36;i++){render(v,c,c.dur*i/36,{exit:false});F.push(v.getImageData(0,0,48,96).data)}used=null;still(c,F,v);return r}
+function scan(c){var r=used={t:{},p:{},r:{},c:{},f:0},v=document.createElement('canvas').getContext('2d'),i;v.canvas.width=48;v.canvas.height=96;c.roll=0;var F=[];for(i=0;i<=36;i++){used.f=i;rawOn=colOn=false;render(v,c,c.dur*i/36,{exit:false});F.push(v.getImageData(0,0,48,96).data)}used=null;mark();tidy(r);still(c,F,v);return r}
 function dif(a,b){var s=0,i;for(i=0;i<a.length;i+=4){var p=a[i+3]/255,q=b[i+3]/255;s+=Math.abs(a[i]*p-b[i]*q)+Math.abs(a[i+1]*p-b[i+1]*q)+Math.abs(a[i+2]*p-b[i+2]*q)+Math.abs(a[i+3]-b[i+3])}return s/a.length/255}
 /* 길이를 늘릴 때 머물 자리 찾기: 사라지거나 처음으로 돌아가는 모션은 한가운데, 나머지는 끝 */
 function still(c,F,v){c.hold=null;c.live=0;c.str=STR[c.id];c.loop=/^effect_(ball|conf|fire|cele|shoot|laser|love|echo|spot)/.test(c.id);if(c.free||c.roll||c.str||c.loop)return;var n=F.length-1,m=0,i,al=function(d){var s=0;for(var j=3;j<d.length;j+=4)s+=d[j];return s},A=F.map(al),mx=Math.max.apply(0,A),df=F.map(function(f){return dif(f,F[0])});m=Math.max.apply(0,df);
@@ -71,8 +108,8 @@ function G(o,fn){
 function fade(x0,y0,w,h,f,fn){G({mask:function(c){var g=c.createLinearGradient(0,y0,0,y0+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(f/h,'#000');g.addColorStop(1-f/h,'#000');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x0,y0,w,h);}},function(){clip(x0,y0,w,h,0,fn)})}
 function clip(a,b,w,h,r,fn){x.save();x.beginPath();x.roundRect(a,b,w,h,r||0);x.clip();fn();x.restore()}
 /* ── 도형 ── */
-function rr(a,b,w,h,r,f,st,lw){if(w<=0||h<=0)return;x.beginPath();x.roundRect(a,b,w,h,Math.min(r,w/2,h/2));if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=lw||1;x.stroke()}}
-function cir(a,b,r,f,st,lw){if(r<=0)return;x.beginPath();x.arc(a,b,r,0,7);if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=lw||1;x.stroke()}}
+function rr(a,b,w,h,r,f,st,lw){if(w<=0||h<=0)return;area=Math.min(w*h,334836);x.beginPath();x.roundRect(a,b,w,h,Math.min(r,w/2,h/2));if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=lw||1;x.stroke()}area=80}
+function cir(a,b,r,f,st,lw){if(r<=0)return;area=Math.min(3*r*r,334836);x.beginPath();x.arc(a,b,r,0,7);if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=lw||1;x.stroke()}area=80}
 function line(p,c,lw,cap){x.beginPath();p.forEach(function(q,i){i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.strokeStyle=c;x.lineWidth=lw;x.lineCap=cap||'round';x.lineJoin='round';x.stroke()}
 function grad(a,b,c,d,cs){var g=x.createLinearGradient(a,b,c,d);cs.forEach(function(q,i){g.addColorStop(i/(cs.length-1),q)});return g}
 function shade(b,dy,c,fn){var s=x.getTransform().a;x.save();x.shadowColor=c;x.shadowBlur=b*s;x.shadowOffsetY=dy*s;fn();x.restore()}
@@ -82,13 +119,13 @@ function font(s,w,it){return (it?'italic ':'')+(w||400)+' '+s+'px '+FONT}
 /* 글자는 전부 Pretendard, 자간 -20(글자 크기의 -2%) */
 var LS='letterSpacing' in x;
 function setf(s,w,it){x.font=font(s,w,it);if(LS)x.letterSpacing=(-.02*s)+'px'}
-function tw(s,z,w,it){x.save();setf(z,w,it);var r=x.measureText(s).width-(LS?0:.02*z*Array.from(String(s)).length);x.restore();return r}
-function txt(s,a,b,z,w,c,al,it){
+function tw(s,z,w,it){if(act)s=sub(s);inT++;x.save();setf(z,w,it);var r=x.measureText(s).width-(LS?0:.02*z*Array.from(String(s)).length);x.restore();inT--;return r}
+function txt(s,a,b,z,w,c,al,it){if(act){seen(s);s=sub(s)}
   if(val[s]&&box0){var m=box0-10,lim=al==='center'?2*Math.min(a,box0-a)-16:al==='right'?a-10:m-a,q=tw(s,z,w,it);if(lim>30&&q>lim)z*=lim/q}   // 바꾼 문구가 길면 자리에 맞게 줄임
-  x.save();setf(z,w,it);x.fillStyle=c||P().ink;
+  inT++;x.save();setf(z,w,it);x.fillStyle=c||P().ink;if(hot){x.textAlign=al||'left';spot(x,s,a,b);x.textAlign='left'}
   if(LS){x.textAlign=al||'left';x.fillText(s,a,b)}
   else{var X=a-(al==='center'?tw(s,z,w,it)/2:al==='right'?tw(s,z,w,it):0);Array.from(String(s)).forEach(function(q){x.fillText(q,X,b);X+=x.measureText(q).width-.02*z})}
-  x.restore()}
+  x.restore();inT--}
 function wrap(s,max,z,w){
   var out=[];String(s).split('\n').forEach(function(par){var cur='';par.split(/(\s+)/).forEach(function(wd){
     if(tw(cur+wd,z,w)<=max){cur+=wd;return}
@@ -229,9 +266,9 @@ function render(ctx,c,t,o){
   box0=w;var k=o.exit!==false&&!c.own?E(t,c.dur+xx,OUT):0,cx=w/2,cy=h/2;
   x.setTransform(s,0,0,s,(W-w*s)/2,(H-h*s)/2);
   G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){var q=Math.min(t,c.dur+xx);if(xx&&!c.free){if(c.loop){var T=c.dur+xx,m=Math.max(1,Math.round(T/c.dur));q=q>=T?c.dur:q/T*m*c.dur%c.dur}else if(STR[c.id])q*=c.dur/(c.dur+xx);else if(c.hold==null)X=xx;else if(c.live){X=xx;H=c.hold}else q=q<c.hold?q:q<c.hold+xx?c.hold:q-xx}
-    try{c.draw(q,w,h)}finally{X=0;H=null}});c.hit=hit;
+    act=true;inT=0;try{c.draw(q,w,h)}finally{act=false;X=0;H=null}});c.hit=hit;
   x.setTransform(1,0,0,1,0,0);
 }
-window.K={len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
+window.K={mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
 clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
 })();
