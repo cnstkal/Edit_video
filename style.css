@@ -35,3 +35,9 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:p
 
 .opt:not([open]){padding-bottom:4px}.spd input[type=number]{text-align:center}@media(min-width:900px){.view{max-height:calc(100vh - 32px);overflow-y:auto}}
 
+
+/* 직접 그리기 창 */
+.own{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));background:#dfe2e8;overscroll-behavior:none}
+.own canvas{touch-action:none!important;border-radius:26px;background:#fff;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.own .row{display:flex;align-items:center;gap:10px;width:min(440px,100%)}.own .row input[type=range]{flex:1;min-width:0;height:36px;accent-color:var(--acd)}.own .row span{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}.own .row button{flex:1;padding:0 6px;white-space:nowrap}
+.own input[type=color]{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}

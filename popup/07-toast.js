@@ -27,7 +27,7 @@ F(8,'screenshot-preview','스크린샷 여러 장 찍기 (배경 영상 자동 �
  l.forEach((s,i)=>{if(t<s)return;let dp=0;for(let j=i+1;j<Math.min(n,i+6);j++)dp+=c01(k[j]);if(dp>3.900)return;const last=i===n-1,end=last?(opt('se')==='s'?1e9:Math.min(s+5,D-.600)):l[i+1]-s>5?s+4.600:last?1e9:(opt('se')==='s'?1e9:(l[n-1]-s<4.900?Math.min(l[n-1]+5,D-.600):s+4.600)),x1=S(t,end,.4,1);if(x1>.99)return;const K1=k[i],u=c01(K1),z=1-.05*dp,ww=lerp(w,tw0,K1)*z,hh=lerp(h,th,K1)*z,x=lerp(0,20,K1)-(tw0+60)*x1+(lerp(w,tw0,K1)-ww)/2,y=lerp(0,h-th-26,K1)-8*dp,b=5*u,r=lerp(R,12.500,u);
   G({a:1-c01(dp-2.900)},()=>{if(u>.01)shade(18*u,5,'rgba(0,0,0,.3)',()=>rr(x-b,y-b,ww+2*b,hh+2*b,r+b,W));clip(x,y,ww,hh,r,()=>G({s:ww/w,x:0,y:0,dx:x,dy:y},()=>{scene(m.g[i]||im,w,h,s);bar()}))})});
  l.forEach(s=>{const f=E(t,s,.05)*(1-E(t,s+.08*q,.35*q));if(f>0)rr(0,0,w,h,R,`rgba(255,255,255,${f})`)})},{own:1,opts:[{k:'sn',n:'찍는 장수',type:'range',v:3,min:1,max:30,int:1,unit:'장'},{k:'sf',n:'첫 장 찍는 때',type:'range',v:.8,min:.1,max:60,unit:'초'},seg('sg','찍는 간격',[['','길이에 맞춰 고르게'],['.6','연속으로'],['1','1초'],['2','2초'],['3','3초']]),seg('sw','화면',[['','꽉 찬 화면'],['p','아이폰 화면']]),seg('sfit','영상 맞춤',[['','꽉 채우기'],['c','전체 보이기']]),seg('sb','저장할 것',[['','배경 영상까지'],['x','번쩍임·그림만 (투명)']]),seg('se','마지막 그림',[['','사라짐'],['s','남아 있음']])]});
-{const c=K.clips[K.clips.length-1];c.free=1;Object.defineProperty(c,'full',{get:()=>opt('sw')!=='p'})}
+{const c=K.clips[K.clips.length-1];c.free='정한 길이 안에 장수만큼 맞춰서 찍어요.';Object.defineProperty(c,'full',{get:()=>opt('sw')!=='p'})}
 /* 번호를 다시 매기고 폴더 순서로 */
 K.clips.sort((a,b)=>a.f-b.f||a.no-b.no).forEach((c,i)=>c.no=i+1);
 })();
