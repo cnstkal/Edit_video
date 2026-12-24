@@ -1,6 +1,6 @@
 /* D 사진·영상·스티커·미모지 · E 오디오·디지털 터치 */
 (function(){
-const {O,D,clamp,lerp,E,Lin,S,IO,rnd,P,L,G,fade,clip,rr,cir,line,grad,shade,glass,txt,tw,bub,msg,ic,field,sendBtn,type,touch,press,pic,cat,face,wave,badge,fitw}=K;const C=()=>K.c();
+const {O,D,clamp,lerp,E,Lin,S,IO,rnd,P,L,G,fade,clip,rr,cir,line,grad,shade,glass,txt,tw,bub,msg,ic,field,sendBtn,type,touch,press,pic,cat,face,wave,badge,fitw,T,slot,cover}=K;const C=()=>K.c();
 const tm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const mix=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
 const chk=(x,y,k)=>G({s:k,x,y,a:k*2},()=>{cir(x,y,11,'#fff');cir(x,y,9.6,P().blue);ic('check',x,y,12,'#fff',3.4)});
@@ -11,7 +11,7 @@ const grid=(x,y,w,n,r,t,t0,off)=>{const g=3,c=(w-g*2)/3;for(let i=0;i<n;i++){con
 D(5,15,'photo_attach','사진 첨부',[330,430],5,'사진 선택판, 선택 표시, 입력창 미리보기, 사진 말풍선|사진판 올라옴 → 사진 선택 → 입력창에 미리보기 → 전송 → 대화에 배치|판이 아래에서 올라옴|선택한 사진이 입력창에 붙어 있음|판이 내려가고 사진이 옅어짐',(t,w,h)=>{
   const o=S(t,0,.5,.88)-S(t,2.1,.42,1),se=S(t,.95,.32,.65),py=196,c=(306-6)/3,pv=S(t,1.15,.5,.84),sd=S(t,3.05,.55,.84),f=S(t,.85,.45,.88)-S(t,3.05,.35,1),fy=lerp(lerp(182,126,pv),300,S(t,2.1,.5,.9));
   G({dy:(1-o)*280,a:o*2},()=>{glass(4,py+34,w-8,212,28);clip(12,py+44,306,196,20,()=>{grid(12,py+44,306,6,0,t,.12);G({a:.28*se},()=>rr(12,py+44,c,c,0,'#fff'))});chk(12+c-16,py+44+c-16,se)});touch(12+c/2,py+44+c/2,IO(t,.8,1.1,.2));
-  G({a:f},()=>{const H=lerp(38,112,pv);glass(8,fy,w-16,H,19,.1);G({a:1-clamp(pv*3,0,1)},()=>txt('iMessage',24,fy+25,17,400,P().sub));G({a:pv},()=>txt(L('메시지 추가','Add comment'),24,fy+99,17,400,P().sub));sendBtn(w-27,fy+H-19,S(t,1.35,.3,.7),press(t,2.9))});
+  G({a:f},()=>{const H=lerp(38,112,pv);glass(8,fy,w-16,H,19,.1);G({a:1-clamp(pv*3,0,1)},()=>txt(T('iMessage'),24,fy+25,17,400,P().sub));G({a:pv},()=>txt(L('메시지 추가','Add comment'),24,fy+99,17,400,P().sub));sendBtn(w-27,fy+H-19,S(t,1.35,.3,.7),press(t,2.9))});
   const a=[12,py+44,c,c],b=[18,fy+10,66,66],d=[w-10-190,40,186,232],q=sd>0?mix(b,d,sd):mix(a,b,pv);if(t>1.15)G({a:1},()=>pic(0,q[0],q[1],q[2],q[3],lerp(lerp(2,12,clamp(pv,0,1)),18,clamp(sd,0,1))))});
 D(5,16,'photo_zoom','사진 확대',[330,500],3.6,'사진 썸네일, 전체 화면 뷰어 배경|썸네일 누름 → 가운데서 확대 → 배경이 어두워짐 → 닫으면 원래 자리로|썸네일 위치에서 확대|전체 화면으로 보임|썸네일 위치로 축소',(t,w,h)=>{
   const k=S(t,.35,.48,.86)-S(t,2.3,.46,.88),q=mix([w-150,300,140,175],[0,44,w,412],k),pr=press(t,.18);
@@ -25,7 +25,7 @@ D(5,18,'video_playback','동영상 첨부 및 재생',[300,390],5.4,'영상 말�
   G({s:lerp(.55,1,k),a:Lin(t,0,.12),x:w-10,y:h-10,dy:(1-k)*30},()=>{pic(4,20,10,w-34,h-22,20,()=>{const c=C();for(let i=0;i<4;i++){const X=20+((rnd(i+2)*(w-34)+v*(24+i*9))%(w+60))-30,Y=50+i*26;c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.ellipse(X,Y,26,8,0,0,7);c.ellipse(X+13,Y-7,14,9,0,0,7);c.fill()}G({dx:20+90+v*34,dy:210+Math.sin(v*5)*4},()=>cat(0,0,74))});
     G({a:clamp(big,0,1),s:1-.1*(press(t,1)+press(t,3.5)),x:w/2,y:h/2},()=>{cir(w/2,h/2,31,'rgba(30,30,32,.5)');G({a:1-u,s:lerp(1,.5,u),x:w/2,y:h/2},()=>ic('play',w/2+2,h/2,31,'#fff'));G({a:u,s:lerp(.5,1,u),x:w/2,y:h/2},()=>ic('pause',w/2,h/2,31,'#fff'))});
     G({a:clamp(ui,0,1)},()=>{const x=36,W=w-110,y=h-36;rr(x-6,y-14,w-54,28,14,'rgba(30,30,32,.5)');rr(x+6,y-2,W,4,2,'rgba(255,255,255,.35)');rr(x+6,y-2,W*v/8,4,2,'#fff');cir(x+6+W*v/8,y,5,'#fff');txt(tm(v),w-30,y+4,11,600,'#fff','right')});
-    G({a:1-clamp(ui+u,0,1)},()=>txt('0:08',w-28,h-26,12,600,'#fff','right'))});touch(w/2,h/2,IO(t,.95,1.2,.2)+IO(t,3.45,3.7,.2))});
+    G({a:1-clamp(ui+u,0,1)},()=>txt(T('0:08'),w-28,h-26,12,600,'#fff','right'))});touch(w/2,h/2,IO(t,.95,1.2,.2)+IO(t,3.45,3.7,.2))});
 
 /* ───── 19~21 ───── */
 D(6,19,'live_sticker','Live Sticker 만들기',[310,440],5,'사진, 피사체 윤곽 빛, 스티커|길게 누름 → 윤곽을 따라 빛이 흐름 → 피사체 분리 → 흰 외곽선·그림자 → 말풍선에 붙음|피사체가 떠오름|스티커에 빛이 스침|옅어짐',(t,w,h)=>{
@@ -44,7 +44,7 @@ D(6,20,'sticker_move_remove','스티커 이동·제거',[320,250],4,'붙은 스�
   G({dx:X,dy:Y,s:(1+.28*up+.1*k)*(1-de),a:1-de,r:lerp(.17,-.17,mv)},()=>STK(0,0,0,54));K.menu(X-6,104,190,[['info',L('스티커 세부사항','Sticker Details')],['trash',L('삭제','Delete'),1]],k,1,IO(t,2.9,3.15,.2),X+10,104);touch(X,Y+8,IO(t,.2,1.45,.2)+IO(t,1.95,2.3,.2));touch(X+90,176,IO(t,2.9,3.1,.2))});
 const FC=[{},{hair:'#1d1d22',skin:'#f7c79c'},{hair:'#c9853f',skin:'#ffdfc4'},{hair:'#7a3fae',skin:'#e8b088'},{hair:'#222',skin:'#a5714b'},{hair:'#d8d8dc',skin:'#ffd9bd'}];
 D(6,21,'memoji_picker','Memoji 선택 UI',[320,330],3.6,'선택창, 캐릭터 6개|창이 올라옴 → 캐릭터가 차례로 등장 → 하나 선택 → 크게 나타남|아래에서 올라옴|선택한 캐릭터가 눈을 깜빡임|창이 닫힘',(t,w)=>{
-  const o=S(t,0,.5,.86)-S(t,2.9,.4,1),se=S(t,1.5,.45,.72);G({dy:(1-o)*330,a:o*2},()=>{glass(6,8,w-12,314,30);txt('Memoji',26,42,17,700);G({a:1-se},()=>FC.forEach((f,i)=>{const k=S(t,.25+i*.05,.42,.68),x=62+(i%3)*98,y=120+(i>2?112:0);G({s:k*(i===1?1-.1*press(t,1.35):1),x,y},()=>face(x,y,80,f))}));
+  const o=S(t,0,.5,.86)-S(t,2.9,.4,1),se=S(t,1.5,.45,.72);G({dy:(1-o)*330,a:o*2},()=>{glass(6,8,w-12,314,30);txt(T('Memoji'),26,42,17,700);G({a:1-se},()=>FC.forEach((f,i)=>{const k=S(t,.25+i*.05,.42,.68),x=62+(i%3)*98,y=120+(i>2?112:0);G({s:k*(i===1?1-.1*press(t,1.35):1),x,y},()=>face(x,y,80,f))}));
     G({a:se*2,s:lerp(.42,1,se),x:160,y:120,dx:0},()=>face(160,186,190,Object.assign({blink:IO(t,2.1,2.18,.08),smile:lerp(.6,1,E(t,2.3,.3)),tilt:Math.sin(t*3)*.03},FC[1])))});touch(160,125,IO(t,1.35,1.6,.2))},{own:1});
 D(6,21,'memoji_expression','Memoji 표정 변화',[300,300],5,'캐릭터 얼굴|등장 → 눈 깜빡임 → 말하기 → 놀람 → 웃음|작은 크기에서 확대|표정이 이어서 변함|옅어짐',(t,w,h)=>{
   const sp=E(t,1.2,.2)*(1-E(t,2.5,.2)),su=S(t,2.7,.3,.7)-S(t,3.5,.35,.9),la=S(t,3.65,.35,.75),bl=IO(t,.75,.83,.08)+IO(t,2.52,2.6,.08);

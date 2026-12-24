@@ -3,37 +3,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>iOS 모션 · Edit Video</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="../style.css?v=1"></head>
+<link rel="stylesheet" href="../style.css?v=3"></head>
 <body class="studio">
 <header class="top"><a class="back" href="../index.html">‹ 뒤로</a><h1>iOS 모션</h1></header>
 <div class="grid">
 <section class="view">
   <div class="stage" id="stage"><canvas id="cv"></canvas></div>
   <div class="now"><div><b id="nm"></b><span id="fn"></span></div><button id="again" type="button" class="ghost">다시 재생</button></div>
-  <div class="acts"><button id="save" type="button" class="main">영상 저장</button><button id="zip" type="button" class="ghost">이 폴더 전체 저장 (ZIP)</button></div>
+  <div class="acts"><button id="mov" type="button" class="main">MOV <small>투명</small></button><button id="mp4" type="button" class="main two">MP4 <small>그린스크린</small></button></div>
   <div class="prog" id="prog" hidden><div class="bar"><i id="pb"></i></div><p id="pt" role="status"></p><button id="stop" type="button" class="ghost">멈추기</button></div>
   <p class="msg" id="note" role="status" hidden></p>
-  <details class="spec"><summary>제작 정리 보기</summary><dl id="spec"></dl></details>
 </section>
 <section class="side">
-  <nav class="chips" id="chips" aria-label="폴더"></nav>
+  <nav class="chips" id="chips" aria-label="종류"></nav>
   <div class="list" id="list"></div>
-  <details class="opt" open><summary>설정</summary>
-    <label>내 말풍선 문구<input id="oMe" maxlength="60"></label>
-    <label>상대 말풍선 문구<input id="oYou" maxlength="60"></label>
-    <div class="f"><span>파일 형식</span><div class="seg" data-k="fmt"><button data-v="mov">투명 MOV</button><button data-v="mp4">MP4 (그린스크린)</button></div></div>
-    <label id="bgRow" class="ln">배경색<input id="oBg" type="color"></label>
+  <details class="opt ed" open><summary>문구·사진 바꾸기</summary><div id="edit"></div></details>
+  <details class="opt"><summary>영상 설정</summary>
     <div class="f"><span>화면 크기</span><div class="seg" data-k="size"><button data-v="1080x1920">세로 9:16</button><button data-v="1920x1080">가로 16:9</button><button data-v="1080x1080">정사각형</button></div></div>
     <div class="f"><span>프레임</span><div class="seg" data-k="fps"><button data-v="60">60fps</button><button data-v="30">30fps</button></div></div>
     <div class="f"><span>화면 모드</span><div class="seg" data-k="dark"><button data-v="">라이트</button><button data-v="1">다크</button></div></div>
-    <div class="f"><span>메뉴 언어</span><div class="seg" data-k="lang"><button data-v="ko">한국어</button><button data-v="en">English</button></div></div>
-    <div class="f"><span>반응이 붙는 말풍선</span><div class="seg" data-k="tbGray"><button data-v="">파란색</button><button data-v="1">회색</button></div></div>
+    <div class="f"><span>기본 문구 언어</span><div class="seg" data-k="lang"><button data-v="ko">한국어</button><button data-v="en">English</button></div></div>
+    <div class="f"><span>탭백이 붙는 말풍선</span><div class="seg" data-k="side"><button data-v="gray">회색 (상대)</button><button data-v="blue">파란색 (나)</button></div></div>
     <label class="ln">끝에서 사라지게 하기<input type="checkbox" id="oExit"></label>
     <label class="ln">손가락 터치 표시<input type="checkbox" id="oTouch"></label>
-    <div class="photo"><canvas id="pTh" width="112" height="112"></canvas><div><b>사진 모션에 넣을 사진</b><span id="pNm">기본 그림 사용 중</span></div><label class="ghost">변경<input type="file" id="oPhoto" accept="image/*"></label><button type="button" class="ghost" id="pDel" hidden>삭제</button></div>
   </details>
+  <details class="opt"><summary>제작 정리</summary><dl id="spec"></dl></details>
 </section>
 </div>
-<script src="kit.js?v=1"></script><script src="clips1.js?v=1"></script><script src="clips2.js?v=1"></script><script src="clips3.js?v=1"></script>
-<script src="prores.js?v=1"></script><script src="mp4-muxer.min.js"></script><script src="app.js?v=2"></script>
+<script src="../ios/kit.js?v=3"></script><script src="clips1.js?v=3"></script><script src="clips2.js?v=3"></script><script src="clips3.js?v=3"></script>
+<script>window.APP={key:'edit-video-ios2',root:'iMessage_Motion',fn:['기본 말풍선','탭백','메시지 효과','텍스트 효과','사진·영상','스티커·미모지','오디오·터치','메시지 관리','앱 메뉴','대화방·그룹'],ref:function(c){return[['참고 자료',c.f===2?'직접 받은 탭백 화면 사진 기준':'요청서 설명 기준 (Apple 자료와 대조 안 됨)']]}}</script>
+<script src="../ios/prores.js?v=3"></script><script src="../ios/mp4-muxer.min.js"></script><script src="../ios/app.js?v=3"></script>
 </body></html>

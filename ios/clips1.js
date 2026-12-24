@@ -1,6 +1,6 @@
 /* A 기본 말풍선 · B 탭백 · C 메시지 효과/텍스트 효과/서식 */
 (function(){
-const {O,D,clamp,lerp,E,Lin,S,IO,rnd,P,L,G,fade,rr,cir,line,grad,shade,glass,txt,tw,bub,blue,msg,stack,ic,TB,tap,badge,tapbar,menu,msgMenu,field,sendBtn,type,touch,press,cat,fitw}=K;const C=()=>K.c();
+const {O,D,clamp,lerp,E,Lin,S,IO,rnd,P,L,G,fade,rr,cir,line,grad,shade,glass,txt,tw,bub,blue,msg,stack,ic,TB,tap,badge,tapbar,menu,msgMenu,field,sendBtn,type,touch,press,cat,fitw,T,slot,cover}=K;const C=()=>K.c();
 const sub=(s,x,y,a,al,dy)=>G({a:a,dy:dy||0},()=>txt(s,x,y,11.5,600,P().sub,al||'right'));
 
 /* ───── A ───── */
@@ -42,11 +42,11 @@ TB.forEach(n=>D(2,8,'tapback_'+FN[n],'Tapback 추가 · '+TN[n],[()=>clamp(bub(O
 TB.forEach(n=>D(2,8,'tapback_remove_'+FN[n],'Tapback 제거 · '+TN[n],[()=>clamp(bub(O.tbGray?O.you:O.me).w+70,200,330),110],1.2,'말풍선, 반응 아이콘|붙어 있던 아이콘이 줄어들며 사라짐|없음(붙은 상태로 시작)|말풍선 유지|아이콘 축소 후 말풍선이 옅어짐',(t,w)=>{const m=base(w,48),[a,b]=bx(m);badge(n,a,b,1+.1*E(t,.15,.12)-1.1*E(t,.27,.22),O.tbGray)}));
 D(2,9,'tapback_change','Tapback 반응 변경',[330,150],3.6,'말풍선, 반응 막대, 아이콘|길게 누름 → 반응 막대 → 다른 반응 선택 → 아이콘 전환|막대가 모서리에서 펼쳐짐|선택 표시|막대 접힘',(t,w)=>{
   const pr=IO(t,.1,.55,.4),sel=E(t,1.55,.15),open=S(t,.5,.42,.74)-S(t,2,.32,1),f=E(t,2.1,.32);let m;
-  G({s:1-.05*pr+.03*(S(t,.5,.4,.8)-S(t,2,.4,1)),x:w/2,y:105},()=>{m=base(w,88);const [a,b]=bx(m);G({a:1-clamp(open*1.5,0,1)},()=>badge('heart',a,b,1,O.tbGray,()=>{const c=Math.cos(f*Math.PI);G({sx:Math.max(.02,Math.abs(c)),x:a,y:b},()=>tap(c>0?'heart':'haha',a,b,17))}))});
-  tapbar((w-292)/2,14,open,t,.5,t<1.55?0:3,t<1.55?1-sel:S(t,1.55,.3,.7));touch(m.x+m.w/2,m.y+20,IO(t,0,.6,.2));touch((w-292)/2+148,38,IO(t,1.45,1.75,.2))});
+  G({s:1-.05*pr+.03*(S(t,.5,.4,.8)-S(t,2,.4,1)),x:w/2,y:105},()=>{m=base(w,88);const [a,b]=bx(m);G({a:1-clamp(open*1.5,0,1)},()=>badge('heart',a,b,1,O.tbGray,()=>{const c=Math.cos(f*Math.PI);G({sx:Math.max(.02,Math.abs(c)),x:a,y:b},()=>{const n=c>0?'heart':'haha';tap(n,a,b,18,K.tapc(n,O.tbGray))})}))});
+  tapbar((w-292)/2,14,open,t,.5,t<1.55?0:3,t<1.55?1-sel:S(t,1.55,.3,.7),O.tbGray?m.x+m.w:m.x);touch(m.x+m.w/2,m.y+20,IO(t,0,.6,.2));touch((w-292)/2+169,38,IO(t,1.45,1.75,.2))});
 D(2,10,'message_long_press_menu','메시지 길게 누르기 메뉴',[320,400],3.4,'말풍선, 어두운 배경, 반응 막대, 메뉴|길게 누름 → 말풍선이 떠오르고 주변이 어두워짐 → 막대·메뉴 펼침 → 닫힘|말풍선 쪽에서 확대|메뉴 열린 상태|역순으로 접히고 어두움이 걷힘',(t,w,h)=>{
   const o=S(t,.42,.42,.78)-S(t,2.75,.34,1),pr=IO(t,0,.42,.4),z=bub(O.me),y=78;G({a:.3*clamp(o,0,1)},()=>{C().fillStyle='#000';C().fillRect(-900,-900,2700,2700)});
-  menu(w-12-236,y+z.h+14,236,msgMenu(),o,-1,0,w-20);G({s:1-.05*pr+.04*o,x:w-40,y:y+z.h/2},()=>msg(O.me,1,w-12,y,{}));tapbar(w-12-292,14,o,t,.45,-1,0);touch(w-80,y+20,IO(t,0,.5,.2))},{own:0});
+  menu(w-12-236,y+z.h+14,236,msgMenu(),o,-1,0,w-20);G({s:1-.05*pr+.04*o,x:w-40,y:y+z.h/2},()=>msg(O.me,1,w-12,y,{}));tapbar(w-12-292,14,o,t,.45,-1,0,w-16-z.w);touch(w-80,y+20,IO(t,0,.5,.2))},{own:0});
 
 /* ───── C 말풍선 효과 ───── */
 D(3,11,'effect_slam','말풍선 효과 · Slam',[320,150],1.9,'파란 말풍선|크게 나타남 → 빠르게 떨어짐 → 쿵 → 미세한 흔들림 → 정지|확대 상태에서 가속하며 낙하|말풍선 정지|옅어짐',(t,w)=>{
