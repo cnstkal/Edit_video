@@ -2,7 +2,7 @@
 (function(){
 const {O,D,clamp,lerp,E,Lin,S,IO,rnd,P,L,G,clip,rr,cir,line,grad,shade,glass,txt,tw,wrap,ic,touch,press,face,type}=K,C=()=>K.c(),PI=Math.PI;
 const {T,slot,cover}=K;
-K.FOLD=['','01_Unlock','02_Authentication','03_FaceID_Setup','04_Face_Scan','05_FaceID_Icons','06_Passcode','07_Apple_Pay','08_App_Authentication','09_Attention_Aware','10_Mask_And_Appearance','11_TrueDepth_Visualization','12_Memoji_Animoji'];
+K.FOLD=['','01_Unlock','02_Authentication','03_FaceID_Setup','04_Face_Scan','05_FaceID_Icons','06_Passcode','07_Apple_Pay','08_App_Authentication','09_Attention_Aware'];
 const B='#0a84ff',GR='#34c759',RD='#ff3b30';
 /* F(폴더,기능번호,파일명,이름,[폭,높이],길이,'요소|순서|시작|종료',참고 문서 번호,그리기,옵션). 옵션 ond: 어두운 화면 위에 얹는 흰 글자 UI */
 const F=(f,no,id,name,box,dur,sp,src,draw,o)=>{sp=sp.split('|');D(f,no,id,name,box,dur,[sp[0],sp[1],sp[2],'',sp[3]].join('|'),draw,o);const c=K.clips[K.clips.length-1];c.src=src;c.ond=o&&o.ond};

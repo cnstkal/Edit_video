@@ -48,7 +48,7 @@ D(8,31,'conversation_details','메시지 상세 보기',[330,500],4.6,'연락처
   touch(w/2,40,IO(t,.1,.4,.2))});
 
 /* ───── G ───── */
-const APPS=()=>[['camera',L('카메라','Camera'),'#8e8e93'],['photo',L('사진','Photos'),'#ff9f0a'],['sticker',L('스티커','Stickers'),'#5e5ce6'],['wave',L('오디오','Audio'),'#ff3b30'],['pinloc',L('위치','Location'),'#34c759'],['poll',L('투표','Polls'),'#ff9500'],['clock',L('나중에 보내기','Send Later'),'#0a84ff'],['note',T('Music'),'#fa2d55'],['check',T('Check In'),'#ffcc00'],['search',T('#images'),'#ff2d92'],['brush',T('Digital Touch'),'#1c1c1e'],['person',T('Memoji'),'#30b0ff']];
+const APPS=()=>[['camera',L('카메라','Camera'),'#8e8e93'],['photo',L('사진','Photos'),'#ff9f0a'],['sticker',L('스티커','Stickers'),'#5e5ce6'],['wave',L('오디오','Audio'),'#ff3b30'],['pinloc',L('위치','Location'),'#34c759'],['poll',L('투표','Polls'),'#ff9500'],['clock',L('나중에 보내기','Send Later'),'#0a84ff'],['note',T('Music'),'#fa2d55'],['check',T('Check In'),'#ffcc00'],['search',T('#images'),'#ff2d92'],['brush',T('Digital Touch'),'#1c1c1e']];
 const appIc=(a,x,y,r)=>{cir(x,y,r,grad(0,y-r,0,y+r,[a[2],a[2]]));ic(a[0],x,y,r*1.15,'#fff',2.1)};
 /* 앱 메뉴에서 하나를 고르는 짧은 도입부: 눌린 항목 하나만 보여주고 접힌다 */
 const pick=(t,i,x,y,a)=>{const m=APPS()[i],k=S(t,0,.4,.78)-S(t,a==null?.75:a,.32,1),W=tw(m[1],18)+82;G({s:lerp(.4,1,k),a:k*2,x:x+20,y:y+54},()=>{glass(x,y,W,54,27);G({a:IO(t,.45,.75,.2)},()=>rr(x+5,y+5,W-10,44,22,P().fill));appIc(m,x+30,y+27,16);txt(m[1],x+56,y+33,18,400)});touch(x+60,y+27,IO(t,.42,.7,.2))};

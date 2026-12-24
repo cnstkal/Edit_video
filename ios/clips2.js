@@ -1,4 +1,4 @@
-/* D 사진·영상·스티커·미모지 · E 오디오·디지털 터치 */
+/* D 사진·영상·스티커 · E 오디오·디지털 터치 */
 (function(){
 const {O,D,clamp,lerp,E,Lin,S,IO,rnd,P,L,G,fade,clip,rr,cir,line,grad,shade,glass,txt,tw,bub,msg,ic,field,sendBtn,type,touch,press,pic,cat,face,wave,badge,fitw,T,slot,cover}=K;const C=()=>K.c();
 const tm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -42,17 +42,6 @@ D(6,20,'sticker_attach','스티커 부착',[320,390],3.6,'스티커 선택창, �
 D(6,20,'sticker_move_remove','스티커 이동·제거',[320,250],4,'붙은 스티커, 말풍선, 메뉴|길게 눌러 들어 올림 → 다른 자리로 이동 → 다시 길게 눌러 메뉴 → 삭제|들리면서 살짝 커짐|새 위치에 붙음|스티커가 작아지며 사라짐',(t,w)=>{
   const z=bub(O.you),m=msg(O.you,0,(w-z.w)/2-4,60,{}),up=S(t,.3,.35,.75)-S(t,1.45,.32,.62),mv=E(t,.6,.75),k=S(t,2.2,.42,.8)-S(t,3.1,.3,1),de=E(t,3.15,.3),X=lerp(m.x+m.w+13,m.x-10,mv),Y=56-Math.sin(mv*Math.PI)*24;
   G({dx:X,dy:Y,s:(1+.28*up+.1*k)*(1-de),a:1-de,r:lerp(.17,-.17,mv)},()=>STK(0,0,0,54));K.menu(X-6,104,190,[['info',L('스티커 세부사항','Sticker Details')],['trash',L('삭제','Delete'),1]],k,1,IO(t,2.9,3.15,.2),X+10,104);touch(X,Y+8,IO(t,.2,1.45,.2)+IO(t,1.95,2.3,.2));touch(X+90,176,IO(t,2.9,3.1,.2))});
-const FC=[{},{hair:'#1d1d22',skin:'#f7c79c'},{hair:'#c9853f',skin:'#ffdfc4'},{hair:'#7a3fae',skin:'#e8b088'},{hair:'#222',skin:'#a5714b'},{hair:'#d8d8dc',skin:'#ffd9bd'}];
-D(6,21,'memoji_picker','Memoji 선택 UI',[320,330],3.6,'선택창, 캐릭터 6개|창이 올라옴 → 캐릭터가 차례로 등장 → 하나 선택 → 크게 나타남|아래에서 올라옴|선택한 캐릭터가 눈을 깜빡임|창이 닫힘',(t,w)=>{
-  const o=S(t,0,.5,.86)-S(t,2.9,.4,1),se=S(t,1.5,.45,.72);G({dy:(1-o)*330,a:o*2},()=>{glass(6,8,w-12,314,30);txt(T('Memoji'),26,42,17,700);G({a:1-se},()=>FC.forEach((f,i)=>{const k=S(t,.25+i*.05,.42,.68),x=62+(i%3)*98,y=120+(i>2?112:0);G({s:k*(i===1?1-.1*press(t,1.35):1),x,y},()=>face(x,y,80,f))}));
-    G({a:se*2,s:lerp(.42,1,se),x:160,y:120,dx:0},()=>face(160,186,190,Object.assign({blink:IO(t,2.1,2.18,.08),smile:lerp(.6,1,E(t,2.3,.3)),tilt:Math.sin(t*3)*.03},FC[1])))});touch(160,125,IO(t,1.35,1.6,.2))},{own:1});
-D(6,21,'memoji_expression','Memoji 표정 변화',[300,300],5,'캐릭터 얼굴|등장 → 눈 깜빡임 → 말하기 → 놀람 → 웃음|작은 크기에서 확대|표정이 이어서 변함|옅어짐',(t,w,h)=>{
-  const sp=E(t,1.2,.2)*(1-E(t,2.5,.2)),su=S(t,2.7,.3,.7)-S(t,3.5,.35,.9),la=S(t,3.65,.35,.75),bl=IO(t,.75,.83,.08)+IO(t,2.52,2.6,.08);
-  G({s:S(t,0,.5,.7),x:w/2,y:h/2},()=>face(w/2,h/2+8,236,{blink:clamp(bl+la*.96,0,1),mouth:clamp(sp*(.35+.35*Math.abs(Math.sin(t*13)))+su*.75+la*.85,0,1),smile:lerp(.7,1.3,la)-su*1.1,brow:su*1.2+sp*.3*Math.sin(t*5)+la*.3,tilt:Math.sin(t*2.1)*.07+la*Math.sin(t*16)*.02,look:sp*Math.sin(t*2.8)}))});
-D(6,21,'memoji_record_send','Memoji 녹화·전송',[320,400],5.2,'캐릭터, 녹화 버튼, 시간, 전송 버튼|녹화 시작 → 말하는 동안 시간 증가 → 정지 → 전송 → 말풍선 위치로|판이 확대되며 등장|녹화 중 버튼이 네모로 바뀜|판이 접히고 캐릭터가 옅어짐',(t,w,h)=>{
-  const o=S(t,0,.5,.86)-S(t,4.1,.4,1),r=S(t,.8,.32,.8)-S(t,3,.32,.8),se=S(t,4.05,.55,.82),v=clamp(t-.8,0,2.2),sp=r*(.3+.45*Math.abs(Math.sin(t*12)));
-  G({a:o*2,s:lerp(.86,1,o),x:w/2,y:h},()=>{glass(6,6,w-12,h-12,32);const X=w/2,Y=338;G({a:1-E(t,3.15,.25)},()=>{cir(X,Y,29,null,P().fill,4);const q=lerp(23,11,r);rr(X-q,Y-q,q*2,q*2,lerp(23,5,r),'#ff3b30')});G({a:E(t,.8,.2)},()=>{G({a:r},()=>cir(38,Y,4.5*(.7+.3*Math.sin(t*7)),'#ff3b30'));txt(tm(v),50,Y+6,16,600,P().ink)});sendBtn(w-46,Y,S(t,3.15,.36,.68)*1.15,press(t,3.92));G({a:S(t,3.15,.36,.8)},()=>ic('trash',X,Y,24,'#ff3b30',1.8))});
-  G({dx:lerp(w/2,w-78,se),dy:lerp(158,300,se),s:lerp(1,.62,se)},()=>face(0,0,218,{mouth:sp,blink:IO(t,1.8,1.88,.08),tilt:Math.sin(t*2.6)*.06,look:Math.sin(t*1.7)*r,smile:.8}));touch(w/2,338,IO(t,.65,.9,.2)+IO(t,2.85,3.1,.2))});
 
 /* ───── 22~24 ───── */
 const amp=(t,on)=>i=>on?.35+.65*Math.abs(Math.sin(t*7+i*1.3)*Math.cos(t*4.3+i*.7)):1;

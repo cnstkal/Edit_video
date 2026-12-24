@@ -170,7 +170,7 @@ function cat(a,b,s,o){o=o||{};var im=slot('cat','스티커 그림');if(im){put(i
   if(o.shine!=null){x.fillStyle=grad(a-s+2*s*o.shine-.25*s,0,a-s+2*s*o.shine+.25*s,0,['rgba(255,255,255,0)','rgba(255,255,255,.75)','rgba(255,255,255,0)']);x.fillRect(a-s,b-s,2*s,2*s)}x.restore();
   cir(a-.15*s,b-.12*s,.04*s,'#3a2417');cir(a+.15*s,b-.12*s,.04*s,'#3a2417');x.beginPath();x.moveTo(a-.03*s,b-.06*s);x.lineTo(a+.03*s,b-.06*s);x.lineTo(a,b-.025*s);x.fillStyle='#d8606a';x.fill();
   line([[a-.055*s,b-.005*s],[a-.028*s,b+.014*s],[a,b-.012*s],[a+.028*s,b+.014*s],[a+.055*s,b-.005*s]],'#3a2417',s*.014)}
-/* 미모지 스타일 얼굴. o:{blink 0~1,mouth 0~1,smile -1~1,brow,tilt,look,hair,skin} */
+/* 얼굴 그림. o:{blink 0~1,mouth 0~1,smile -1~1,brow,tilt,look,hair,skin} */
 function face(a,b,s,o){o=o||{};var im=slot('face','얼굴');if(im){G({x:a,y:b,r:o.tilt||0},function(){put(im,a,b,s,.5)});return}x.save();x.translate(a,b);x.rotate(o.tilt||0);x.scale(s,s);var sk=o.skin||'#ffd3ae',hr=o.hair||'#4a2f27',lk=(o.look||0)*.03;
   x.fillStyle=hr;x.beginPath();x.ellipse(0,-.08,.46,.47,0,0,7);x.fill();cir(-.4,.06,.075,sk);cir(.4,.06,.075,sk);
   x.fillStyle=grad(0,-.4,0,.5,[sk,'#f3b288']);x.beginPath();x.ellipse(0,.06,.385,.43,0,0,7);x.fill();
@@ -188,7 +188,7 @@ function wave(a,b,w,h,n,prog,c1,c2,seed,amp){var st=w/n;for(var i=0;i<n;i++){var
 /* 문구 길이에 맞춘 폭 */
 function fitw(k,pad,min){return function(){return clamp(bub(O[k]).w+pad,min||190,320)}}
 /* ── 등록 ── */
-var FOLD=['','01_Basic_Bubbles','02_Tapbacks','03_Message_Effects','04_Text_Effects','05_Photos_Videos','06_Stickers_Memoji','07_Audio_DigitalTouch','08_Message_Management','09_iMessage_Apps','10_Group_Conversation'];
+var FOLD=['','01_Basic_Bubbles','02_Tapbacks','03_Message_Effects','04_Text_Effects','05_Photos_Videos','06_Stickers','07_Audio_DigitalTouch','08_Message_Management','09_iMessage_Apps','10_Group_Conversation'];
 /* D(폴더, 기능번호, 파일명, 이름, [폭,높이], 길이, '요소|순서|등장|유지|퇴장', 그리기, 옵션)  옵션: own=퇴장이 이미 포함됨, full=화면 전체 효과 */
 function D(f,no,id,name,box,dur,spec,draw,o){spec=spec.split('|');o=o||{};clips.push({f:f,no:no,id:id,name:name,box:box,dur:dur,own:o.own,full:o.full,spec:{el:spec[0],steps:spec[1],enter:spec[2],hold:spec[3],exit:spec[4]},draw:draw})}
 var OUT=.3;
