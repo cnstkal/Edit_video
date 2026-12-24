@@ -9,7 +9,7 @@
 
 ## 공용 부품
 - `ios/kit.js` 그리기 도구(K), `ios/app.js` 화면·저장, `ios/nozoom.js` 확대 방지(모든 페이지에 필수)
-- `faceid/base.js` FID, `home/base.js` HM, `island/base.js` DI, `control/base.js` CC, `calls/base.js` PH, `keys/base.js` KY, `maps/base.js` MP, `safari/base.js` SF, `calendar/base.js` CL, `notes/base.js` NO, `insta/base.js` IG(아이콘·버튼·시트·아래 탭, `insta/screens.js` 피드·스토리·릴스·댓글·프로필 화면, `insta/dmparts.js` 대화방), `popup/base.js` PO(어디서나 쓰는 팝업 창 `PO.dlg`), `music/base.js` MU (`music/clips.js`는 처음 만든 17개, `music/screens.js`는 여러 파일이 같이 쓰는 화면)
+- `faceid/base.js` FID, `home/base.js` HM, `island/base.js` DI, `control/base.js` CC, `calls/base.js` PH, `keys/base.js` KY, `maps/base.js` MP, `safari/base.js` SF, `calendar/base.js` CL, `notes/base.js` NO, `insta/base.js` IG(아이콘·버튼·시트·아래 탭, `insta/screens.js` 피드·스토리·릴스·댓글·프로필 화면, `insta/dmparts.js` 대화방), `youtube/base.js` YT(레이어 선택 `media`·`ui`, 불러오기 연출 `anim`·`ap`), `popup/base.js` PO(어디서나 쓰는 팝업 창 `PO.dlg`), `music/base.js` MU (`music/clips.js`는 처음 만든 17개, `music/screens.js`는 여러 파일이 같이 쓰는 화면)
 
 ## 화면 규칙
 - 상태 막대(시간·아일랜드·신호)는 `PH.bar()`로 그린다. 직접 그릴 때는 `K.sbar()&&`를 앞에 붙여야 끄기가 된다.
