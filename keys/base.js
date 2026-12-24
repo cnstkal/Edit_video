@@ -1,7 +1,7 @@
 /* 키보드·시스템 팝업 공통 부품. 자판의 키 크기·간격·높이는 Apple 설명서의 iOS 26 키보드 그림에서 잰 값 (폭 393 기준) */
 (function(){
 const {O,clamp,lerp,E,Lin,S,IO,L,T,G,clip,rr,cir,line,grad,shade,wrap,txt,tw,ic,touch,press,setf,slot,cover}=K,{mid}=FID,{plate,ink,sub}=PH,C=()=>K.c(),PI=Math.PI,B='#0a84ff',W='#fff';
-K.FOLD=['','01_Keyboard_Basic','02_Korean','03_English_Numbers','04_Key_Press','05_Suggestions','06_Emoji','07_Text_Selection','08_Edit_Menu','09_System_Alerts','10_Input_UI','11_Dictation_Settings'];
+K.FOLD=['','01_Keyboard_Basic','02_Type_Text','03_Key_Press','04_Suggestions','05_Emoji','06_Text_Selection','07_Edit_Menu','08_System_Alerts','09_Input_UI','10_Dictation_Settings'];
 const KH=336,EH=390,SW=393,Z=[393,852];
 /* 키보드를 겹(레이어)별로 따로 저장 */
 const LY=[{k:'ly',n:'저장할 레이어',type:'seg',v:'',l:[['','전체'],['k','키만'],['b','키보드 배경만'],['e','키 입력 효과만']]}],lay=()=>(O.opt||{}).ly||'',on=q=>{const l=lay();return !l||l===q};
