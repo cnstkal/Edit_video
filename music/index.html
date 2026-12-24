@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>음악 모션 · Edit Video</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="../style.css?v=3"></head>
+<link rel="stylesheet" href="../style.css?v=4"></head>
 <body class="studio">
 <header class="top"><a class="back" href="../index.html">‹ 뒤로</a><h1>음악 모션</h1></header>
 <div class="grid">
@@ -11,25 +11,25 @@
   <div class="stage" id="stage"><canvas id="cv"></canvas></div>
   <div class="now"><div><b id="nm"></b><span id="fn"></span></div><button id="again" type="button" class="ghost">다시 재생</button></div>
   <div class="acts"><button id="mov" type="button" class="main">MOV <small>투명</small></button><button id="mp4" type="button" class="main two">MP4 <small>그린스크린</small></button></div>
+  <label class="ln fade" id="fade">끝에 페이드아웃으로 사라지기<input type="checkbox" id="oExit"></label>
   <div class="prog" id="prog" hidden><div class="bar"><i id="pb"></i></div><p id="pt" role="status"></p><button id="stop" type="button" class="ghost">멈추기</button></div>
   <p class="msg" id="note" role="status" hidden></p>
 </section>
 <section class="side">
+  <details class="opt ed" open><summary>문구·사진 바꾸기</summary><div id="edit"></div></details>
   <nav class="chips" id="chips" aria-label="종류"></nav>
   <div class="list" id="list"></div>
-  <details class="opt ed" open><summary>문구·사진 바꾸기</summary><div id="edit"></div></details>
   <details class="opt"><summary>영상 설정</summary>
     <div class="f"><span>화면 크기</span><div class="seg" data-k="size"><button data-v="1080x1920">세로 9:16</button><button data-v="1920x1080">가로 16:9</button><button data-v="1080x1080">정사각형</button></div></div>
     <div class="f"><span>프레임</span><div class="seg" data-k="fps"><button data-v="60">60fps</button><button data-v="30">30fps</button></div></div>
     <div class="f"><span>화면 모드</span><div class="seg" data-k="dark"><button data-v="">라이트</button><button data-v="1">다크</button></div></div>
     <div class="f"><span>기본 문구 언어</span><div class="seg" data-k="lang"><button data-v="ko">한국어</button><button data-v="en">English</button></div></div>
-    <label class="ln">끝에서 사라지게 하기<input type="checkbox" id="oExit"></label>
     <label class="ln">손가락 터치 표시<input type="checkbox" id="oTouch"></label>
   </details>
   <details class="opt"><summary>제작 정리</summary><dl id="spec"></dl></details>
 </section>
 </div>
-<script src="../ios/kit.js?v=3"></script><script src="clips.js?v=3"></script>
+<script src="../ios/kit.js?v=3"></script><script src="clips.js?v=4"></script>
 <script>window.APP={key:'edit-video-music',root:'Music_Motion',fn:['재생 화면','가사·재생 목록','미니·잠금 화면','보관함·공유'],ref:function(c){return[['참고 자료','없음 (알려진 iOS 음악 앱 모습을 바탕으로 새로 그림)']]}}</script>
-<script src="../ios/prores.js?v=3"></script><script src="../ios/mp4-muxer.min.js"></script><script src="../ios/app.js?v=3"></script>
+<script src="../ios/prores.js?v=3"></script><script src="../ios/mp4-muxer.min.js"></script><script src="../ios/app.js?v=4"></script>
 </body></html>
