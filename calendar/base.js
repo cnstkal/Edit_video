@@ -50,7 +50,7 @@ coff:I(g=>{g.beginPath();g.moveTo(-.28,.26);g.bezierCurveTo(-.52,.24,-.5,-.1,-.2
 const q=SF.q;
 /* ── 바탕과 단추 ── */
 const PC=()=>O.dark?'#000000':'#ffffff',LN=()=>O.dark?'rgba(255,255,255,.17)':'rgba(0,0,0,.14)',cov=(x,y,w,h,a)=>{if(ly()&&ly()!=='grid'){if(a!==0){const g=C();g.save();g.globalCompositeOperation='destination-out';g.fillStyle='#000';g.fillRect(x,y,w,h);g.restore()}}else rr(x,y,w,h,0,PC())},page=()=>cov(-2,-2,397,860);
-const bpl=(s,o)=>{o=o||{};lu(()=>{const w=tw(s,17,500)+50;G({a:o.a,s:1+.06*(o.p||0),x:16+w/2,y:76},()=>{plate(16,54,w,44,22,{op:1});ic('back',32,76,17,ink(),2.500);txt(s,45,82,17,500,ink())})})};
+const bpl=(s,o)=>{o=o||{};lu(()=>{const w=tw(s,17,500)+50;G({a:o.a,s:1+.06*(o.p||0),x:16+w/2,y:76},()=>{plate(16,54,w,44,22,{op:1});q('back',32,76,20,ink());txt(s,45,82,17,500,ink())})})};
 const RP=[241,300,355],rpl=(v,o)=>{o=o||{};const p=o.p||{};lu(()=>G({a:o.a,s:1+.03*Math.max(p[0]||0,p[1]||0,p[2]||0),x:297,y:76},()=>{plate(215,54,163,44,22,{op:1});G({s:1+.2*(p[0]||0),x:241,y:76},()=>q(v||'cdet',241,76,25,ink()));G({s:1+.2*(p[1]||0),x:300,y:76},()=>mag(300,76,23,ink()));G({s:1+.2*(p[2]||0),x:355,y:76},()=>q('plus',355,76,21,ink()))}))};
 const foot=o=>{o=o||{};const p=o.p||{};lu(()=>G({a:o.a,dy:o.dy},()=>{G({s:1+.06*(p.t||0),x:63,y:802},()=>{plate(27,778,72,48,24,{op:1});const s=L('오늘','Today');mid(s,63,808,fit(s,16.500,56,500),500,ink())});G({s:1+.03*Math.max(p.c||0,p.i||0),x:301,y:802},()=>{plate(237,778,129,48,24,{op:1});G({s:1+.18*(p.c||0),x:270,y:802},()=>q('ccal',270,802,24,ink()));G({s:1+.18*(p.i||0),x:336,y:802},()=>q('cinb',336,802,27,ink()));if(o.bd>0)G({s:o.bd,x:351,y:789},()=>{cir(351,789,8.500,RD);mid('1',351,793,11.500,700,W)})})}))};
 /* ── 월간 ── */
