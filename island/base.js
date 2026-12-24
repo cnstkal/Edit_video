@@ -6,12 +6,16 @@ const X=196.500,Y=14,IW=126,CW=230.700,EW=371,H=36.670,W='#fff',GY='#98989f',GR=
 /* 모션 등록. rl: 1 문서에서 확인, 2 실제 기능·세부 모습은 새로 그림, 3 디자인 참고용. parts=[등장 끝,퇴장 시작] */
 const F=(f,no,id,name,dur,sp,rl,draw,o)=>{o=o||{};sp=sp.split('|');D(f,no,'dynamic-island-'+id,name,o.box||BX,dur,[sp[0],sp[1],sp[2],'',sp[3]].join('|'),draw,o);const c=K.clips[K.clips.length-1];c.rl=rl;c.src='';c.parts=o.parts;c.poster=o.poster};
 /* 아이폰의 이어지는 곡률 모서리: 둥근 끝(알약)에서 부드러운 모서리까지 자동으로 바뀜 */
-const path=(x,y,w,h,r)=>{r=Math.max(.1,Math.min(r,h/2,w/2));const e=clamp(Math.min(h/2,w/2)/r,1,1.528),R=r*e,n=Math.LN2/-Math.log(1-.29289/e),c=C(),N=22;c.beginPath();[[x+w-R,y+R,1,-1],[x+w-R,y+h-R,1,1],[x+R,y+h-R,-1,1],[x+R,y+R,-1,-1]].forEach((q,j)=>{for(let i=0;i<=N;i++){const u=(j%2?1-i/N:i/N)*PI/2,a=j%2?Math.cos(PI/2-u):Math.sin(u),b=j%2?Math.sin(PI/2-u):Math.cos(u);const px=q[0]+q[2]*R*Math.pow(Math.max(0,a),2/n),py=q[1]+q[3]*R*Math.pow(Math.max(0,b),2/n);j||i?c.lineTo(px,py):c.moveTo(px,py)}});c.closePath()};
+const AP=[[1.52866,0],[1.08849,0],[.86841,0],[.63149,.07491],[.37282,.16906]],CP=(()=>{const p=.3774,k=4/3*Math.tan(p/4),m=4/3*Math.tan((PI/2-2*p)/4),x=1-Math.sin(p),y=1-Math.cos(p),c=Math.cos(p),n=Math.sin(p);return[[1,0],[1-k,0],[x+k*c,y-k*n],[x,y],[x-m*c,y+m*n]]})();
+/* 가운데는 진짜 원호, 양 끝만 부드럽게 이어짐. 공간이 모자라면(알약) 점점 완전한 반원이 됨 */
+const path=(x,y,w,h,r)=>{r=Math.max(.1,Math.min(r,h/2,w/2));const f=m=>clamp((m/r-1)/.52866,0,1),qx=.5*Math.min(f(w/2),f(h/2)),qy=qx,at=(i,q)=>[lerp(CP[i][0],AP[i][0],q)*r,lerp(CP[i][1],AP[i][1],q)*r],c=C();c.beginPath();
+  /* 모서리마다: (dx,dy) 안쪽 방향, 가로변→세로변 또는 반대로 */
+  [[x+w,y,-1,1,0],[x+w,y+h,-1,-1,1],[x,y+h,1,-1,0],[x,y,1,1,1]].forEach((k,j)=>{const H1=i=>{const p=at(i,qx);return[k[0]+k[2]*p[0],k[1]+k[3]*p[1]]},V=i=>{const p=at(i,qy);return[k[0]+k[2]*p[1],k[1]+k[3]*p[0]]},A=k[4]?V:H1,B=k[4]?H1:V,s=A(0);j?c.lineTo(s[0],s[1]):c.moveTo(s[0],s[1]);const z=(p,q,e)=>c.bezierCurveTo(p[0],p[1],q[0],q[1],e[0],e[1]);z(A(1),A(2),A(3));z(A(4),B(4),B(3));z(B(2),B(1),B(0))});c.closePath()};
 /* 검은 모양. 어두운 화면에서는 문서 설명대로 가는 테두리(key line)가 보임 */
-const blob=(x,y,w,h,r,fn,key)=>{const c=C();path(x,y,w,h,r);c.fillStyle='#000';c.fill();if(O.dark&&key!==false){c.save();c.globalAlpha*=.42;c.strokeStyle=key||'#8a8a90';c.lineWidth=1;c.stroke();c.restore()}if(fn){c.save();path(x,y,w,h,r);c.clip();fn();c.restore()}};
+const blob=(x,y,w,h,r,fn,key)=>{const c=C();path(x,y,w,h,r);c.fillStyle='#000';const e=O.key?0:clamp((h-44)/40,0,1);e>0?shade(22,8,`rgba(0,0,0,${.28*e})`,()=>c.fill()):c.fill();if(O.dark&&key!==false){c.save();c.globalAlpha*=.42;c.strokeStyle=key||'#8a8a90';c.lineWidth=1;c.stroke();c.restore()}if(fn){c.save();path(x,y,w,h,r);c.clip();fn();c.restore()}};
 /* 활동 a={cw 작은 폭,h 확장 높이,r,key 테두리색, lead(x,y,s,k,t), trail(x,y,k,t), L:[왼쪽에서,위에서,크기], R:[오른쪽에서,위에서], ex(t,l,p), min(x,y,t)}
    c: 기본→작은 표시, e: 작은→확장. a 투명도 o.a */
-const geo=(a,c,e,eh)=>{eh=eh==null?e:eh;return{w:lerp(lerp(IW,a.cw||CW,c),EW,e),h:lerp(H,a.h||84,eh),r:lerp(H/2,a.r||Math.min(44,(a.h||84)/2),clamp(eh,0,1))}};
+const geo=(a,c,e,eh)=>{eh=eh==null?e:eh;return{w:lerp(lerp(IW,a.cw||CW,c),EW,e),h:lerp(H,a.h||84,eh),r:lerp(H/2,a.r||Math.min(42,(a.h||84)/2),clamp(eh,0,1))}};
 const body=(a,g,c,e,t,al)=>{const l=X-g.w/2,q=clamp(e,0,1),v=clamp(c*1.8-.8,0,1)*(al==null?1:al),my=Y+g.h/2,N=a.L||[42,42,48],R=a.R||[26,42],s=lerp(.55,1,clamp(c,0,1));
   if(a.lead)G({a:v,s,x:l+18,y:Y+H/2},()=>a.lead(l+lerp(18.300,N[0],e),lerp(Y+H/2,Y+N[1],e),lerp(1,N[2]/24,e),q,t));
   if(a.trail)G({a:v,s,x:l+g.w-18,y:Y+H/2},()=>a.trail(l+g.w-lerp(13,R[0],e),lerp(Y+H/2,Y+R[1],e),q,t));

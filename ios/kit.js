@@ -196,7 +196,7 @@ function total(c,exit){return c.dur+(exit!==false&&!c.own?OUT:0)}
 /* 한 장면 그리기 */
 function render(ctx,c,t,o){
   var W=ctx.canvas.width,H=ctx.canvas.height;x=ctx;dep=0;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);
-  if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,W,H)}
+  O.key=!!o.bg;if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,W,H)}
   var w=typeof c.box[0]==='function'?c.box[0]():c.box[0],h=c.box[1],s;
   if(c.full){s=Math.min(W,H)/393;w=W/s;h=H/s}else s=Math.min(W*.9/w,H*.9/h,Math.min(W,H)/180);
   box0=w;var k=o.exit!==false&&!c.own?E(t,c.dur,OUT):0,cx=w/2,cy=h/2;
