@@ -30,7 +30,7 @@ const lockscr=(k,o)=>{o=o||{};G({dx:o.sh||0},()=>lock(150,34,34,k,'#fff'));mid(L
 /* 다이내믹 아일랜드형 인증 창 */
 const island=(t,k,x,y,fn)=>{const w=lerp(122,146,k),h=lerp(36,146,k);rr(x-w/2,y,w,h,lerp(18,46,clamp(k,0,1)),'#000');G({a:clamp(k*1.6-.6,0,1),s:lerp(.4,1,k),x,y:y+h/2},()=>fn(x,y+h/2))};
 /* 스캔 원. p 진행률(0~1), o:{al 등장, ok 완성, r} */
-const scan=(x,y,r,p,o)=>{o=o||{};const N=88;for(let i=0;i<N;i++){const q=i/N,a=q*PI*2-PI/2,on=clamp((p-q)*N/5,0,1),al=clamp((o.al==null?1:o.al)*1.6-q*.6,0,1),r0=r+9,l=lerp(9,17,on)*(1-.35*(o.ok||0));if(al<=0)continue;const c=Math.cos(a),s=Math.sin(a);G({a:al},()=>line([[x+c*r0,y+s*r0],[x+c*(r0+l),y+s*(r0+l)]],on>.02?GR:(O.dark?'#55555a':'#c4c4ca'),2.6))}};
+const scan=(x,y,r,p,o)=>{o=o||{};const N=64;for(let i=0;i<N;i++){const q=i/N,a=q*PI*2-PI/2,on=clamp((p-q)*N/5,0,1),al=clamp((o.al==null?1:o.al)*1.6-q*.6,0,1),r0=r+9,l=lerp(9,17,on)*(1-.35*(o.ok||0));if(al<=0)continue;const c=Math.cos(a),s=Math.sin(a);G({a:al},()=>line([[x+c*r0,y+s*r0],[x+c*(r0+l),y+s*(r0+l)]],on>.02?GR:(O.dark?'#55555a':'#c4c4ca'),3.2))}};
 /* 원 안의 얼굴(카메라 미리보기 대신 그린 얼굴). hx,hy 고개 방향 */
 const cam=(x,y,r,o)=>{o=o||{};clip(x-r,y-r,2*r,2*r,r,()=>{const im=slot('face','얼굴');if(im&&!im.alpha){G({dx:(o.hx||0)*r*.1+(o.dx||0),dy:(o.hy||0)*r*.08+(o.dy||0),a:o.a},()=>cover(im,x-r*1.15,y-r*1.15,2.3*r,2.3*r));return}C().fillStyle=grad(0,y-r,0,y+r,['#dfe6ee','#aebccb']);C().fillRect(x-r,y-r,2*r,2*r);G({a:o.a,dx:(o.hx||0)*r*.13+(o.dx||0),dy:(o.hy||0)*r*.1+(o.dy||0)},()=>{const c=C();c.fillStyle='#5b7da6';c.beginPath();c.ellipse(x-(o.hx||0)*r*.1,y+r*1.18,r*.82,r*.55,0,0,7);c.fill();rr(x-r*.17,y+r*.35,r*.34,r*.5,r*.12,'#e9aa80');wear(x,y+r*.02,r*1.28,Object.assign({look:(o.hx||0)*1.5,tilt:(o.hx||0)*.07,smile:.35},o))})})};
 /* 마스크·안경·수염을 얹은 얼굴 */
