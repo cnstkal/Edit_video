@@ -1,8 +1,8 @@
 /* 모션 목록 · 문구/사진 바꾸기 · 저장 (모든 모션 페이지 공용). 페이지마다 window.APP={key,root,fn,ref} 를 먼저 정한다 */
 (function(){
 var $=function(i){return document.getElementById(i)},el=function(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},O=K.O,A=window.APP;
-var set={size:'1080x1920',fps:'60',dark:'',lang:'ko',side:'gray',exit:true,touch:false,edit:{},id:'',part:'',opt:{},sp:{}},store={};
-try{store=JSON.parse(localStorage.getItem(A.key)||'{}');Object.assign(set,store)}catch(e){}
+var set={size:'1080x1920',fps:'60',dark:'',lang:'ko',side:'gray',exit:false,v2:1,touch:false,edit:{},id:'',part:'',opt:{},sp:{}},store={};
+try{store=JSON.parse(localStorage.getItem(A.key)||'{}');if(!store.v2)store.exit=false;store.v2=1;Object.assign(set,store)}catch(e){}
 var cur=K.clips.find(function(c){return c.id===set.id})||K.clips[0],fold=cur.f,t0=0,busy=false,stop=false,view=$('cv').getContext('2d'),timer;
 function keep(){try{localStorage.setItem(A.key,JSON.stringify(set))}catch(e){}}
 function sync(){O.lang=set.lang;O.dark=!!set.dark;O.tbGray=set.side!=='blue';O.touch=set.touch;O.edit=set.edit;O.opt=set.opt}
