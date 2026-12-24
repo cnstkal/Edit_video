@@ -41,7 +41,7 @@ var names={};
 var open={};
 function more(box,all,n,w){if(all.length<=n+1)return;var r=[].slice.call(all,n),d=el('details','more'),h=w==='문구'?el('div','texts'):d;d.append(el('summary','',w+' '+r.length+'개 더 보기'));if(h!==d)d.append(h);r.forEach(function(e){h.append(e)});d.open=!!open[w];d.ontoggle=function(){open[w]=d.open};box.append(d)}
 /* 모션마다 있는 설정(시각·속도 등): 시각, 슬라이더+숫자, 고르기 */
-function opts(box){function ch(){keep();sync();info();t0=0;later()}
+function opts(box){function ch(){keep();sync();fit();info();t0=0;later()}
   cur.opts.forEach(function(q){var v=set.opt[q.k];if(v==null||v===''&&q.type!=='seg')v=q.v;var w=el('div','f opt1');w.append(el('span','',q.n));
     if(q.type==='time'){var i=el('input');i.type='time';i.value=v;i.setAttribute('aria-label',q.n);i.onchange=function(){if(i.value){set.opt[q.k]=i.value;ch()}};w.append(i)}
     else if(q.type==='range'){var r=el('input'),n=el('input'),d=el('div','rg'),u=Math.log(q.max/q.min),put=function(x){x=Math.min(q.max,Math.max(q.min,x));set.opt[q.k]=+x.toFixed(2);ch();return set.opt[q.k]};r.type='range';r.min=0;r.max=1000;r.value=Math.log(v/q.min)/u*1000;n.type='number';n.min=q.min;n.max=q.max;n.step=.01;n.value=v;r.setAttribute('aria-label',q.n);n.setAttribute('aria-label',q.n+' ('+q.unit+')');r.oninput=function(){n.value=put(q.min*Math.exp(u*r.value/1000))};n.onchange=function(){if(+n.value>0){n.value=put(+n.value);r.value=Math.log(n.value/q.min)/u*1000}};d.append(r,n,el('b','',q.unit));w.append(d)}
