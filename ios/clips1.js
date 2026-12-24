@@ -1,6 +1,6 @@
 /* A 기본 말풍선 · B 탭백 · C 메시지 효과/텍스트 효과/서식 */
 (function(){
-const {O,D,clamp,lerp,E,Lin,S,IO,rnd,P,L,G,fade,rr,cir,line,grad,shade,glass,txt,tw,bub,blue,msg,stack,ic,TB,tap,badge,tapbar,menu,msgMenu,field,sendBtn,type,touch,press,cat,fitw,T,slot,cover}=K;const C=()=>K.c();
+const {O,D,clamp,lerp,E,Lin,S,IO,rnd,P,L,G,fade,rr,cir,line,grad,shade,glass,txt,tw,bub,blue,msg,stack,ic,TB,tap,badge,tapbar,menu,msgMenu,field,sendBtn,type,touch,press,flw,fitw,T,slot,cover}=K;const C=()=>K.c();
 const sub=(s,x,y,a,al,dy)=>G({a:a,dy:dy||0},()=>txt(s,x,y,11.5,600,P().sub,al||'right'));
 
 /* ───── A ───── */

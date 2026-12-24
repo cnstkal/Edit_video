@@ -162,15 +162,17 @@ function pic(i,a,b,w,h,r,o){clip(a,b,w,h,r||0,function(){
   var c=SK[i%9],u=Math.max(w,h);x.fillStyle=grad(0,b,0,b+h,[c[0],c[1]]);x.fillRect(a-1,b-1,w+2,h+2);cir(a+w*(.25+.5*rnd(i+3)),b+h*.36,u*.09,'rgba(255,255,255,.85)');
   for(var j=0;j<3;j++){x.globalAlpha=.45+.27*j;x.fillStyle=c[2];x.beginPath();x.moveTo(a,b+h);for(var q=0;q<=20;q++){var v=q/20;x.lineTo(a+w*v,b+h*(.58+.13*j)-h*.1*Math.sin(v*(4+j)+i*1.7+j*2)-h*.04*Math.sin(v*11+i))}x.lineTo(a+w,b+h);x.fill()}x.globalAlpha=1;
   if(o)o()})}
-/* 고양이(스티커용 피사체). 중심 a,b 크기 s */
-function catPath(a,b,s){var q=new Path2D();q.moveTo(a-.36*s,b-.5*s);q.lineTo(a-.12*s,b-.33*s);q.quadraticCurveTo(a,b-.37*s,a+.12*s,b-.33*s);q.lineTo(a+.36*s,b-.5*s);q.bezierCurveTo(a+.42*s,b-.2*s,a+.42*s,b,a+.26*s,b+.1*s);q.bezierCurveTo(a+.42*s,b+.25*s,a+.42*s,b+.5*s,a+.3*s,b+.5*s);q.lineTo(a-.3*s,b+.5*s);q.bezierCurveTo(a-.42*s,b+.5*s,a-.42*s,b+.25*s,a-.26*s,b+.1*s);q.bezierCurveTo(a-.42*s,b,a-.42*s,b-.2*s,a-.36*s,b-.5*s);q.closePath();return q}
-function cat(a,b,s,o){o=o||{};var im=slot('cat','스티커 그림');if(im){put(im,a,b,s,.16);return}var q=catPath(a,b,s);x.lineJoin='round';
-  if(o.out>0)shade(8*o.out,3*o.out,'rgba(0,0,0,.28)',function(){x.strokeStyle='#fff';x.lineWidth=s*.1*o.out;x.stroke(q)});
-  x.fillStyle='#f2a65a';x.fill(q);x.save();x.clip(q);x.fillStyle='#fff3e2';x.beginPath();x.ellipse(a,b+.38*s,.17*s,.25*s,0,0,7);x.fill();x.beginPath();x.ellipse(a,b-.03*s,.15*s,.1*s,0,0,7);x.fill();
-  for(var i=-1;i<2;i++)line([[a+i*.08*s,b-.36*s],[a+i*.07*s,b-.25*s]],'#d07f35',s*.035);
-  if(o.shine!=null){x.fillStyle=grad(a-s+2*s*o.shine-.25*s,0,a-s+2*s*o.shine+.25*s,0,['rgba(255,255,255,0)','rgba(255,255,255,.75)','rgba(255,255,255,0)']);x.fillRect(a-s,b-s,2*s,2*s)}x.restore();
-  cir(a-.15*s,b-.12*s,.04*s,'#3a2417');cir(a+.15*s,b-.12*s,.04*s,'#3a2417');x.beginPath();x.moveTo(a-.03*s,b-.06*s);x.lineTo(a+.03*s,b-.06*s);x.lineTo(a,b-.025*s);x.fillStyle='#d8606a';x.fill();
-  line([[a-.055*s,b-.005*s],[a-.028*s,b+.014*s],[a,b-.012*s],[a+.028*s,b+.014*s],[a+.055*s,b-.005*s]],'#3a2417',s*.014)}
+/* 꽃(스티커·사진 속 대상). 중심 a,b 크기 s */
+var FP=[];for(var fi=0;fi<11;fi++)FP.push(fi*Math.PI*2/11-Math.PI/2);
+function flwPath(a,b,s){var q=new Path2D(),cy=b-.17*s;FP.forEach(function(r){var p=new Path2D(),X=a+Math.cos(r)*.215*s,Y=cy+Math.sin(r)*.215*s;q.moveTo(X+Math.cos(r)*.13*s,Y+Math.sin(r)*.13*s);q.ellipse(X,Y,.13*s,.066*s,r,0,7)});q.moveTo(a+.17*s,cy);q.arc(a,cy,.17*s,0,7);
+  q.moveTo(a-.02*s,b);q.lineTo(a+.02*s,b);q.lineTo(a+.022*s,b+.5*s);q.lineTo(a-.022*s,b+.5*s);q.closePath();
+  var y=b+.35*s;q.moveTo(a,y);q.bezierCurveTo(a+.05*s,y-.15*s,a+.2*s,y-.18*s,a+.29*s,y-.16*s);q.bezierCurveTo(a+.26*s,y-.04*s,a+.14*s,y+.03*s,a,y);y=b+.42*s;q.moveTo(a,y);q.bezierCurveTo(a-.14*s,y+.03*s,a-.26*s,y-.04*s,a-.29*s,y-.16*s);q.bezierCurveTo(a-.2*s,y-.18*s,a-.05*s,y-.15*s,a,y);return q}
+function flw(a,b,s,o){o=o||{};var im=slot('cat','스티커 그림');if(im){put(im,a,b,s,.16);return}var q=flwPath(a,b,s),cy=b-.17*s;x.lineJoin='round';
+  if(o.out>0)shade(8*o.out,3*o.out,'rgba(0,0,0,.28)',function(){x.strokeStyle='#fff';x.lineWidth=s*.09*o.out;x.stroke(q)});
+  x.save();x.clip(q);x.fillStyle=grad(0,b,0,b+.5*s,['#58b368','#2f8a4a']);x.fillRect(a-s,b-.02*s,2*s,s);[-1,1].forEach(function(d){var y=b+(d<0?.42:.35)*s;line([[a+d*.02*s,y-.02*s],[a+d*.24*s,y-.14*s]],'rgba(255,255,255,.35)',s*.008)});x.restore();
+  [0,1].forEach(function(l){FP.forEach(function(r,i){if(i%2!==l)return;var X=a+Math.cos(r)*.215*s,Y=cy+Math.sin(r)*.215*s;x.save();x.translate(X,Y);x.rotate(r);x.fillStyle=grad(-.13*s,0,.13*s,0,l?['#ffb84d','#ffe08a']:['#ff9f3d','#ffd166']);var g=x.createLinearGradient(-.13*s,0,.13*s,0);g.addColorStop(0,l?'#ffab3d':'#f79327');g.addColorStop(1,l?'#ffe08a':'#ffd06a');x.fillStyle=g;x.beginPath();x.ellipse(0,0,.13*s,.066*s,0,0,7);x.fill();x.restore()})});
+  cir(a,cy,.125*s,'#7a4a24');cir(a,cy,.095*s,'#93602f');for(var i=0;i<26;i++){var r=i*2.4,d=.021*s*Math.sqrt(i);cir(a+Math.cos(r)*d,cy+Math.sin(r)*d,.0085*s,i%2?'#5c3517':'#c58a4a')}
+  if(o.shine!=null){x.save();x.clip(q);var h=a-s+2*s*o.shine,g=x.createLinearGradient(h-.25*s,b-.1*s,h+.25*s,b+.1*s);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(a-s,b-s,2*s,2*s);x.restore()}}
 /* 얼굴 그림. o:{blink 0~1,mouth 0~1,smile -1~1,brow,tilt,look,hair,skin} */
 function face(a,b,s,o){o=o||{};var im=slot('face','얼굴');if(im){G({x:a,y:b,r:o.tilt||0},function(){put(im,a,b,s,.5)});return}x.save();x.translate(a,b);x.rotate(o.tilt||0);x.scale(s,s);var sk=o.skin||'#ffd3ae',hr=o.hair||'#4a2f27',lk=(o.look||0)*.03;
   x.fillStyle=hr;x.beginPath();x.ellipse(0,-.08,.46,.47,0,0,7);x.fill();cir(-.4,.06,.075,sk);cir(.4,.06,.075,sk);
@@ -205,6 +207,6 @@ function render(ctx,c,t,o){
   G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){c.draw(Math.min(t,c.dur),w,h)});
   x.setTransform(1,0,0,1,0,0);
 }
-window.K={APPLE:APPLE,EMF:EMF,T:T,slot:slot,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},soft:false,
-clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,cat:cat,face:face,avatar:avatar,wave:wave};
+window.K={flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
+clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
 })();

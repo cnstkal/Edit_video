@@ -67,7 +67,7 @@ var sr=el('input'),sn=el('input'),sz=el('button','ghost','1배로');
 (function(){var w=el('div','ln spd'),l=el('span','','속도'),SM=.1,SX=5,u=Math.log(SX/SM),put=function(x){x=Math.min(SX,Math.max(SM,x));x=+x.toFixed(2);if(Math.abs(x-1)<.04)x=1;if(x===1)delete set.sp[cur.id];else set.sp[cur.id]=x;keep();info();t0=0;later();return x};
   sr.type='range';sr.min=0;sr.max=1000;sr.setAttribute('aria-label','속도');sn.type='number';sn.min=SM;sn.max=SX;sn.step=.1;sn.setAttribute('aria-label','속도 (배)');sz.type='button';
   sr.oninput=function(){sn.value=put(SM*Math.exp(u*sr.value/1000))};sn.onchange=function(){if(+sn.value>0)put(+sn.value);speed()};sz.onclick=function(){put(1);speed()};
-  sr.pos=function(v){return Math.log(v/SM)/u*1000};w.append(l,sr,sn,el('b','','배'),sz);$('fade').after(w)})();
+  sr.pos=function(v){return Math.log(v/SM)/u*1000};w.append(l,sr,sn,el('b','','배'),sz);var d=document.querySelector('.ed');document.querySelector('.acts').after(d);d.querySelector('summary').after($('fade'),w)})();
 function speed(){var v=spd(cur);sr.value=sr.pos(v);sn.value=v}
 $('again').onclick=function(){t0=0};addEventListener('resize',fit);
 /* ── 저장 ── */

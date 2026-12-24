@@ -1,6 +1,6 @@
 /* F 메시지 관리·편집 · G iMessage 앱 · H 대화방·그룹 */
 (function(){
-const {O,D,clamp,lerp,E,Lin,S,IO,rnd,P,L,G,fade,clip,rr,cir,line,grad,shade,glass,txt,tw,bub,blue,msg,stack,ic,tap,badge,tapbar,menu,msgMenu,field,sendBtn,type,touch,press,pic,cat,avatar,wave,T,slot,cover}=K;const C=()=>K.c();
+const {O,D,clamp,lerp,E,Lin,S,IO,rnd,P,L,G,fade,clip,rr,cir,line,grad,shade,glass,txt,tw,bub,blue,msg,stack,ic,tap,badge,tapbar,menu,msgMenu,field,sendBtn,type,touch,press,pic,flw,avatar,wave,T,slot,cover}=K;const C=()=>K.c();
 const B='#007aff',mid=(s,x,y,z,w,c)=>txt(s,x,y,z,w,c,'center');
 const pop=(t,a,o,fn)=>{const k=S(t,a,o.r||.46,.8);G(Object.assign({s:lerp(o.from||.55,1,k),a:Lin(t,a,.12),dy:(1-k)*24},o),fn)};
 const btn=(s,x,y,w,h,f,c,k)=>G({s:1-.05*(k||0),x:x+w/2,y:y+h/2},()=>{rr(x,y,w,h,h/2,f);mid(s,x+w/2,y+h/2+5.5,16,600,c)});
@@ -64,7 +64,7 @@ D(9,33,'photo_picker','사진 선택기',[330,480],5,'사진 메뉴 항목, 최�
     [[s1,0,0],[s2,1,1]].forEach(([q,a,b])=>{const X=14+a*(c+3),Y=top+46+b*(c+3);if(X+Y)G({a:q*.28},()=>rr(X,Y,c,c,0,'#fff'));G({s:q,x:X+c-16,y:Y+c-16},()=>{cir(X+c-16,Y+c-16,11,'#fff');cir(X+c-16,Y+c-16,9.6,B);ic('check',X+c-16,Y+c-16,12,'#fff',3.4)})});touch(14+c/2,top+46+c/2,IO(t,2.25,2.5,.2));touch(14+c*1.5,top+46+c*1.5,IO(t,2.7,2.95,.2))})});
 /* 움직이는 GIF 칸 */
 const gif=(i,x,y,w,h,r,t)=>clip(x,y,w,h,r,()=>{const f=Math.floor(t*10)/10;rr(x-1,y-1,w+2,h+2,0,['#ffd23f','#ff8fb1','#7fd6ff','#b69cff','#8be0a4','#ffb37a'][i%6]);const s=Math.min(w,h)*.68,X=x+w/2,Y=y+h/2;
-  if(i%3===0)G({dx:X,dy:Y+h*.08-Math.abs(Math.sin(f*7+i))*h*.13,r:Math.sin(f*7+i)*.14},()=>cat(0,0,s));else if(i%3===1)K.G({dx:X,dy:Y,s:1+.18*Math.sin(f*9+i)},()=>ic('heart',0,0,s,'#ff2d64'));else for(let j=0;j<5;j++){const a=f*4+j*1.257;cir(X+Math.cos(a)*s*.42,Y+Math.sin(a)*s*.42,s*.1,['#ff3b30','#ffcc00','#34c759','#007aff','#af52de'][j])}});
+  if(i%3===0)G({dx:X,dy:Y+h*.08-Math.abs(Math.sin(f*7+i))*h*.13,r:Math.sin(f*7+i)*.14},()=>flw(0,0,s));else if(i%3===1)K.G({dx:X,dy:Y,s:1+.18*Math.sin(f*9+i)},()=>ic('heart',0,0,s,'#ff2d64'));else for(let j=0;j<5;j++){const a=f*4+j*1.257;cir(X+Math.cos(a)*s*.42,Y+Math.sin(a)*s*.42,s*.1,['#ff3b30','#ffcc00','#34c759','#007aff','#af52de'][j])}});
 D(9,34,'gif_search','GIF 검색',[330,470],5.4,'검색창, GIF 썸네일, GIF 말풍선|검색창 등장 → 검색어 입력 → GIF 배열 → 하나 선택 → 메시지에 첨부|아래에서 올라옴|GIF가 계속 움직임|판이 내려가고 GIF가 옅어짐',(t,w,h)=>{
   const o=S(t,0,.5,.88)-S(t,3.7,.42,1),q=type(L('신나','happy'),t,.6,L(4,9)),G2=[[0,96],[1,120],[2,120],[3,96],[4,104],[5,104]],cw=(w-38)/2,se=S(t,3.4,.55,.82);
   G({dy:(1-o)*400,a:o*3},()=>{glass(4,90,w-8,h-94,30);rr(16,106,w-32,38,19,P().fill);ic('search',36,125,16,P().sub,2.2);q?txt(q,52,131,17,400):txt(L('이미지 찾기','Find images'),52,131,17,400,P().sub);if((t*1.8%1)<.62)rr(53+(q?tw(q,17):0),115,2,20,1,B);
