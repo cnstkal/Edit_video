@@ -3,7 +3,7 @@
 const {O,clamp,lerp,E,Lin,S,IO,P,L,T,G,slot,cover,clip,rr,cir,line,grad,shade,wrap,txt,tw,ic,touch,press,avatar}=K,{mid,check}=FID,{plate,ink,sub}=PH,{I}=CC,C=()=>K.c(),PI=Math.PI,W='#fff',GR='#34c759',RD='#ff3b30',YL='#ffcc00',BL='#0a84ff',OR='#ff9500',Z=[393,852];
 K.FOLD=['','01_AirPods_Connect','02_AirPods_Battery','03_AirPods_Audio','04_AirDrop','05_NameDrop','06_Charging_MagSafe','07_Battery_Power','08_Watch_Bluetooth','09_Continuity'];
 /* ── 등록 ── rl: 1 문서·그림 확인, 2 실제 기능·세부는 새로 그림, 3 설명용 연출 */
-const LY={k:'ly',n:'저장할 레이어',type:'seg',v:'',l:[['','전체'],['ui','UI만'],['pd','제품 그림만']]},MD=(a)=>({k:'md',n:'모델',type:'seg',v:'',l:a}),M3=MD([['','AirPods Pro'],['4','AirPods 4'],['x','AirPods Max']]),M2=MD([['','AirPods Pro'],['4','AirPods 4']]);
+const LY={k:'ly',n:'저장할 레이어',type:'seg',v:'',l:[['','전체'],['ui','UI만'],['pd','제품 그림만']]},MD=(a)=>({k:'md',n:'모델',type:'seg',v:'',l:a}),M3=MD([['','AirPods Pro 3'],['4','AirPods 4'],['x','AirPods Max']]),M2=MD([['','AirPods Pro 3'],['4','AirPods 4']]);
 const opt=k=>(O.opt||{})[k]||'',md=(a)=>{const m=opt('md')||'p';return a&&!a.includes(m)?a[0]:m},ui=f=>{if(opt('ly')!=='pd')f()},pd=f=>{if(opt('ly')!=='ui')f()};
 const F=(f,no,id,name,box,dur,sp,rl,draw,o)=>{o=o||{};sp=sp.split('|');K.D(f,no,id,name,box,dur,[sp[0],sp[1],sp[2],'',sp[3]].join('|'),draw,o);const c=K.clips[K.clips.length-1];c.rl=rl;c.src='';c.parts=o.parts||null;c.poster=o.poster;c.ond=o.dk?1:0;const a=(o.opts||[]).slice();if(o.ly)a.push(LY);if(a.length)c.opts=a};
 /* ── 도형 ── 0~1 좌표로 그리는 틀 */
@@ -18,9 +18,11 @@ const SL='#c3c7cf',bud1=(x,y,s,d,m,r)=>U(x,y,s,g=>{
   g.fillStyle='#3a3d45';g.save();g.translate(-.03,-.3);g.rotate(-.8);rb(g,-.05,-.018,.1,.036,.018);g.fill();g.restore();
   if(m==='4'){g.save();g.translate(.13,-.235);g.rotate(.2);el(g,0,0,.032,.066);g.fill();g.restore()}
 },d,r);
-const buds=(x,y,s,o)=>{o=o||{};const m=o.m||'p';if(!o.one&&own('buds','이어버드 사진 (투명 PNG)',x,y,s*1.200,s))return;[1,-1].forEach(d=>{if(o.one&&o.one!==d)return;bud1(x-d*s*(o.one?0:(o.gap||(m==='4'?.27:.33))),y,s,d,m,(o.r||0)*d+.06*d)})};
+/* 실제 제품 이미지를 부품별로 끼우는 자리 (AirPods Pro 3): 왼쪽·오른쪽 이어버드, 닫힌·열린 케이스 */
+const BI=d=>d>0?slot('budL','왼쪽 이어버드 이미지 (투명 PNG)'):slot('budR','오른쪽 이어버드 이미지 (투명 PNG)'),fitim=(im,x,y,w,h)=>{const q=Math.min(w/im.width,h/im.height);C().drawImage(im,x-im.width*q/2,y-im.height*q/2,im.width*q,im.height*q)};
+const buds=(x,y,s,o)=>{o=o||{};const m=o.m||'p';[1,-1].forEach(d=>{if(o.one&&o.one!==d)return;const X=x-d*s*(o.one?0:(o.gap||(m==='4'?.27:.33))),R=(o.r||0)*d+.06*d,im=m==='4'?null:BI(d);im?G({r:R-.06*d,x:X,y},()=>fitim(im,X,y,s*.9,s)):bud1(X,y,s,d,m,R)})};
 /* 충전 케이스. k 0 닫힘 1 열림, o.in 이어버드 들어 있는 정도, led 색 */
-const kase=(x,y,s,k,o)=>{o=o||{};k=clamp(k||0,0,1);const m=o.m||'p';if(k===0&&own('case','충전 케이스 사진 (투명 PNG)',x,y,s,s*.8))return;const w=m==='4'?.8:.98,h=.72,R=m==='4'?.26:.3,X=-w/2,top=-h/2,se=top+.235;U(x,y,s,g=>{
+const kase=(x,y,s,k,o)=>{o=o||{};k=clamp(k||0,0,1);const m=o.m||'p';if(m!=='4'){const A=slot('case','케이스 닫힌 이미지 (투명 PNG)'),B=slot('caseopen','케이스 열린 이미지 (투명 PNG)');if(A||B){/* 바닥과 너비를 맞춰 닫힘 → 열림 */const f=clamp((k-.3)/.4,0,1),dr=(im,al)=>{const h=s*im.height/im.width;if(im&&al>0)G({a:al},()=>C().drawImage(im,x-s/2,y+s*.36-h,s,h))};if(A&&B){dr(A,f<1?1:0);dr(B,f)}else dr(A||B,1);if((o.in||0)>0&&k>.45&&BI(1))buds(x,y-s*.1,s*.62,{m,gap:.33});return}}const w=m==='4'?.8:.98,h=.72,R=m==='4'?.26:.3,X=-w/2,top=-h/2,se=top+.235;U(x,y,s,g=>{
   const lw=1/Math.max(60,s)*1.300+.004,q=k<.5?1-k*2:0,b=k>.5?(k-.5)*2:0;g.strokeStyle=SL;g.lineWidth=lw;
   if(b>0){const H=.235*b,r=Math.min(R,.02+H*.95);rb(g,X+.012,se-H,w-.024,H+.12,[r,r,0,0]);g.fillStyle='#dfe2e7';g.fill();g.stroke()}
   if((o.in||0)>0&&k>.45){g.save();g.beginPath();g.rect(-1,se-1,2,1.012);g.clip();g.globalAlpha*=clamp((k-.45)*4,0,1);[1,-1].forEach(d=>{g.save();g.translate(-d*w*.2,se+.137);g.scale(.62,.62);bud1(0,0,1,d,m,d*.1);g.restore()});g.restore()}
@@ -55,7 +57,7 @@ const pad=(x,y,s)=>{if(own('gamepad','게임 컨트롤러 사진 (투명 PNG)',x
 const mac=(x,y,s,fn)=>{const w=s,h=s*.63;rr(x-w/2,y-h/2,w,h,s*.035,'#1b1c20','#7b7f88',1.200);clip(x-w/2+s*.018,y-h/2+s*.018,w-s*.036,h-s*.036,s*.02,()=>fn?fn(x-w/2+s*.018,y-h/2+s*.018,w-s*.036,h-s*.036):HM.wall(1));const g=C();g.fillStyle=grad(0,y+h/2,0,y+h/2+s*.035,['#e6e8ec','#9599a2']);rb(g,x-s*.6,y+h/2,s*1.200,s*.035,[2,2,s*.03,s*.03]);g.fill();g.fillStyle='#8a8e97';rb(g,x-s*.09,y+h/2,s*.18,s*.012,[0,0,4,4]);g.fill()};
 const disp=(x,y,s,fn)=>{const w=s,h=s*.59;rr(x-s*.09,y+h/2-2,s*.18,s*.13,2,grad(x-s*.09,0,x+s*.09,0,['#9a9ea7','#dadce1','#9a9ea7']));rr(x-s*.16,y+h/2+s*.12,s*.32,s*.018,s*.008,'#b6bac2');rr(x-w/2,y-h/2,w,h,s*.025,'#111216','#6f737c',1.200);clip(x-w/2+s*.018,y-h/2+s*.018,w-s*.036,h-s*.036,s*.014,()=>fn&&fn(x-w/2+s*.018,y-h/2+s*.018,w-s*.036,h-s*.036))};
 /* 제품 고르기 */
-const prod=(m,x,y,s,o)=>m==='x'?max(x,y,s*1.050):buds(x,y,s,Object.assign({m},o)),MN={p:'AirPods Pro','4':'AirPods 4',x:'AirPods Max'},nm=m=>O.lang==='en'?T('Minji’s '+MN[m]):T('민지의 '+MN[m]);
+const prod=(m,x,y,s,o)=>m==='x'?max(x,y,s*1.050):buds(x,y,s,Object.assign({m},o)),MN={p:'AirPods Pro 3','4':'AirPods 4',x:'AirPods Max'},nm=m=>O.lang==='en'?T('Minji’s '+MN[m]):T('민지의 '+MN[m]);
 /* ── 배터리 ── */
 const pv=s=>clamp((parseFloat(s)||0)/100,0,1),bc=v=>v<=.2001?RD:GR,bolt=(x,y,s,c,b)=>{const g=C();g.beginPath();[[.12,-.5],[-.3,.08],[-.02,.08],[-.12,.5],[.3,-.1],[.02,-.1]].forEach((p,i)=>g[i?'lineTo':'moveTo'](x+p[0]*s,y+p[1]*s));g.closePath();if(b){g.strokeStyle=b;g.lineWidth=s*.2;g.lineJoin='round';g.stroke()}g.fillStyle=c;g.fill()};
 /* 가로 배터리 그림. (x,y) 가운데 */
