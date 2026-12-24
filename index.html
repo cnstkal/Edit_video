@@ -3,48 +3,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Edit Video</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="style.css?v=11"><script src="ios/nozoom.js?v=1"></script>
+<link rel="stylesheet" href="style.css?v=12"><script src="ios/nozoom.js?v=1"></script>
 </head>
 <body><main class="home">
 <h1>Edit Video</h1>
-<div class="tabs" role="tablist"><button type="button" role="tab" id="tVideo" aria-selected="true" aria-controls="pVideo">비디오</button></div>
-<section id="pVideo" role="tabpanel" aria-labelledby="tVideo">
+<nav class="tabs" aria-label="종류"><button type="button" data-g="" aria-pressed="true">전체</button><button type="button" data-g="sns" aria-pressed="false">SNS·연락</button><button type="button" data-g="app" aria-pressed="false">기본 앱</button><button type="button" data-g="sys" aria-pressed="false">시스템</button></nav>
+<section class="cat" id="sns"><h2>SNS·연락</h2>
+<a class="app" href="insta/index.html">
+<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="ig" cx=".28" cy="1.05" r="1.2"><stop offset="0" stop-color="#ffd95a"/><stop offset=".28" stop-color="#ff8a2b"/><stop offset=".55" stop-color="#ff3560"/><stop offset=".8" stop-color="#b52ad0"/><stop offset="1" stop-color="#5b45e8"/></radialGradient></defs><rect width="64" height="64" rx="15" fill="url(#ig)"/><g fill="none" stroke="#fff" stroke-width="4"><rect x="14" y="14" width="36" height="36" rx="11"/><circle cx="32" cy="32" r="8.500"/></g><circle cx="42" cy="22" r="2.400" fill="#fff"/></svg>
+<div><b>인스타그램</b><span>피드, 스토리, 릴스, 게시물, 댓글, DM, 프로필, 알림</span></div></a>
 <a class="app" href="ios/index.html">
 <svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#34c759"/><path d="M32 15c-11 0-19 7-19 16 0 5.500 3 10 7.500 13-.3 2.500-1.500 4.500-3 6 3.500-.2 6.500-1.500 8.800-3.500 1.800.4 3.700.6 5.700.6 11 0 19-7 19-16.100S43 15 32 15z" fill="#fff"/></svg>
-<div><b>iOS</b><span>아이메시지 말풍선, 탭백, 효과</span></div></a>
-<a class="app" href="faceid/index.html">
-<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#17171a"/><g fill="none" stroke="#34c759" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 23v-3a6 6 0 016-6h3M41 14h3a6 6 0 016 6v3M50 41v3a6 6 0 01-6 6h-3M23 50h-3a6 6 0 01-6-6v-3M24 26v4M40 26v4M33 26v8c0 2-1 3-3 3M24 42c5 4.500 11 4.500 16 0"/></g></svg>
-<div><b>Face ID</b><span>잠금 해제, 얼굴 스캔, 암호, Apple Pay</span></div></a>
+<div><b>아이메시지</b><span>말풍선, 탭백, 효과</span></div></a>
+<a class="app" href="calls/index.html">
+<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#34c759"/><path d="M22 16c2-1 4 0 5 2l2 5c1 2 0 3-1 4l-3 2c2 5 5 8 10 10l2-3c1-1 2-2 4-1l5 2c2 1 3 3 2 5-1 4-4 6-8 6-13 0-24-11-24-24 0-4 2-7 6-8z" fill="#fff"/></svg>
+<div><b>전화·알림</b><span>수신, 통화 중, FaceTime, 배너, 알림 그룹</span></div></a>
+</section>
+<section class="cat" id="app"><h2>기본 앱</h2>
 <a class="app" href="music/index.html">
 <svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#fa2d55"/><path d="M25 18l22-4.500V41a6.500 6.500 0 11-4-6V23l-14 2.900V46a6.500 6.500 0 11-4-6z" fill="#fff"/></svg>
 <div><b>음악</b><span>재생 화면, 가사, 대기 목록, 보관함, 검색</span></div></a>
 <a class="app" href="calendar/index.html">
 <svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#fff"/><rect x="19" y="13" width="26" height="6" rx="3" fill="#ff3b30"/><path d="M20 28h9l-6 21M36 30a6 6 0 1110 5L35 49h12" fill="none" stroke="#17171a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <div><b>캘린더</b><span>월간, 일간, 주간, 일정 만들기, 초대, 위젯</span></div></a>
-<a class="app" href="insta/index.html">
-<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="ig" cx=".28" cy="1.05" r="1.2"><stop offset="0" stop-color="#ffd95a"/><stop offset=".28" stop-color="#ff8a2b"/><stop offset=".55" stop-color="#ff3560"/><stop offset=".8" stop-color="#b52ad0"/><stop offset="1" stop-color="#5b45e8"/></radialGradient></defs><rect width="64" height="64" rx="15" fill="url(#ig)"/><g fill="none" stroke="#fff" stroke-width="4"><rect x="14" y="14" width="36" height="36" rx="11"/><circle cx="32" cy="32" r="8.500"/></g><circle cx="42" cy="22" r="2.400" fill="#fff"/></svg>
-<div><b>인스타그램</b><span>피드, 스토리, 릴스, 게시물, 댓글, DM, 프로필, 알림</span></div></a>
 <a class="app" href="notes/index.html">
 <svg class="i" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="nt"><rect width="64" height="64" rx="15"/></clipPath></defs><g clip-path="url(#nt)"><rect width="64" height="64" fill="#fff"/><rect width="64" height="19" fill="#fbc71d"/><path d="M8 34h48M8 46h48" stroke="#cfcfd4" stroke-width="2"/></g></svg>
 <div><b>메모</b><span>목록, 글쓰기, 체크리스트, 표, 녹음, 그리기, 잠금</span></div></a>
-<a class="app" href="home/index.html">
-<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#3b6fe0"/><g fill="#fff"><rect x="13" y="13" width="17" height="17" rx="5"/><rect x="34" y="13" width="17" height="17" rx="5"/><rect x="13" y="34" width="17" height="17" rx="5"/><rect x="34" y="34" width="17" height="17" rx="5" opacity=".55"/></g></svg>
-<div><b>잠금·홈 화면</b><span>시계, 알림, 아이콘, 위젯, 앱 전환기</span></div></a>
-<a class="app" href="island/index.html">
-<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#ff9f0a"/><rect x="8" y="22" width="34" height="20" rx="10" fill="#000"/><circle cx="50" cy="32" r="7.5" fill="#000"/><circle cx="18" cy="32" r="4.500" fill="#fff"/></svg>
-<div><b>다이내믹 아일랜드</b><span>전화, 음악, 타이머, 지도, 실시간 현황</span></div></a>
-<a class="app" href="control/index.html">
-<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#5b5f6b"/><g fill="#fff"><rect x="12" y="12" width="19" height="19" rx="6"/><circle cx="43" cy="21.500" r="9.500" opacity=".6"/><circle cx="21.500" cy="43" r="9.500" opacity=".6"/><rect x="34" y="34" width="18" height="18" rx="9"/></g></svg>
-<div><b>제어 센터</b><span>토글, 밝기·음량, 연결, 편집, 페이지</span></div></a>
-<a class="app" href="calls/index.html">
-<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#34c759"/><path d="M22 16c2-1 4 0 5 2l2 5c1 2 0 3-1 4l-3 2c2 5 5 8 10 10l2-3c1-1 2-2 4-1l5 2c2 1 3 3 2 5-1 4-4 6-8 6-13 0-24-11-24-24 0-4 2-7 6-8z" fill="#fff"/></svg>
-<div><b>전화·알림</b><span>수신, 통화 중, FaceTime, 배너, 알림 그룹</span></div></a>
-<a class="app" href="keys/index.html">
-<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#8e8e93"/><rect x="10" y="18" width="44" height="29" rx="6" fill="#fff"/><path d="M17 26h3M25 26h3M33 26h3M41 26h6M17 33h6M28 33h3M36 33h3M44 33h3M22 40h20" stroke="#5b5b61" stroke-width="3.500" stroke-linecap="round"/></svg>
-<div><b>키보드</b><span>원하는 문구 입력, 이모지, 복사 메뉴, 입력 UI</span></div></a>
-<a class="app" href="popup/index.html">
-<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#5e6b85"/><rect x="11" y="15" width="42" height="34" rx="9" fill="#fff"/><path d="M18 23h17M18 29h26" stroke="#5b5b61" stroke-width="3.500" stroke-linecap="round"/><rect x="16" y="36" width="15" height="8" rx="4" fill="#d9dbe0"/><rect x="33" y="36" width="15" height="8" rx="4" fill="#0a84ff"/></svg>
-<div><b>시스템 팝업</b><span>원하는 문구, 오류·확인, 권한, 입력, 액션 시트, 알림</span></div></a>
 <a class="app" href="camera/index.html">
 <svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#c9cad0"/><path d="M12 23h9l4-6h14l4 6h9v25H12z" fill="#2c2c30" stroke="#2c2c30" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="35" r="9" fill="none" stroke="#fff" stroke-width="3.500"/><circle cx="46" cy="28" r="2" fill="#ffd60a"/></svg>
 <div><b>카메라·사진</b><span>셔터, 줌, 초점, 녹화, 사진 편집, 공유, 피사체 분리</span></div></a>
@@ -54,8 +38,31 @@
 <a class="app" href="safari/index.html">
 <svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#fff"/><circle cx="32" cy="32" r="25" fill="#1a86f5"/><path d="M46 18L35.500 35.500l-7-7z" fill="#ff3b30"/><path d="M18 46l10.500-17.500 7 7z" fill="#fff"/></svg>
 <div><b>Safari</b><span>주소창, 탭, 북마크, 공유, 읽기 도구, 다운로드</span></div></a>
+</section>
+<section class="cat" id="sys"><h2>시스템</h2>
+<a class="app" href="home/index.html">
+<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#3b6fe0"/><g fill="#fff"><rect x="13" y="13" width="17" height="17" rx="5"/><rect x="34" y="13" width="17" height="17" rx="5"/><rect x="13" y="34" width="17" height="17" rx="5"/><rect x="34" y="34" width="17" height="17" rx="5" opacity=".55"/></g></svg>
+<div><b>잠금·홈 화면</b><span>시계, 알림, 아이콘, 위젯, 앱 전환기</span></div></a>
+<a class="app" href="island/index.html">
+<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#ff9f0a"/><rect x="8" y="22" width="34" height="20" rx="10" fill="#000"/><circle cx="50" cy="32" r="7.5" fill="#000"/><circle cx="18" cy="32" r="4.500" fill="#fff"/></svg>
+<div><b>다이내믹 아일랜드</b><span>전화, 음악, 타이머, 지도, 실시간 현황</span></div></a>
+<a class="app" href="control/index.html">
+<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#5b5f6b"/><g fill="#fff"><rect x="12" y="12" width="19" height="19" rx="6"/><circle cx="43" cy="21.500" r="9.500" opacity=".6"/><circle cx="21.500" cy="43" r="9.500" opacity=".6"/><rect x="34" y="34" width="18" height="18" rx="9"/></g></svg>
+<div><b>제어 센터</b><span>토글, 밝기·음량, 연결, 편집, 페이지</span></div></a>
+<a class="app" href="faceid/index.html">
+<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#17171a"/><g fill="none" stroke="#34c759" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 23v-3a6 6 0 016-6h3M41 14h3a6 6 0 016 6v3M50 41v3a6 6 0 01-6 6h-3M23 50h-3a6 6 0 01-6-6v-3M24 26v4M40 26v4M33 26v8c0 2-1 3-3 3M24 42c5 4.500 11 4.500 16 0"/></g></svg>
+<div><b>Face ID</b><span>잠금 해제, 얼굴 스캔, 암호, Apple Pay</span></div></a>
+<a class="app" href="keys/index.html">
+<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#8e8e93"/><rect x="10" y="18" width="44" height="29" rx="6" fill="#fff"/><path d="M17 26h3M25 26h3M33 26h3M41 26h6M17 33h6M28 33h3M36 33h3M44 33h3M22 40h20" stroke="#5b5b61" stroke-width="3.500" stroke-linecap="round"/></svg>
+<div><b>키보드</b><span>원하는 문구 입력, 이모지, 복사 메뉴, 입력 UI</span></div></a>
+<a class="app" href="popup/index.html">
+<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#5e6b85"/><rect x="11" y="15" width="42" height="34" rx="9" fill="#fff"/><path d="M18 23h17M18 29h26" stroke="#5b5b61" stroke-width="3.500" stroke-linecap="round"/><rect x="16" y="36" width="15" height="8" rx="4" fill="#d9dbe0"/><rect x="33" y="36" width="15" height="8" rx="4" fill="#0a84ff"/></svg>
+<div><b>시스템 팝업</b><span>원하는 문구, 오류·확인, 권한, 입력, 액션 시트, 알림</span></div></a>
 <a class="app" href="devices/index.html">
 <svg class="i" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0a84ff"/><rect x="12" y="18" width="40" height="29" rx="12" fill="#fff"/><path d="M12 28h40" stroke="#b9bdc6" stroke-width="2"/><circle cx="32" cy="36" r="2.200" fill="#34c759"/></svg>
 <div><b>주변 기기·연결</b><span>AirPods, AirDrop, NameDrop, MagSafe, 워치, 블루투스</span></div></a>
 </section>
+<script>(function(){var B=[].slice.call(document.querySelectorAll('.tabs button')),S=[].slice.call(document.querySelectorAll('.cat')),k='edit-video-cat';
+function go(g){if(!B.some(function(b){return b.dataset.g===g}))g='';B.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===g)});S.forEach(function(s){s.hidden=!!g&&s.id!==g;s.firstChild.hidden=!!g});try{sessionStorage.setItem(k,g)}catch(e){}}
+B.forEach(function(b){b.onclick=function(){go(b.dataset.g)}});var v='';try{v=sessionStorage.getItem(k)||''}catch(e){}go(v)})()</script>
 </main></body></html>
