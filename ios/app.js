@@ -91,7 +91,7 @@ async function make(c,mov,bg,prog){
 }
 function down(b,name){var a=el('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6e4)}
 async function run(mov){
-  if(busy)return;busy=true;stop=false;note('');$('prog').hidden=false;$('mov').disabled=$('mp4').disabled=true;document.body.classList.add('busy');
+  if(busy)return;busy=true;await emj(JSON.stringify(K.scan(cur).t)+JSON.stringify(set.edit)+'😀');stop=false;note('');$('prog').hidden=false;$('mov').disabled=$('mp4').disabled=true;document.body.classList.add('busy');
   try{await fonts;var c=cur,k=mov?null:key(c),b=await make(c,mov,k&&k[1],function(p){$('pb').style.width=p*100+'%';$('pt').textContent='저장 중 '+Math.round(p*100)+'%'});down(b,fname(c)+(mov?'.mov':'.mp4'));
     note((mov?'투명 MOV를 저장했어요.':'MP4를 저장했어요. 배경은 '+k[0]+'색('+k[1].toUpperCase()+')'+(k===KEYS[0]?'이에요.':'이에요. 모션에 초록이 있어서 바꿨어요.'))+' ('+(b.size/1048576).toFixed(1)+'MB)')}
   catch(e){note(e.message==='stop'?'저장을 멈췄어요.':e.message==='mp4'?'이 브라우저는 MP4 저장을 지원하지 않아요. 크롬을 쓰거나 MOV로 저장해 주세요.':'저장하지 못했어요. 다시 눌러 주세요. ('+e.message+')')}
@@ -100,6 +100,9 @@ async function run(mov){
 $('mov').onclick=function(){run(true)};$('mp4').onclick=function(){run(false)};$('stop').onclick=function(){stop=true};
 /* Pretendard를 먼저 받아 둔 다음 그린다 */
 var fonts=Promise.race([Promise.all([400,500,600,700,800,900].map(function(w){return document.fonts.load(w+' 17px Pretendard','가A').catch(function(){})})),new Promise(function(r){setTimeout(r,8000)})]);
+/* 이모지 글꼴은 크기가 있어 뒤에서 받고, 다 받으면 다시 그린다 */
+function emj(s){return K.APPLE?Promise.resolve():Promise.race([document.fonts.load('17px Emj',s||'😀').catch(function(){}),new Promise(function(r){setTimeout(r,20000)})])}
+if(!K.APPLE){emj();document.fonts.addEventListener('loadingdone',function(){if(!busy)later()})}
 /* 전에 넣은 사진 불러오기 */
 db.then(function(d){if(!d)return;var q=d.transaction('img').objectStore('img').openCursor(),w=[];q.onsuccess=function(){var c=q.result;if(c){w.push([c.key,c.value]);c.continue()}else if(w.length)Promise.all(w.map(function(p){names[p[0]]=p[1].n;return load(p[1].b).then(function(v){O.img[p[0]]=v},function(){})})).then(function(){edit();list()})}});
 ui();speed();edit();list();requestAnimationFrame(loop);fonts.then(function(){list();fit()});

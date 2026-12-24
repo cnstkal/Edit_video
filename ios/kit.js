@@ -4,7 +4,8 @@ var O={lang:'ko',dark:false,touch:false,tbGray:true,edit:{},img:{}},used=null,bo
 /* 내·상대 말풍선 기본 문구도 다른 문구처럼 바꿀 수 있다 */
 [['me','오늘 저녁에 볼래?','Dinner tonight?'],['you','좋아! 7시 어때?','Sure! How about 7?']].forEach(function(q){Object.defineProperty(O,q[0],{enumerable:true,get:function(){return L(q[1],q[2])},set:function(v){O.edit[q[1]]=v}})});
 var clips=[],x=document.createElement('canvas').getContext('2d'),pool=[],dep=0;
-var FONT='Pretendard,"Apple SD Gothic Neo",sans-serif,"Apple Color Emoji","Noto Color Emoji"';
+/* 이모지는 늘 아이폰 기본 모양: 애플 기기는 기기 글꼴, 나머지는 emoji/ 폴더의 글꼴 */
+var APPLE=/Mac|iPhone|iPad|iPod/.test(navigator.userAgent),EMF=(APPLE?'"Apple Color Emoji"':'Emj,"Apple Color Emoji"'),FONT='Pretendard,"Apple SD Gothic Neo",'+EMF+',sans-serif,"Noto Color Emoji"';
 /* ── 시간 ── */
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function lerp(a,b,k){return a+(b-a)*k}
@@ -204,6 +205,6 @@ function render(ctx,c,t,o){
   G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){c.draw(Math.min(t,c.dur),w,h)});
   x.setTransform(1,0,0,1,0,0);
 }
-window.K={T:T,slot:slot,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},soft:false,
+window.K={APPLE:APPLE,EMF:EMF,T:T,slot:slot,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},soft:false,
 clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,cat:cat,face:face,avatar:avatar,wave:wave};
 })();
