@@ -54,7 +54,7 @@ function still(c,F,v){c.hold=null;c.live=0;c.str=STR[c.id];c.loop=/^effect_(ball
   /* 머무는 동안 시계·파형이 계속 움직여도 되는 모션인지 확인 */
   var bad=0;c.live=1;[b/n*c.dur+.02].concat([.35,.7,1].map(function(k){return c.hold+(c.dur-c.hold)*k})).forEach(function(t,j){render(v,c,t,{exit:false});var a=v.getImageData(0,0,48,96).data;render(v,c,j?t+3:t+1.5,{exit:false,x:3});if(dif(a,v.getImageData(0,0,48,96).data)>.02)bad=1});if(bad)c.live=0}
 /* 진행 막대나 길 안내처럼 천천히 이어지는 모션: 길이에 맞춰 늘어남 */
-var STR={'maps-navigation-drive':1,'maps-walking-navigation':1,'dynamic-island-maps-progress':1,'airdrop-progress':1,'airdrop-accept-progress':1,'safari-download-progress':1,'safari-asset-page':1,'calendar-now-line':1,'safari-download-list':1};
+var STR={'maps-navigation-drive':1,'maps-walking-navigation':1,'dynamic-island-maps-progress':1,'airdrop-progress':1,'airdrop-accept-progress':1,'safari-download-progress':1,'safari-asset-page':1,'calendar-now-line':1,'safari-download-list':1,'ig-story-auto':1,'ig-asset-progress':1};
 /* ── 그룹: 투명도·크기·이동을 묶음 전체에 한 번에 적용 ── */
 function G(o,fn){
   var a=o.a==null?1:clamp(o.a,0,1);if(a<=.003||o.s===0)return;
