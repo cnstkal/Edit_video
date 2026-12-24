@@ -14,8 +14,8 @@ function span(c){var p=c.parts,q=$('part')&&p?set.part:'',ex=q==='3'&&!c.own&&c.
 function spd0(c){return set.sp[c.id]||1}
 /* 영상 길이. 원래보다 길면 그만큼 이어지고, 짧으면 전체가 빨라짐 */
 function nat(c){return K.total(c,!!set.exit&&!c.own)}
-function xt(c){var l=set.len[c.id];return l?Math.max(0,l*spd0(c)-nat(c)):0}
-function spd(c){var l=set.len[c.id],v=spd0(c);return l&&l*v<nat(c)?nat(c)/l:v}
+function xt(c){var l=set.len[c.id];return l?Math.max(c.free?-1e3:0,l*spd0(c)-nat(c)):0}
+function spd(c){var l=set.len[c.id],v=spd0(c);return l&&!c.free&&l*v<nat(c)?nat(c)/l:v}
 function secs(c){var s=span(c);return((s.b-s.a)/spd(c)).toFixed(1)+'초'}
 function fname(c){return c.id+($('part')&&c.parts?SUF[set.part]||'':'')}
 /* ── 미리보기 ── */
@@ -59,7 +59,7 @@ function more(box,all,n,w){if(all.length<=n+1)return;var r=[].slice.call(all,n),
 function opts(box){function ch(){keep();sync();fit();info();t0=0;later()}
   cur.opts.forEach(function(q){var v=set.opt[q.k];if(v==null||v===''&&q.type!=='seg')v=q.v;var w=el('div','f opt1');w.append(el('span','',q.n));
     if(q.type==='time'){var i=el('input');i.type='time';i.value=v;i.setAttribute('aria-label',q.n);i.onchange=function(){if(i.value){set.opt[q.k]=i.value;ch()}};w.append(i)}
-    else if(q.type==='range'){var r=el('input'),n=el('input'),d=el('div','rg'),u=Math.log(q.max/q.min),put=function(x){x=Math.min(q.max,Math.max(q.min,x));set.opt[q.k]=+x.toFixed(2);ch();return set.opt[q.k]};r.type='range';r.min=0;r.max=1000;r.value=Math.log(v/q.min)/u*1000;n.type='number';n.min=q.min;n.max=q.max;n.step=.01;n.value=v;r.setAttribute('aria-label',q.n);n.setAttribute('aria-label',q.n+' ('+q.unit+')');r.oninput=function(){n.value=put(q.min*Math.exp(u*r.value/1000))};n.onchange=function(){if(+n.value>0){n.value=put(+n.value);r.value=Math.log(n.value/q.min)/u*1000}};d.append(r,n,el('b','',q.unit));w.append(d)}
+    else if(q.type==='range'){var r=el('input'),n=el('input'),d=el('div','rg'),u=Math.log(q.max/q.min),put=function(x){x=Math.min(q.max,Math.max(q.min,x));set.opt[q.k]=+x.toFixed(q.int?0:2);ch();return set.opt[q.k]};r.type='range';r.min=0;r.max=1000;r.value=Math.log(v/q.min)/u*1000;n.type='number';n.min=q.min;n.max=q.max;n.step=q.int?1:.01;n.value=v;r.setAttribute('aria-label',q.n);n.setAttribute('aria-label',q.n+' ('+q.unit+')');r.oninput=function(){n.value=put(q.min*Math.exp(u*r.value/1000))};n.onchange=function(){if(+n.value>0){n.value=put(+n.value);r.value=Math.log(n.value/q.min)/u*1000}};d.append(r,n,el('b','',q.unit));w.append(d)}
     else{var g=el('div','seg wrap');q.l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===v);b.onclick=function(e){e.stopPropagation();if(busy)return;set.opt[q.k]=p[0];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});ch()};g.append(b)});w.append(g)}
     box.append(w)})}
 function edit(){var u=K.scan(cur),box=$('edit'),tx=Object.keys(u.t),ps=Object.keys(u.p);vids={};ps.forEach(function(k){vids[k]=1});bl.hidden=!u.bar;lens();info();box.innerHTML='';
@@ -83,7 +83,7 @@ var bl=el('label','ln fade','위쪽 시간·아일랜드·신호 표시'),bi=el(
   lr.type='range';lr.min=0;lr.max=1000;lr.setAttribute('aria-label','영상 길이');ln.type='number';ln.min=LM;ln.max=LX;ln.step=.5;ln.setAttribute('aria-label','영상 길이 (초)');lz.type='button';
   lr.oninput=function(){ln.value=put(LM*Math.exp(u*lr.value/1000))};ln.onchange=function(){if(+ln.value>0)put(+ln.value);lens()};lz.onclick=function(){delete set.len[cur.id];keep();info();t0=0;later();lens()};lr.pos=function(v){return Math.log(Math.max(LM,v)/LM)/u*1000};
   lw=el('div','ln spd');lw.append(el('span','','길이'),lr,ln,el('b','','초'),lz)})();
-function lens(only){var l=set.len[cur.id],v=l||+(nat(cur)/spd0(cur)).toFixed(1);if(!only){lr.value=lr.pos(v);ln.value=v}lz.disabled=!l;var x=xt(cur);lb.hidden=!l;lb.textContent=!l?'':x>0?(cur.roll?'늘어난 만큼 계속 스크롤하거나 넘겨요.':cur.loop?'늘어난 만큼 효과가 다시 반복돼요.':cur.str?'움직임이 길이에 맞춰 천천히 이어져요.':cur.hold!=null?'늘어난 만큼 가운데에서 더 오래 머물러요.':'늘어난 만큼 마지막 모습이 이어져요.'):'원래보다 짧아서 전체가 조금 빨라져요.'}
+function lens(only){var l=set.len[cur.id],v=l||+(nat(cur)/spd0(cur)).toFixed(1);if(!only){lr.value=lr.pos(v);ln.value=v}lz.disabled=!l;var x=xt(cur);lb.hidden=!l;lb.textContent=!l?'':cur.free?'정한 길이 안에 장수만큼 맞춰서 찍어요.':x>0?(cur.roll?'늘어난 만큼 계속 스크롤하거나 넘겨요.':cur.loop?'늘어난 만큼 효과가 다시 반복돼요.':cur.str?'움직임이 길이에 맞춰 천천히 이어져요.':cur.hold!=null?'늘어난 만큼 가운데에서 더 오래 머물러요.':'늘어난 만큼 마지막 모습이 이어져요.'):'원래보다 짧아서 전체가 조금 빨라져요.'}
 [['oExit','exit'],['oTouch','touch']].forEach(function(p){$(p[0]).checked=set[p[1]];$(p[0]).onchange=function(){set[p[1]]=this.checked;keep();ui();list();t0=0}});
 /* 속도 칸: 저장 단추 바로 아래 */
 var sr=el('input'),sn=el('input'),sz=el('button','ghost','1배로');

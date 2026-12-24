@@ -10,7 +10,7 @@ var APPLE=/Mac|iPhone|iPad|iPod/.test(navigator.userAgent),EMF=(APPLE?'"Apple Co
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function lerp(a,b,k){return a+(b-a)*k}
 /* 영상 길이 늘리기. X 늘어난 초, H 그 동안 머무는 자리(null이면 끝에서 이어짐) */
-var X=0,H=null,cur=null;
+var X=0,H=null,cur=null,LEN=0;   // LEN 정한 영상 길이(free 모션은 이 길이를 보고 스스로 맞춤)
 function mt(t){return H!=null&&t>H?(t<H+X?H:t-X):t}
 function E(t,a,d){t=mt(t);var k=clamp((t-a)/d,0,1);return k*k*(3-2*k)}            // 부드러운 가감속
 function Lin(t,a,d){return clamp((t-a)/d,0,1)}
@@ -47,7 +47,7 @@ function put(im,a,b,s,r){if(im.alpha){var k=s/Math.max(im.width,im.height);x.dra
 function scan(c){var r=used={t:{},p:{}},v=document.createElement('canvas').getContext('2d'),i;v.canvas.width=48;v.canvas.height=96;c.roll=0;var F=[];for(i=0;i<=36;i++){render(v,c,c.dur*i/36,{exit:false});F.push(v.getImageData(0,0,48,96).data)}used=null;still(c,F,v);return r}
 function dif(a,b){var s=0,i;for(i=0;i<a.length;i+=4){var p=a[i+3]/255,q=b[i+3]/255;s+=Math.abs(a[i]*p-b[i]*q)+Math.abs(a[i+1]*p-b[i+1]*q)+Math.abs(a[i+2]*p-b[i+2]*q)+Math.abs(a[i+3]-b[i+3])}return s/a.length/255}
 /* 길이를 늘릴 때 머물 자리 찾기: 사라지거나 처음으로 돌아가는 모션은 한가운데, 나머지는 끝 */
-function still(c,F,v){c.hold=null;c.live=0;c.str=STR[c.id];c.loop=/^effect_(ball|conf|fire|cele|shoot|laser|love|echo|spot)/.test(c.id);if(c.roll||c.str||c.loop)return;var n=F.length-1,m=0,i,al=function(d){var s=0;for(var j=3;j<d.length;j+=4)s+=d[j];return s},A=F.map(al),mx=Math.max.apply(0,A),df=F.map(function(f){return dif(f,F[0])});m=Math.max.apply(0,df);
+function still(c,F,v){c.hold=null;c.live=0;c.str=STR[c.id];c.loop=/^effect_(ball|conf|fire|cele|shoot|laser|love|echo|spot)/.test(c.id);if(c.free||c.roll||c.str||c.loop)return;var n=F.length-1,m=0,i,al=function(d){var s=0;for(var j=3;j<d.length;j+=4)s+=d[j];return s},A=F.map(al),mx=Math.max.apply(0,A),df=F.map(function(f){return dif(f,F[0])});m=Math.max.apply(0,df);
   if(!(A[n]<mx*.35||m>.012&&df[n]<m*.25))return;
   var b=null,bs=-1;for(i=2;i<n-1;i++){var z=dif(F[i],F[i-1])+dif(F[i],F[i+1]),s=(A[n]<mx*.35?A[i]/mx:df[i]/m)-z/Math.max(m,.01)*1.5+(c.parts&&i/n*c.dur>=c.parts[0]&&i/n*c.dur<=c.parts[1]?.15:0)+i/n*.05;if(s>bs){bs=s;b=i}}
   if(b==null)return;c.hold=c.dur*b/n;
@@ -221,17 +221,17 @@ var OUT=.3;
 function total(c,exit,x){return c.dur+(x||0)+(exit!==false&&!c.own?OUT:0)}
 /* 한 장면 그리기 */
 function render(ctx,c,t,o){
-  var xx=o.x||0;X=0;H=null;cur=c;hit={};
+  var xx=o.x||0;LEN=c.dur+xx;X=0;H=null;cur=c;hit={};
   var W=ctx.canvas.width,H=ctx.canvas.height;x=ctx;dep=0;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);
   O.key=!!o.bg;if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,W,H)}
   var w=typeof c.box[0]==='function'?c.box[0]():c.box[0],h=c.box[1],s;
   if(c.full){s=Math.min(W,H)/393;w=W/s;h=H/s}else s=Math.min(W*.9/w,H*.9/h,Math.min(W,H)/180);
   box0=w;var k=o.exit!==false&&!c.own?E(t,c.dur+xx,OUT):0,cx=w/2,cy=h/2;
   x.setTransform(s,0,0,s,(W-w*s)/2,(H-h*s)/2);
-  G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){var q=Math.min(t,c.dur+xx);if(xx){if(c.loop){var T=c.dur+xx,m=Math.max(1,Math.round(T/c.dur));q=q>=T?c.dur:q/T*m*c.dur%c.dur}else if(STR[c.id])q*=c.dur/(c.dur+xx);else if(c.hold==null)X=xx;else if(c.live){X=xx;H=c.hold}else q=q<c.hold?q:q<c.hold+xx?c.hold:q-xx}
+  G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){var q=Math.min(t,c.dur+xx);if(xx&&!c.free){if(c.loop){var T=c.dur+xx,m=Math.max(1,Math.round(T/c.dur));q=q>=T?c.dur:q/T*m*c.dur%c.dur}else if(STR[c.id])q*=c.dur/(c.dur+xx);else if(c.hold==null)X=xx;else if(c.live){X=xx;H=c.hold}else q=q<c.hold?q:q<c.hold+xx?c.hold:q-xx}
     try{c.draw(q,w,h)}finally{X=0;H=null}});c.hit=hit;
   x.setTransform(1,0,0,1,0,0);
 }
-window.K={flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
+window.K={len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
 clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
 })();
