@@ -40,6 +40,10 @@ mn(88,'keyboard-cut-action','텍스트 잘라내기',2.800,'선택 영역, 편�
 /* ── 09 시스템 팝업 ── */
 const OK=()=>L('확인','OK'),CN=()=>L('취소','Cancel'),NA=()=>L('허용 안 함','Don’t Allow'),AL=()=>L('허용','Allow');
 const al=(no,id,nm,h,c,rl,o)=>{o=o||{};F(8,no,id,nm,[330,h],3.600,`반투명 팝업, 제목, 설명, 버튼|살짝 큰 상태에서 줄어들며 나타남 → 유지 → 옅어지며 사라짐|아무것도 없음|아무것도 없음`,rl||2,t=>G({dx:-31.500},()=>{const a=c();alr(S(t,.1,.36,.92),12,a[0],a[1],a[2],Object.assign({a:1-E(t,3,.22)},o))}),Q(.8,2.900,own))};
+/* 원하는 문구 팝업: 제목·설명·버튼 글자를 바꾸면 높이도 맞춰짐 */
+const PWD=()=>{const n=+((O.opt||{}).bn||2),c=(O.opt||{}).bc||'p';return[T('제목을 적어요'),T('여기에 설명을 적어요.'),[[T('버튼 1'),n===1?c:''],[T('버튼 2'),c],[T('버튼 3'),'']].slice(0,n)]};
+F(8,88,'system-popup-text','원하는 문구 팝업',[330,206],3.600,'반투명 팝업, 제목, 설명, 버튼 1~3개|살짝 큰 상태에서 줄어들며 나타남 → 유지 → 옅어지며 사라짐|아무것도 없음|아무것도 없음',2,t=>{const p=PWD(),k=S(t,.1,.36,.92),q=E(t,3.200,.25);G({dx:-31.500},()=>alr(k,12,p[0],p[1],p[2],{a:1-q,s:q>0?1-.03*q:null}))},{own:1,parts:[.7,3.100],opts:[{k:'bn',n:'버튼 수',type:'seg',v:'',l:[['1','1개'],['','2개'],['3','3개']]},{k:'bc',n:'마지막 버튼 색',type:'seg',v:'',l:[['','파랑'],['d','빨간 글자'],['n','회색']]}]});
+Object.defineProperty(K.clips[K.clips.length-1],'box',{get:()=>{const p=PWD();return[330,alr(0,12,p[0],p[1],p[2]).h+24]}});
 al(89,'system-alert','기본 확인 팝업',206,()=>[L('저장할 수 없음','Cannot Save'),L('저장 공간이 부족합니다. 설정에서 저장 공간을 관리할 수 있습니다.','There isn’t enough storage. You can manage storage in Settings.'),[[OK(),'']]]);
 al(90,'system-confirmation','취소와 확인 버튼이 있는 팝업',206,()=>[L('변경 사항을 저장할까요?','Save Changes?'),L('저장하면 이전 내용은 새 내용으로 바뀝니다.','The previous version will be replaced.'),[[CN(),''],[OK(),'p']]]);
 al(91,'system-alert-two-options','두 가지 선택지가 있는 팝업',206,()=>[L('사진을 어떻게 저장할까요?','How would you like to save?'),L('원본은 저장 공간을 더 많이 사용합니다.','Originals use more storage.'),[[L('원본','Original'),''],[L('작은 크기','Small'),'']]]);
@@ -95,5 +99,6 @@ F(10,123,'keyboard-text-replacement','텍스트 대치 메뉴',[393,KH+68],3.800
 const tg=(t,a,b)=>S(t,a,.4,.75);
 F(10,124,'keyboard-haptic-setting','키보드 햅틱 설정',SBX(214),3,'키보드 피드백 화면, 사운드·햅틱 스위치|햅틱 스위치를 누름 → 손잡이가 넓어지며 오른쪽으로 밀리고 초록색이 됨|햅틱 꺼짐|햅틱 켜짐',1,t=>{panel(8,8,377,198,34);bk(56);hd(L('키보드 피드백','Keyboard Feedback'),56);const p=IO(t,1,1.350,.2);list(24,88,345,[[L('사운드','Sound'),{sw:1}],[L('햅틱','Haptic'),{sw:tg(t,1.050),pr:p}]]);touch(330,166,IO(t,.7,1.150,.15))});
 F(10,125,'keyboard-autocomplete-setting','키보드 자동 완성 설정',SBX(422),4,'키보드 설정 화면, 스위치 목록|자동 완성 텍스트를 끔 → 다시 켬|모두 켜짐|모두 켜짐',1,t=>{panel(8,8,377,406,34);bk(56);hd(L('키보드','Keyboards'),56);const k=1-IO(t,1,2.600,.4,.8);list(24,88,345,[[L('자동 대문자','Auto-Capitalization'),{sw:1}],[L('자동 수정','Auto-Correction'),{sw:1}],[L('맞춤법 및 문법 검사','Check Spelling'),{sw:1}],[L('자동 완성 텍스트','Predictive Text'),{sw:k,pr:IO(t,.95,1.300,.2)+IO(t,2.550,2.900,.2)}],[L('인라인 자동 완성 보기','Show Predictions Inline'),{sw:k}],[L('받아쓰기 활성화','Enable Dictation'),{sw:1}]]);touch(330,270,IO(t,.65,1.100,.15)+IO(t,2.250,2.700,.15))});
-K.clips.sort((a,b)=>a.f-b.f||a.no-b.no);K.clips.forEach((c,i)=>c.no=i+1);
+/* 시스템 팝업(8번 폴더)은 popup/ 페이지에서만, 나머지는 keys/ 페이지에서만 보임 */
+const pop=window.PART==='popup',keep=K.clips.filter(c=>(c.f===8)===pop);keep.forEach(c=>{if(pop)c.f=c.no>100?3:c.no>94?2:1;else if(c.f>8)c.f--});K.clips.splice(0,K.clips.length,...keep.sort((a,b)=>a.f-b.f||a.no-b.no));K.clips.forEach((c,i)=>c.no=i+1);if(pop)K.FOLD=['','01_Alerts','02_Permissions','03_Appear_Dismiss'];else K.FOLD.splice(8,1);
 })();
