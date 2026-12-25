@@ -53,7 +53,6 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:p
 .st{margin-bottom:16px}.st button{flex:1;margin:0;font-size:17px}.pane[hidden]{display:none}.pane>.opt{margin-top:0}.pane>.opt+.opt{margin-top:12px}
 .sec{padding:16px;border-radius:20px;background:#fff}.sec+.sec{margin-top:12px}.sec h3{margin:0 0 8px;font-size:16px;font-weight:800}.sec .f:last-child{margin-bottom:0}.sec .texts{margin-top:0}.sec input.hit{border-color:var(--ac);box-shadow:0 0 0 3px var(--soft)}
 .texts.emo{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))!important}.texts.emo input{padding:0;text-align:center;font-size:24px}
-.cols{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cols input{width:48px;height:48px;padding:0;border:1px solid #cfcfd7;border-radius:14px;overflow:hidden;background:none;cursor:pointer}.cols input::-webkit-color-swatch-wrapper{padding:0}.cols input::-webkit-color-swatch{border:0}.cols input::-moz-color-swatch{border:0}.cols input.on{outline:3px solid var(--ac);outline-offset:1px}.cols .ghost{padding:0 14px}
 @media(min-width:900px){#edit{display:block}}@media(max-width:899px){.side{display:block}#edit{max-height:none;overflow:visible}.pane .chips{order:0}.st{position:sticky;top:0;z-index:5;margin:0 -16px 16px;padding:0 16px;background:var(--bg)}.st button{font-size:17px}}
 
 /* 영상에 넣는 소리 */

@@ -1,11 +1,11 @@
 /* 모션 목록 · 문구/사진 바꾸기 · 저장 (모든 모션 페이지 공용). 페이지마다 window.APP={key,root,fn,ref} 를 먼저 정한다 */
 (function(){
 var $=function(i){return document.getElementById(i)},el=function(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},O=K.O,A=window.APP;
-var set={size:'1080x1920',fps:'60',dark:'',lang:'ko',side:'gray',exit:false,v2:1,touch:false,edit:{},col:{},tab:'list',id:'',part:'',opt:{},sp:{},len:{},nobar:false,sound:false,snd:{}},store={};
+var set={size:'1080x1920',fps:'60',dark:'',lang:'ko',side:'gray',exit:false,v2:1,touch:false,edit:{},tab:'list',id:'',part:'',opt:{},sp:{},len:{},nobar:false,sound:false,snd:{}},store={};
 try{store=JSON.parse(localStorage.getItem(A.key)||'{}');if(!store.v2)store.exit=false;store.v2=1;Object.assign(set,store)}catch(e){}
 var FD=$('fade'),PT=$('part'),cur=K.clips.find(function(c){return c.id===set.id})||K.clips[0],fold=cur.f,t0=0,ps=-1,busy=false,stop=false,view=$('cv').getContext('2d'),timer;
 function keep(){SEQ.dirty();try{localStorage.setItem(A.key,JSON.stringify(set))}catch(e){if(!keep.w){keep.w=1;alert('저장 공간이 꽉 차서 지금 바꾼 내용은 창을 닫으면 사라져요.')}}}
-function sync(){O.lang=set.lang;O.dark=!!set.dark;O.tbGray=set.side!=='blue';O.touch=set.touch;O.still=rise()==='n';O.edit=set.edit;O.opt=set.opt;O.nobar=!!set.nobar;O.bare=shape('phone')==='n';O.fit=shape('fit');O.col=set.col||(set.col={});K.mark();SEQ.pickup();SEQ.dirty()}
+function sync(){if(!set.nc){set.nc=1;delete set.col;K.clips.forEach(function(c){(c.opts||[]).forEach(function(q){if(CLO(q)){delete set.opt[q.k];(set.seq||[]).forEach(function(i){if(i.id===c.id)delete i.o[q.k]})}})})}O.lang=set.lang;O.dark=!!set.dark;O.tbGray=set.side!=='blue';O.touch=set.touch;O.still=rise()==='n';O.edit=set.edit;O.opt=set.opt;O.nobar=!!set.nobar;O.bare=shape('phone')==='n';O.fit=shape('fit');K.mark();SEQ.pickup();SEQ.dirty()}
 /* 폰 모양 켜고 끄기: 모든 앱에 같이 적용. 끄면 어느 자리를 보일지 fit: ''(움직이는 쪽)|top|mid|low|all */
 function shape(k,v){try{if(v!=null)localStorage.setItem('edit-video-'+k,v);return localStorage.getItem('edit-video-'+k)||''}catch(e){return shape[k]=v!=null?v:shape[k]||''}}
 function phone(c){return c.box[0]===393&&c.box[1]===852&&!c.full}
@@ -76,8 +76,11 @@ var names={};
 var open={};
 function more(box,all,n,w){if(all.length<=n+1)return;var r=[].slice.call(all,n),d=el('details','more'),h=w==='사진'?d:el('div',w==='문구'?'texts':'texts emo');d.append(el('summary','',w+' '+r.length+'개 더 보기'));if(h!==d)d.append(h);r.forEach(function(e){h.append(e)});d.open=!!open[w];d.ontoggle=function(){open[w]=d.open};box.append(d)}
 /* 모션마다 있는 설정(시각·속도 등): 시각, 슬라이더+숫자, 고르기 */
+/* 색은 고칠 수 없음: 색을 고르는 옵션은 숨기고 늘 원래 색(사용자 요청) */
+function CLO(q){return/(^|[^검])색/.test(q.n)}
+function OP(c){return(c.opts||[]).filter(function(q){return!CLO(q)})}
 function opts(box,lite){function ch(){keep();sync();fit();info();SEQ.head();again();later()}
-  cur.opts.forEach(function(q){if(lite&&/레이어/.test(q.n))return;var v=set.opt[q.k];if(v==null||v===''&&q.type!=='seg')v=q.v;var w=el('div','f opt1');w.append(el('span','',q.n));
+  OP(cur).forEach(function(q){if(lite&&/레이어/.test(q.n))return;var v=set.opt[q.k];if(v==null||v===''&&q.type!=='seg')v=q.v;var w=el('div','f opt1');w.append(el('span','',q.n));
     if(q.type==='time'){var i=el('input');i.type='time';i.value=v;i.setAttribute('aria-label',q.n);i.onchange=function(){if(i.value){set.opt[q.k]=i.value;ch()}};w.append(i)}
     else if(q.type==='range'){var r=el('input'),n=el('input'),d=el('div','rg'),u=Math.log(q.max/q.min),put=function(x){x=Math.min(q.max,Math.max(q.min,x));set.opt[q.k]=+x.toFixed(q.int?0:2);ch();return set.opt[q.k]};r.type='range';r.min=0;r.max=1000;r.value=Math.log(v/q.min)/u*1000;n.type='number';n.min=q.min;n.max=q.max;n.step=q.int?1:.01;n.value=v;r.setAttribute('aria-label',q.n);n.setAttribute('aria-label',q.n+' ('+q.unit+')');r.oninput=function(){n.value=put(q.min*Math.exp(u*r.value/1000))};n.onchange=function(){if(+n.value>0){n.value=put(+n.value);r.value=Math.log(n.value/q.min)/u*1000}};d.append(r,n,el('b','',q.unit));w.append(d)}
     else if(q.type==='own'){/* 직접 만드는 값: q.make(지금 값, 끝나면 부를 함수) */
@@ -92,12 +95,11 @@ var wt=null;
 function soon(){if(wt)wt();$('edit').innerHTML='';vids={};bl.hidden=rl.hidden=false;lens();var id=setTimeout(function(){wt=K.scanA(cur,function(u){wt=null;edit(u)})},60);wt=function(){clearTimeout(id)}}
 function now(){if(wt)edit()}
 function edit(u){if(wt){wt();wt=null}u=u||K.scan(cur);var box=$('edit'),tx=Object.keys(u.t),ps=Object.keys(u.p),d,g;vids={};ps.forEach(function(k){vids[k]=1});bl.hidden=!u.bar;rl.hidden=!u.en;lens();info();box.innerHTML='';
-  if(cur.opts)opts(sec(box,'모양·동작'));
+  if(OP(cur).length)opts(sec(box,'모양·동작'));
   if(tx.length+u.raw.length){d=sec(box,'문구','미리보기에서 글자를 눌러도 바로 고칠 수 있어요.');g=el('div','texts');tx.forEach(function(k){g.append(word(k,u.t[k],'문구'))});u.raw.forEach(function(k){g.append(word('~'+k,k,'문구'))});d.append(g);more(d,g.children,12,'문구')}
   if(u.emo.length){d=sec(box,'이모지');g=el('div','texts emo');u.emo.forEach(function(k){g.append(word('~'+k,k,'이모지'))});d.append(g);more(d,g.children,14,'이모지')}
   if(tx.length+u.raw.length+u.emo.length){var z=el('button','ghost wide','문구 처음으로 되돌리기');z.type='button';z.onclick=function(){tx.concat(u.raw.concat(u.emo).map(function(k){return'~'+k})).forEach(function(k){delete set.edit[k]});K.mark();keep();edit();list()};d.append(z)}
   if(ps.length){d=sec(box,'사진·영상');photos(d,ps,u)}
-  colors(box,u.col);
   d=sec(box,'속도·길이');d.append(SPD.v,SPD.l,lb,bl,rl,FD)}
 function photos(box,ps,u){
   ps.forEach(function(k){var r=el('div','photo'),th=el('canvas'),d=el('div'),l=el('label','ghost',O.img[k]?'변경':'사진·영상 넣기'),f=el('input'),im=O.img[k];th.width=th.height=112;var x=th.getContext('2d');
@@ -106,10 +108,6 @@ function photos(box,ps,u){
     if(im){var b=el('button','ghost','삭제');b.type='button';b.onclick=function(){drop(k);put(k);edit();list()};r.append(b)}box.append(r)});
   more(box,box.querySelectorAll('.photo'),4,'사진');
   if(ps.length>1){var m=el('label','ghost wide','사진·영상 여러 개 한꺼번에 넣기'),fi=el('input');fi.type='file';fi.accept='image/*,video/*';fi.multiple=true;fi.onchange=function(){var fs=[].slice.call(fi.files,0,ps.length);Promise.all(fs.map(function(f,i){names[ps[i]]=f.name;return setImg(ps[i],f)})).then(function(){edit();list()})};m.append(fi);box.append(m)}}
-/* 색: 화면에 쓰인 색을 많이 쓰인 순서로. 같은 색은 함께 바뀜 */
-function colors(box,C){var N={b:'배경·버튼',t:'글자',i:'아이콘·선'},n=C.b.length+C.t.length+C.i.length;if(!n)return;var d=sec(box,'색','같은 색은 함께 바뀌어요.');
-  ['b','t','i'].forEach(function(r){if(!C[r].length)return;var g=el('div','cols'),w=el('div','f');w.append(el('span','',N[r]),g);C[r].slice(0,24).forEach(function(c){var k=r+':'+c,m=/^rgba\((\d+), (\d+), (\d+)/.exec(c),h=m?'#'+[1,2,3].map(function(q){return(+m[q]).toString(16).padStart(2,'0')}).join(''):c,i=el('input');i.type='color';i.value=set.col[k]||h;i.setAttribute('aria-label',N[r]+' 색 '+h);if(set.col[k])i.className='on';i.oninput=function(){if(i.value===h)delete set.col[k];else set.col[k]=i.value;i.className=set.col[k]?'on':'';K.mark();keep();later()};g.append(i)});d.append(w);if(g.children.length>9){var rest=[].slice.call(g.children,8),b=el('button','ghost','+'+rest.length);b.type='button';b.setAttribute('aria-label',N[r]+' 색 '+rest.length+'개 더 보기');rest.forEach(function(e){e.hidden=!open['c'+r]});b.hidden=!!open['c'+r];b.onclick=function(){open['c'+r]=1;b.hidden=true;rest.forEach(function(e){e.hidden=false})};g.append(b)}});
-  var z=el('button','ghost wide','색 처음으로 되돌리기');z.type='button';z.onclick=function(){['b','t','i'].forEach(function(r){C[r].forEach(function(c){delete set.col[r+':'+c]})});K.mark();keep();edit();list()};d.append(z)}
 /* ── 설정 ── */
 function ui(){sync();[].forEach.call(document.querySelectorAll('.seg[data-k] button'),function(b){b.type='button';b.setAttribute('aria-pressed',String(set[b.parentNode.dataset.k])===b.dataset.v)});fit();info()}
 function again(){var s=SEQ.start();t0=s?performance.now()-s*1000:0}
