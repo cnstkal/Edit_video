@@ -65,3 +65,9 @@
 - 익명 번호는 글마다 `p.nm`에 처음 쓴 순서로 저장하고 지워도 안 바뀐다. 글쓴이는 글과 댓글이 모두 익명일 때만 표시.
 - 글 화면(공감·댓글·스크랩 줄, 댓글 오른쪽 회색 단추, 아래 입력칸)은 사용자가 준 실제 화면 캡처 기준. 채운 아이콘은 `eupg`·`ecmg`·`esvg`·`eplg`.
 - 새 클래스는 모두 `y`로 시작(뼈대 `style.css`의 짧은 이름과 겹치지 않게).
+
+## 디스코드 PC (`discord/`)
+- 폰이 아니라 Windows 창이다. 폰 틀·아래 탭을 넣지 않는다. `index.html` 모션 앱, `live.html` 직접 써보기.
+- 모션: `discord/m/`의 `base.js` DM(창 1200×750 `frame`, 서버 `rail`, 채널 `chan`, DM 목록 `dms`, 대화 `log`·`msg`, 입력칸 `comp`, 멤버 `mem`, 한 장 `scene`·`dscene`, 창 `modal`, 화살표 `mouse`), `01`~`07` 묶음. 사진을 받은 뒤 `ios/app.js`를 켠다. 테마는 `th` 옵션.
+- 직접 써보기: 뼈대는 `fromm/live/core.js`만 쓰고(`init`은 부르지 않음) 나머지는 `discord/live/`: `data.js` 샘플, `main.js` 네 칸·이동(`window.DX`), `chat.js` 메시지·창, `people.js` 친구·DM·프로필, `side.js` 스레드·포럼·검색, `voice.js` 음성·화면 공유, `server.js` 서버·채널 만들기, `sets.js` 설정, `panel.js` 단축키·제작 도구(F2).
+- 음성·카메라·화면 공유는 흉내다. 화면에 "연습용 화면"이라고 적어 둔다. 아이콘은 Material Design Icons(`art.js`), 로고는 Simple Icons.
