@@ -3,7 +3,7 @@
 var A=window.APP,SR=48000,el=function(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},H,box,rows,msg,chk,ac,node,got={},libs,mine=[],ready=null,ver=0,timer;
 /* 오디오 탭의 소리 목록은 소리를 켰을 때만 받는다 */
 function js(n){return new Promise(function(ok,no){var s=el('script');s.src='../audio/'+n+'.js?v=6';s.onload=ok;s.onerror=function(){no(new Error('소리 파일을 받지 못했어요'))};document.head.append(s)})}
-function lib(){return libs||(libs=js('synth').then(function(){return Promise.all(['00-files','01-message','02-call','03-system','04-edit'].map(js))}).then(own).catch(function(e){libs=null;throw e}))}
+function lib(){return libs||(libs=js('synth').then(function(){return Promise.all(['00-files','01-message','02-call','03-system','04-edit','05-buddy'].map(js))}).then(own).catch(function(e){libs=null;throw e}))}
 /* 오디오 탭의 '내 소리' */
 function own(){return new Promise(function(r){try{var q=indexedDB.open('edit-video-audio',1);q.onupgradeneeded=function(){q.result.createObjectStore('a')};q.onerror=function(){r()};q.onsuccess=function(){var c=q.result.transaction('a').objectStore('a').openCursor();c.onerror=function(){r()};c.onsuccess=function(){var v=c.result;if(!v)return r();mine.push({id:'my:'+v.key,name:v.value.n,c:'내 소리',b:v.value.b});v.continue()}}}catch(e){r()}})}
 function all(){return AU.list.concat(mine)}

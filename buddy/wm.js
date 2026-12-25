@@ -1,7 +1,7 @@
 /* 창 관리: W.open, 메뉴, 알림 창, 끌기·크기 조절, 최소화한 창 모아 두기. 두 번 누르기와 길게 누르기도 여기서 처리 */
 (function(g){
 const D=document,desk=D.getElementById('desk'),bar=D.getElementById('bar'),tasks=D.getElementById('tasks'),L=[];let z=10,sc=1,dw=1024,dh=768,n=0,menuEl=[],act=null;
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),ib=k=>`<img class="ib" src="img/ib-${k}.png?5" alt="" draggable="false">`,ic=(k,s)=>`<img class="ic" src="img/ic-${k}.png?5" alt=""${s?` style="width:${s}px;height:${s}px"`:''} draggable="false">`,el=h=>{const t=D.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),ib=k=>`<img class="ib" src="img/ib-${k}.png?9" alt="" draggable="false">`,ic=(k,s)=>`<img class="ic" src="img/ic-${k}.png?9" alt=""${s?` style="width:${s}px;height:${s}px"`:''} draggable="false">`,el=h=>{const t=D.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 /* 화면 크기: 1024×768을 기준으로 브라우저에 맞게 키움 */
 function fit(){const w=innerWidth,h=innerHeight,m=g.S&&S.set.zoom;let k=m==='1'?1:Math.min(w/1024,h/768);if(m!=='1'&&w<h*.8)k=w/640;if(m==='43'){dw=1024;dh=768;k=Math.min(w/1024,h/768)}else{dw=w/k;dh=h/k}sc=k;desk.style.cssText+=`;width:${dw}px;height:${dh}px;transform:translate(${m==='43'?(w-dw*k)/2:0}px,${m==='43'?(h-dh*k)/2:0}px) scale(${k})`;L.forEach(w=>{if(w.mx)place(w,0,0,dw,dh);else if(!w.hid)place(w,Math.max(60-w.w,Math.min(w.x,dw-60)),Math.max(0,Math.min(w.y,dh-60)),w.w,w.h)});}
 const pt=e=>{const r=desk.getBoundingClientRect();return[(e.clientX-r.left)/sc,(e.clientY-r.top)/sc]};

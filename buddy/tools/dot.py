@@ -1,14 +1,14 @@
 # 아이콘 모음 그림(4x3)을 보고 칸마다 색을 새로 찍어 도트 아이콘을 만듦
-# 쓰는 법: python3 -I buddy/tools/dot.py 모음1 모음2 모음3 저장폴더 [확인용시트.png]
+# 쓰는 법: python3 -I buddy/tools/dot.py 모음1~모음6 저장폴더 [확인용시트.png]
 from PIL import Image,ImageFilter,ImageDraw
 import sys,colorsys
 D=sys.argv[-2] if sys.argv[-1].endswith('.png') else sys.argv[-1]
 def load(f):a=Image.open(f).convert('RGBA');b=Image.new('RGBA',a.size,'white');b.alpha_composite(a);return b.convert('RGB')
-SH=[load(f) for f in sys.argv[1:4]]      # 모음1(큰 것), 모음2(작은 것), 모음3(4x2: 사진·디스크·상대·시계·열쇠·클립)
+SH=[load(f) for f in sys.argv[1:7]]      # 모음1(큰 것), 모음2(작은 것), 모음3(4x2: 사진·디스크·상대·시계·열쇠·클립), 모음4(친구추가…), 모음5(애니쪽지…), 모음6(상태 얼굴)
 im=None;W=H=0
 def cut(k):
     f,k=k;im=SH[f];W,H=im.size
-    c=im.crop((k%4*W//4,k//4*H//3,(k%4+1)*W//4,(k//4+1)*H//3)) if f<2 else im.crop((k%4*W//4,k//4*H//2,(k%4+1)*W//4,(k//4+1)*H//2))
+    c=im.crop((k%4*W//4,k//4*H//3,(k%4+1)*W//4,(k//4+1)*H//3)) if f!=2 else im.crop((k%4*W//4,k//4*H//2,(k%4+1)*W//4,(k//4+1)*H//2))
     c0=c;c=Image.new('RGB',(c0.width+12,c0.height+12),'white');c.paste(c0,(6,6));w,h=c.size;p=c.load();m=set();st=[(0,0),(w-1,0),(0,h-1),(w-1,h-1)]
     while st:                                   # 진한 테두리까지만 바깥 흰색을 지움
         x,y=st.pop()
@@ -53,27 +53,12 @@ for n in('on','off'):
             if z[x,y][3] and max(z[x,y][:3])<95:z[x,y]=l[0]
     for x in(5,9):
         for y in(6,7):z[x,y]=(20,14,8,255)
-# 상태 얼굴: 접속 얼굴 + 작은 표시
-def tint(H):
-    q=F['on'].copy();z=q.load()
-    for y in range(20):
-        for x in range(20):
-            r,g,b,a=z[x,y];h,l,s=colorsys.rgb_to_hls(r/255,g/255,b/255)
-            if a and s>.15:z[x,y]=tuple(int(v*255) for v in colorsys.hls_to_rgb(H,l,s*.85))+(a,)
-    return q
-def st(n,q,f):d=ImageDraw.Draw(q);f(d);R.append(('ic-st-'+n,q))
-def away(d):d.ellipse((10,10,18,18),fill='#fff',outline='#35586a');d.line((14,12,14,14),fill='#35586a');d.line((14,14,16,14),fill='#35586a')
-def busy(d):d.ellipse((10,10,18,18),fill='#e2362a',outline='#8a1408');d.rectangle((12,14,16,14),fill='#fff')
-def call(d):d.line((9,16,16,9),fill='#1a5a72',width=3);d.rectangle((7,14,10,18),fill='#5ab4dc',outline='#1a5a72');d.rectangle((14,7,18,10),fill='#5ab4dc',outline='#1a5a72')
-def study(d):d.polygon((2,13,10,15,17,13,17,18,10,19,2,18),fill='#fff',outline='#35586a');d.line((10,15,10,19),fill='#35586a')
-def eat(d):d.ellipse((8,9,16,15),fill='#fff',outline='#8a9aa0');d.pieslice((6,8,18,19),0,180,fill='#e2503a',outline='#7a1a10')
-def lack(d):d.line((7,9,7,12),fill='#4ab0f0',width=2);d.line((12,9,12,11),fill='#4ab0f0')
-def heart(d):
-    for y,r in((12,((11,12),(15,16))),(13,((10,17),)),(14,((10,17),)),(15,((11,16),)),(16,((12,15),)),(17,((13,14),))):
-        for a,b in r:d.line((a,y,b,y),fill='#e8274f')
-    d.point((11,13),fill='#ffb0c0')
-c=F['on'].copy
-st('away',c(),away);st('busy',tint(.02),busy);st('call',c(),call);st('study',c(),study);st('eat',c(),eat);st('lack',tint(.93),lack);st('boy',tint(.56),heart);st('girl',tint(.93),heart)
+for i,n in enumerate('add find chat info conf note sms talk file box trash star'.split()):R.append(('ic-'+n,dot((3,i),16,20,14)))
+for i,n in enumerate('ani avatar bell clock door game lock manage memo music pen share'.split()):R.append(('ic-'+n,dot((4,i),16,20,14)))
+# 상태 얼굴: 얼굴 크기가 접속 얼굴과 비슷하도록 표시까지 17칸. 눈은 두 칸씩 직접 찍음
+for i,n in enumerate('away busy call study eat lack boy girl'.split()):
+    o=dot((5,i),15 if n=='lack' else 17,20,18);R.append(('ic-st-'+n,o))
+for i,n in((8,'cam'),(9,'mic')):R.append(('ic-'+n,dot((5,i),16,20,12)))
 for n,o in R:o.resize((o.width*4,)*2,0).save(f'{D}/{n}.png',optimize=True)
 if sys.argv[-1].endswith('.png'):
     s=Image.new('RGB',(10*130,5*130),'#dff0f2')

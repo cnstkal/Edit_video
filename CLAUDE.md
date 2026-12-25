@@ -29,7 +29,9 @@
 - `audio/`는 모션과 따로 저장하는 효과음 모음. 소리는 번호 파일에서 `AU.add(묶음, 파일 이름, 이름, 길이, 만들기, 크기)`로 넣고, 악기는 `audio/synth.js`에 있다. 사용자가 준 녹음 파일만 `audio/files/`에 넣고 `00-files.js`에서 `AU.file()`로 등록한다. 받은 파일은 앞뒤 빈 곳을 잘라서 넣고, 만든 소리는 저장할 때 `AU.cut`이 자른다.
 
 ## 버디버디 (`buddy/`)
-- 모션 앱이 아니라 진짜 HTML 창이다. 위의 Pretendard·저장 규칙은 여기에 쓰지 않고, 글꼴은 `font/Galmuri11`, 확대 방지는 그대로 쓴다.
+- `index.html`은 다른 앱과 같은 모션 앱(모션·수정·설정 탭, MOV·MP4). 파일은 `buddy/m/`: `base.js` BD(Galmuri 글자 `tx`·`rich`, 창 `win`, 청록 틀 `skin`, 단추 `btn`, 메뉴 `menu`, 알림 `toast`, 마우스 `mouse`, 이미지 칸 `pic`), `screens.js` 로그인·메인, `screens2.js` 대화·쪽지·문자·통화·홈피·버디챗, `01`~`09` 묶음별 모션. 좌표는 창 픽셀. 도트 그림과 글꼴을 받은 뒤 `ios/app.js`를 켠다. 소리는 `audio/05-buddy.js`.
+- `m/`을 고치면 Editsoceur 저장소 `buddy/lib/`(정지 화면판)에도 다시 복사한다.
+- `live.html`("직접 써보기")은 진짜 HTML 창이다. 아래는 그 설명. 글꼴은 둘 다 `font/Galmuri11`이고 Pretendard 규칙은 쓰지 않는다. 확대 방지는 그대로 쓴다.
 - `wm.js` 창 관리(`W.open/menu/msg/ask/anim`), `core.js` 저장 값 `S`·이미지 칸 `IMG`·소리 `SN`·답장 흉내 `SIM`, `login.js` 로그인, `main.js` 메인 창, `note.js` 쪽지·애니쪽지, `talk.js` 대화, `chat.js` 이모티콘·버디챗, `friend.js`, `home.js` 홈피·아바타, `file.js`, `etc.js`, `desk.js` 배경색·연출 도구(바탕화면·작업 표시줄은 사용자 요청으로 없앰).
 - 누르기는 `data-a`(한 번)·`data-d`(두 번)·`data-c`(오른쪽) 이름으로 창의 `on`·`dbl`·`ctx`에 연결한다.
 - 캐릭터는 그리지 않는다. 그 자리는 `IMG.slot(이름,…)` 이미지 칸으로 둔다. 신발 아이콘(`logo-*`, `ic-shoe*`)과 로그인 그림은 사용자가 준 원본이라 다시 그리지 않는다. 창 모양은 사용자가 준 실제 화면 사진 기준(흰 윗줄 + 연한 청록 칸 + 맨 밑 소식 줄, `g.skin`; 애니쪽지만 `g.skinA`). 아이콘은 20칸(`ic-`)·28칸(`ib-`) 도트: `tools/icons.js`를 고치고 `node buddy/tools/bake.js`로 다시 만든다. 원본 화면·사용자 그림에서 딴 아이콘은 `bake.js`의 `KEEP`에 있어 덮어쓰지 않는다. 사용자가 아이콘 모음 그림을 주면 그대로 붙이지 말고 `tools/dot.py`처럼 칸마다 색을 찍어 도트로 만든다(큰 것 `ib-이름` 28칸, 윗줄용 `ib-s-이름` 22칸, 작은 것 `ic-이름` 20칸 안에 15~16칸; 더 크게 하지 말 것).

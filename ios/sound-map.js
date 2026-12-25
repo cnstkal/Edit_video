@@ -51,5 +51,11 @@ put('br-time-push',at(N,.45));put('br-push',at(N,.45));put('br-push-hold',at(N,.
 put('fb-noti-push',at(N,.45));put('fb-noti-new',at(N,.85));put('fb-asset-push',at(N,.25));put('fb-profile-friend',at(N,2.5));put('fb-msg-receive',at(N,1.7));
 /* 틴더 */
 put('td-push-show',at(N,.45));put('td-asset-push',at(N,.25));put('td-list-new-msg td-list-new-match',at(N,.85));put('td-chat-receive',at(N,1.7));put('td-sub-pay',at(P,2.65));
+/* 버디버디 */
+var BN='buddy-note',BM='buddy-msg',BS='buddy-send',BE='buddy-err';
+put('bd-login-go',at('buddy-login',2.6));put('bd-login-fail',at(BE,1.4));put('bd-main-online',function(o){return at(o('oo')?'buddy-out':'buddy-in',1.1)});put('bd-friend-toast',function(o){return at(o('oo')?'buddy-out':'buddy-in',.25)});put('bd-main-newnote',at(BN,.8,1.5,2));
+put('bd-talk-chat',at(BM,.5,2.5,4.5).concat(at(BS,1.5,3.5,5.5)));put('bd-talk-send',at(BS,3.1));put('bd-talk-receive',at(BM,.9));put('bd-talk-emoticon',at(BS,4));put('bd-talk-photo',function(o){return at(o('ps')?BM:BS,1.4)});put('bd-talk-group',at(BM,2,2.9).concat(at('buddy-in',1.2),at(BS,3.8)));
+put('bd-note-in',at(BN,.3));put('bd-note-write',at(BS,3.9));put('bd-ani-in',at(BN,.2).concat(at('buddy-party',.9)));put('bd-box',at(BN,1));put('bd-friend-add',at(BE,2.75));put('bd-friend-ask bd-friend-block bd-msgbox',at(BE,.3));put('bd-file',at('buddy-in',3.4));put('bd-sms',at(BS,3.6));
+put('bd-call-ring',[['buddy-ring',.3,2.85]]);put('bd-call-voice',[['buddy-ring',0,1.9]]);put('bd-call-video',[['buddy-ring',0,1.45]]);put('bd-hompy-guest',at(BS,3.4));put('bd-chat-room',at(BM,1.25,2.1,3.8,5.5).concat(at('buddy-in',2.95),at(BS,4.65)));put('bd-chat-send',at(BS,3.1));put('bd-toast',function(o){return at(o('nt')==='1'?BM:BN,.25)});put('bd-toast-stack',at(BN,.3,2.1).concat(at(BM,1.2)));
 window.SNDMAP=M;
 })();
