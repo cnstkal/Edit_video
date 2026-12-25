@@ -115,6 +115,12 @@
 ## LINE (`line/`)
 - 모바일만. `index.html` 모션 앱(`m/base.js`), `live.html` 직접 써보기(`live.js`+`live.css`, 뼈대 `live/ui.js`). 사람·글·사진·스티커는 코드로 그린 샘플, 결제·송금·통화는 연습 화면이라고 적는다.
 
+## 네이버웹툰 (`webtoon/`)
+- 모바일만. `index.html` 모션 앱(`m.js`, 공용 `live/mm.js`), `live.html` 직접 써보기(`live.js`, 공용 댓글 `live/cmt.js`). 표지·컷 그림은 `art.js`가 코드로 그린다. 작품은 모두 지어낸 것, 쿠키는 연습이라고 적는다.
+
+## 네이버 블로그 (`blog/`)
+- 모바일만. `index.html` 모션 앱(`m.js`), `live.html` 직접 써보기(`data.js` 처음 자료, `live.js` 피드·블로그·글·이웃·검색·소식·클립, `edit.js` 글쓰기·발행·클립 만들기, `mine.js` 통계·관리). 글은 칸(`bl`) 배열로 저장한다. 통계 숫자·상품·지도는 샘플이라고 적는다.
+
 ## 당근 (`daangn/`)
 - 모바일만. PC 버전은 사용자가 만들지 말라고 했으니 추가하지 않는다. `index.html` 모션 앱, `live.html` 직접 써보기. 저장 칸 `edit-video-daangn`.
 - 아이콘 `art.js`는 당근이 공개한 Seed Icon에서 옮긴 것(`icons/LICENSE`, `icons/NOTICE`를 같이 둔다). 로고는 `DGA.LG`에 새로 그림.
