@@ -120,10 +120,11 @@ const pinfo=(o)=>{o=o||{};const p=P(),i=o.i||0,v=vd(i),y=(o.y||275)-(o.sc||0);ui
 /* 질문하기(별 모양) */
 const spark=(x,y,r,c)=>{const g=C(),q=r*.2;g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);g.quadraticCurveTo(x+q*.6,y-q*.6,x+r,y);g.quadraticCurveTo(x+q*.6,y+q*.6,x,y+r);g.quadraticCurveTo(x-q*.6,y+q*.6,x-r,y);g.quadraticCurveTo(x-q*.6,y-q*.6,x,y-r);g.fill()};
 const player=(o)=>{o=o||{};const p=P();rr(0,0,393,VY+VH,0,'#000');if(o.info!==0)pinfo(o);vframe(o);ctl(o.c?Object.assign({i:o.i},o.c):{i:o.i})};
-/* ── 미니 플레이어 (탭 막대 위) ── */
-const MY=705;
-const mini=(o)=>{o=o||{};const p=P(),y=MY+(o.dy||0)-4,x=(o.dx||0)+8,w=377,bg=O.dark?'#272727':'#ffffff';G({a:o.a,x:196,y:y+32},()=>{ui(()=>shade(14,3,'rgba(0,0,0,.22)',()=>rr(x,y,w,64,12,bg)));K.clip(x,y,w,64,12,()=>{thumb(o.i||0,x,y,114,64,0,{dur:0,ph:o.ph});if(o.j!=null&&o.jk>0)G({a:o.jk},()=>thumb(o.j,x,y,114,64,0,{dur:0}));
- ui(()=>{const v=vd(o.i||0);txt(cut(v[0],168,14,600),x+126,y+28,14,600,p.ink);txt(cut(v[1],168,12.500,400),x+126,y+47,12.500,400,p.sub);const pp=o.pp||0,Y=y+31;G({s:1-.12*(o.ppp||0),x:x+310,y:Y},()=>{G({a:1-pp},()=>icon('pause',x+310,Y,24,p.ink));G({a:pp},()=>icon('play',x+311,Y,24,p.ink))});G({s:1-.12*(o.xp||0),x:x+352,y:Y},()=>icon('x',x+352,Y,23,p.ink));rr(x,y+61.500,w,2.500,0,O.dark?'#4a4a4a':'#dcdcdc');rr(x,y+61.500,w*(o.pos||.18),2.500,0,RED)})})})};
+/* ── 미니 플레이어: 탭 막대 위에 떠 있는 작은 영상 창(왼쪽 위 재생, 오른쪽 위 닫기, 아래 빨간 진행 줄). o.hd 옆에 숨겼을 때 손잡이(±1 방향) ── */
+const MW=216,MH=122,MX=167,MY=635;
+const mini=(o)=>{o=o||{};const x=MX+(o.dx||0),y=MY+(o.dy||0);G({a:o.a,s:o.s,x:x+MW/2,y:y+MH/2},()=>{ui(()=>shade(18,5,'rgba(0,0,0,.35)',()=>rr(x,y,MW,MH,12,'#000')));K.clip(x,y,MW,MH,12,()=>{thumb(o.i||0,x,y,MW,MH,0,{dur:0,ph:o.ph});if(o.j!=null&&o.jk>0)G({a:o.jk},()=>thumb(o.j,x,y,MW,MH,0,{dur:0}));
+ ui(()=>G({a:o.u==null?1:o.u},()=>{const pp=o.pp||0,Y=y+24,B='rgba(0,0,0,.45)';G({s:1-.12*(o.ppp||0),x:x+24,y:Y},()=>{cir(x+24,Y,16,B);G({a:1-pp},()=>icon('pause',x+24,Y,19,W));G({a:pp},()=>icon('play',x+25,Y,19,W))});G({s:1-.12*(o.xp||0),x:x+MW-24,y:Y},()=>{cir(x+MW-24,Y,16,B);icon('x',x+MW-24,Y,19,W,2)});rr(x,y+MH-3,MW,3,0,'rgba(255,255,255,.35)');rr(x,y+MH-3,MW*(o.pos||.18),3,0,RED)}))})});
+ if(o.hk>0)ui(()=>{const r=o.hd>0,X=r?393-26*o.hk:-40+26*o.hk;G({a:o.hk},()=>{shade(10,2,'rgba(0,0,0,.3)',()=>rr(X,y+MH/2-34,40,68,14,'#272727'));const cx=r?X+13:X+27;line(r?[[cx+3,y+MH/2-8],[cx-4,y+MH/2],[cx+3,y+MH/2+8]]:[[cx-3,y+MH/2-8],[cx+4,y+MH/2],[cx-3,y+MH/2+8]],'#fff',2.400)})})};
 /* ── 시트·메뉴·대화상자·알림 ── */
 const dim=k=>ui(()=>G({a:k},()=>rr(-2,-2,860,860,0,'rgba(0,0,0,.6)')));
 const sheet=(k,y,f,o)=>{o=o||{};const p=P(),h=852-y;if(k<=0)return;ui(()=>G({dy:(1-k)*(h+30)},()=>{shade(20,0,'rgba(0,0,0,.25)',()=>rr(o.x||0,y,o.w||393,h+40,o.r||16,o.bg||p.sh));rr(176.500,y+8,40,4,2,O.dark?'#555':'#ccc');f(y)}))};
@@ -136,5 +137,5 @@ const tp=SF.tp,ty=SF.ty,kbd=PO.kbd,caret=PO.caret,KT=852-KY.KH;
 /* 화면 바탕 */
 const bgp=()=>ui(()=>rr(-2,-2,400,860,0,P().bg));
 const hdr=(s,o)=>{o=o||{};const p=P();ui(()=>{rr(0,0,393,104,0,p.bg);icon('back',24,79,24,p.ink);if(s)txt(cut(s,250,18,700),56,85,18,700,p.ink);(o.ic||['search','dots']).forEach((n,i)=>icon(n,n==='dots'?375:330-i*0,79,22,p.ink))})};
-window.YT={LDO,anim,ap,RED,BLU,P,dk,LYO,media,ui,bc,V,LV,LZ,icon,logo,VD,vd,art,vid,thumb,ava,me,wrapT,para,pill,subBtn,sw,spin,CHIP,top,chips,CH,card,skel,feed,TABS,tabbar,VY,VH,tfmt,dsec,vframe,ctl,spark,hnd,PIy,pinfo,player,MY,mini,dim,sheet,rows,menu,MOREV,dlg,toast,tp,ty,kbd,caret,KT,bgp,hdr};
+window.YT={LDO,anim,ap,RED,BLU,P,dk,LYO,media,ui,bc,V,LV,LZ,icon,logo,VD,vd,art,vid,thumb,ava,me,wrapT,para,pill,subBtn,sw,spin,CHIP,top,chips,CH,card,skel,feed,TABS,tabbar,VY,VH,tfmt,dsec,vframe,ctl,spark,hnd,PIy,pinfo,player,MW,MH,MX,MY,mini,dim,sheet,rows,menu,MOREV,dlg,toast,tp,ty,kbd,caret,KT,bgp,hdr};
 })();
