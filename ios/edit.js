@@ -68,10 +68,10 @@ function lists(box,u){Object.keys(u.l).forEach(function(k){var o=u.l[k].o,l=(H.s
   l.forEach(function(i,n){var r=el('div','lsr'),t=o.t(i),up=btn('↑',function(){l.splice(n-1,0,l.splice(n,1)[0]);go()}),x=btn('빼기',function(){l.splice(n,1);go()});up.disabled=!n;x.disabled=l.length<2;up.setAttribute('aria-label',t+' 위로');x.setAttribute('aria-label',t+' 빼기');r.append(el('b','',(n+1)+'. '+t),up,x);d.append(r)});
   var a=el('div','acts');a.append(btn('새 '+o.n+' 추가',function(){var m=(H.set.lsn||0)+1;H.set.lsn=m;l.unshift('n'+m);go()},'main'));if(H.set.lst[k])a.append(btn('처음 목록으로',function(){delete H.set.lst[k];H.keep();H.edit();H.list()}));d.append(a)})}
 function edit(box,u,c){lists(box,u);var d=H.sec(box,'글자·사진','그림은 바뀌는 자리를 보여 줘요. 아래 칸에서 고쳐요.');
-  var P=places(d,u,c,function(k,v){return H.word(k,v,'문구')},function(f){return f()},function(s,r,ks,ps){var e={},p={},h=r[3]-r[1];ks.forEach(function(k){e[k]=P.V[k]});ps.forEach(function(k){p[k]=u.p[k]});put({k:'copy',t:s.t,b:r,W:s.w,H:s.h,e:e,p:p,x:(r[0]+r[2])/2,y:Math.min(s.h-h/2,(r[1]+r[3])/2+h),z:100,f:s.t>.4?+Math.max(0,s.t-.2).toFixed(1):0})});
+  var P=places(d,u,c,function(k,v){return H.word(k,v,'문구')},function(f){return f()},K.noAdd?null:function(s,r,ks,ps){var e={},p={},h=r[3]-r[1];ks.forEach(function(k){e[k]=P.V[k]});ps.forEach(function(k){p[k]=u.p[k]});put({k:'copy',t:s.t,b:r,W:s.w,H:s.h,e:e,p:p,x:(r[0]+r[2])/2,y:Math.min(s.h-h/2,(r[1]+r[3])/2+h),z:100,f:s.t>.4?+Math.max(0,s.t-.2).toFixed(1):0})});
   H.many(d,Object.keys(u.p).filter(function(k){return k.indexOf('tk_')}));
   if(Object.keys(P.V).length)d.append(btn('문구 처음으로 되돌리기',function(){Object.keys(P.V).forEach(function(k){delete H.set.edit[k]});K.mark();H.keep();H.edit();H.list()},'ghost wide'));
-  addUI(box,u,c);grip()}
+  if(!K.noAdd||adds().length)addUI(box,u,c);grip()}
 /* 미리보기에서 끌어 옮기기 */
 function grip(){if(!H)return;document.getElementById('cv').style.touchAction=H.tab()==='edit'&&!H.on()&&adds().length?'none':''}
 function init(h){H=h;el=h.el;var cv=document.getElementById('cv'),g=null,moved=false;function at(e){var r=cv.getBoundingClientRect(),q=K.base(cv.width,cv.height,H.cur());return[((e.clientX-r.left)/r.width*cv.width-q.e)/q.s,((e.clientY-r.top)/r.height*cv.height-q.f)/q.s]}
