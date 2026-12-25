@@ -5,6 +5,8 @@ function btn(s,f,c){var b=el('button',c||'ghost',s);b.type='button';b.onclick=fu
 /* 같은 글자를 쓰는 다른 칸도 같이 바꿈 */
 function same(i){var p=i.closest('.sqw,#edit');if(p)[].forEach.call(p.querySelectorAll('input[data-k]'),function(q){if(q!==i&&q.dataset.k===i.dataset.k)q.value=i.value});clearTimeout(same.t);same.t=setTimeout(function(){pics.forEach(function(f){f()})},250)}
 var pics=[];
+/* 앱의 단추·메뉴·안내 글(각 앱 fixed.js 의 K.fixed)은 칸을 만들지 않음 */
+function plain(u){var f=K.fixed;if(!f)return u;var t={};Object.keys(u.t).forEach(function(k){if(u.tk[k]||!f.has(k))t[k]=u.t[k]});return Object.assign({},u,{t:t,raw:u.raw.filter(function(s){return!f.has(s)})})}
 /* c.form 이 있는 모션: 쓰는 사람이 바꿀 수 있는 것만 칸으로 만든다. {n 제목, l:[['text',글자,이름,영어]|['pic',열쇠,이름]], more:{k 개수 옵션, n 이름, d 처음 개수, mx 최대, p 열쇠 앞}} */
 function cnt(m){return Math.min(m.mx,Math.max(1,+H.set.opt[m.k]||m.d))}
 function only(c,u){if(!c.form)return u;var ok={},m=c.form.more,r=Object.assign({},u,{t:{},p:{},raw:[],emo:[]});c.form.l.forEach(function(f){ok[f[1]]=1});if(m)for(var i=0;i<cnt(m);i++)ok[m.p+i]=1;Object.keys(u.t).forEach(function(k){if(ok[k])r.t[k]=u.t[k]});Object.keys(u.p).forEach(function(k){if(ok[k])r.p[k]=u.p[k]});r.F=u.F.map(function(d){return d.filter(function(e){return !e.p||ok[e.p]})});return r}
@@ -13,7 +15,7 @@ function form(box,c){var f=c.form,d=H.sec(box,f.n),m=f.more,pic=function(k,n){if
   if(m&&M!=='t'){var n=cnt(m),a=el('div','acts'),go=function(v){H.set.opt[m.k]=v;H.keep();H.edit();H.later()},x,y;d.append(el('h4','plh',m.n+' '+n+'개'));for(var i=0;i<n;i++)pic(m.p+i,m.n+' '+(i+1));x=btn('＋ '+m.n+' 추가',function(){go(n+1)},'main');y=btn('마지막 것 빼기',function(){var k=m.p+(n-1);if(O.img[k]){H.drop(k);H.put(k)}go(n-1)});x.disabled=n>=m.mx;y.disabled=n<2;a.append(x,y);d.append(a)}
   if(M!=='p')d.append(btn('문구 처음으로 되돌리기',function(){f.l.forEach(function(e){if(e[0]==='text')delete H.set.edit[e[1]]});K.mark();H.keep();H.edit();H.list()},'ghost wide'))}
 /* ── 살핀 결과에서 부분 나누기 ── */
-function split(c,u){var q=K.base(48,96,c),w=q.w,h=q.h,V={},ph=w<500;u=only(c,u);
+function split(c,u){var q=K.base(48,96,c),w=q.w,h=q.h,V={},ph=w<500;u=only(c,u);u=plain(u);
   Object.keys(u.t).forEach(function(k){V[k]=O.edit[k]!=null?O.edit[k]:u.t[k]});u.raw.concat(u.emo).forEach(function(k){V['~'+k]=k});var ks=Object.keys(V).filter(function(k){return V[k].trim()}),kn=ks.filter(function(k){return !u.tk[k]});
   var fr=u.F.map(function(d){return d.map(function(e){var b=e.b;if(b[2]<4||b[0]>w-4||b[3]<4||b[1]>h-4)return null;if(e.p)return e.p.indexOf('tk_')?{k:['p:'+e.p],b:b}:null;
       if(b[0]<-6||b[2]>w+6)return null;if(e.tk&&e.tk.length)return{k:e.tk,b:b};var s=e.s.trim(),m=kn.filter(function(k){var v=V[k].trim();return v===s});if(!m.length){m=kn.filter(function(k){var v=V[k].trim(),i=s.indexOf(v);return v.length>1&&i>=0&&!(/\d/.test(v[0])&&/[\d,.]/.test(s[i-1]||''))||s.length>1&&v.length>s.length&&v.indexOf(s)>=0});m=m.filter(function(k){return !m.some(function(j){return j!==k&&V[j].length>V[k].length&&V[j].indexOf(V[k].trim())>=0})})}return m.length?{k:m,b:b}:null}).filter(Boolean)});
