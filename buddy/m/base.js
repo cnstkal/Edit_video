@@ -70,8 +70,19 @@ K.DESK=9;K.ptr=arrow;const mouse=(t,P)=>{if(opt('mc')!=='n')K.mouse(t,P,arrow,.5
 /* 진행 막대 */
 const prog=(x,y,w,k)=>{box(x,y,w,15,3,'#ffffff','#686868');const n=Math.floor((w-4)/10*c01(k)+.001);for(let i=0;i<n;i++)rr(x+3+i*10,y+3,8,9,0,gv(y+3,y+12,['#acedad','#2fc93a','#7ff087']))};
 /* ── 사람 ── [아이디, 대화명, 상태, 그룹]. 이름은 쓰는 순간에만 T로 등록해서 수정 목록에 안 보이는 친구가 안 나옴 */
-const FL=[['mr.버디','매일매일 부츠 신고 뛰어요','on',0],['★은하별★','오늘 야자 째고 싶다','on',0],['Orㄱi공쥬','♡행복하자 우리♡','on',0],['xX까만별Xx','건들지마라...','busy',0],['토토로사랑','','off',0],['바람의파이터','축구하러 갈사람','on',1],['Oi달빛소년iO','시험기간 ㅠㅠ','study',1],['솜사탕ㅎㅎ','이쁜말만 하기','away',1],['얼음왕자v','폰 바꿨음 번호 물어봐','off',1],['딸기우유♥','수학숙제 보여줄사람','on',2],['꼬마마법사','ㅂrㅂr2','off',2],['비타민C','','off',2]],FR=()=>FL.map(q=>{const o=[,,q[2],q[3]];[0,1].forEach(k=>Object.defineProperty(o,k,{get:()=>q[k]&&T(q[k])}));return o}),GR=()=>[T('내친구'),T('우리반'),T('학원')],ME=()=>[T('☆버디짱☆'),T('방학이 최고야~~♬')],SN={on:'접속',away:'자리비움',busy:'다른용무중',call:'통화중',study:'공부중',eat:'식사중',lack:'애정결핍',boy:'남친구함',girl:'여친구함',off:'비접속'},WHO=seg('who','대화 상대',[['','솜사탕ㅎㅎ'],['1','★은하별★'],['2','Orㄱi공쥬'],['5','바람의파이터'],['9','딸기우유♥']]),who=()=>+(opt('who')||7),AK=i=>['av-'+i,i==='me'?'내 아바타 이미지':'친구 이미지 ('+FR()[i][0]+')'];
+const FL=[['mr.버디','매일매일 부츠 신고 뛰어요','on',0],['★은하별★','오늘 야자 째고 싶다','on',0],['Orㄱi공쥬','♡행복하자 우리♡','on',0],['xX까만별Xx','건들지마라...','busy',0],['토토로사랑','','off',0],['바람의파이터','축구하러 갈사람','on',1],['Oi달빛소년iO','시험기간 ㅠㅠ','study',1],['솜사탕ㅎㅎ','이쁜말만 하기','away',1],['얼음왕자v','폰 바꿨음 번호 물어봐','off',1],['딸기우유♥','수학숙제 보여줄사람','on',2],['꼬마마법사','ㅂrㅂr2','off',2],['비타민C','','off',2]],FR=()=>FL.map(q=>{const o=[,,q[2],q[3]];[0,1].forEach(k=>Object.defineProperty(o,k,{get:()=>q[k]&&T(q[k])}));return o}),GR=()=>[T('내친구'),T('우리반'),T('학원')],ME=()=>{const q=[T('☆버디짱☆'),T('방학이 최고야~~♬')],m=K.st&&K.st.in.main;if(m&&m.nick!=null)q[1]=m.nick;return q},SN={on:'접속',away:'자리비움',busy:'다른용무중',call:'통화중',study:'공부중',eat:'식사중',lack:'애정결핍',boy:'남친구함',girl:'여친구함',off:'비접속'},WHO=seg('who','대화 상대',[['','솜사탕ㅎㅎ'],['1','★은하별★'],['2','Orㄱi공쥬'],['5','바람의파이터'],['9','딸기우유♥']]),who=()=>+(opt('who')||7),AK=i=>['av-'+i,i==='me'?'내 아바타 이미지':'친구 이미지 ('+FR()[i][0]+')'];
 /* 그림과 글꼴을 먼저 받음 */
 const ready=L=>Promise.all(L.map(n=>new Promise(r=>{const i=new Image;i.onload=()=>{IM[n]=i;r()};i.onerror=r;i.src='img/'+n+(n==='login'?'.jpg':'.png?9')})).concat(['12px','700 12px'].map(f=>document.fonts.load(f+' Galmuri11','가').catch(()=>{})))).then(()=>{});
-window.BD={O,lerp,clamp,c01,S,E,T,G,clip,rr,cir,line,shade,C,IM,opt,seg,cls,TH,MC,OP,V,tw,tx,ico,ic,ib,bean,lay,rich,gv,gh,box,bev,win,mb,btn,xb,fld,bar,skin,skinA,strip,pic,avc,sbar,lrow,menu,toast,TW,TT,msgbox,show,pr,ty,mouse,prog,FR,GR,ME,SN,WHO,who,AK,ready};
+/* ── 이어 붙일 때의 창 상태 ── K.st={in:{창:앞 칸이 남긴 상태}, first:{창:이 칸의 처음 상태}, last, rec}. seq.js 가 칸마다 넣어 줌. 혼자 재생할 때는 없음.
+   이 칸이 아직 바꾸지 않은 값은 앞 칸이 남긴 값을 쓰고, 바꾼 순간부터 이 칸의 값을 씀. key 가 다르면(다른 상대) 이어받지 않음 */
+K.keep={open:{'bd-login-open':'login','bd-talk-open':'talk','bd-main-open':''},shut:{'bd-talk-close':'talk'}};
+const cp=v=>v===undefined?v:JSON.parse(JSON.stringify(v)),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),seen=m=>m&&(m.k==null||m.k>.5),
+hold=(name,s,F,key)=>{const R=K.st;if(!R)return s;key=key||'';const c=o=>{const q={key};F.forEach(k=>q[k]=cp(o[k]));return q},f=R.first[name]||c(s),I=R.in[name],o=Object.assign({},s);if(R.rec)R.first[name]=f;
+ if(I&&I.key===key)F.forEach(k=>{const v=I[k],a=s[k],b=f[k];if(v==null)return;
+  if(k==='L'){o.L=v.concat((a||[]).filter((m,i)=>!seen((b||[])[i])));return}
+  if(k==='nw'||k==='sec'){o[k]=v+(a||0)-(b||0);return}
+  if(k==='st'||k==='ck'){const z=k==='ck'?v.slice():Object.assign({},v);Object.keys(a||{}).forEach(i=>{if(!(i in v)||!eq(a[i],(b||{})[i]))z[i]=a[i]});o[k]=z;return}
+  if(eq(a,b))o[k]=v});
+ if(R.rec){const q=c(o);if(F.includes('L'))q.L=(q.L||[]).filter(seen).map(m=>{m.k=1;return m}).slice(-14);R.last[name]=q}return o};
+window.BD={hold,O,lerp,clamp,c01,S,E,T,G,clip,rr,cir,line,shade,C,IM,opt,seg,cls,TH,MC,OP,V,tw,tx,ico,ic,ib,bean,lay,rich,gv,gh,box,bev,win,mb,btn,xb,fld,bar,skin,skinA,strip,pic,avc,sbar,lrow,menu,toast,TW,TT,msgbox,show,pr,ty,mouse,prog,FR,GR,ME,SN,WHO,who,AK,ready};
 })();

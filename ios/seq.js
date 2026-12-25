@@ -2,12 +2,12 @@
    set.join 켜짐, set.seq=[{id, o:{고르기 값}, e:{이 칸만의 문구}, d:재생 시간(초), k:넘어가는 방법, f:넘어가는 시간, p:[누르는 자리]}], set.trim false 면 멈춘 시간을 그대로 둠, set.fing false 면 손가락 숨김
    넘어가는 방법 k: ''자동 same그대로 push옆으로 pop뒤로 up위로 down아래로 scroll스크롤 page위로 넘기기 sheet아래 판 zoom누른 곳에서 tab탭 바꾸기 soft겹치기 cut바로 */
 (function(){
-var O=K.O,H,S,P=null,cache={},mem={},el=function(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},c01=function(v){return Math.max(0,Math.min(1,v))},lerp=K.lerp,sm=function(u){u=c01(u);return u*u*(3-2*u)};
+var O=K.O,H,S,P=null,cache={},mem={},ST=new WeakMap(),el=function(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},c01=function(v){return Math.max(0,Math.min(1,v))},lerp=K.lerp,sm=function(u){u=c01(u);return u*u*(3-2*u)};
 function clip(id){return K.clips.find(function(c){return c.id===id})}
 function on(){return !!(H&&S.join&&S.seq.length)}
 /* 그 칸의 값(고르기·문구·길이)으로 바꿔 놓고 f 를 부름 */
-function as(it,f){var o=O.opt,e=O.edit,c=clip(it.id),tc=O.touch,ln=S.len[c.id],own=it.e&&Object.keys(it.e).length,n=Object.assign({},S.opt);(c.opts||[]).forEach(function(q){if(it.o[q.k]==null)delete n[q.k];else n[q.k]=it.o[q.k]});O.opt=n;if(S.fing!==false)O.touch=true;if(it.d)delete S.len[c.id];if(own){O.edit=Object.assign({},S.edit,it.e);K.mark()}
-  try{return f(c)}finally{O.opt=o;O.touch=tc;if(ln!=null)S.len[c.id]=ln;if(own){O.edit=e;K.mark()}}}
+function as(it,f){var o=O.opt,e=O.edit,c=clip(it.id),tc=O.touch,ln=S.len[c.id],own=it.e&&Object.keys(it.e).length,n=Object.assign({},S.opt);(c.opts||[]).forEach(function(q){if(it.o[q.k]==null)delete n[q.k];else n[q.k]=it.o[q.k]});O.opt=n;if(S.fing!==false)O.touch=true;if(it.d)delete S.len[c.id];if(own){O.edit=Object.assign({},S.edit,it.e);K.mark()}var st=K.st;K.st=K.keep&&ST.get(it)||null;
+  try{return f(c)}finally{K.st=st;O.opt=o;O.touch=tc;if(ln!=null)S.len[c.id]=ln;if(own){O.edit=e;K.mark()}}}
 /* 화면이 놓인 자리: 폰 화면, PC 창, 없으면 부품 */
 function rect(c){var b=c.box;if(c.full)return null;if(b[0]===393&&b[1]===852)return[0,0,393,852,55];var w=K.WIN;return w&&b[0]===w[2]+40?w:null}
 /* 두 모션이 같은 자리에 같은 크기로 놓이는지 */
@@ -21,13 +21,16 @@ function cov(p){var n=0;for(var j=1;j<p.length;j+=2)if(p[j]>200)n++;return n}
 function full(p){var h={},n=0,m=0,b=0,j;for(j=0;j<p.length;j+=2)if(p[j+1]>200){var v=p[j]>>3;m++;h[v]=(h[v]||0)+1;if(h[v]>n){n=h[v];b=v}}return m?1-n/m:0}
 function luma(p){var s=0,n=0;for(var j=0;j<p.length;j+=2)if(p[j+1]>200){s+=p[j];n++}return n?s/n:128}
 /* 처음과 끝에 멈춰 있는 시간을 찾고, 장면마다 작은 사진을 남김 */
-function look(it,fresh){var c=clip(it.id),k=it.id+JSON.stringify([it.o,it.e||0]),g=JSON.stringify([S.edit,S.lang,it.d?0:S.len[it.id],O.still,O.dark,O.nobar,O.bare,O.fit]),r=cache[k];if(r&&(r.g===g||!fresh)){if(r.g!==g){clearTimeout(look.w);look.w=setTimeout(function(){if(on()&&!H.busy()){P=null;plan(1);window.SEQ.changed()}},900)}return r}
-  return cache[k]=as(it,function(){var pc=!isPhone(c)&&!!rect(c),W=pc?192:108,Q=pc?120:192,v=el('canvas'),x=v.getContext('2d',{willReadFrequently:true}),x0=H.xt(c),T=c.dur+x0,n=Math.min(60,Math.max(24,Math.ceil(T*9))),F=[],Z=[],i,a=0,b=n,ms={};v.width=W;v.height=Q;K.mq=function(X,Y,k,P,cap,pr,cx){grab(ms,X,Y,P,cap,pr,cx.getTransform(),K.base(W,Q,c),T*i/n);return true};
+function look(it,fresh,inn){var c=clip(it.id),k=it.id+JSON.stringify([it.o,it.e||0])+(inn?JSON.stringify(inn):''),g=JSON.stringify([S.edit,S.lang,it.d?0:S.len[it.id],O.still,O.dark,O.nobar,O.bare,O.fit]),r=cache[k];if(r&&(r.g===g||!fresh)){if(r.g!==g){clearTimeout(look.w);look.w=setTimeout(function(){if(on()&&!H.busy()){P=null;plan(1);window.SEQ.changed()}},900)}return r}
+  if(inn)ST.set(it,{in:inn,first:{},last:{},rec:1});
+  return cache[k]=as(it,function(){var st=K.st;var pc=!isPhone(c)&&!!rect(c),W=pc?192:108,Q=pc?120:192,v=el('canvas'),x=v.getContext('2d',{willReadFrequently:true}),x0=H.xt(c),T=c.dur+x0,n=Math.min(60,Math.max(24,Math.ceil(T*9))),F=[],Z=[],i,a=0,b=n,ms={};v.width=W;v.height=Q;K.mq=function(X,Y,k,P,cap,pr,cx){grab(ms,X,Y,P,cap,pr,cx.getTransform(),K.base(W,Q,c),T*i/n);return true};
     try{for(i=0;i<=n;i++){K.render(x,c,T*i/n,{exit:false,x:x0});var d=x.getImageData(0,0,W,Q).data;F.push(d);Z.push(shrink(d,W,Q))}
       /* 손으로 그리거나 끄는 움직임은 촘촘히 다시 받음 */
       var rw=Object.keys(ms).filter(function(k){return ms[k].raw&&k!=='s'}).map(function(k){return ms[k].t});if(rw.length){var R0=rw.reduce(function(a,b){return Math.min(a,b)})-T/n,R1=Math.max.apply(0,rw)+T/n;for(var tt=Math.max(0,R0);tt<=Math.min(T,R1);tt+=1/30){i=tt*n/T;K.render(x,c,tt,{exit:false,x:x0})}}}finally{K.mq=null}
-    var same=function(p,q){for(var j=0;j<p.length;j++)if(Math.abs(p[j]-q[j])>10)return false;return true};while(a<n&&same(F[a],F[0]))a++;while(b>0&&same(F[b],F[n]))b--;
-    return{g:g,T:T,n:n,Z:Z,W:W,Q:Q,ms:Object.keys(ms).filter(function(k){return k!=='s'}).map(function(k){return ms[k]}).sort(function(p,q){return p.t-q.t}),m0:ms.s,a:a>=n?0:Math.max(0,T*(a-1)/n-.12),b:a>=n?T:Math.min(T,T*(b+1)/n+.38)}})}
+    var same=function(p,q){for(var j=0;j<p.length;j++)if(Math.abs(p[j]-q[j])>10)return false;return true};while(a<n&&same(F[a],F[0]))a++;while(b>0&&same(F[b],F[n]))b--;if(st)st.rec=0;
+    /* 누르는 순간은 멈춘 것처럼 보여도 자르지 않음 */
+    var pt=Object.keys(ms).filter(function(k){return ms[k].p}).map(function(k){return K.when(c,x0,ms[k].t)[0]}),p0=pt.length?Math.min.apply(0,pt):1e9,p1=pt.length?Math.max.apply(0,pt):-1;
+    return{g:g,st:st,in:inn?JSON.stringify(inn):'',p0:p0,p1:p1,T:T,n:n,Z:Z,W:W,Q:Q,ms:Object.keys(ms).filter(function(k){return k!=='s'}).map(function(k){return ms[k]}).sort(function(p,q){return p.t-q.t}),m0:ms.s,a:a>=n?0:Math.max(0,Math.min(p0-.25,T*(a-1)/n-.12)),b:a>=n?T:Math.min(T,Math.max(p1+.3,T*(b+1)/n+.38))}})}
 /* 모션 안의 마우스 경로를 모음. 자리는 창이 움직이거나 커져도 맞게 화면에 놓인 자리로 바꿔 둠. 맨 앞 자리(P[0])는 그 모션만의 임시 자리라 첫 칸에서만 씀 */
 function grab(o,X,Y,P,cap,pr,z,m,now){var at=function(x,y){return{x:(z.a*x+z.e-m.e)/m.s,y:(z.d*y+z.f-m.f)/m.s}},q,i;if(P.length<2){q=at(X,Y);q.t=q.w=now;q.raw=1;q.d=9;o['r'+now]=q;if(!o.s)o.s=q;return}
   if(!o.s)o.s=at(P[0][1],P[0][2]);for(i=1;i<P.length;i++){var k=P[i][0].toFixed(2)+(P[i][3]?'!':''),e=Math.abs(P[i][0]-now);if(o[k]&&o[k].e<=e)continue;q=at(P[i][1],P[i][2]);q.t=P[i][0];q.e=e;q.p=!!P[i][3];q.pr=pr;q.d=Math.min(cap,P[i][0]-P[i-1][0]);o[k]=q}}
@@ -43,7 +46,7 @@ function icons(f){var B={},x,y,v,C=[],o=null,gap=9,z=0;for(y=768;y<822;y+=3){var
   for(x=16;x<378;x+=3){var k=0,m=0;for(y=768;y<822;y+=3){v=Math.abs(f(x,y)-B[y]);if(v>45)k++;m+=v}if(k){if(!o||gap>4){o={a:x,m:0,n:0};C.push(o)}o.b=x;o.m+=m;o.n+=k;gap=0}else gap++;z++}return C.filter(function(q){return q.n>6&&q.b-q.a<70}).map(function(q){q.c=(q.a+q.b)/2;return q})}
 function tabs(a,b){var A=icons(a),B=icons(b),hit=0,best=.12,at=-1;if(A.length<4||B.length<4||A.length>6||B.length>6)return null;var sa=0,sb=0;B.forEach(function(q){var p=A.find(function(e){return Math.abs(e.c-q.c)<15});if(p){q.p=p;hit++;sa+=p.m;sb+=q.m}});if(hit<4||hit<Math.max(A.length,B.length)*.75)return null;B.forEach(function(q){if(!q.p)return;var d=q.m/sb-q.p.m/sa;d=d/(q.p.m/sa);if(d>best){best=d;at=q.c}});return{at:at}}
 /* 두 칸 사이를 어떻게 이을지 */
-function joint(p,g){var A=p.r,B=g.r,ri=rect(p.c),rj=rect(g.c),key=[p.it.id,JSON.stringify([p.it.o,p.it.e,p.it.d]),A.g,g.it.id,JSON.stringify([g.it.o,g.it.e,g.it.d]),B.g].join('|');if(mem[key])return mem[key];var z={k:'soft'};
+function joint(p,g){var A=p.r,B=g.r,ri=rect(p.c),rj=rect(g.c),key=[p.it.id,JSON.stringify([p.it.o,p.it.e,p.it.d]),A.g,A.in,B.in,g.it.id,JSON.stringify([g.it.o,g.it.e,g.it.d]),B.g].join('|');if(mem[key])return mem[key];var z={k:'soft'};
   /* 컴퓨터 창: 스스로 닫히는 끝은 빼고 다음 창이 열릴 때까지 열어 둠. 단추를 눌러 닫는 것은 그대로. 크기가 비슷한 창끼리는 다시 열지 않음 */
   if(K.DESK&&!rect(p.c)&&p.c.f!==K.DESK&&g.c.f!==K.DESK){var top1=function(R){var q=R.Z.map(cov).sort(function(a,b){return a-b});return q[Math.floor(q.length*.6)]},i1=Math.round(c01(p.b/A.T)*A.n),j1=Math.round(c01(g.a/B.T)*B.n),m1=top1(A)*.97,m2=top1(B)*.97,near=[0,1].every(function(k){return Math.abs(p.c.box[k]-g.c.box[k])<p.c.box[k]*.15}),i0=i1,j0=j1;
     if(!p.it.d){while(i1>A.n*.4&&cov(A.Z[i1])<m1)i1--;var tc=A.T*i1/A.n;if(i1<i0&&!A.ms.some(function(q){return q.p&&q.t<tc+.1&&q.t>tc-.6}))z.b=tc}
@@ -55,7 +58,7 @@ function joint(p,g){var A=p.r,B=g.r,ri=rect(p.c),rj=rect(g.c),key=[p.it.id,JSON.
   mem[key]=z;var slid=function(){if(ri&&ri[2]!==393){var pn=pane(p,z.b!=null?z.b:p.b,g,z.a!=null?z.a:g.a,ri);if(pn){z.k='scroll';z.sy=pn[4];z.pn=pn}}return z};
   if(dif(A.Z[e],B.Z[s])<.05){z.k='same';return slid()}
   /* 앞 모션의 뒤쪽·뒤 모션의 앞쪽에서 서로 같은 순간을 찾음 */
-  if(!p.it.d&&!g.it.d){var best=1,I=-1,J=-1,i,j;for(i=e;i>=Math.max(A.n*.45,e-A.n*.42);i--)for(j=s;j<=s+B.n*.25;j+=1){var d=dif(A.Z[i],B.Z[j]);if(d<.035){d+=(e-i)/A.n*.2+(j-s)/B.n*.3;if(d<best){best=d;I=i;J=j}}}if(I>=0){z.k='same';z.b=Math.min(A.T,A.T*I/A.n+.05);z.a=B.T*J/B.n;return slid()}}
+  if(!p.it.d&&!g.it.d&&!K.keep){var best=1,I=-1,J=-1,i,j;for(i=e;i>=Math.max(A.n*.45,e-A.n*.42,(A.p1+.25)/A.T*A.n);i--)for(j=s;j<=Math.min(s+B.n*.25,Math.max(s,(B.p0-.1)/B.T*B.n));j+=1){var d=dif(A.Z[i],B.Z[j]);if(d<.035){d+=(e-i)/A.n*.2+(j-s)/B.n*.3;if(d<best){best=d;I=i;J=j}}}if(I>=0){z.k='same';z.b=Math.min(A.T,A.T*I/A.n+.05);z.a=B.T*J/B.n;return slid()}}
   if(!ri)return z;if(ri[2]!==393)return slid();
   var la=luma(A.Z[e]),lb=luma(B.Z[s]),ga=big(p,z.b!=null?z.b:p.b),gb=big(g,z.a!=null?z.a:g.a),pa=panel(ga),pb=panel(gb),top=function(f){return[f(14,75),f(379,75),f(100,70),f(300,70)]},cap=function(f){return[f(60,9),f(330,9)]},gl=big(g,Math.min(g.b,(z.a!=null?z.a:g.a)+.9)),ca=cap(ga),cb=cap(gl),b=tabs(ga,gb)||tabs(ga,gl),ni=function(f){var n=icons(f).length;return n>3&&n<7},ta=top(ga),tb=top(gb),all=function(q,f){return q.every(f)},sh;
   if(!!pa!==!!pb){z.k='sheet';z.sh=[pa||pb,!!pa]}else if(pa&&pb)z.k='soft';
@@ -78,7 +81,7 @@ function pane(p,ta,g,tb,r){var a=big(p,ta,1240,800),b=big(g,tb,1240,800),st=8,x0
 function panel(a){var t=a(14,75),u=a(379,75);if(t<85||t>195||Math.abs(t-u)>14&&a(196,62)>200)return 0;for(var y=70;y<700;y+=2)if([50,150,196,250,340].every(function(x){return a(x,y)>236&&a(x,y+6)>236})&&a(196,y-8)<215)return y;return 0}
 var FT={scroll:.6,page:.5,sheet:.5,same:.18,push:.55,pop:.6,up:.6,down:.55,zoom:.6,tab:.22,soft:.3,cut:0};
 /* 순서표: 칸마다 시작 시각 at, 모션 안의 구간 a~b, 속도 v, 길이 T, 앞에서 넘어오는 시간 f, 그동안 멈춰 있는 시간 lag */
-function plan(fresh){if(P&&!fresh)return P;var t=0,N=S.seq.length,L=S.seq.map(function(it,i){return as(it,function(c){if(it.d&&c.hold===undefined||S.len[c.id]&&c.hold===undefined)K.scan(c);var r=look(it,fresh),x=H.xt(c),z=i===N-1,ex=z&&!!S.exit&&!c.own;return{it:it,c:c,r:r,x:x,ex:ex,v:H.spd(c),a:S.trim===false||S.len[c.id]?0:r.a,b:ex?K.total(c,true,x):S.trim===false||S.len[c.id]?c.dur+x:z?Math.min(r.T,r.b+.5):r.b}})});
+function plan(fresh){if(P&&!fresh)return P;var t=0,N=S.seq.length,V=K.keep?{}:null,L=S.seq.map(function(it,i){return as(it,function(c){if(it.d&&c.hold===undefined||S.len[c.id]&&c.hold===undefined)K.scan(c);var o1=V&&K.keep.open[it.id];if(o1)delete V[o1];var r=look(it,fresh,V?Object.assign({},V):null);if(V){ST.set(it,r.st);Object.assign(V,r.st.last);if(K.keep.shut[it.id])delete V[K.keep.shut[it.id]]}var x=H.xt(c),z=i===N-1,ex=z&&!!S.exit&&!c.own;return{it:it,c:c,r:r,x:x,ex:ex,v:H.spd(c),a:S.trim===false||S.len[c.id]?0:r.a,b:ex?K.total(c,true,x):S.trim===false||S.len[c.id]?c.dur+x:z?Math.min(r.T,r.b+.5):r.b}})});
   L.forEach(function(g,i){if(!i)return;var p=L[i-1],z=joint(p,g);g.k=g.it.k||(S.cut==='c'?'cut':z.k);g.auto=z.k;g.sh=z.sh;g.sy=z.sy;g.pn=z.pn;if(g.k==='scroll'&&!z.sy||g.k==='sheet'&&!z.sh)g.k=z.k;if(z.b!=null&&!p.it.d&&z.b>p.a+.4)p.b=z.b;if(z.a!=null&&z.a<g.b-.4)g.a=z.a;g.tp=null;
     if(g.k==='push'||g.k==='zoom'||g.k==='up'||g.k==='tab'||g.k==='soft'&&K.WIN&&rect(p.c)&&rect(g.c))g.tp=g.it.p||(g.k==='tab'&&z.p!=null?z.p||null:rect(p.c)?z.q||(z.q=spot(p,g)):null)});
   L.forEach(function(g){if(g.b-g.a<.5){g.a=0;g.b=g.c.dur+g.x}var n=(g.b-g.a)/g.v;g.nat=n;if(g.it.d){if(g.it.d>n||g.c.free){var q=Math.max(-g.c.dur*.6,(g.it.d-n)*g.v);g.x+=q;g.b+=q}else g.v*=n/g.it.d}g.T=(g.b-g.a)/g.v});
