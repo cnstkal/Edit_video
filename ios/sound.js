@@ -13,7 +13,7 @@ function buf(id){return got[id]||(got[id]=(function(){var s=all().find(function(
   if(s.make){var B=s.make(),b=new AudioBuffer({length:B.n,numberOfChannels:2,sampleRate:SR});b.copyToChannel(Float32Array.from(B.L),0);b.copyToChannel(Float32Array.from(B.R),1);return Promise.resolve(b)}
   return (s.b?s.b.arrayBuffer():fetch('../audio/'+s.src).then(function(r){if(!r.ok)throw new Error('소리 파일을 받지 못했어요');return r.arrayBuffer()})).then(function(a){return new OfflineAudioContext(2,1,SR).decodeAudioData(a)}).then(lead)})().catch(function(e){delete got[id];throw e}))}
 /* 이 모션의 소리 [[이름, 시작초, 끝초|0]] : 저장되는 영상 기준 시각 */
-function cues(c){var G=H.chain&&H.chain(),r=[];if(!G)return cue1(c,H.plan(c));G.L.forEach(function(g){SEQ.as(g.it,function(){cue1(g.c,g).forEach(function(q){r.push([q[0],q[1]+g.at,q[2]?Math.min(q[2],g.T)+g.at:0])})})});return r}
+function cues(c){var G=H.chain&&H.chain(),r=[];if(!G)return cue1(c,H.plan(c));G.L.forEach(function(g){SEQ.as(g.it,function(){cue1(g.c,g).forEach(function(q){var o=g.at+(g.lag||0);r.push([q[0],q[1]+o,q[2]?Math.min(q[2],g.T)+o:0])})})});return r}
 function cue1(c,p){var u=H.set.snd[c.id],f=SNDMAP[c.id],r=[];if(u)return u.map(function(q){return q.slice()}).filter(function(q){return !p.it||q[1]<p.T});if(!f)return r;
   if(typeof f==='function'){var v=el('canvas').getContext('2d');v.canvas.width=54;v.canvas.height=96;K.marks={};K.render(v,c,0,{exit:false,x:p.x});f=f(function(k){return(K.O.opt||{})[k]||''},K.marks)}
   f.forEach(function(q){K.when(c,p.x,q[1]).forEach(function(a,i){if(i&&q[2])return;var e=q[2]?Math.min(p.T,((q[2]>1e8?1e9:K.when(c,p.x,q[2])[0])-p.a)/p.v):0;a=(a-p.a)/p.v;if(a<p.T-.02&&(q[2]?e>.02:a>-.02))r.push([q[0],Math.max(0,a),e])})});return r.sort(function(a,b){return a[1]-b[1]})}

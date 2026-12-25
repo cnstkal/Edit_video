@@ -265,17 +265,20 @@ var FOLD=['','01_Basic_Bubbles','02_Tapbacks','03_Message_Effects','04_Text_Effe
 function D(f,no,id,name,box,dur,spec,draw,o){spec=spec.split('|');o=o||{};clips.push({f:f,no:no,id:id,name:name,box:box,dur:dur,own:o.own,full:o.full,spec:{el:spec[0],steps:spec[1],enter:spec[2],hold:spec[3],exit:spec[4]},draw:draw})}
 var OUT=.3;
 function total(c,exit,x){return c.dur+(x||0)+(exit!==false&&!c.own?OUT:0)}
+/* 모션이 놓이는 크기 s 와 자리 e,f */
+function base(W,H,c,vp){
+  var w=typeof c.box[0]==='function'?c.box[0]():c.box[0],h=c.box[1],s;
+  if(c.full){s=Math.min(W,H)/393;w=W/s;h=H/s}else s=Math.min(W*.9/w,H*.9/h,Math.min(W,H)/180);
+  /* 폰 모양 끔: 화면을 영상 비율에 꽉 채움. 비율이 많이 다르거나 O.fit==='all' 이면 다 보이게. o.vp 는 위(0)~아래(1) 중 보일 자리 */
+  var py=.5;if(O.bare&&!c.full&&(w===393&&h===852||w===852&&h===393)){var ra=W/w,rb=H/h,rk=Math.max(ra,rb)/Math.min(ra,rb);if(O.fit!=='all'&&rk<1.4){s=Math.max(ra,rb);if(rb<ra)py=vp!=null?vp:O.fit==='top'?0:O.fit==='low'?1:O.fit==='mid'?.5:c.vp==null?0:c.vp}else s=Math.min(ra,rb)}
+  return{s:s,w:w,h:h,e:(W-w*s)/2,f:(H-h*s)*py}}
 /* 한 장면 그리기 */
 function render(ctx,c,t,o){
   var xx=o.x||0;LEN=c.dur+xx;X=0;H=null;cur=c;hit={};
   var W=ctx.canvas.width,H=ctx.canvas.height;x=ctx;dep=0;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);
-  O.key=!!o.bg;if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,W,H)}
-  var w=typeof c.box[0]==='function'?c.box[0]():c.box[0],h=c.box[1],s;
-  if(c.full){s=Math.min(W,H)/393;w=W/s;h=H/s}else s=Math.min(W*.9/w,H*.9/h,Math.min(W,H)/180);
-  box0=w;var k=o.exit!==false&&!c.own?E(t,c.dur+xx,OUT):0,cx=w/2,cy=h/2;
-  /* 폰 모양 끔: 화면을 영상 비율에 꽉 채움. 비율이 많이 다르거나 O.fit==='all' 이면 다 보이게. o.vp 는 위(0)~아래(1) 중 보일 자리 */
-  var py=.5;if(O.bare&&!c.full&&(w===393&&h===852||w===852&&h===393)){var ra=W/w,rb=H/h,rk=Math.max(ra,rb)/Math.min(ra,rb);if(O.fit!=='all'&&rk<1.4){s=Math.max(ra,rb);if(rb<ra)py=o.vp!=null?o.vp:O.fit==='top'?0:O.fit==='low'?1:O.fit==='mid'?.5:c.vp==null?0:c.vp}else s=Math.min(ra,rb)}
-  x.setTransform(s,0,0,s,(W-w*s)/2,(H-h*s)*py);
+  O.key=!!(o.bg||o.key);if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,W,H)}
+  var q0=base(W,H,c,o.vp),w=q0.w,h=q0.h,s=q0.s;box0=w;var k=o.exit!==false&&!c.own?E(t,c.dur+xx,OUT):0,cx=w/2,cy=h/2;
+  x.setTransform(s,0,0,s,q0.e,q0.f);
   G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){var q=Math.min(t,c.dur+xx);if(xx&&!c.free){if(c.loop){var T=c.dur+xx,m=Math.max(1,Math.round(T/c.dur));q=q>=T?c.dur:q/T*m*c.dur%c.dur}else if(STR[c.id])q*=c.dur/(c.dur+xx);else if(c.hold==null)X=xx;else if(c.live){X=xx;H=c.hold}else q=q<c.hold?q:q<c.hold+xx?c.hold:q-xx}
     act=true;inT=0;try{c.draw(q,w,h)}finally{act=false;X=0;H=null}});c.hit=hit;
   x.setTransform(1,0,0,1,0,0);
@@ -284,6 +287,6 @@ function render(ctx,c,t,o){
 function quiet(f){var a=act;act=false;try{return f()}finally{act=a}}
 /* 소리용: 그리기 코드가 K.at('이름',초)로 알려 주는 시각과, 모션 안 시각 a 가 늘린 영상(xx초 더 긴)에서 나타나는 시각들 */
 function when(c,xx,a){if(!xx||c.free)return[a];var T=c.dur+xx;if(c.loop){var m=Math.max(1,Math.round(T/c.dur)),r=[];for(var j=0;j<m;j++)r.push((a/c.dur+j)*T/m);return r}if(STR[c.id])return[a*T/c.dur];return[c.hold!=null&&a>c.hold?a+xx:a]}
-window.K={en:en,still:function(){if(used)used.en=1;return O.still},scanA:scanA,at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
+window.K={base:base,en:en,still:function(){if(used)used.en=1;return O.still},scanA:scanA,at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
 clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
 })();
