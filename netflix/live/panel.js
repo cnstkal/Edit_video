@@ -1,0 +1,15 @@
+/* 제작 도구: 작품의 제목·소개·그림·영상 바꾸기, 알림 넣기, 되돌리기. 모바일은 폰 옆, PC는 F2 */
+(function(){
+const R=FR,P=NF,{$,$$,esc,S,file,toast,ask}=R;let sel='t1';
+P.panel=e=>{const c=P.t(sel),B=(x,t,k)=>`<button type="button" class="${k||'b2'}" data-x="${x}">${t}</button>`,I=(k,l,v,a)=>`<label class="pf1">${l}<${a?`textarea rows="3" data-k="${k}">${esc(v)}</textarea>`:`input data-k="${k}" value="${esc(v)}">`}</label>`;
+ e.innerHTML=`<p class="sim">비공식 연습용 화면이에요. 넷플릭스와 이어져 있지 않고 작품·사람·순위는 모두 지어낸 샘플이에요. 재생되는 영상은 이 저장소에 있는 샘플 영상이에요.</p><h2>작품 바꾸기</h2><label class="pf1">작품<select data-sel>${NFD.TI.map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(P.t(x.id).t)}</option>`).join('')}</select></label>${I('t','제목',c.t)}${I('d','소개',c.d,1)}<label class="pf1">공개 연도<input type="number" data-k="y" value="${c.y}"></label><div class="bs">${B('im','포스터 그림 바꾸기','b1')}${B('vd','재생할 영상 바꾸기','b1')}${S.ti[sel]?B('un','이 작품만 처음으로'):''}</div>
+<h2>알림</h2><label class="pf1">문구<input data-ax value="${esc(P.f.ax||'새로 올라온 콘텐츠')}"></label><div class="bs">${B('al','고른 작품으로 알림 넣기')}</div>${B('rs','처음으로 되돌리기','b2 rd w')}`;
+ e.onchange=x=>{const i=x.target;if(i.matches('[data-sel]')){sel=i.value;return P.panel(e)}if(i.matches('[data-ax]'))return P.f.ax=i.value;const k=i.dataset.k;if(!k)return;const o=S.ti[sel]||(S.ti[sel]={});o[k]=k==='y'?Math.max(1900,Math.min(2100,Math.round(+i.value||2026))):i.value.trim()||NFD.TI.find(t=>t.id===sel)[k];R.chg();P.panel(e)};
+ const put=o=>{S.ti[sel]=Object.assign(S.ti[sel]||{},o);R.chg();P.panel(e)};
+ $$('[data-x]',e).forEach(b=>b.onclick=()=>({im:()=>file.pick('image/*').then(async f=>{if(!f)return;try{put({p:(await file.media(f)).p,py:50});toast('그림을 바꿨어요')}catch(x){toast('이 사진은 열 수 없어요')}}),vd:()=>file.pick('video/*').then(async f=>{if(!f)return;try{put({v:(await file.media(f)).v});toast('재생하면 이 영상이 나와요')}catch(x){toast('이 영상은 열 수 없어요')}}),un:()=>{delete S.ti[sel];R.chg();P.panel(e)},al:()=>{const i=$('[data-ax]',e).value.trim();if(!i)return;S.al.push({id:'n'+R.id(),t:sel,x:i,at:Date.now()});R.chg();toast('알림을 넣었어요')},rs:()=>ask('처음으로 되돌릴까요?','프로필, 시청 기록, 바꾼 내용이 모두 처음 상태가 돼요.',()=>{file.clear().then(()=>{const n=R.DEF();Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,n);P.set('');R.wr();setTimeout(()=>location.replace(location.pathname),150)})},'되돌리기')})[b.dataset.x]())};
+/* 보고 있는 작품을 따라 고름 */
+P.watchp=e=>{let g='';P.panel(e);setInterval(()=>{const n=P.at0&&P.at0();if(n&&n!==g&&!e.contains(document.activeElement)){g=n;sel=n;P.panel(e)}},500)};
+if(!P.PC){P.at0=()=>{const n=P.now();if(n)return n.i;const l=R.L.filter(l=>l.t).pop();return l?l.t:''};
+R.init();KBD.init();const ah=()=>$('#app').style.setProperty('--ah',$('#app').clientHeight+'px');ah();addEventListener('resize',ah);file.ready.then(()=>{R.root();P.watchp($('#panel'));const m=/#t=(\w+)/.exec(location.hash);if(m&&P.t(m[1])){if(!P.me())P.set(S.pf[0].id);R.root();setTimeout(()=>R.A.t(m[1]),900)}setTimeout(()=>$('#sp').classList.add('out'),900);setTimeout(()=>$('#sp').remove(),1400)});
+const tk=()=>{const d=new Date();$('#tm').textContent=d.getHours()+':'+R.p2(d.getMinutes())};tk();setInterval(tk,5000)}
+})();

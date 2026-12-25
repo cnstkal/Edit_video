@@ -98,3 +98,9 @@
 - 직접 써보기: `live/data.js` 샘플(`SD`), `live/common.js` 두 화면이 같이 쓰는 기능 전부(전역 `PN`; 저장·보드·만들기·댓글·메시지·검색), `live/mob.js` 모바일 배치, `live/pc.js` PC 배치(주소 `#/pin/…`로 이동, F2 제작 도구), `live/panel.js` 제작 도구. 기능은 `common.js`에, 배치만 `mob.js`·`pc.js`에 고친다. PC는 `common.js` 앞에서 `window.PCW=1`. 새 클래스는 `p-`(공용·모바일)·`w-`(PC).
 - 모션: `m/base.js` PI(벽돌 배치 `lay`·`mas`, 카드 `card`, 저장 단추 `save`, PC 창 `win`·`VP`), `m/screens.js` 화면, `01`~`07`. 06 묶음만 PC 창(1200×750)이다. 사진을 받은 뒤 `ios/app.js`를 켠다.
 - 그림 `p/x*.jpg`는 `tools/bake.py`로 식만 써서 만든 것. 로고 경로는 `art.js`(PIA).
+
+## 넷플릭스 (`netflix/`)
+- `index.html` 모션 앱, `live.html` 모바일 직접 써보기, `pc.html` PC 웹 직접 써보기. 언제나 검은 화면. 저장 칸(`edit-video-netflix`)은 하나이고 찜·이어보기·좋아요·검색은 프로필 안(`S.pf[]`)에 들어 있어 섞이지 않는다. 지금 고른 프로필만 창마다 따로(sessionStorage).
+- 직접 써보기: `live/data.js` 지어낸 작품(`NFD`), `live/common.js` 두 화면 공용 기능(전역 `NF`), `live/player.js` 재생기(진짜 `<video>`), `live/mob.js`·`live/pc.js` 배치(PC는 주소 `#/t/…`, `#/watch/…`), `live/panel.js` 제작 도구. 클래스는 `n-` 공용, `m-` 모바일, `w-` PC.
+- 영상 `v/a~d`는 `tools/bake.sh`가 `tiktok/v`를 가로로 잘라 이어 붙인 64초 샘플. 화면에는 늘 '샘플 영상'이라고 적고 시간은 실제 길이로 보여 준다. 자막 글은 `NFD.CU`.
+- 모션: `m/base.js` NX(포스터 `po`, 줄 `row`, 재생기 `player`, 눕힌 화면 `land`, PC 창 `win`·`VP`), `m/scenes.js` 01~05, `m/pc-parts.js` 06·07. 그림을 받은 뒤 `ios/app.js`를 켠다.
