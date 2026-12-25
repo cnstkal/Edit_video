@@ -122,3 +122,9 @@
 - `art.js` 아이콘·로고(출처는 `icons/`), `live/data.js` 주제·사이트·이미지 자료(모두 지어낸 샘플, 주소는 .example), `live/common.js` 둘이 함께 쓰는 것, `live/mob.js`·`live/pc.js` 각 화면.
 - 검색·AI·렌즈는 실제와 연결되어 있지 않으니 화면의 샘플 표시를 빼지 않는다.
 - 모션은 `m/base.js`(GX) 위에 `scenes.js`(01~04), `pc-parts.js`(05·06).
+
+## 스포티파이 (`spotify/`)
+- `index.html` 모션 앱, `live.html` 모바일, `pc.html` PC(`window.SPW=1`). 저장 칸 `edit-video-spotify`(모바일·PC 공유), 모션 `edit-video-spotify-m`.
+- `live/data.js` 노래·아티스트·플레이리스트 자료(모두 지어낸 샘플, 노래 번호는 `AL` 순서로 매겨지니 순서를 바꾸지 말 것), `live/player.js` 실제 재생과 기기 옮기기(BroadcastChannel), `live/common.js` 둘이 함께 쓰는 화면, `live/mob.js`·`live/pc.js` 각 화면.
+- 소리는 `soundcloud/a`의 직접 만든 샘플 음원, 뮤직비디오는 `tiktok/v` 샘플 영상. 실제 노래를 넣지 않는다.
+- 모션은 `m/base.js`(PX) 위에 `scenes.js`(01~04), `pc-parts.js`(05·06). 언제나 어두운 화면.
