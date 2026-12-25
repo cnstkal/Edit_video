@@ -9,7 +9,10 @@ console.log(cp.execFileSync('python3',['-I','-c',`
 import json,base64,io,sys
 from PIL import Image
 o=json.load(open('/tmp/bake.json'));D=sys.argv[1]
+# 원본 화면이나 사용자 그림에서 딴 것은 덮어쓰지 않음
+KEEP='ib-buddy ib-hompy ib-action ib-game ib-music ib-event ib-memo ib-pc ib-bubble ib-letter ib-gpad ib-mapan ib-talkpc ib-mrb ib-key ic-font ic-cool ic-img ic-clip ic-disk ic-fon ic-foff ic-play ic-ppl ic-home ic-emo'.split()
 for n,(w,h,g,F) in o.items():
+    if n in KEEP or n[:6]=='ic-st-':continue
     w=h=20 if n[:3]=='ic-' else w
     I=[Image.open(io.BytesIO(base64.b64decode(f))).convert('RGBA').resize((w,h),Image.BOX) for f in F];K=4
     if not g:
