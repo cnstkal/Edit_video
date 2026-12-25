@@ -77,3 +77,9 @@
 - 모션: `zoom/m/`의 `base.js` ZM(창 1200×750, 본 창 `frame`·`home`·`chat`, 회의 창 `meet`·`gal`·`tile`·`bar`, 창 `modal`·`pop`, 화살표 `mouse`), `01`~`07` 묶음. 사진을 받은 뒤 `ios/app.js`를 켠다.
 - 직접 써보기: `zoom/live/`의 `data.js` 샘플, `main.js` 창·메뉴(`window.ZX`), `home.js` 홈·예약·참가, `meet.js` 회의(`ZX.MT`), `chat.js`, `cal.js` 캘린더·연락처·전화, `hub.js`, `sets.js`, `panel.js` 단축키·제작 도구(F2). 뼈대는 `fromm/live/core.js`.
 - 화면 기준은 왼쪽 메뉴로 바뀐 6.7.0 이후. 카메라·마이크·화면 공유·전화는 흉내이고 화면에 그렇게 적어 둔다.
+
+## 챗GPT (`chatgpt/`)
+- `index.html` 모션 앱, `live.html` 직접 써보기. 아이콘·로고 `art.js`(GA, Lucide·Simple Icons). 화면 기준은 2026-11에 나온 새 모바일 디자인(홈·dot·더 보기 탭) 하나만. 옛 화면과 섞지 않는다.
+- 모션: `chatgpt/m/`의 `base.js` GM(입력창 `comp`, 답변 줄 `lay`→`drawR`, 말풍선 `bub`, 판 `sheet`, 메뉴 `menu`, 음성 원 `orb`), `screens.js` 화면(`home`·`room`·`side`·`more`…), `01`~`07`. 라이트·다크는 `O.dark`.
+- 직접 써보기: 뼈대는 `fromm/live/core.js`·`viewer.js`, 나머지는 `chatgpt/live/`: `data.js` 샘플(`GD`), `md.js` 마크다운과 준비된 답변(`GG.answer`), `main.js` 홈·사이드바·풍선 메뉴·길게 누르기(`window.GX`), `chat.js` 입력창·답변, `voice.js`, `more.js` 프로젝트·이미지·스페이스·플러그인·GPT, `sets.js` 설정·요금제, `kb.js` 화면 속 아이폰 키보드(전역 `KBD`, 다른 앱에서도 불러 쓸 수 있음), `panel.js` 제작 도구.
+- 답변은 준비된 글이고 진짜 AI가 아니다. 모델 이름·가격은 확인된 것(`GD.LV`·`GD.PL`)만 쓴다. 안쪽을 확인 못 한 곳(dot·Codex·금융 등)은 안내 화면만 둔다. 새 클래스는 모두 `g`로 시작.

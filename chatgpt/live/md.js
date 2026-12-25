@@ -50,7 +50,7 @@ const kb=n=>n>1e6?(n/1e6).toFixed(1)+'MB':Math.max(1,Math.round(n/1e3))+'KB';G.k
 G.answer=(m,n,c)=>{const q=m.x||'',at=m.at||[];let r;if(S.nx){r={x:S.nx};S.nx=''}
  if(!r&&m.tl==='img')r={img:1};
  if(!r&&at.length){const f=at.find(a=>a.e),t=f&&f.tx;r=t?{x:`**${f.n}** 을 읽었어요.\n\n- 글자 수: **${t.length.toLocaleString()}자**\n- 줄 수: **${t.split('\n').length.toLocaleString()}줄**\n\n앞부분은 이렇게 시작해요.\n\n> ${t.trim().split('\n').slice(0,3).join('\n> ').slice(0,220)}\n\n무엇을 도와드릴까요? 요약, 표로 정리, 고쳐 쓰기를 할 수 있어요.`}:f?{x:`**${f.n}** (${kb(f.z)}) 을 받았어요.\n\n이 화면은 연습용이라 이 형식의 파일 속 내용은 읽지 못해요. 글자로 된 파일(.txt, .md, .csv)은 실제로 읽어서 답해요.`}:/이미지|그림|바꿔|스타일|만들/.test(q)?{img:1}:{x:`사진 ${at.length>1?at.length+'장을':'을'} 잘 받았어요. 📷\n\n이 화면은 연습용이라 사진 속 내용을 실제로 알아보지는 못해요. 바깥의 **제작 도구**에서 이 답변을 원하는 글로 바꿀 수 있어요.`}}
- if(!r&&(m.tl==='web'||m.tl==='deep'||/날씨|뉴스|최신|요즘|맛집|검색/.test(q)))r={src:SR(q),x:(m.tl==='deep'?'## 심층 리서치 보고서(샘플)\n\n':'')+`**${q.replace(/검색해? ?줘?/,'').trim().slice(0,30)||'요청하신 내용'}** 에 대해 찾아본 결과를 정리하는 자리예요.\n\n- 첫 번째 출처에서 확인한 핵심 내용[^1]\n- 두 번째 출처에서 비교한 내용[^2]\n- 서로 다른 점과 확인이 필요한 부분[^3]\n\n*연습용 화면이라 실제로 웹을 읽지는 않았어요. 출처를 누르면 진짜 검색 결과가 열려요.*`};
+ if(!r&&(m.tl==='web'||m.tl==='deep'||/날씨|뉴스|최신|요즘|맛집|검색/.test(q)))r={src:SR(q),x:(m.tl==='deep'?'## 심층 리서치 보고서(샘플)\n\n':'')+`**${q.replace(/(오늘 )?검색해? ?(서)? ?(줘)?/,'').trim().slice(0,30)||'요청하신 내용'}**에 대해 찾아본 결과를 정리하는 자리예요.\n\n- 첫 번째 출처에서 확인한 핵심 내용[^1]\n- 두 번째 출처에서 비교한 내용[^2]\n- 서로 다른 점과 확인이 필요한 부분[^3]\n\n*연습용 화면이라 실제로 웹을 읽지는 않았어요. 출처를 누르면 진짜 검색 결과가 열려요.*`};
  if(!r){const v=calc(q);if(v)r={x:`계산하면 **${v[1].toLocaleString('ko-KR',{maximumFractionDigits:8})}** 이에요.\n\n\`${v[0]} = ${v[1]}\``}}
  if(!r)for(const a of RL)if(a[0].test(q)){r=a[1](q);break}
  if(!r)r={x:FB[n%FB.length](q||'이 내용')};

@@ -11,6 +11,8 @@ put('ka-push-call',[[V,.4,2.1],['call-connect',2.1]]);put('ka-voice-answer',func
 put('ka-call-start',[[V,1.5,3.3],['call-connect',3.3]]);put('ka-face-connect',[[V,0,1.8],['call-connect',1.8]]);put('ka-call-end',function(o){return o('ce')==='m'?[[V,0,1]]:at('hang-up',1)});
 put('ka-room-receive',at('kakao-receive',.8));put('ka-room-new-arrive',at('kakao-receive',.7));put('ka-room-burst',function(o){return at(o('bd')==='m'?'kakao-send':'kakao-receive',.6,1.4,2.2)});
 put('ka-room-send',function(o,m){return at('kakao-send',m.send||3)});put('ka-emo-send',at('kakao-send',2.2));put('ka-photo-pick',function(o){return at('kakao-send',o('pc')==='1'?2.5:3)});put('ka-gift-send',at('kakao-send',1.55));put('ka-voice-message',at('kakao-send',3.45));put('ka-msg-capture',at('iphone-screenshot',3.1));
+/* 챗GPT */
+put('cg-chat-send',at('imessage-send',.7));put('cg-set-done',at('iphone-text-ding',.5));put('cg-asset-push',at('iphone-text-ding',.25));put('cg-start-pin cg-chat-react cg-chat-copy-code',at('pop',.72));
 /* 전화·FaceTime */
 put('incoming-call-lockscreen incoming-call-unlocked',[[R,.5,E]]);put('incoming-call-fullscreen incoming-call-appear incoming-call-ringing incoming-call-hold incoming-call-caller-name incoming-call-photo incoming-call-no-photo incoming-call-unknown incoming-call-unsaved incoming-call-spam',[[R,0,E]]);
 put('incoming-call-banner',[[R,.2,3.3]]);put('incoming-call-dismiss',[[R,0,.45]]);put('incoming-call-answer-button notification-answer-call',[[R,0,.95],['call-connect',.95]]);put('incoming-call-answer',[[R,0,.9],['call-connect',1.8]]);put('incoming-call-connect',[[R,0,1.05],['call-connect',1.2]]);
