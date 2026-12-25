@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<script>/* PC 화면 그대로: 좁은 기기에서는 화면을 줄여서 보여 줌 */if(screen.width<760)document.querySelector('meta[name=viewport]').content='width=1200,user-scalable=no'</script>
 <title>핀터레스트 PC 직접 써보기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../emoji/emoji.css?v=1"><link rel="stylesheet" href="live/common.css?v=1"><link rel="stylesheet" href="live/pc.css?v=1"><script src="../ios/nozoom.js?v=1"></script>
+<script>/* PC 화면 그대로: 좁은 기기에서는 화면을 줄여서 보여 줌. nozoom.js 뒤에 둬야 함(폭을 되돌려 놓음) */if(screen.width<760){const f=()=>document.querySelector('meta[name=viewport]').content='width=1200,minimum-scale=.1,maximum-scale=1,user-scalable=no';f();document.addEventListener('focusin',f,true)}</script>
 </head><body><div id="app">
 <nav id="sb" aria-label="메뉴"></nav><header id="tb"><form data-sf="1"><label><span id="si"></span><input id="q" placeholder="검색" autocomplete="off" aria-label="검색"><button type="button" data-a="qc" aria-label="지우기" id="qc"></button></label><div id="sgp"></div></form><button type="button" id="acb" data-a="acc" aria-label="계정 메뉴"><span id="av" style="display:flex"></span><span id="dn"></span></button></header><div id="sdm"></div>
 <main id="mn"></main><section id="fly" aria-label="알림·메시지·만들기"></section><div id="lay"></div><div id="toast" role="status"></div></div>
