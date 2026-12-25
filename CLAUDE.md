@@ -9,7 +9,7 @@
 
 ## 공용 부품
 - `ios/kit.js` 그리기 도구(K), `ios/app.js` 화면·저장, `ios/nozoom.js` 확대 방지(모든 페이지에 필수)
-- `faceid/base.js` FID, `home/base.js` HM, `island/base.js` DI, `control/base.js` CC, `calls/base.js` PH, `keys/base.js` KY, `maps/base.js` MP, `safari/base.js` SF, `calendar/base.js` CL, `notes/base.js` NO, `insta/base.js` IG(아이콘·버튼·시트·아래 탭, `insta/screens.js` 피드·스토리·릴스·댓글·프로필 화면, `insta/dmparts.js` 대화방), `youtube/base.js` YT(레이어 선택 `media`·`ui`, 불러오기 연출 `anim`·`ap`), `kakao/base.js` KK(말풍선·대화방·아이콘, `kakao/screens.js` 친구·채팅 목록·프로필·통화 화면; IG 다음에 불러옴), `x/base.js` XA(게시물 `post`·타임라인 `feed`·아래 탭 `nav`, `x/screens.js` 상세·작성·검색·알림·채팅·프로필·스페이스·설정 화면), `popup/base.js` PO(어디서나 쓰는 팝업 창 `PO.dlg`), `music/base.js` MU (`music/clips.js`는 처음 만든 17개, `music/screens.js`는 여러 파일이 같이 쓰는 화면)
+- `faceid/base.js` FID, `home/base.js` HM, `island/base.js` DI, `control/base.js` CC, `calls/base.js` PH, `keys/base.js` KY, `maps/base.js` MP, `safari/base.js` SF, `calendar/base.js` CL, `notes/base.js` NO, `insta/base.js` IG(아이콘·버튼·시트·아래 탭, `insta/screens.js` 피드·스토리·릴스·댓글·프로필 화면, `insta/dmparts.js` 대화방), `youtube/base.js` YT(레이어 선택 `media`·`ui`, 불러오기 연출 `anim`·`ap`), `kakao/base.js` KK(말풍선·대화방·아이콘, `kakao/screens.js` 친구·채팅 목록·프로필·통화 화면; IG 다음에 불러옴), `x/base.js` XA(게시물 `post`·타임라인 `feed`·아래 탭 `nav`, `x/screens.js` 상세·작성·검색·알림·채팅·프로필·스페이스·설정 화면), `naver/base.js` NV(검색창 `hbar`·`sbox`, 아래 탭 `nav`, 단추 `btn`, 목록 `rows`, 시트 `sheet`; `naver/art.js` 기본 사진·상품 그림과 추천 표정 `NA`, `naver/screens.js` 홈·검색·결과 화면; 유튜브 `art.js` 다음에 불러옴), `popup/base.js` PO(어디서나 쓰는 팝업 창 `PO.dlg`), `music/base.js` MU (`music/clips.js`는 처음 만든 17개, `music/screens.js`는 여러 파일이 같이 쓰는 화면)
 
 ## 화면 규칙
 - 상태 막대(시간·아일랜드·신호)는 `PH.bar()`로 그린다. 직접 그릴 때는 `K.sbar()&&`를 앞에 붙여야 끄기가 된다.
@@ -25,4 +25,4 @@
 
 ## 오디오
 - 영상에 넣는 소리: 어느 모션 몇 초에 무슨 소리인지는 `ios/sound-map.js`에 적고, 섞기·미리 듣기·칸은 `ios/sound.js`. 글자 길이처럼 시각이 바뀌는 것은 그리기 코드에서 `K.at('이름',초)`로 알려 준다. 기본은 꺼짐. MOV는 PCM, MP4는 AAC(브라우저가 못 만들면 WAV 따로).
-- `audio/`는 모션과 따로 저장하는 효과음 모음. 소리는 번호 파일에서 `AU.add(묶음, 파일 이름, 이름, 길이, 만들기, 크기)`로 넣고, 악기는 `audio/synth.js`에 있다. 사용자가 준 녹음 파일만 `audio/files/`에 넣고 `00-files.js`에서 `AU.file()`로 등록한다.
+- `audio/`는 모션과 따로 저장하는 효과음 모음. 소리는 번호 파일에서 `AU.add(묶음, 파일 이름, 이름, 길이, 만들기, 크기)`로 넣고, 악기는 `audio/synth.js`에 있다. 사용자가 준 녹음 파일만 `audio/files/`에 넣고 `00-files.js`에서 `AU.file()`로 등록한다. 받은 파일은 앞뒤 빈 곳을 잘라서 넣고, 만든 소리는 저장할 때 `AU.cut`이 자른다.

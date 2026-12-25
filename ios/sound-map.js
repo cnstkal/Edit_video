@@ -40,5 +40,10 @@ put('calendar-notification yt_noti_banner',at(N,.5));put('calendar-notification-
 put('x-push-banner',at('x-alert',.5));put('x-push-lock',at('x-alert',.5,1.6));put('x-push-open',at('x-alert',.4));put('x-push-hold',at('x-alert',.3));put('x-asset-notification',at('x-alert',.2));put('x-badge-count',at('x-alert',.6,1.2,1.7,2.1));
 put('x-like',function(o){return o('dir')==='x'?[]:at('like',1)});put('x-asset-heart',at('like',.6));put('ig-post-like',function(o){return o('lk')==='x'?[]:at('like',.9)});put('ig-reel-like',at('like',.9));put('ig-story-like',at('like',.8));put('ig-asset-heart',at('like',.5));
 put('ig-push-banner',at('instagram-dm',.5));put('ig-dm-receive',at('instagram-dm',2));put('ig-dm-send',function(o,m){return at('instagram-send',m.send||2.5)});put('ig-dm-call',[['facetime-ring',1,2.7],['call-connect',2.7]]);
+/* 네이버 */
+put('nv-push',at(N,.45));put('nv-asset-push',at(N,.2));put('nv-noti-new',at(N,.85));
+put('nv-pay-result',function(o){return at(o('m')==='x'?'error':P,.35)});put('nv-order-done nv-asset-done',at(P,.35));put('nv-pay-faceid',at('face-ok',1.6));
+put('nv-pay-password',function(o){var a=at('key-letter',1.1,1.34,1.58,1.82,2.06,2.3);return o('m')==='x'?a.concat([['error',2.65]]):a});
+put('nv-lens-shot',at('shutter',.7));put('nv-voice',at('mic-on',.7));put('nv-clip-like',function(){return at('like',.7)});put('nv-asset-cliplike',at('like',.2));
 window.SNDMAP=M;
 })();
