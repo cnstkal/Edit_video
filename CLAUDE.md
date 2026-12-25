@@ -90,3 +90,9 @@
 - 모션: `m/base.js` SC(파형 `wave`, 줄 `row`, 카드 `card`, 미니 플레이어 `mini`), `m/screens.js`, `01`~`07`. 사진을 받은 뒤 `ios/app.js`를 켠다.
 - 직접 써보기: 뼈대는 `fromm/live/core.js`·`viewer.js`, 키보드는 `chatgpt/live/kb.js`. `live/play.js` 재생기(전역 `SX`, `SX.P`), `main.js` 홈·피드·검색·라이브러리, `full.js` 플레이어·대기열·댓글, `lib.js` 아티스트·플레이리스트·다운로드, `etc.js` 업로드·알림·설정, `panel.js` 제작 도구. 새 클래스는 모두 `c-`로 시작.
 - 시험할 때는 Range를 지원하는 서버를 쓴다(`python -m http.server`는 소리 위치 옮기기가 안 됨).
+
+## 핀터레스트 (`pinterest/`)
+- `index.html` 모션 앱, `live.html` 모바일 직접 써보기, `pc.html` PC 웹 직접 써보기(폰 틀 없음, 너비 따라 열 수가 바뀜). 언제나 흰 화면. 모바일과 PC는 저장 칸(`edit-video-pinterest`)이 같고, 같이 열어 두면 `storage` 이벤트로 서로 바로 바뀐다.
+- 직접 써보기: `live/data.js` 샘플(`SD`), `live/common.js` 두 화면이 같이 쓰는 기능 전부(전역 `PN`; 저장·보드·만들기·댓글·메시지·검색), `live/mob.js` 모바일 배치, `live/pc.js` PC 배치(주소 `#/pin/…`로 이동, F2 제작 도구), `live/panel.js` 제작 도구. 기능은 `common.js`에, 배치만 `mob.js`·`pc.js`에 고친다. PC는 `common.js` 앞에서 `window.PCW=1`. 새 클래스는 `p-`(공용·모바일)·`w-`(PC).
+- 모션: `m/base.js` PI(벽돌 배치 `lay`·`mas`, 카드 `card`, 저장 단추 `save`, PC 창 `win`·`VP`), `m/screens.js` 화면, `01`~`07`. 06 묶음만 PC 창(1200×750)이다. 사진을 받은 뒤 `ios/app.js`를 켠다.
+- 그림 `p/x*.jpg`는 `tools/bake.py`로 식만 써서 만든 것. 로고 경로는 `art.js`(PIA).
