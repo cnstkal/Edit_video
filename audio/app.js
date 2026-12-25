@@ -5,7 +5,7 @@ var KEY='edit-video-audio',cats=[];AU.list.forEach(function(s){if(cats.indexOf(s
 try{cat=localStorage.getItem(KEY)||''}catch(e){}if(cats.indexOf(cat)<0)cat=cats[0];
 /* 소리 → {b 파일, p 파형, sec 길이}. 처음 쓸 때 한 번만 만든다 */
 function get(s){if(s.d)return s.d;var B=s.make(),n=72,p=[],i,j,w=Math.floor(B.n/n);for(i=0;i<n;i++){var m=0;for(j=0;j<w;j+=3)m=Math.max(m,Math.abs(B.L[i*w+j]),Math.abs(B.R[i*w+j]));p.push(m)}var mx=Math.max.apply(0,p)||1;return s.d={b:new Blob([AU.wav(B)],{type:'audio/wav'}),p:p.map(function(v){return v/mx})}}
-function url(s){return s.u||(s.u=URL.createObjectURL(s.file||get(s).b))}
+function url(s){return s.src||s.u||(s.u=URL.createObjectURL(s.file||get(s).b))}
 function icon(b,k){b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+SVG[k]+'"/></svg>'}
 function draw(r,k){var c=r.cv,p=r.p,x=c.getContext('2d'),W=c.width,H=c.height,n=72,w=W/n;x.clearRect(0,0,W,H);for(var i=0;i<n;i++){var h=Math.max(4,(p?p[i]:.06)*H*.94);x.fillStyle=i/n<k?'#e8457a':'#c9cad3';x.beginPath();x.roundRect(i*w+1,(H-h)/2,w-3,h,3);x.fill()}}
 function halt(){au.pause();if(on){icon(on.pb,'p');on.pb.setAttribute('aria-label',on.s.name+' 듣기');draw(on,0);on=null}}
@@ -13,11 +13,11 @@ function play(r){var same=on===r;halt();if(same)return;on=r;icon(r.pb,'s');r.pb.
 function tick(){if(!on)return;draw(on,au.duration>0?au.currentTime/au.duration:0);requestAnimationFrame(tick)}
 au.onended=halt;
 function note(s){$('note').textContent=s||'';$('note').hidden=!s}
-function save(s){var a=el('a');a.href=url(s);a.download=s.file?s.fn:s.id+'.wav';document.body.append(a);a.click();a.remove();note(s.name+' 저장했어요.')}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var r=e.target.row;setTimeout(function(){if(!r.s.file){r.p=get(r.s).p;if(on!==r)draw(r,0)}},0)})},{rootMargin:'150px'});
+function save(s){var a=el('a');a.href=url(s);a.download=s.file?s.fn:s.id+(s.src?'.mp3':'.wav');document.body.append(a);a.click();a.remove();note(s.name+' 저장했어요.')}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var r=e.target.row;setTimeout(function(){if(!r.s.file&&!r.s.src){r.p=get(r.s).p;if(on!==r)draw(r,0)}},0)})},{rootMargin:'150px'});
 function list(){halt();io.disconnect();var L=$('list');L.innerHTML='';[].forEach.call($('chips').children,function(b){b.setAttribute('aria-pressed',b.dataset.c===cat)});
   $('add').hidden=cat!==MY;var ls=cat===MY?mine:AU.list.filter(function(s){return s.c===cat});if(!ls.length)L.append(el('p','none','아직 넣은 소리가 없어요.'));
-  ls.forEach(function(s){var d=el('div','snd'),r={s:s,p:s.file?s.p:s.d&&s.d.p},t=el('div','t'),h=el('div');r.pb=el('button','pl');r.pb.type='button';r.pb.setAttribute('aria-label',s.name+' 듣기');icon(r.pb,'p');r.cv=el('canvas');r.cv.width=576;r.cv.height=64;r.cv.setAttribute('aria-hidden','true');h.append(el('b','',s.name),el('small','',s.sec?s.sec.toFixed(1)+'초':''));t.append(h,r.cv);
+  ls.forEach(function(s){var d=el('div','snd'),r={s:s,p:s.file||s.src?s.p:s.d&&s.d.p},t=el('div','t'),h=el('div');r.pb=el('button','pl');r.pb.type='button';r.pb.setAttribute('aria-label',s.name+' 듣기');icon(r.pb,'p');r.cv=el('canvas');r.cv.width=576;r.cv.height=64;r.cv.setAttribute('aria-hidden','true');h.append(el('b','',s.name),el('small','',s.sec?s.sec.toFixed(1)+'초':''));t.append(h,r.cv);
     var b=el('button','main sv','저장');b.type='button';b.setAttribute('aria-label',s.name+' 저장');b.onclick=function(){save(s)};r.pb.onclick=function(){play(r)};r.cv.onclick=function(){play(r)};d.append(r.pb,t,b);
     if(s.file){var x=el('button','ghost','삭제');x.type='button';x.setAttribute('aria-label',s.name+' 삭제');x.onclick=function(){if(!confirm(s.name+'을(를) 목록에서 지울까요?'))return;store('delete',s.key);mine=mine.filter(function(m){return m!==s});chips();list()};d.append(x)}
     d.row=r;draw(r,0);L.append(d);io.observe(d)})}

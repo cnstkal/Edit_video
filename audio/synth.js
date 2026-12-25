@@ -26,6 +26,8 @@ function fin(B,lv){let m=0,dl=0,dr=0;for(let i=0;i<B.n;i++){/* 아주 낮은 울
 function wav(B){const d=new DataView(new ArrayBuffer(44+B.n*4)),w=(p,s)=>{for(let i=0;i<s.length;i++)d.setUint8(p+i,s.charCodeAt(i))};w(0,'RIFF');d.setUint32(4,36+B.n*4,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,2,true);d.setUint32(24,SR,true);d.setUint32(28,SR*4,true);d.setUint16(32,4,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,B.n*4,true);
   for(let i=0;i<B.n;i++){d.setInt16(44+i*4,Math.max(-1,Math.min(1,B.L[i]))*32767,true);d.setInt16(46+i*4,Math.max(-1,Math.min(1,B.R[i]))*32767,true)}return d.buffer}
 /* 등록: 묶음, 파일 이름, 이름, 길이, 만들기, 크기 */
+/* 받은 녹음 파일은 합성하지 않고 files/이름.mp3 그대로 듣고 저장 */
+const file=(c,id,name,sec,p)=>list.push({c,id,name,sec,p,src:'files/'+id+'.mp3'});
 const add=(c,id,name,sec,fn,lv)=>list.push({c,id,name,sec,make:()=>{const B=Buf(sec);fn(B);return fin(B,lv)}});
 /* 음 이름 → 높이. N('A5') */
 const N=s=>{const m=/^([A-G])(#?)(\d)$/.exec(s);return 440*Math.pow(2,({C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2}[m[1]]+(m[2]?1:0)+(m[3]-4)*12)/12)};
@@ -34,5 +36,5 @@ const bell=(B,t,f,v,d,p)=>{tone(B,t,f,(d||.4)*5,v,{h:[1,.35,.16,.06],m:[1,2,3.01
 marimba=(B,t,f,v,d,p)=>{tone(B,t,f,(d||.22)*5,v,{h:[1,.28,.1],m:[1,3.93,9.2],d:d||.22,hd:14,a:.001,p,r:.04});noise(B,t,2600,.02,v*.35,{d:.004,q:1.2,s:Math.round(f)});return B},
 pop=(B,t,f,v,o)=>{o=o||{};tone(B,t,u=>f*(1+(o.up||1.2)*(1-Math.exp(-u/(o.g||.03)))),o.len||.12,v,{d:o.d||.028,a:.0015});return B},
 knock=(B,t,f,v,s)=>{tone(B,t,u=>f*(1+.7*Math.exp(-u/.008)),.12,v,{h:[1,.4,.15],m:[1,1.7,2.6],d:.024,a:.0008});noise(B,t,f*4,.03,v*.5,{d:.006,q:.8,s:s||3,w:0});return B};
-g.AU={SR,list,tone,noise,room,vowel,add,wav,N,bell,marimba,pop,knock,TAU};
+g.AU={file,SR,list,tone,noise,room,vowel,add,wav,N,bell,marimba,pop,knock,TAU};
 })(typeof window==='undefined'?globalThis:window);
