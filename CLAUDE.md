@@ -104,3 +104,9 @@
 - 직접 써보기: `live/data.js` 지어낸 작품(`NFD`), `live/common.js` 두 화면 공용 기능(전역 `NF`), `live/player.js` 재생기(진짜 `<video>`), `live/mob.js`·`live/pc.js` 배치(PC는 주소 `#/t/…`, `#/watch/…`), `live/panel.js` 제작 도구. 클래스는 `n-` 공용, `m-` 모바일, `w-` PC.
 - 영상 `v/a~d`는 `tools/bake.sh`가 `tiktok/v`를 가로로 잘라 이어 붙인 64초 샘플. 화면에는 늘 '샘플 영상'이라고 적고 시간은 실제 길이로 보여 준다. 자막 글은 `NFD.CU`.
 - 모션: `m/base.js` NX(포스터 `po`, 줄 `row`, 재생기 `player`, 눕힌 화면 `land`, PC 창 `win`·`VP`), `m/scenes.js` 01~05, `m/pc-parts.js` 06·07. 그림을 받은 뒤 `ios/app.js`를 켠다.
+
+## 당근 (`daangn/`)
+- 모바일만. PC 버전은 사용자가 만들지 말라고 했으니 추가하지 않는다. `index.html` 모션 앱, `live.html` 직접 써보기. 저장 칸 `edit-video-daangn`.
+- 아이콘 `art.js`는 당근이 공개한 Seed Icon에서 옮긴 것(`icons/LICENSE`, `icons/NOTICE`를 같이 둔다). 로고는 `DGA.LG`에 새로 그림.
+- 직접 써보기: `live/data.js` 지어낸 상품·이웃·가게(`DGD`), `live/app.js` 화면과 기능 전부, `live/app.css`(d-). 실제 위치 인증·송금은 되는 것처럼 쓰지 않는다. 저장 값에는 `arts`와 `tk`가 참이어야 새로 고침 뒤에도 남는다(core.js 조건).
+- 모션: `m/base.js` DX(상품 줄 `item`, 상세 `det`, 판 `sheet`), `m/scenes.js` 01·02·04·05, `m/chat-parts.js` 03 채팅(`K.talk`)·06 부품.
