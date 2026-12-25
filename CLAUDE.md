@@ -30,6 +30,6 @@
 
 ## 버디버디 (`buddy/`)
 - 모션 앱이 아니라 진짜 HTML 창이다. 위의 Pretendard·저장 규칙은 여기에 쓰지 않고, 글꼴은 `font/Galmuri11`, 확대 방지는 그대로 쓴다.
-- `wm.js` 창 관리(`W.open/menu/msg/ask/anim`), `core.js` 저장 값 `S`·이미지 칸 `IMG`·소리 `SN`·답장 흉내 `SIM`, `main.js` 로그인·메인 창, `note.js` 쪽지·애니쪽지, `talk.js` 대화·이모티콘·버디챗, `friend.js`, `home.js` 홈피·아바타, `file.js`, `etc.js`, `desk.js` 바탕화면·연출 도구.
+- `wm.js` 창 관리(`W.open/menu/msg/ask/anim`), `core.js` 저장 값 `S`·이미지 칸 `IMG`·소리 `SN`·답장 흉내 `SIM`, `main.js` 로그인·메인 창, `note.js` 쪽지·애니쪽지, `talk.js` 대화·이모티콘·버디챗, `friend.js`, `home.js` 홈피·아바타, `file.js`, `etc.js`, `desk.js` 배경색·연출 도구(바탕화면·작업 표시줄은 사용자 요청으로 없앰).
 - 누르기는 `data-a`(한 번)·`data-d`(두 번)·`data-c`(오른쪽) 이름으로 창의 `on`·`dbl`·`ctx`에 연결한다.
 - 캐릭터는 그리지 않는다. 그 자리는 `IMG.slot(이름,…)` 이미지 칸으로 둔다. 아이콘은 20칸 도트: `tools/icons.js`를 고치고 `node buddy/tools/bake.js`로 다시 만든다.
