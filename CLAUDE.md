@@ -71,3 +71,9 @@
 - 모션: `discord/m/`의 `base.js` DM(창 1200×750 `frame`, 서버 `rail`, 채널 `chan`, DM 목록 `dms`, 대화 `log`·`msg`, 입력칸 `comp`, 멤버 `mem`, 한 장 `scene`·`dscene`, 창 `modal`, 화살표 `mouse`), `01`~`07` 묶음. 사진을 받은 뒤 `ios/app.js`를 켠다. 테마는 `th` 옵션.
 - 직접 써보기: 뼈대는 `fromm/live/core.js`만 쓰고(`init`은 부르지 않음) 나머지는 `discord/live/`: `data.js` 샘플, `main.js` 네 칸·이동(`window.DX`), `chat.js` 메시지·창, `people.js` 친구·DM·프로필, `side.js` 스레드·포럼·검색, `voice.js` 음성·화면 공유, `server.js` 서버·채널 만들기, `sets.js` 설정, `panel.js` 단축키·제작 도구(F2).
 - 음성·카메라·화면 공유는 흉내다. 화면에 "연습용 화면"이라고 적어 둔다. 아이콘은 Material Design Icons(`art.js`), 로고는 Simple Icons.
+
+## 줌 PC (`zoom/`)
+- Windows 창이다. 폰 틀·아래 탭을 넣지 않는다. `index.html` 모션 앱, `live.html` 직접 써보기. 아이콘·로고 `art.js`(ZA), 가상 인물은 `fromm/art.js`의 `FA.por`.
+- 모션: `zoom/m/`의 `base.js` ZM(창 1200×750, 본 창 `frame`·`home`·`chat`, 회의 창 `meet`·`gal`·`tile`·`bar`, 창 `modal`·`pop`, 화살표 `mouse`), `01`~`07` 묶음. 사진을 받은 뒤 `ios/app.js`를 켠다.
+- 직접 써보기: `zoom/live/`의 `data.js` 샘플, `main.js` 창·메뉴(`window.ZX`), `home.js` 홈·예약·참가, `meet.js` 회의(`ZX.MT`), `chat.js`, `cal.js` 캘린더·연락처·전화, `hub.js`, `sets.js`, `panel.js` 단축키·제작 도구(F2). 뼈대는 `fromm/live/core.js`.
+- 화면 기준은 왼쪽 메뉴로 바뀐 6.7.0 이후. 카메라·마이크·화면 공유·전화는 흉내이고 화면에 그렇게 적어 둔다.
