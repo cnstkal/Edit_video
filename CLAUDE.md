@@ -27,3 +27,9 @@
 ## 오디오
 - 영상에 넣는 소리: 어느 모션 몇 초에 무슨 소리인지는 `ios/sound-map.js`에 적고, 섞기·미리 듣기·칸은 `ios/sound.js`. 글자 길이처럼 시각이 바뀌는 것은 그리기 코드에서 `K.at('이름',초)`로 알려 준다. 기본은 꺼짐. MOV는 PCM, MP4는 AAC(브라우저가 못 만들면 WAV 따로).
 - `audio/`는 모션과 따로 저장하는 효과음 모음. 소리는 번호 파일에서 `AU.add(묶음, 파일 이름, 이름, 길이, 만들기, 크기)`로 넣고, 악기는 `audio/synth.js`에 있다. 사용자가 준 녹음 파일만 `audio/files/`에 넣고 `00-files.js`에서 `AU.file()`로 등록한다. 받은 파일은 앞뒤 빈 곳을 잘라서 넣고, 만든 소리는 저장할 때 `AU.cut`이 자른다.
+
+## 버디버디 (`buddy/`)
+- 모션 앱이 아니라 진짜 HTML 창이다. 위의 Pretendard·저장 규칙은 여기에 쓰지 않고, 글꼴은 `font/Galmuri11`, 확대 방지는 그대로 쓴다.
+- `wm.js` 창 관리(`W.open/menu/msg/ask/anim`), `core.js` 저장 값 `S`·이미지 칸 `IMG`·소리 `SN`·답장 흉내 `SIM`, `main.js` 로그인·메인 창, `note.js` 쪽지·애니쪽지, `talk.js` 대화·이모티콘·버디챗, `friend.js`, `home.js` 홈피·아바타, `file.js`, `etc.js`, `desk.js` 바탕화면·연출 도구.
+- 누르기는 `data-a`(한 번)·`data-d`(두 번)·`data-c`(오른쪽) 이름으로 창의 `on`·`dbl`·`ctx`에 연결한다.
+- 캐릭터는 그리지 않는다. 그 자리는 `IMG.slot(이름,…)` 이미지 칸으로 둔다. 아이콘은 20칸 도트: `tools/icons.js`를 고치고 `node buddy/tools/bake.js`로 다시 만든다.
