@@ -1,13 +1,13 @@
 /* 모션 목록 · 문구/사진 바꾸기 · 저장 (모든 모션 페이지 공용). 페이지마다 window.APP={key,root,fn,ref} 를 먼저 정한다 */
 (function(){
 var $=function(i){return document.getElementById(i)},el=function(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},O=K.O,A=window.APP;
-var set={size:'1080x1920',fps:'60',dark:'',lang:'ko',side:'gray',exit:false,v2:1,touch:false,edit:{},tab:'list',id:'',part:'',opt:{},sp:{},len:{},nobar:false,sound:false,snd:{}},store={};
+var set={size:'1080x1920',fps:'60',dark:'',lang:'ko',side:'gray',exit:false,v2:1,touch:false,sug:true,edit:{},tab:'list',id:'',part:'',opt:{},sp:{},len:{},nobar:false,sound:false,snd:{}},store={};
 try{store=JSON.parse(localStorage.getItem(A.key)||'{}');if(!store.v2)store.exit=false;store.v2=1;Object.assign(set,store)}catch(e){}
 /* 합쳐진 모션: 이어서 목록과 마지막에 보던 모션을 새 것으로 옮김 */
 (function(M){var one=function(q){var f=q&&M[q.id],r=f&&f(q.o||{});if(r){q.id=r[0];q.o=Object.assign({},q.o,r[1])}};if(!M)return;(Array.isArray(set.seq)?set.seq:[]).forEach(one);var m={id:set.id};one(m);set.id=m.id})(K.MOVE);
 var FD=$('fade'),PT=$('part'),cur=K.clips.find(function(c){return c.id===set.id})||K.clips[0],fold=cur.f,t0=0,ps=-1,busy=false,stop=false,view=$('cv').getContext('2d'),timer;
 function keep(){SEQ.dirty();try{localStorage.setItem(A.key,JSON.stringify(set))}catch(e){if(!keep.w){keep.w=1;alert('저장 공간이 꽉 차서 지금 바꾼 내용은 창을 닫으면 사라져요.')}}}
-function sync(){if(set.nc!==2){set.nc=2;delete set.col;K.clips.forEach(function(c){(c.opts||[]).forEach(function(q){if(CLO(q)){delete set.opt[q.k];(set.seq||[]).forEach(function(i){if(i.id===c.id)delete i.o[q.k]})}})})}O.lang=set.lang;O.dark=!!set.dark;O.tbGray=set.side!=='blue';O.touch=set.touch;O.still=rise()==='n';O.edit=set.edit;O.opt=set.opt;O.nobar=!!set.nobar;O.bare=shape('phone')==='n';O.fit='all';O.lst=set.lst=set.lst||{};O.add=set.add=set.add||{};K.mark();SEQ.pickup();SEQ.dirty()}
+function sync(){if(set.nc!==2){set.nc=2;delete set.col;K.clips.forEach(function(c){(c.opts||[]).forEach(function(q){if(CLO(q)){delete set.opt[q.k];(set.seq||[]).forEach(function(i){if(i.id===c.id)delete i.o[q.k]})}})})}O.lang=set.lang;O.dark=!!set.dark;O.tbGray=set.side!=='blue';O.touch=set.touch;O.nosug=set.sug===false;O.still=rise()==='n';O.edit=set.edit;O.opt=set.opt;O.nobar=!!set.nobar;O.bare=shape('phone')==='n';O.fit='all';O.lst=set.lst=set.lst||{};O.add=set.add=set.add||{};K.mark();SEQ.pickup();SEQ.dirty()}
 /* 폰 모양 켜고 끄기: 모든 앱에 같이 적용. 화면은 언제나 전부 보인다 */
 function shape(k,v){try{if(v!=null)localStorage.setItem('edit-video-'+k,v);return localStorage.getItem('edit-video-'+k)||''}catch(e){return shape[k]=v!=null?v:shape[k]||''}}
 function phone(c){return c.box[0]===393&&c.box[1]===852&&!c.full}
@@ -137,7 +137,8 @@ var rl=el('label','ln fade','등장 효과 (화면이 열릴 때 하나씩 올�
   lr.oninput=function(){ln.value=put(LM*Math.exp(u*lr.value/1000))};ln.onchange=function(){if(+ln.value>0)put(+ln.value);lens()};lz.onclick=function(){delete set.len[cur.id];keep();info();t0=0;later();lens()};lr.pos=function(v){return Math.log(Math.max(LM,v)/LM)/u*1000};
   lw=el('div','ln spd');lw.append(el('span','','길이'),lr,ln,el('b','','초'),lz)})();
 function lens(only){var l=set.len[cur.id],v=l||+(nat(cur)/spd0(cur)).toFixed(1);if(!only){lr.value=lr.pos(v);ln.value=v}lz.disabled=!l;var x=xt(cur);lb.hidden=!l;lb.textContent=!l?'':cur.free?cur.free:x>0?(cur.roll?'늘어난 만큼 계속 스크롤하거나 넘겨요.':cur.loop?'늘어난 만큼 효과가 다시 반복돼요.':cur.str?'움직임이 길이에 맞춰 천천히 이어져요.':cur.hold!=null?'늘어난 만큼 가운데에서 더 오래 머물러요.':'늘어난 만큼 마지막 모습이 이어져요.'):'원래보다 짧아서 전체가 조금 빨라져요.'}
-[['oExit','exit'],['oTouch','touch']].forEach(function(p){$(p[0]).checked=set[p[1]];$(p[0]).onchange=function(){set[p[1]]=this.checked;keep();ui();list();t0=0;SND.update()}});
+(function(){var t=$('oTouch');if(!t||$('oSug'))return;var l=document.createElement('label');l.className='ln';l.innerHTML='키보드 자동완성 줄<input type="checkbox" id="oSug">';t.closest('label').after(l)})();
+[['oExit','exit'],['oTouch','touch'],['oSug','sug']].forEach(function(p){$(p[0]).checked=set[p[1]];$(p[0]).onchange=function(){set[p[1]]=this.checked;keep();ui();list();t0=0;SND.update()}});
 /* 속도 칸: 저장 단추 바로 아래 */
 var SPD,sr=el('input'),sn=el('input'),sz=el('button','ghost','1배로');
 (function(){var w=el('div','ln spd'),l=el('span','','속도'),SM=.1,SX=5,u=Math.log(SX/SM),put=function(x){x=Math.min(SX,Math.max(SM,x));x=+x.toFixed(2);if(Math.abs(x-1)<.04)x=1;if(x===1)delete set.sp[cur.id];else set.sp[cur.id]=x;keep();info();t0=0;later();lens();return x};
