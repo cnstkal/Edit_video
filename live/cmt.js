@@ -1,0 +1,23 @@
+/* 포스타입·네이버웹툰 직접 써보기 공용: 샘플 그림(코드로 그림)과 댓글(정렬·답글·좋아요·비밀) */
+window.ART=(function(){
+const u=s=>'data:image/svg+xml,'+encodeURIComponent(s),C=['#f6b07c','#8fd3a9','#a9b8f0','#f2a0b5','#c5a3e8','#7cc6e0','#e8c15a','#9fc97a','#e58f8f','#8aa0b8','#d9a066','#6fb7a8'],
+ wrap=(w,h,s)=>u(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w*2}" height="${h*2}">${s}</svg>`),
+ face=(x,y,r,h,m)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffe0c2"/><path d="M${x-r*1.1} ${y}q0-${r*1.5} ${r*1.1}-${r*1.4}t${r*1.1} ${r*1.4}q-${r*.5}-${r*.8}-${r*1.1}-${r*.7}t-${r*1.1} ${r*.7}z" fill="${h}"/><circle cx="${x-r*.35}" cy="${y+r*.1}" r="${r*.1}" fill="#222"/><circle cx="${x+r*.35}" cy="${y+r*.1}" r="${r*.1}" fill="#222"/>`+(m?`<ellipse cx="${x}" cy="${y+r*.55}" rx="${r*.18}" ry="${r*.22}" fill="#b0413e"/>`:`<path d="M${x-r*.25} ${y+r*.5}q${r*.25} ${r*.22} ${r*.5} 0" stroke="#222" stroke-width="${r*.08}" fill="none"/>`),
+ body=(x,y,r,c)=>`<path d="M${x-r*1.5} ${y+r*3}q${r*.2}-${r*2} ${r*1.5}-${r*2}t${r*1.5} ${r*2}z" fill="${c}"/>`;
+const scene=(i,w,h)=>wrap(w,h,`<rect width="${w}" height="${h}" fill="${C[i%12]}"/><circle cx="${w*.74}" cy="${h*.28}" r="${h*.11}" fill="#fff6cc"/><path d="M0 ${h*.7}q${w*.25}-${h*.3} ${w*.5}-${h*.05}t${w*.5}-${h*.12}V${h}H0z" fill="#000" opacity=".16"/><path d="M0 ${h*.86}q${w*.3}-${h*.22} ${w*.55}-${h*.03}t${w*.45}-${h*.06}V${h}H0z" fill="#000" opacity=".28"/>`),
+ cover=i=>wrap(120,156,`<rect width="120" height="156" fill="${C[i%12]}"/><circle cx="60" cy="52" r="46" fill="#fff" opacity=".25"/>`+body(60,70,24,C[(i+5)%12])+face(60,70,24,['#3b2b2b','#7a4a21','#222','#8a5a9a'][i%4])),
+ /* 웹툰 컷: 위아래로 이어 붙임 */
+ cut=(i,n,txt)=>{const k=(i*3+n)%5,bg=C[(i+n)%12],hair=['#3b2b2b','#7a4a21','#222','#8a5a9a'][(i+n%2)%4],H=[330,420,300,380,340][k];let s=`<rect width="360" height="${H}" fill="#fff"/><rect x="14" y="14" width="332" height="${H-28}" fill="${bg}" stroke="#222" stroke-width="3"/>`;
+ if(k===2)s+=`<circle cx="270" cy="80" r="34" fill="#fff6cc"/><path d="M14 ${H-90}q90-90 170-20t162-40V${H-14}H14z" fill="#000" opacity=".22"/>`;else{const x=k%2?250:120;s+=body(x,H-150,k===1?62:46,C[(i+n+5)%12])+face(x,H-150,k===1?62:46,hair,n%3===1)}
+ if(txt){const w=Math.min(250,txt.length*15+44),x=k%2?28:332-w;s+=`<ellipse cx="${x+w/2}" cy="62" rx="${w/2}" ry="34" fill="#fff" stroke="#222" stroke-width="2"/><text x="${x+w/2}" y="67" font-size="14" text-anchor="middle" font-family="sans-serif">${txt}</text>`}
+ return wrap(360,H,s)};
+return{scene,cover,cut,av:i=>wrap(100,100,`<rect width="100" height="100" fill="${C[i%12]}"/>`+body(50,46,20,'#fff')+face(50,46,20,['#3b2b2b','#7a4a21','#222','#8a5a9a'][i%4]))};
+})();
+/* 댓글 판. o:{X(LV),R(FR),key,list(),secret,title} 댓글:{id,n,x,t,lk,me,mine,sc,re:[]} */
+window.CMT=function(o){const{X,R,list}=o,{esc,chg,sheet,A}=R,{b,ic,ago}=X;let sort='hot',to=null,sec=0;
+const all=()=>list(),find=i=>{for(const c of all()){if(c.id===i)return c;const r=(c.re||[]).find(q=>q.id===i);if(r)return r}};
+const one=(c,re)=>`<div class="c-cm ${re?'re':''}"><b>${esc(c.n)}${c.mine?' <em>나</em>':''} <small>${ago(c.t)}</small></b><p>${c.sc&&!c.mine?'🔒 비밀 댓글이에요.':(c.sc?'🔒 ':'')+esc(c.x)}</p><span>${b('clk',ic('heart',15,c.me)+(c.lk||0),{v:c.id,c:c.me?'on':''})}${re?'':b('cre','답글 '+((c.re||[]).length||''),{v:c.id})}${c.mine?b('cdel','삭제',{v:c.id}):''}</span></div>`;
+return sheet('c-sh',e=>{const v=($i=e.querySelector('textarea'))?$i.value:'',l=all().slice().sort((p,q)=>sort==='hot'?(q.lk||0)-(p.lk||0):q.t-p.t),n=l.reduce((s,c)=>s+1+(c.re||[]).length,0);
+e.innerHTML=`<header><h3>${o.title||'댓글'} ${n}</h3>${b('back',ic('x',22),{c:'ib',l:'닫기'})}</header><nav>${b('csort','인기순',{v:'hot',c:sort==='hot'?'on':''})}${b('csort','최신순',{v:'new',c:sort==='new'?'on':''})}</nav><div class="sc">${l.map(c=>one(c)+(c.re||[]).map(r=>one(r,1)).join('')).join('')||'<p class="none">첫 댓글을 남겨 보세요.</p>'}</div>${to?`<p class="c-to">${esc(find(to).n)}님에게 답글 ${b('cre',ic('x',14),{v:''})}</p>`:''}<div class="c-in">${o.secret?b('csec',ic(sec?'lock':'lock-open',20),{c:'ib '+(sec?'on':''),l:'비밀 댓글'}):''}<textarea rows="1" placeholder="${sec?'비밀 댓글':'댓글 쓰기'}">${esc(v)}</textarea>${b('cadd','등록',{c:'go'})}</div>`;
+Object.assign(A,{csort:s=>{sort=s;chg()},csec:()=>{sec^=1;chg()},cre:i=>{to=i||null;chg()},clk:i=>{const c=find(i);c.me=!c.me;c.lk=(c.lk||0)+(c.me?1:-1);chg()},cdel:i=>{const L=all();for(const c of L){const j=(c.re||[]).findIndex(q=>q.id===i);if(j>=0)c.re.splice(j,1)}const j=L.findIndex(q=>q.id===i);if(j>=0)L.splice(j,1);chg()},
+cadd:()=>{const t=e.querySelector('textarea'),x=t.value.trim();if(!x)return;const c={id:R.id(),n:R.S.me.n,x,t:Date.now(),lk:0,mine:1,sc:sec};if(to){const p=find(to);(p.re=p.re||[]).push(c)}else all().push(c);t.value='';to=null;chg()}})},{})};
