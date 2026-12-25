@@ -1,0 +1,19 @@
+/* 제작 도구(폰 바깥, 휴대폰에서는 설정 > 제작 도구)와 앱 시작 */
+(function(){
+const R=FR,G=GX,{$,$$,esc,S,file,A,toast,ask}=R;
+const B=(x,t,c,v)=>`<button type="button" class="${c||'b2'}" data-x="${x}" ${v!=null?`data-v="${v}"`:''}>${t}</button>`,T=(k,v,r,p)=>`<label class="pf1"><textarea rows="${r||2}" data-k="${k}" placeholder="${p||''}">${esc(v)}</textarea></label>`;
+const draw=e=>{const c=G.cur();let h=`<p class="sim">연습용 화면이에요. 실제 ChatGPT와 이어지지 않고, 답변은 준비된 글이에요.</p><h2>다음 답변 정하기</h2>${T('nx',S.nx||'',3,'여기에 쓴 글이 다음 답변으로 나와요. 비우면 알아서 골라요. 표·코드·**굵게**도 돼요.')}<div class="bs">${B('fail',S.fail?'다음 답변 실패(켜짐)':'다음 답변 실패하기')}${B('img','만들 그림 정하기')}</div>`;
+ if(G.vo)h+=`<h2>음성으로 말하기</h2><label class="pf1"><input data-s placeholder="내가 말한 것처럼 보낼 글"></label><div class="bs">${B('say','말하기','b1')}</div>`;
+ if(c)h+=`<h2>이 채팅</h2><label class="pf1"><span>제목</span><input data-k="t" value="${esc(c.t)}"></label>${c.ms.map((m,i)=>`<div class="mls1"><small>${m.w==='me'?'나':'ChatGPT'}</small>${m.im?B('mi','그림 바꾸기','b2',i):T('m'+i,m.x||'',m.w==='me'?2:4)}</div>`).join('')}`;
+ else h+=`<h2>홈 화면</h2>${(S.sg||G.SG).map((q,i)=>`<div class="sg3"><input data-k="g${i}0" value="${esc(q[0])}" maxlength="4" aria-label="이모지"><input data-k="g${i}1" value="${esc(q[1])}" aria-label="추천 글"></div>`).join('')}<label class="pf1"><span>부르는 이름</span><input data-k="call" value="${esc(S.set.call)}"></label>`;
+ h+=`<h2>보기</h2><div class="kd">${[['light','라이트'],['dark','다크'],['sys','시스템']].map(q=>`<button type="button" data-x="th" data-v="${q[0]}" class="${S.set.th===q[0]?'on':''}">${q[1]}</button>`).join('')}</div><label class="ck"><input type="checkbox" data-u="sim" ${S.set.sim?'checked':''}> 음성은 마이크 없이 샘플 대화로</label><p class="tip">채팅 이름·메시지·탭 카드를 <b>길게 누르면</b>(마우스는 오른쪽 누르기) 메뉴가 나와요.</p>${B('rs','처음으로 되돌리기','b2 rd w')}`;e.innerHTML=h;
+ e.onchange=x=>{const i=x.target,k=i.dataset.k,v=i.value;if(i.dataset.u){S.set.sim=i.checked?1:0;return R.keep()}if(!k)return;if(k==='nx')S.nx=v.trim();else if(k==='t'){if(v.trim())c.t=v.trim()}else if(k==='call')S.set.call=v.trim();else if(k[0]==='g'){S.sg=S.sg||JSON.parse(JSON.stringify(G.SG));S.sg[k[1]][k[2]]=v;if(k[2]==='1')S.sg[k[1]][2]=v}else if(k[0]==='m')c.ms[+k.slice(1)].x=v;R.chg()};
+ $$('[data-x]',e).forEach(b=>b.onclick=()=>({fail:()=>{S.fail=S.fail?0:1;draw(e)},th:()=>{S.set.th=b.dataset.v;R.chg();draw(e)},say:()=>{const v=$('[data-s]',e).value.trim();if(v&&!G.vsaid(v))toast('듣는 중일 때 말할 수 있어요')},img:()=>file.pick('image/*').then(async f=>{if(!f)return;try{const m=await file.media(f);GG.IP=[m.p];S.pics=[m.p];R.keep();toast('다음부터 이 그림이 나와요')}catch(q){toast('이 파일은 열 수 없어요')}}),mi:()=>file.pick('image/*').then(async f=>{if(!f)return;const m=await file.media(f),q=c.ms[+b.dataset.v];q.im.p=m.p;q.im.r=m.r;R.chg()}),rs:()=>ask('처음으로 되돌릴까요?','모든 채팅과 올린 파일이 사라져요.',()=>{localStorage.removeItem(FRC.key);file.clear().then(()=>{R.wr=()=>{};const n=R.DEF();Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,n);R.keep();setTimeout(()=>location.reload(),200)})},'되돌리기')}[b.dataset.x])())};
+A.tools=()=>R.page('gpg',e=>{if(!e.firstChild)e.innerHTML=G.hd('제작 도구')+'<div class="sc panel"></div>';draw($('.panel',e))},{keep:1});
+R.init();KBD.init();KBD.cb=()=>{const n=$('.gmsg');setTimeout(()=>{if(n&&n.isConnected)n.scrollTop=1e9},40)};if(S.pics)GG.IP=S.pics;
+/* 새로 고칠 때 답하던 중이던 메시지 정리 */
+S.cs.forEach(c=>c.ms.forEach(m=>{if(m.w==='ai'&&!m.x&&!m.im&&!m.er)m.cut=1;delete m._t}));
+const p=$('#panel'),sig=()=>{const c=G.cur();return[S.cur,!!G.vo,c&&c.ms.length,c&&!!G.ST[c.id],S.nx?1:0].join()};
+file.ready.then(()=>{R.root();draw(p);let g=sig();setInterval(()=>{const n=sig();if(n!==g&&!p.contains(document.activeElement)){g=n;draw(p)}},500);if(S.out)G.login();setTimeout(()=>$('#sp').classList.add('out'),700);setTimeout(()=>$('#sp').remove(),1300);if(S.set.vst&&!S.out)setTimeout(()=>A.gvoice(),1400)});
+const tick=()=>{const d=new Date();$('#tm').textContent=d.getHours()+':'+R.p2(d.getMinutes())};tick();setInterval(tick,5000);
+})();

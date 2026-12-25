@@ -1,0 +1,67 @@
+/* 챗GPT 뼈대: 홈·더 보기 탭, 사이드바, 메뉴 풍선, 길게 누르기. 전역 GX. 저장 값·화면 겹치기는 fromm/live/core.js(FR)를 같이 씀. 화면 기준은 help.openai.com 의 새 모바일 디자인(2026-11 이후) */
+(function(){
+const R=FR,{$,$$,esc,id,S,A,keep,re,toast,ask,page,sheet,back}=R,{ic,ci,logo}=GG,D=864e5;
+const G=window.GX={},app=$('#app');
+G.lv=()=>{const L=GD.LV[S.plan]||GD.LV.free;if(S.lv>=L.length)S.lv=0;return L[S.lv]};G.cur=()=>S.cs.find(c=>c.id===S.cur);G.chat=i=>S.cs.find(c=>c.id===i);
+G.hap=()=>{if(S.set.hap&&navigator.vibrate)try{navigator.vibrate(8)}catch(e){}};
+G.th=()=>{const m=S.set.th,d=m==='dark'||(m==='sys'&&matchMedia('(prefers-color-scheme:dark)').matches);app.classList.toggle('dk',d)};matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>G.th());
+G.hd=(t,r,o)=>`<header class="gh"><button type="button" class="gb" data-a="back" aria-label="뒤로">${ic(o&&o.x?'x':'l',22)}</button><h2>${esc(t)}</h2>${r||'<span class="gb0"></span>'}</header>`;
+G.gb=(n,a,l,v)=>`<button type="button" class="gb" data-a="${a}" ${v!=null?`data-v="${v}"`:''} aria-label="${l}">${ic(n,22)}</button>`;
+G.sw=(a,v,k)=>`<span class="gsw ${v?'on':''}" role="switch" aria-checked="${!!v}" data-a="${a}" data-v="${k||''}" aria-label="켜고 끄기"><i></i></span>`;
+/* 한 줄 메뉴: [아이콘, 이름, 동작, 값, 오른쪽 글, 빨강] */
+G.li=a=>a.map(r=>r?`<button type="button" class="gli ${r[5]?'rd':''}" data-a="${r[2]}" data-v="${esc(r[3]==null?'':r[3])}">${r[0]?ic(r[0],21):''}<span>${esc(r[1])}</span>${r[4]!=null?(r[4][0]==='<'?r[4]:`<em>${esc(r[4])}</em>`):''}${r[2]&&!(r[4]&&r[4][0]==='<')&&!r[5]?ic('r',16,'ar'):''}</button>`:'').join('');
+/* 메뉴 풍선(아이폰 길게 누르기 모양). it: [아이콘, 이름, 함수, 빨강] */
+G.pop=(x,y,it,o)=>{G.shut();o=o||{};const d=document.createElement('div');d.className='gpo';d.innerHTML=`<div class="gpb">${o.t?`<p>${esc(o.t)}</p>`:''}${it.map((r,i)=>r?`<button type="button" data-i="${i}" class="${r[3]===1?'rd':''} ${r[3]===2?'of':''}"><span>${esc(r[1])}${r[4]?`<small>${esc(r[4])}</small>`:''}</span>${r[0]==='ok'?ic('ok',19):r[0]?ic(r[0],19):''}</button>`:'<hr>').join('')}</div>`;$('#lay').append(d);const b=$('.gpb',d),w=b.offsetWidth,h=b.offsetHeight,X=Math.max(12,Math.min(381-w,x-(o.r?w:w/2))),up=y+h>800,Y=up?Math.max(60,y-h-(o.g||8)):y+(o.g||8);b.style.cssText=`left:${X}px;top:${Y}px;transform-origin:${x-X}px ${up?h:0}px`;requestAnimationFrame(()=>d.classList.add('in'));
+ d.onclick=e=>{e.stopPropagation();const q=e.target.closest('button');if(q){const r=it[+q.dataset.i];if(r[3]===2)return;G.shut();G.hap();r[2]()}else if(!e.target.closest('.gpb'))G.shut()}};
+G.shut=()=>$$('.gpo').forEach(d=>{d.classList.remove('in');d.style.pointerEvents='none';setTimeout(()=>d.remove(),180)});
+G.at=(el,o)=>{const a=app.getBoundingClientRect(),r=el.getBoundingClientRect(),k=R.k();return{l:(r.left-a.left)/k,r:(r.right-a.left)/k,t:(r.top-a.top)/k,b:(r.bottom-a.top)/k,x:((r.left+r.right)/2-a.left)/k}};
+/* 길게 누르기(마우스는 오른쪽 누르기도). data-h 이름 → G.H[이름](값, 요소) */
+G.H={};let hp=0,hx,hy,held=0;const fire=el=>{const f=G.H[el.dataset.h];if(!f)return;G.hap();el.classList.add('hd1');setTimeout(()=>el.classList.remove('hd1'),260);f(el.dataset.v||el.dataset.hv,el)};
+app.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-h]');clearTimeout(hp);if(!el||e.button)return;hx=e.clientX;hy=e.clientY;held=0;hp=setTimeout(()=>{held=Date.now();fire(el)},430)});
+app.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-hx,e.clientY-hy)>9)clearTimeout(hp)});['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>clearTimeout(hp)));
+app.addEventListener('contextmenu',e=>{const el=e.target.closest('[data-h]');if(!el)return;e.preventDefault();clearTimeout(hp);if(Date.now()-held>500)fire(el)});
+app.addEventListener('click',e=>{if(held&&Date.now()-held<2500&&!e.target.closest('.gpo')){held=0;e.stopPropagation();e.preventDefault()}},true);
+/* ── 뿌리 화면 ── */
+const root=$('.root'),bd=$('.bd',root),hd=$('.gh',root),tb=$('.tb',root);
+const HI=()=>{const h=new Date().getHours();return h<5?['늦은 밤이에요','🌙']:h<12?['좋은 아침이에요','👋']:h<18?['좋은 오후예요','☀️']:['좋은 저녁이에요','🌆']};
+G.SG=[['✉️','거래처 메일에 답장 쓰기','거래처에 자료 보내는 메일 써 줘'],['📊','화요일 발표 자료 다듬기','발표 내용을 세 줄로 요약해 줘'],['🗓️','주말 여행 일정 짜기','2박 3일 여행 일정 짜 줘']];
+const home=()=>{const p=G.dr&&G.dr.pj&&S.pj.find(q=>q.id===G.dr.pj),g=G.dr&&G.dr.gp!=null&&GD.GP[G.dr.gp],h=HI(),n=S.set.call;if(g)return`<div class="ghm"><i class="gav" style="background:${g[4]}">${ic(g[3],30)}</i><h1 class="b">${esc(g[0])}</h1><p>${esc(g[1])}</p><div class="gst">${g[5].map(q=>`<button type="button" data-a="gask" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`;if(p)return`<div class="ghm"><i class="gav" style="background:${p.c}">${ic(p.ic,30)}</i><h1 class="b">${esc(p.n)}</h1><p>이 프로젝트의 파일과 지침을 함께 써요</p></div>`;
+ return`<div class="ghm"><h1>${n?esc(n)+' 님, ':''}${h[0]} <span class="e">${h[1]}</span></h1><p>오늘은 무엇을 해 볼까요?</p><hr><div class="gsu">${(S.sg||G.SG).map((q,i)=>`<button type="button" data-a="gsu" data-v="${i}"><span class="e">${q[0]}</span>${esc(q[1])}</button>`).join('')}</div></div>`};
+const more=()=>{const q=(G.mq||'').trim(),L=GD.MO.filter(m=>!q||m[1].toLowerCase().includes(q.toLowerCase())),C=q?G.find(q):[];return`<div class="sc gmo">${q?'':'<p class="gti">길게 누르면 탭 바에 고정할 수 있어요</p>'}<div class="ggr">${L.map(m=>`<button type="button" class="gcrd" data-a="go" data-h="card" data-v="${m[0]}"><b>${m[0]==='space'&&(S.plan==='free'||S.plan==='go')?'라이브러리':m[1]}</b>${ci(m[0],27)}</button>`).join('')}</div>${q&&C.length?`<h4 class="gl">채팅</h4>${C.slice(0,12).map(G.row).join('')}`:''}${q&&!L.length&&!C.length?'<p class="none">찾는 것이 없어요</p>':''}</div>`};
+const dot=()=>`<div class="ghm"><span class="gdt">${ic('dot',74)}</span><h1 class="b">dot</h1><p>먼저 말을 걸고 일을 맡아 주는 도우미예요.<br>만 18세 이상 Plus·Pro·Business 에서 쓸 수 있어요.</p><p class="gof">이 연습용 앱에서는 아직 쓸 수 없어요</p></div>`;
+const TB=()=>[['home','hom','홈'],['dot','dot','dot'],...S.pins.map(p=>[p,p,(GD.MO.find(m=>m[0]===p)||[])[1]]),['more','grid','더 보기']];
+const PI={space:'file',proj:'fol',imgs:'img',sched:'clock',codex:'code',plug:'plus',fin:'chart',health:'heart',site:'web',gpt:'bag'};
+let last='';
+R.root=()=>{G.th();const c=G.cur(),t=c?'chat':S.tab;app.classList.toggle('gc',!!c);app.classList.toggle('gm',!c&&t==='more');app.classList.toggle('gd',!c&&t==='dot');
+ hd.innerHTML=G.gb('menu','gside','메뉴')+'<span class="f1"></span>'+(G.vo?G.gb('sl','gvset','음성 설정'):c?`<span class="gp2">${G.gb('edit','gnew','새 채팅')}${G.gb('dots','gdots','더 보기')}</span>`:t==='more'?G.gb('gear','gset','설정'):t==='dot'?'':(G.dr?G.gb('x','gdrx','그만두기'):G.gb('wave','gvoice','음성')));
+ if(c){const k='c'+c.id,s=$('.gmsg',bd),y=s&&last===k?s.scrollTop:null,end=s&&s.scrollHeight-s.scrollTop-s.clientHeight<40;bd.innerHTML=G.msgs(c);const n=$('.gmsg',bd);n.scrollTop=y==null||end?1e9:y;last=k}else{const s=$('.sc',bd),y=s&&last===t?s.scrollTop:0;bd.innerHTML=t==='more'?more():t==='dot'?dot():home();const n=$('.sc',bd);if(n&&y)n.scrollTop=y;last=t}
+ tb.innerHTML=TB().map(b=>{const on=t===b[0];return`<button type="button" data-a="gtab" data-v="${b[0]}" ${S.pins.includes(b[0])?'data-h="pin"':''} class="${on?'on':''}" aria-label="${b[2]}">${ic(b[0]==='home'&&on?'homf':b[0]==='more'&&on?'gridf':PI[b[0]]||b[1],23)}</button>`}).join('');G.cmp&&G.cmp()};
+A.gtab=v=>{if(S.pins.includes(v))return A.go(v);S.tab=v;S.cur=null;G.dr=null;G.mq='';G.hap();G.blur&&G.blur();R.chg()};
+A.gdrx=()=>{G.dr=null;R.root()};A.gnew=()=>{G.vend&&G.vend();G.dr=null;S.cur=null;S.tab='home';G.hap();R.home();R.chg()};
+A.gsu=v=>{const q=(S.sg||G.SG)[v];G.send(q[2]||q[1])};A.gask=v=>G.send(v);
+A.go=v=>({space:()=>G.lib(),proj:()=>G.projs(),imgs:()=>G.imgs(),plug:()=>G.plugs(),gpt:()=>G.gpts()}[v]||(()=>G.off(v)))();
+/* 연습용 앱에서 못 쓰는 기능 안내 */
+const OF={sched:['정해 둔 시간에 ChatGPT가 할 일을 해 주는 곳이에요.'],codex:['컴퓨터의 Codex 작업을 휴대폰에서 이어 보는 곳이에요.'],fin:['금융 자료를 모아 보는 곳이에요. 나라마다 쓸 수 있는 기능이 달라요.'],health:['건강 기록을 연결해 살펴보는 곳이에요. 나라마다 쓸 수 있는 기능이 달라요.'],site:['ChatGPT로 만든 사이트를 모아 보는 곳이에요.']};
+G.off=v=>{const m=GD.MO.find(q=>q[0]===v);page('gpg',e=>{e.innerHTML=G.hd(m[1])+`<div class="ghm in"><span class="gbig">${ci(v,64)}</span><h1 class="b">${m[1]}</h1><p>${OF[v][0]}</p><p class="gof">실제 계정과 서버가 있어야 해서 이 연습용 앱에서는 꺼져 있어요</p></div>`})};
+G.H.card=(v,el)=>{const a=G.at(el),on=S.pins.includes(v);G.pop(a.x,a.t+60,[on?['unpin','탭 바에서 고정 해제',()=>{S.pins=S.pins.filter(p=>p!==v);R.chg()}]:['pin','탭 바에 고정',()=>{const f=()=>{S.pins=[...S.pins,v];R.chg();toast('탭 바에 고정했어요')};if(S.pins.length<2)return f();const o=(i,p)=>[PI[p],(GD.MO.find(m=>m[0]===p)||[])[1]+' 대신 넣기',()=>{S.pins[i]=v;R.chg()}];setTimeout(()=>G.pop(196,640,S.pins.map((p,i)=>o(i,p)),{t:'탭 바가 가득 찼어요'}),200)}]])};
+G.H.pin=(v,el)=>{const a=G.at(el);G.pop(a.x,a.t,[['unpin','탭 바에서 고정 해제',()=>{S.pins=S.pins.filter(p=>p!==v);R.chg()}]])};
+/* ── 사이드바 ── */
+const when=t=>{const n=new Date();n.setHours(0,0,0,0);const d=n-t;return d<=0?'오늘':d<D?'어제':d<7*D?'지난 7일':d<30*D?'지난 30일':(x=>x.getFullYear()+'년 '+(x.getMonth()+1)+'월')(new Date(t))};
+G.row=c=>`<button type="button" class="gcr ${c.id===S.cur?'on':''}" data-a="gopen" data-h="chat" data-v="${c.id}"><span>${esc(c.t)}</span>${c.ar?'<em>보관됨</em>':''}${G.busy&&G.busy(c.id)?'<i class="gsp"></i>':''}</button>`;
+G.find=q=>{q=q.trim().toLowerCase();return S.cs.filter(c=>c.t.toLowerCase().includes(q)||c.ms.some(m=>String(m.x||'').toLowerCase().includes(q))).sort((a,b)=>b.ut-a.ut)};
+G.hit=(c,q)=>{const m=c.ms.find(m=>String(m.x||'').toLowerCase().includes(q.toLowerCase()));if(!m)return'';const t=GG.plain(m.x).replace(/\n+/g,' '),i=t.toLowerCase().indexOf(q.toLowerCase());if(i<0)return'';return esc(t.slice(Math.max(0,i-14),i))+'<b>'+esc(t.slice(i,i+q.length))+'</b>'+esc(t.slice(i+q.length,i+q.length+40))};
+let sq='';const slist=()=>{const q=sq.trim();if(q){const L=G.find(q);return L.length?L.map(c=>`<button type="button" class="gcr two" data-a="gopen" data-h="chat" data-v="${c.id}"><span>${esc(c.t)}${c.ar?' <em>보관됨</em>':''}</span><small>${G.hit(c,q)}</small></button>`).join(''):'<p class="none">검색 결과가 없어요</p>'}
+ const L=S.cs.filter(c=>!c.ar).sort((a,b)=>b.ut-a.ut),P=L.filter(c=>c.pin);let o=P.length?`<h4 class="gl">고정됨</h4>${P.map(G.row).join('')}`:'',g='';L.filter(c=>!c.pin).forEach(c=>{const w=when(c.ut);if(w!==g){g=w;o+=`<h4 class="gl">${w}</h4>`}o+=G.row(c)});return o||'<p class="none">아직 채팅이 없어요</p>'};
+A.gside=()=>{G.blur&&G.blur();sq='';app.classList.add('gsd');sheet('gside',b=>{if(!$('.gsl',b)){b.innerHTML=`<header><span class="glg">${logo(26)}</span><b class="f1">ChatGPT</b>${G.gb('edit','gsnew','새 채팅')}</header><label class="gsr">${ic('sr',19)}<input placeholder="채팅 검색" aria-label="채팅 검색"><button type="button" data-x aria-label="지우기" hidden>${ic('x',16)}</button></label><div class="gsl"></div><footer><button type="button" data-a="gset"><span class="gme"></span><span class="t"><b></b><small></small></span></button></footer>`;const i=$('input',b),x=$('[data-x]',b);i.oninput=()=>{sq=i.value;x.hidden=!sq;$('.gsl',b).innerHTML=slist()};x.onclick=()=>{i.value='';i.oninput();i.focus()}}
+ $('.gsl',b).innerHTML=slist();$('.gme',b).innerHTML=G.me(34);$('.t b',b).textContent=S.nick;$('.t small',b).textContent=(GD.PL.find(p=>p[0]===S.plan)||[])[1]},{end:()=>app.classList.remove('gsd')})};
+G.me=z=>R.F.me?`<img src="${R.F.me}" alt="" style="width:${z}px;height:${z}px">`:`<i style="width:${z}px;height:${z}px;font-size:${z*.38}px">${esc(S.nick.slice(0,2))}</i>`;
+A.gsnew=()=>{back();A.gnew()};A.gopen=v=>{G.vend&&G.vend();S.cur=v;G.dr=null;R.home();last='';R.chg()};
+/* 채팅 메뉴: 공유·이름 바꾸기·고정·프로젝트로 이동·보관·삭제 */
+G.cmenu=(c,x,y,o)=>G.pop(x,y,[['share','공유',()=>G.share(c)],['pen','이름 바꾸기',()=>R.say1('채팅 이름 바꾸기',c.t,v=>{if(v){c.t=v;R.chg()}},40)],[c.pin?'unpin':'pin',c.pin?'고정 해제':'고정',()=>{c.pin=c.pin?0:1;R.chg()}],['fol',c.pj?'프로젝트 바꾸기':'프로젝트로 이동',()=>G.mv(c)],['arc',c.ar?'보관 해제':'보관',()=>{c.ar=c.ar?0:1;if(c.ar&&S.cur===c.id){S.cur=null;S.tab='home'}R.chg();toast(c.ar?'채팅을 보관했어요':'보관을 풀었어요')}],null,['del','삭제',()=>ask('채팅을 삭제할까요?',`"${c.t}" 채팅을 삭제해요. 되돌릴 수 없어요.`,()=>{G.stop&&G.stop(c.id);S.cs=S.cs.filter(q=>q!==c);if(S.cur===c.id){S.cur=null;S.tab='home'}R.chg()},'삭제'),1]],Object.assign({t:c.t},o));
+G.H.chat=(v,el)=>{const a=G.at(el),c=G.chat(v);c&&G.cmenu(c,Math.min(a.x,190),a.b)};
+A.gdots=(v,el)=>{const a=G.at(el);G.cmenu(G.cur(),a.r,a.b,{r:1})};
+G.mv=c=>sheet('gsh',b=>{b.innerHTML=`<h3>프로젝트로 이동</h3>${G.li(S.pj.map(p=>[p.ic,p.n,'gmv',p.id,c.pj===p.id?'지금 여기':null]))}${c.pj?G.li([['x','프로젝트에서 빼기','gmv','']]):''}${G.li([['plus','새 프로젝트','gmvn']])}`;A.gmv=v=>{c.pj=v||null;back();R.chg();toast(v?'프로젝트로 옮겼어요':'프로젝트에서 뺐어요')};A.gmvn=()=>{back();setTimeout(()=>G.pjnew(p=>{c.pj=p.id;R.chg()}),350)}});
+G.share=(c,m)=>sheet('gsh',b=>{const x=m?GG.plain(m.x||(m.im?'[이미지] '+m.im.pr:'')):c.ms.map(q=>(q.w==='me'?S.nick:'ChatGPT')+': '+(q.x?GG.plain(q.x):q.im?'[이미지] '+q.im.pr:'[첨부]')).join('\n\n');b.innerHTML=`<h3>${m?'답변':'채팅'} 공유</h3><div class="gprv"><b>${esc(c.t)}</b><p>${esc(x.slice(0,170))}</p></div><p class="gnt">연습용 앱이라 공개 링크는 만들지 않아요. 대신 내용을 글로 보낼 수 있어요.</p>${G.li([['copy','글로 복사','gs1'],navigator.share?['share','다른 앱으로 보내기','gs2']:null,['down','텍스트 파일로 저장','gs3']])}`;A.gs1=()=>{R.copy(x);back();toast('복사했어요')};A.gs2=()=>{navigator.share({title:c.t,text:x}).catch(()=>{});back()};A.gs3=()=>{G.dl(new Blob([x],{type:'text/plain'}),c.t+'.txt');back()}});
+G.dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+A.gset=()=>G.sets();
+})();
