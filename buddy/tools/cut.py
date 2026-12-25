@@ -69,7 +69,7 @@ def sq(q,k):
 def save(q,n):q.resize((q.width*4,q.height*4),0).save(D+n+'.png',optimize=True)
 for n in('buddy','hompy','action','game','music','event','memo','pc','bubble','letter'):save(sq(F[n],36),'ib-'+n)
 for n in('gpad','mapan','talkpc','cup'):save(sq(F[n],28),'ib-'+n)
-k=F['key'].resize((22,round(22*F['key'].height/F['key'].width)),Image.LANCZOS);save(sq(k,24),'ib-key')
+# 열쇠는 테두리(진한 주황)를 벽으로 삼아 따로 땄음
 for n,t in(('fon','fon'),('foff','foff'),('play','play'),('ppl','ppl'),('home','home'),('disk','disk'),('mark','mark'),('on','st-on'),('on','emo'),('off','st-off')):save(sq(F[n],20),'ic-'+t)
 # 상태 얼굴: 원본 얼굴 + 작은 표시
 import colorsys
