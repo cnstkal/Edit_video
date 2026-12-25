@@ -83,3 +83,10 @@
 - 모션: `chatgpt/m/`의 `base.js` GM(입력창 `comp`, 답변 줄 `lay`→`drawR`, 말풍선 `bub`, 판 `sheet`, 메뉴 `menu`, 음성 원 `orb`), `screens.js` 화면(`home`·`room`·`side`·`more`…), `01`~`07`. 라이트·다크는 `O.dark`.
 - 직접 써보기: 뼈대는 `fromm/live/core.js`·`viewer.js`, 나머지는 `chatgpt/live/`: `data.js` 샘플(`GD`), `md.js` 마크다운과 준비된 답변(`GG.answer`), `main.js` 홈·사이드바·풍선 메뉴·길게 누르기(`window.GX`), `chat.js` 입력창·답변, `voice.js`, `more.js` 프로젝트·이미지·스페이스·플러그인·GPT, `sets.js` 설정·요금제, `kb.js` 화면 속 아이폰 키보드(전역 `KBD`, 다른 앱에서도 불러 쓸 수 있음), `panel.js` 제작 도구.
 - 답변은 준비된 글이고 진짜 AI가 아니다. 모델 이름·가격은 확인된 것(`GD.LV`·`GD.PL`)만 쓴다. 안쪽을 확인 못 한 곳(dot·Codex·금융 등)은 안내 화면만 둔다. 새 클래스는 모두 `g`로 시작.
+
+## 사운드클라우드 (`soundcloud/`)
+- `index.html` 모션 앱, `live.html` 직접 써보기. 아이콘·로고 `art.js`(SCA, Lucide·Simple Icons). 화면 글은 실제 앱처럼 영어, 샘플 제목·안내는 한국어. 아래 탭은 Home·Feed·+·Search·Library(Discover 탭은 지금 앱에 없음). 실제 앱은 검은 화면이지만 사용자 요청으로 흰 화면이 기본이고 다크를 고를 수 있다.
+- 샘플 곡은 `node soundcloud/tools/bake.js`로 식만 써서 만든 진짜 소리 12개(`a/*.mp3`), 파형은 `a/peaks.js`(SCP). sped up·slowed는 같은 파일을 빠르기만 바꿔 튼다.
+- 모션: `m/base.js` SC(파형 `wave`, 줄 `row`, 카드 `card`, 미니 플레이어 `mini`), `m/screens.js`, `01`~`07`. 사진을 받은 뒤 `ios/app.js`를 켠다.
+- 직접 써보기: 뼈대는 `fromm/live/core.js`·`viewer.js`, 키보드는 `chatgpt/live/kb.js`. `live/play.js` 재생기(전역 `SX`, `SX.P`), `main.js` 홈·피드·검색·라이브러리, `full.js` 플레이어·대기열·댓글, `lib.js` 아티스트·플레이리스트·다운로드, `etc.js` 업로드·알림·설정, `panel.js` 제작 도구. 새 클래스는 모두 `c-`로 시작.
+- 시험할 때는 Range를 지원하는 서버를 쓴다(`python -m http.server`는 소리 위치 옮기기가 안 됨).
