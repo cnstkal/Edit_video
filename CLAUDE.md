@@ -116,3 +116,9 @@
 
 ## 이미지 저장·멈춤
 - 모션 앱: `ios/app.js`의 `SK`(멈춤·순간 고르기 막대)와 `shoot()`(지금 순간의 화면만 PNG, 폰 화면은 1179×2556, 부품은 투명 바탕). 직접 써보기: `ios/shot.js`가 `.panel`·`#tool` 맨 위에 단추를 넣고 페이지를 SVG로 베껴 화면 자리만 자른다. 새 live·pc 페이지에도 맨 끝에 불러온다.
+
+## 구글 (`google/`)
+- `index.html` 모션 앱, `live.html` 모바일, `pc.html` PC. 저장 칸 `edit-video-google`(모바일·PC 공유), 모션 `edit-video-google-m`.
+- `art.js` 아이콘·로고(출처는 `icons/`), `live/data.js` 주제·사이트·이미지 자료(모두 지어낸 샘플, 주소는 .example), `live/common.js` 둘이 함께 쓰는 것, `live/mob.js`·`live/pc.js` 각 화면.
+- 검색·AI·렌즈는 실제와 연결되어 있지 않으니 화면의 샘플 표시를 빼지 않는다.
+- 모션은 `m/base.js`(GX) 위에 `scenes.js`(01~04), `pc-parts.js`(05·06).
