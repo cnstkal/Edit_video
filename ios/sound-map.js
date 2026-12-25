@@ -51,6 +51,8 @@ put('br-time-push',at(N,.45));put('br-push',at(N,.45));put('br-push-hold',at(N,.
 put('fb-noti-push',at(N,.45));put('fb-noti-new',at(N,.85));put('fb-asset-push',at(N,.25));put('fb-profile-friend',at(N,2.5));put('fb-msg-receive',at(N,1.7));
 /* 틴더 */
 put('td-push-show',at(N,.45));put('td-asset-push',at(N,.25));put('td-list-new-msg td-list-new-match',at(N,.85));put('td-chat-receive',at(N,1.7));put('td-sub-pay',at(P,2.65));
+/* 프롬 */
+put('fr-alert-push',at(N,.45));put('fr-alert-tap',at(N,.35));put('fr-chat-new',at(N,.95));put('fr-chat-bubble',function(o){return at(o('m')==='me'?'imessage-send':'imessage-receive',.6)});put('fr-chat-burst',function(){return[.6,1.5,2.3,3.1].reduce(function(a,b){return a.concat(at('imessage-receive',b))},[])});put('fr-chat-send',function(o,m){return at('imessage-send',m.send||3)});put('fr-ticket-done',at('success',.4));put('fr-profile-join',at('success',1));
 /* 틱톡 */
 put('tt-post-push',at(N,.45));put('tt-inbox-new',at(N,.95));put('tt-inbox-receive',at(N,1.7));put('tt-inbox-send',function(o,m){return at('imessage-send',m.send||3)});put('tt-act-like',function(o){return o('dir')==='x'?[]:at('like',.8)});put('tt-act-double',at('like',.9));put('tt-asset-heart',at('like',.5));put('tt-post-done',at('success',.75));
 /* 버디버디 */
