@@ -15,4 +15,12 @@ d.addEventListener('touchend',function(e){var q=e.changedTouches[0],n=Date.now()
 d.addEventListener('dblclick',no,A);
 d.addEventListener('wheel',function(e){if(e.ctrlKey||e.metaKey)no(e)},A);
 d.addEventListener('focusin',vp,true);
+/* 직접 써보기(body.mob): 키보드가 올라올 때 아이폰이 화면을 통째로 밀어 올리지 않게, 폰 화면을 보이는 자리에 딱 맞춤 */
+var vv=window.visualViewport,mx=0,ot='';if(vv){
+s.textContent+='body.mob{position:fixed!important;inset:0;overflow:hidden!important}body.mob .wrap{position:relative;top:var(--vt,0px)}body.mob.kup{--hb:0px!important}body.mob.kup .wrap,body.mob.kup .box0{height:var(--vh)}body.mob.kup #phone{height:calc(var(--vh)/var(--k))}body.mob.kup #dock,body.mob.kup .tb{display:none}body.mob.kup #lvb{display:none}body.mob.kup.pn .wrap>.panel{top:var(--vt,0px);bottom:auto;height:var(--vh)}';
+var fitv=function(){var b=d.body;if(!b||!b.classList.contains('mob'))return;var a=d.activeElement,on=a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!/^(checkbox|radio|range|file)$/.test(a.type),h=vv.height,o=innerWidth>innerHeight?'l':'p';if(o!==ot){ot=o;mx=0}mx=Math.max(mx,h);var up=on&&mx-h>120,r=d.documentElement.style;
+  if(scrollY||scrollX)scrollTo(0,0);['.wrap','.box0','#phone','#app'].forEach(function(q){var e=d.querySelector(q);if(e&&e.scrollTop)e.scrollTop=0});b.scrollTop=0;
+  r.setProperty('--vh',h+'px');r.setProperty('--vt',Math.max(0,vv.offsetTop)+'px');var was=b.classList.contains('kup');b.classList.toggle('kup',!!up);if(up&&!was)[].forEach.call(d.querySelectorAll('.l-room .sc,.room .sc,.sc.log'),function(e){e.scrollTop=1e9})};
+['resize','scroll'].forEach(function(n){vv.addEventListener(n,fitv)});addEventListener('scroll',fitv,{passive:true});
+['focusin','focusout'].forEach(function(n){d.addEventListener(n,function(){[0,60,180,350,600].forEach(function(t){setTimeout(fitv,t)})})})}
 })();

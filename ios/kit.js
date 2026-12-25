@@ -95,7 +95,7 @@ function cover(im,a,b,w,h){if(want)got(a,b,w,h);var s=Math.max(w/im.width,h/im.h
 function put(im,a,b,s,r){if(im.alpha){var k=s/Math.max(im.width,im.height);x.drawImage(im,a-im.width*k/2,b-im.height*k/2,im.width*k,im.height*k)}else clip(a-s/2,b-s/2,s,s,s*r,function(){cover(im,a-s/2,b-s/2,s,s)})}
 /* 이 모션에 쓰이는 문구와 사진 자리 모으기 */
 /* 한 장면씩 살피며 글자·사진·색을 모음. scanA는 화면이 멈추지 않게 잘게 나눠서 함 */
-function sc0(c){c.roll=0;var v=document.createElement('canvas').getContext('2d');v.canvas.width=48;v.canvas.height=96;return{c:c,v:v,i:0,F:[],r:{t:{},p:{},r:{},c:{},l:{},F:[],tk:{},tq:[],f:0,q:base(48,96,c)}}}
+function sc0(c){c.roll=0;var v=document.createElement('canvas').getContext('2d',{willReadFrequently:true});v.canvas.width=48;v.canvas.height=96;return{c:c,v:v,i:0,F:[],r:{t:{},p:{},r:{},c:{},l:{},F:[],tk:{},tq:[],f:0,q:base(48,96,c)}}}
 function sc1(q){used=q.r;q.r.f=q.i;q.r.d=[];q.r.tq=[];ga=1;cl=[];want=null;rawOn=colOn=false;try{render(q.v,q.c,q.c.dur*q.i/36,{exit:false})}finally{q.r.F.push(q.r.d);used=null;mark()}q.F.push(q.v.getImageData(0,0,48,96).data);return ++q.i>36}
 function sc2(q){tidy(q.r);var mi=q.c.mine;if(mi){var nm=function(s){return !mi(s)};q.r.raw=q.r.raw.filter(nm);q.r.emo=q.r.emo.filter(nm);Object.keys(q.r.p).forEach(function(k){if(/^nv/.test(k))delete q.r.p[k]})}still(q.c,q.F,q.v);return q.r}
 function scan(c){var q=sc0(c);while(!sc1(q));return sc2(q)}
