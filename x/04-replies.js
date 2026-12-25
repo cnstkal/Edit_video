@@ -1,7 +1,7 @@
 /* 04 답글·대화 */
 (function(){
 const {O,clamp,lerp,E,S,IO,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,wrap,press,touch}=K,{mid}=FID,A=XA,I=IG,{Z,KT,c01,opt,lb,lp,lt,lu,seg,F,DIR,push,ty,tp,IOe,cut,roll,movie}=I,{plate}=PH,{V,q,ib,logo,vb,tl,tm,US,nm,id,vf,av,who,lines,rich,N,pics,vidb,quote,poll,ph,AX,heart,burst,acts,post,PS,LG,NVO,glass,tx,ty0,FB,fab,nav,navbg,badge,FT,ftx,tabs,head,feed,top,btn,fbtn,urow,sw,rad,rows,sheet,toast,spin,dim,appi,bg,bgc,ik,sb,LN,fil,card,dk,BL,PK,GN,RD,PU,W,DX,main,RS,rbar,det,comp,TR,NW,XT,sbox,trend,expl,RT,res,NTS,nh,nrow,nx,noti,CLS,crow,cY,chats,bub,mh,mbox,gifp,TK,GK,chat,PG,prof,DWR,DW,drawer,dY,spb,SPT,PPL,spcard,space,dock,ST,sett,sY,sub}=A;
-const seq=(t,a,d)=>i=>S(t,a+i*(d||.06),.42,1);
+const seq=(t,a,d)=>i=>K.en(S,t,a,i*(d||.06),.42,1);
 const P1=()=>Object.assign(PS()[0]),R=()=>RS(),me=(s,o)=>Object.assign({u:0,d:L('방금','now'),s,n:['','','',T('1')]},o);
 V(4,'x-detail-open','게시물 상세 열기·돌아가기',2.800,'게시물, 상세 화면, 답글 칸|게시물을 누르면 상세 화면이 오른쪽에서 들어오고 답글이 이어짐|타임라인|게시물 상세',2,t=>{const x=opt('dir')==='x',a=.8,k=x?1-S(t,a,.42,1):S(t,a,.45,1);push(k,()=>feed({st:{0:{bgk:x?0:press(t,a-.13)}}}),()=>det({pb:x?press(t,a-.13):0}));tp(x?28:200,x?80:215,t,a-.050)},{parts:[.7,1.900],opts:[DIR('열기','돌아가기')]});
 V(4,'x-replies-appear','답글 목록 등장·이어진 선',2.600,'원래 게시물, 답글, 이어진 선|원래 글 아래로 답글이 차례로 올라오고 이어진 답글 사이에 선이 내려옴|원래 글|답글이 달린 글',2,t=>{const rs=R();rs[0].ln=E(t,1.100,.5);const p=PS()[2];p.q=null;p.u=4;det({p,rs,ap:i=>i?S(t,.4+i*.13,.45,1):1})},{parts:[1.700,2.200]});

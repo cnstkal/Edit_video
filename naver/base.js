@@ -6,7 +6,7 @@ K.FOLD=['','01_Search_Home','02_Results','03_Home_Feed','04_Clip','05_Today_News
 const dk=()=>O.dark,bgc=()=>dk()?'#101113':'#ffffff',gy=()=>dk()?'#08090a':'#ecf0f6',ik=()=>dk()?'#f0f1f3':'#1e1f23',sb=()=>dk()?'#9a9ea6':'#80848d',LN=()=>dk()?'#26282c':'#e9ebef',fil=()=>dk()?'#26282d':'#f2f4f7',card=()=>dk()?'#1b1d20':'#ffffff';
 const bg=c=>lb(()=>rr(-2,-2,397,860,0,c||bgc()));
 const V=(f,id,n,d,sp,rl,fn,o)=>I.V(f,'nv-'+id,n,d,sp,rl,t=>{I.bar(o&&o.dk?W:ik());fn(t)},o);
-const hit=(x,y,t,a)=>I.tp(x,y,t,a-.050),pr=(t,a)=>press(t,a-.13),seq=(t,a,d)=>i=>S(t,a+i*(d||.07),.45,1);
+const hit=(x,y,t,a)=>I.tp(x,y,t,a-.050),pr=(t,a)=>press(t,a-.13),seq=(t,a,d)=>i=>K.en(S,t,a,i*(d||.07),.45,1);
 /* 부품이 차례로 나타남 */
 const AP=(ap,i,fn,dy)=>{const k=ap?c01(ap(i)):1;if(k>0)G({a:k,dy:(1-k)*(dy==null?18:dy)},fn)};
 /* ── 로고·아이콘 ── 24칸 */

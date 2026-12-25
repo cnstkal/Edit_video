@@ -13,7 +13,7 @@ F(1,4,'lockscreen_tap_wake','화면 탭하여 깨우기',Z,2.2,'누른 자리, �
 F(1,5,'lockscreen_raise_wake','들어서 깨우기',Z,2.6,'배경, 시계, 날짜 (화면 변화만)|검은 화면이 기울어져 있다가 바로 서며 → 화면이 저절로 켜짐|기울어진 검은 화면|켜진 잠금 화면','1',t=>{const k=S(t,.15,.75,.86);G({r:lerp(-.09,0,k),sy:lerp(.9,1,k),dy:(1-k)*60,x:SW/2,y:SH},()=>wake(E(t,.6,.5),S(t,.72,.55,.88)))});
 /* ── 02 시계·날짜 ── */
 const CB=[360,230];
-F(2,6,'lockscreen_clock_appear','시계 등장',[360,170],2,'시계 숫자|숫자가 하나씩 아래에서 올라오며 등장 → 제자리에 정착|아무것도 없음|시계','2',t=>{const s=TIME(),a=Array.from(s);let x=180-tw(s,120,600)/2;a.forEach((c,i)=>{const w=tw(c,120,600),k=S(t,.1+i*.07,.55,.72);G({a:k*1.6,dy:(1-k)*46,s:lerp(.75,1,k),x:x+w/2,y:85},()=>mid(c,x+w/2,128,120,600,W));x+=w})},D);
+F(2,6,'lockscreen_clock_appear','시계 등장',[360,170],2,'시계 숫자|숫자가 하나씩 아래에서 올라오며 등장 → 제자리에 정착|아무것도 없음|시계','2',t=>{const s=TIME(),a=Array.from(s);let x=180-tw(s,120,600)/2;a.forEach((c,i)=>{const w=tw(c,120,600),k=K.en(S,t,.1,i*.07,.55,.72);G({a:k*1.6,dy:(1-k)*46,s:lerp(.75,1,k),x:x+w/2,y:85},()=>mid(c,x+w/2,128,120,600,W));x+=w})},D);
 const FS=[{w:600,z:112,sy:1},{w:800,z:100,sy:1.55},{w:400,z:116,sy:1},{w:900,z:98,sy:1.25},{w:500,z:92,sy:2}];
 F(2,7,'lockscreen_clock_transition','시계 서체 변경',CB,5.4,'시계 숫자|굵기와 높이가 다른 다섯 가지 모양으로 이어서 바뀜 (숫자가 늘어나며 겹쳐 바뀜)|기본 시계|세로로 긴 시계','2',t=>{const n=clamp((t-.6)/1,0,4);const i=Math.min(3,Math.floor(n)),k=S(t,.6+i*1,.5,.82),q=clamp(k,0,1),a=FS[i],b=FS[i+1];if(t<.6){clock(180,72+a.z*.72*1,{...a});return}const sy=lerp(a.sy,b.sy,k),z=lerp(a.z,b.z,k),y=115+z*.36*1;G({a:1-E(q,.15,.6)},()=>G({sy,x:180,y:115},()=>mid(TIME(),180,y,z,a.w,W)));G({a:E(q,.1,.6)},()=>G({sy,x:180,y:115},()=>mid(TIME(),180,y,z,b.w,W)))},D);
 const CO=['#ffffff','#ffd9a8','#9fe8c5','#9ecbff','#ffb3cf','#ffe36e'];

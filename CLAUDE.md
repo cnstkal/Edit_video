@@ -9,7 +9,7 @@
 
 ## 공용 부품
 - `ios/kit.js` 그리기 도구(K), `ios/app.js` 화면·저장, `ios/nozoom.js` 확대 방지(모든 페이지에 필수)
-- `faceid/base.js` FID, `home/base.js` HM, `island/base.js` DI, `control/base.js` CC, `calls/base.js` PH, `keys/base.js` KY, `maps/base.js` MP, `safari/base.js` SF, `calendar/base.js` CL, `notes/base.js` NO, `insta/base.js` IG(아이콘·버튼·시트·아래 탭, `insta/screens.js` 피드·스토리·릴스·댓글·프로필 화면, `insta/dmparts.js` 대화방), `youtube/base.js` YT(레이어 선택 `media`·`ui`, 불러오기 연출 `anim`·`ap`), `kakao/base.js` KK(말풍선·대화방·아이콘, `kakao/screens.js` 친구·채팅 목록·프로필·통화 화면; IG 다음에 불러옴), `x/base.js` XA(게시물 `post`·타임라인 `feed`·아래 탭 `nav`, `x/screens.js` 상세·작성·검색·알림·채팅·프로필·스페이스·설정 화면), `naver/base.js` NV(검색창 `hbar`·`sbox`, 아래 탭 `nav`, 단추 `btn`, 목록 `rows`, 시트 `sheet`; `naver/art.js` 기본 사진·상품 그림과 추천 표정 `NA`, `naver/screens.js` 홈·검색·결과 화면; 유튜브 `art.js` 다음에 불러옴), `bereal/base.js` BR(언제나 어두운 화면, 앞뒤 사진 `dual`, 흐림 `blur`; `bereal/screens.js` 피드·카메라·댓글·프로필·달력·푸시; 그림은 `naver/art.js`를 같이 씀), `facebook/base.js` FB(반응 `rx`, 아래 탭 `nav`, 단추 `btn`, 목록 `rows`, 시트 `sheet`; `facebook/screens.js` 피드·게시물·댓글·스토리·릴스·친구·그룹·프로필·메신저; 그림은 `naver/art.js`; 모션 이름 앞에 묶음 이름이 저절로 붙음), `popup/base.js` PO(어디서나 쓰는 팝업 창 `PO.dlg`), `music/base.js` MU (`music/clips.js`는 처음 만든 17개, `music/screens.js`는 여러 파일이 같이 쓰는 화면)
+- `faceid/base.js` FID, `home/base.js` HM, `island/base.js` DI, `control/base.js` CC, `calls/base.js` PH, `keys/base.js` KY, `maps/base.js` MP, `safari/base.js` SF, `calendar/base.js` CL, `notes/base.js` NO, `insta/base.js` IG(아이콘·버튼·시트·아래 탭, `insta/screens.js` 피드·스토리·릴스·댓글·프로필 화면, `insta/dmparts.js` 대화방), `youtube/base.js` YT(레이어 선택 `media`·`ui`, 불러오기 연출 `anim`·`ap`), `kakao/base.js` KK(말풍선·대화방·아이콘, `kakao/screens.js` 친구·채팅 목록·프로필·통화 화면; IG 다음에 불러옴), `x/base.js` XA(게시물 `post`·타임라인 `feed`·아래 탭 `nav`, `x/screens.js` 상세·작성·검색·알림·채팅·프로필·스페이스·설정 화면), `naver/base.js` NV(검색창 `hbar`·`sbox`, 아래 탭 `nav`, 단추 `btn`, 목록 `rows`, 시트 `sheet`; `naver/art.js` 기본 사진·상품 그림과 추천 표정 `NA`, `naver/screens.js` 홈·검색·결과 화면; 유튜브 `art.js` 다음에 불러옴), `bereal/base.js` BR(언제나 어두운 화면, 앞뒤 사진 `dual`, 흐림 `blur`; `bereal/screens.js` 피드·카메라·댓글·프로필·달력·푸시; 그림은 `naver/art.js`를 같이 씀), `facebook/base.js` FB(반응 `rx`, 아래 탭 `nav`, 단추 `btn`, 목록 `rows`, 시트 `sheet`; `facebook/screens.js` 피드·게시물·댓글·스토리·릴스·친구·그룹·프로필·메신저; 그림은 `naver/art.js`; 모션 이름 앞에 묶음 이름이 저절로 붙음), `tinder/base.js` TD(카드 더미 `deck`, 반응 단추 `acts`, 표시 `stamp`, 아래 탭 `nav`; `tinder/screens.js` 상세·매치·LIKE·둘러보기·채팅·프로필·설정·구독), `popup/base.js` PO(어디서나 쓰는 팝업 창 `PO.dlg`), `music/base.js` MU (`music/clips.js`는 처음 만든 17개, `music/screens.js`는 여러 파일이 같이 쓰는 화면)
 
 ## 화면 규칙
 - 상태 막대(시간·아일랜드·신호)는 `PH.bar()`로 그린다. 직접 그릴 때는 `K.sbar()&&`를 앞에 붙여야 끄기가 된다.
@@ -19,6 +19,7 @@
 - 글자는 Pretendard, 자간 -2%. 이모지는 아이폰 기본 이모지(`emoji/`).
 - 보이는 글자는 `L(한국어, 영어)`나 `T(글자)`, 사진 자리는 `slot(이름, 설명)`으로 써서 모두 바꿀 수 있게 한다.
 - 저장은 MOV(투명)와 MP4(그린스크린) 두 가지. 끝 페이드아웃은 기본 꺼짐. 비슷한 모션은 따로 만들지 말고 `opts`로 묶는다.
+- 화면이 열릴 때 하나씩 올라오는 효과는 `S(t,a+i*.07,…)` 대신 `K.en(S,t,a,i*.07,…)`로 쓴다. 그래야 수정 탭의 '등장 효과' 끄기가 된다.
 - 같은 모션이 다른 앱에 이미 있는지 먼저 확인한다.
 - 수정 탭: `kit.js`가 그리는 동안 나온 글자·이모지·색을 저절로 모아 목록으로 만든다(`O.edit['~글자']`, `O.col['역할:색']`). 기본 그림처럼 목록에 안 나와야 하는 것은 `K.quiet(()=>…)` 안에서 그린다. 예: `youtube/art.js`.
 - `rl`: 1 문서로 확인, 2 실제 기능이지만 세부는 새로 그림, 3 설명용 연출.

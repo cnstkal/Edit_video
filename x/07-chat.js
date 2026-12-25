@@ -1,9 +1,9 @@
 /* 07 채팅(DM) */
 (function(){
 const {O,clamp,lerp,E,S,IO,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,wrap,press,touch}=K,{mid}=FID,A=XA,I=IG,{Z,KT,c01,opt,lb,lp,lt,lu,seg,F,DIR,push,ty,tp,IOe,cut,roll,movie}=I,{plate}=PH,{V,q,ib,logo,vb,tl,tm,US,nm,id,vf,av,who,lines,rich,N,pics,vidb,quote,poll,ph,AX,heart,burst,acts,post,PS,LG,NVO,glass,tx,ty0,FB,fab,nav,navbg,badge,FT,ftx,tabs,head,feed,top,btn,fbtn,urow,sw,rad,rows,sheet,toast,spin,dim,appi,bg,bgc,ik,sb,LN,fil,card,dk,BL,PK,GN,RD,PU,W,DX,main,RS,rbar,det,comp,TR,NW,XT,sbox,trend,expl,RT,res,NTS,nh,nrow,nx,noti,CLS,crow,cY,chats,bub,mh,mbox,gifp,TK,GK,chat,PG,prof,DWR,DW,drawer,dY,spb,SPT,PPL,spcard,space,dock,ST,sett,sY,sub}=A;
-const seq=(t,a,d)=>i=>S(t,a+i*(d||.06),.42,1);
+const seq=(t,a,d)=>i=>K.en(S,t,a,i*(d||.06),.42,1);
 const T0=()=>TK().map(m=>[m]),G0=()=>GK().map(m=>[m]),pop=(t,a)=>S(t,a,.4,.72),NV=(p,o)=>({parts:p,opts:(o||[]).concat([NVO])}),grpO=()=>seg('g','대화방',[['','1:1'],['g','그룹']]),isG=()=>opt('g')==='g';
-V(7,'x-chat-list','채팅 목록 등장',2.600,'검색 칸, 대화 줄, 안 읽은 점|위 막대와 검색 칸이 보이고 대화가 위에서부터 차례로 나타남|빈 화면|채팅 목록',2,t=>chats({ap:i=>S(t,.15+i*.07,.42,1)}),NV([1.200,2.200]));
+V(7,'x-chat-list','채팅 목록 등장',2.600,'검색 칸, 대화 줄, 안 읽은 점|위 막대와 검색 칸이 보이고 대화가 위에서부터 차례로 나타남|빈 화면|채팅 목록',2,t=>chats({ap:i=>K.en(S,t,.15,i*.07,.42,1)}),NV([1.200,2.200]));
 V(7,'x-chat-list-scroll','채팅 목록 스크롤',3,'대화 줄|위로 밀면 지난 대화가 이어서 보임|위쪽|아래쪽',2,t=>{const l=CLS();chats({ls:l.concat(l.map((e,i)=>[i===1?3:e[0],e[1],L('12월 '+(17-i)+'일','Dec '+(17-i)),0])),sc:K.roll(t,330*IOe(t,.5,1.200),280,420,0,{y:560})});touch(200,640-270*E(t,.5,.55),IO(t,.4,1.100,.12))},NV(null));
 V(7,'x-chat-open','대화방 들어가기·나오기',2.600,'대화 줄, 대화방|대화를 누르면 대화방이 오른쪽에서 들어오고 안 읽은 점이 사라짐|채팅 목록|대화방',2,t=>{const x=opt('dir')==='x',a=.8,k=x?1-S(t,a,.42,1):S(t,a,.45,1);push(k,()=>chats({r:{0:{bgk:x?0:press(t,a-.13),nw:x||k>.3?0:1}}}),()=>chat(T0(),{}));tp(x?28:200,x?80:196,t,a-.050)},NV([.7,1.800],[DIR('들어가기','나오기')]));
 V(7,'x-chat-new-row','목록에 새 메시지 도착',2.800,'대화 줄, 안 읽은 점, 아래 탭 숫자|새 메시지가 오면 그 대화가 맨 위로 올라오고 파란 점과 숫자가 생김|채팅 목록|맨 위로 올라온 대화',2,t=>{const a=.8,k=S(t,a,.5,1),g=t>a;chats({last:3,dy:{0:76*k,1:76*k,2:76*k,3:-228*k},r:{3:{bg:1,nw:c01(S(t,a+.1,.3,.7)),s:g?L('나도 그 책 읽는 중이야!','I’m reading that too!'):null,d:g?L('방금','now'):null}},b:{4:T(g?'2':'1')}})},NV([.7,1.800]));

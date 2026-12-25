@@ -1,7 +1,7 @@
 /* 02 채팅 목록 */
 (function(){
 const {O,clamp,lerp,E,S,IO,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,press,touch}=K,{mid}=FID,A=KK,I=IG,{W,Z,KT,c01,opt,lb,lp,lt,lu,seg,V,F,DIR,push,ty,kb,tp,IOe,tl,tm,cut,pic,movie,sh,list,spin}=I,{ink}=PH,{YL,BD,DK,CY,PH0,ki,ib,US,nm,face,av,badge,chips,nav,TX,hd,top,sec,btn,toast,rad,sw,rows,menu,mb,mh,chat,comp,TK,GK,al,bgc,cbg,fil,sb,LN,card,bg,frow,friends,CL,CY0,CH,crow,FD,chats,OL,now,short,prof,more,CD,emo,emop,atx,att,album,call,cbt,drawer,sfield,mark}=A;
-const seq=(t,a,d)=>i=>S(t,a+i*(d||.05),.42,1);
+const seq=(t,a,d)=>i=>K.en(S,t,a,i*(d||.05),.42,1);
 V(2,'ka-chats-open','채팅 목록 등장',2.600,'제목, 폴더 알약, 채팅방 줄|제목 → 폴더 → 채팅방 줄이 위에서부터 차례로 나타남|빈 화면|채팅 목록',3,t=>chats({ap:seq(t,.15)}),{parts:[1.200,2.200]});
 V(2,'ka-chats-new-message','새 메시지가 와서 맨 위로 올라가기',3,'채팅방 줄, 미리보기, 숫자 풍선|아래쪽 채팅방의 미리보기와 시각이 바뀌며 줄이 맨 위로 올라가고 숫자 풍선이 톡 붙음|채팅 목록|맨 위로 온 채팅방',2,t=>{const a=.9,n=4,m=S(t,a,.5,1),dy={};for(let i=1;i<n;i++)dy[i]=CH*m;dy[n]=-(n-1)*CH*m;const on=t>a;chats({dy,last:n,r:{[n]:on?{s:L('지금 어디야? 거의 다 왔어!','Where are you? Almost there!'),d:L('지금','now'),bn:1,bk:S(t,a+.15,.35,.7)}:{}},tot:on?T('16'):T('15')})},{parts:[.8,2.200]});
 V(2,'ka-chats-scroll','채팅 목록 스크롤',3.200,'채팅방 줄|손가락으로 밀면 목록이 올라가고 천천히 멈춤|목록 위쪽|목록 아래쪽',2,t=>chats({sc:K.roll(t,150*IOe(t,.6,1.200),150,150,0)}),{parts:null});

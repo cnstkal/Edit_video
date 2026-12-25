@@ -1,7 +1,7 @@
 /* 02 게시물 작성 */
 (function(){
 const {O,clamp,lerp,E,S,IO,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,wrap,press,touch}=K,{mid}=FID,A=XA,I=IG,{Z,KT,c01,opt,lb,lp,lt,lu,seg,F,DIR,push,ty,tp,IOe,cut,roll,movie}=I,{plate}=PH,{V,q,ib,logo,vb,tl,tm,US,nm,id,vf,av,who,lines,rich,N,pics,vidb,quote,poll,ph,AX,heart,burst,acts,post,PS,LG,NVO,glass,tx,ty0,FB,fab,nav,navbg,badge,FT,ftx,tabs,head,feed,top,btn,fbtn,urow,sw,rad,rows,sheet,toast,spin,dim,appi,bg,bgc,ik,sb,LN,fil,card,dk,BL,PK,GN,RD,PU,W,DX,main,RS,rbar,det,comp,TR,NW,XT,sbox,trend,expl,RT,res,NTS,nh,nrow,nx,noti,CLS,crow,cY,chats,bub,mh,mbox,gifp,TK,GK,chat,PG,prof,DWR,DW,drawer,dY,spb,SPT,PPL,spcard,space,dock,ST,sett,sY,sub}=A;
-const seq=(t,a,d)=>i=>S(t,a+i*(d||.06),.42,1);
+const seq=(t,a,d)=>i=>K.en(S,t,a,i*(d||.06),.42,1);
 const TXS=()=>L('첫눈 오는 날 산책. 길이 이렇게 조용할 줄 몰랐다 ❄️','First snow walk of the year. So quiet ❄️'),TXO=()=>L('오늘 하늘 정말 예쁘다','The sky is so pretty today');
 const back=(k,o)=>{if(k<.997)feed(o)},up=(k,fn)=>{if(k>.002)G({dy:852*(1-c01(k))},()=>clip(0,0,393,860,0,fn))};
 V(2,'x-compose-open','작성 창 열기·닫기',2.600,'글쓰기 단추, 작성 창, 키보드|단추를 누르면 작성 창이 화면 전체로 올라오고 키보드와 커서가 나타남|타임라인|작성 창',2,t=>{const x=opt('dir')==='x',a=.8,k=x?1-S(t,a,.42,1):S(t,a,.45,1),[fx,fy]=FB();back(k,{pf:x?0:press(t,a-.13)});up(k,()=>comp({k:x?1-S(t,a-.02,.35,1):S(t,a+.18,.42,1),on:t}));tp(x?30:fx,x?80:fy,t,a-.050)},{parts:[.7,2],opts:[DIR('열기','닫기'),NVO]});

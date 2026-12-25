@@ -49,5 +49,7 @@ put('nv-lens-shot',at('shutter',.7));put('nv-voice',at('mic-on',.7));put('nv-cli
 put('br-time-push',at(N,.45));put('br-push',at(N,.45));put('br-push-hold',at(N,.1));put('br-asset-push',at(N,.2));put('br-shoot',at('shutter',.9,2.15));put('br-whole',at('shutter',.8,2.05));put('br-shutter',at('shutter',.8));put('br-rm-make',at('shutter',2));put('br-rm-instant',at('shutter',1.9));put('br-asset-shutter',at('shutter',1.2));
 /* 페이스북 */
 put('fb-noti-push',at(N,.45));put('fb-noti-new',at(N,.85));put('fb-asset-push',at(N,.25));put('fb-profile-friend',at(N,2.5));put('fb-msg-receive',at(N,1.7));
+/* 틴더 */
+put('td-push-show',at(N,.45));put('td-asset-push',at(N,.25));put('td-list-new-msg td-list-new-match',at(N,.85));put('td-chat-receive',at(N,1.7));put('td-sub-pay',at(P,2.65));
 window.SNDMAP=M;
 })();

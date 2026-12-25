@@ -1,7 +1,7 @@
 /* 13 교체용 부품 (투명 배경) */
 (function(){
 const {O,clamp,lerp,E,S,IO,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,wrap,press,touch}=K,{mid}=FID,A=XA,I=IG,{Z,KT,c01,opt,lb,lp,lt,lu,seg,F,DIR,push,ty,tp,IOe,cut,roll,movie}=I,{plate}=PH,{V,q,ib,logo,vb,tl,tm,US,nm,id,vf,av,who,lines,rich,N,pics,vidb,quote,poll,ph,AX,heart,burst,acts,post,PS,LG,NVO,glass,tx,ty0,FB,fab,nav,navbg,badge,FT,ftx,tabs,head,feed,top,btn,fbtn,urow,sw,rad,rows,sheet,toast,spin,dim,appi,bg,bgc,ik,sb,LN,fil,card,dk,BL,PK,GN,RD,PU,W,DX,main,RS,rbar,det,comp,TR,NW,XT,sbox,trend,expl,RT,res,NTS,nh,nrow,nx,noti,CLS,crow,cY,chats,bub,mh,mbox,gifp,TK,GK,chat,PG,prof,DWR,DW,drawer,dY,spb,SPT,PPL,spcard,space,dock,ST,sett,sY,sub}=A;
-const seq=(t,a,d)=>i=>S(t,a+i*(d||.06),.42,1);
+const seq=(t,a,d)=>i=>K.en(S,t,a,i*(d||.06),.42,1);
 const P=(id,n,box,d,sp,fn,o)=>F(13,id,n,box,d,sp,3,(t,w,h)=>fn(t,w,h),Object.assign({ly:0},o)),io=(t,d)=>S(t,.15,.5,.9)-S(t,d-.45,.35,1),OP=['tx',{}],cp=(w,h,fn,r)=>{lb(()=>shade(16,4,'rgba(0,0,0,.14)',()=>rr(10,10,w,h,r==null?20:r,bgc())));clip(10,10,w,h,r==null?20:r,fn)};
 const PO1=()=>seg('kind','게시물',[['','글만'],['i','사진'],['v','동영상'],['q','인용'],['l','링크'],['p','투표']]),pk=()=>{const k=opt('kind'),a=PS();return k==='i'?a[0]:k==='v'?a[4]:k==='q'?a[2]:k==='l'?a[3]:k==='p'?A.mkp('v'):Object.assign(a[2],{q:null})};
 P('x-asset-post','게시물 카드',[413,440],3.200,'게시물 한 개|카드가 아래에서 떠오름|없음|게시물 카드',(t)=>{const p=pk(),h=ph(p)-1,k=io(t,3.200);G({a:c01(k),dy:(1-c01(k))*40+(400-h)/2,s:lerp(.94,1,c01(k)),x:206,y:210},()=>cp(393,h,()=>G({dx:10},()=>post(p,10))))},{parts:[.8,2.700],opts:[PO1()]});

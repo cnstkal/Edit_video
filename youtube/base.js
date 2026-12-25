@@ -12,7 +12,7 @@ const media=(x,y,w,h,r,f)=>{r=Math.max(0,r||0);w=Math.max(.1,w);h=Math.max(.1,h)
 const post=()=>{if(opt('yl')!=='md')return;const g=C(),p=new Path2D();MR.forEach(q=>{const a=new Path2D();a.roundRect(q.x,q.y,q.w,q.h,q.r||0);p.addPath(a,q.m)});g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-in';g.fillStyle='#000';g.fill(p);g.restore()};
 const ui=f=>{if(opt('yl')!=='md')f()};
 /* 불러오기 연출: 끄면 회색 자리·로딩 원·차례로 나타나기 없이 처음부터 다 보임 */
-const LDO=seg('ld','불러오기 연출',[['','켜기 (차례로 나타남)'],['n','끄기 (처음부터 보임)']]),anim=()=>opt('ld')!=='n',ap=v=>anim()?v:1;
+const LDO=seg('ld','불러오기 연출',[['','켜기 (차례로 나타남)'],['n','끄기 (처음부터 보임)']]),anim=()=>opt('ld')!=='n',ap=v=>anim()&&!K.still()?v:1;
 /* 화면 모션 V(세로), LV(가로 화면) */
 const bc={v:0};
 const V=(f,id,n,d,sp,rl,fn,o)=>{o=o||{};SF.F(f,id,n,Z,d,sp,rl,t=>{MR.length=0;bc.v=0;scr(()=>{fn(t);ui(()=>{if(bc.v!=='none')PH.bar(bc.v||P().ink)})},{bar:0});post()},Object.assign({},o,{ly:0,opts:(o.opts||[]).concat([LYO,LDO])}))};
