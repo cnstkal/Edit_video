@@ -45,5 +45,7 @@ put('nv-push',at(N,.45));put('nv-asset-push',at(N,.2));put('nv-noti-new',at(N,.8
 put('nv-pay-result',function(o){return at(o('m')==='x'?'error':P,.35)});put('nv-order-done nv-asset-done',at(P,.35));put('nv-pay-faceid',at('face-ok',1.6));
 put('nv-pay-password',function(o){var a=at('key-letter',1.1,1.34,1.58,1.82,2.06,2.3);return o('m')==='x'?a.concat([['error',2.65]]):a});
 put('nv-lens-shot',at('shutter',.7));put('nv-voice',at('mic-on',.7));put('nv-clip-like',function(){return at('like',.7)});put('nv-asset-cliplike',at('like',.2));
+/* 비리얼 */
+put('br-time-push',at(N,.45));put('br-push',at(N,.45));put('br-push-hold',at(N,.1));put('br-asset-push',at(N,.2));put('br-shoot',at('shutter',.9,2.15));put('br-whole',at('shutter',.8,2.05));put('br-shutter',at('shutter',.8));put('br-rm-make',at('shutter',2));put('br-rm-instant',at('shutter',1.9));put('br-asset-shutter',at('shutter',1.2));
 window.SNDMAP=M;
 })();
