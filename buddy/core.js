@@ -2,20 +2,22 @@
 (function(g){
 const KEY='buddybuddy-1',ST={on:['접속','st-on'],away:['자리비움','st-away'],busy:['다른용무중','st-busy'],call:['통화중','st-call'],study:['공부중','st-study'],eat:['식사중','st-eat'],lack:['애정결핍','st-lack'],boy:['남친구함','st-boy'],girl:['여친구함','st-girl'],off:['비접속','st-off']};
 const F=(id,nick,st,gr,x)=>Object.assign({id,nick,st,g:gr||0},x),now=()=>Date.now(),H=36e5;
-const def=()=>({me:{id:'☆버디짱☆',nick:'방학이 최고야~~♬',st:'on',intro:'놀러와줘서 고마워요 (방긋)\n일촌 말고 버디해요~ ㅋㅋ',real:'김버디'},gr:['내 친구','우리반','학원'],
-fr:[F('★은하별★','오늘 야자 째고 싶다 ㅠㅠ','on'),F('ㅇrㄱi공쥬','♡행복하자 우리♡','on',0),F('xX까만별Xx','건들지마라...','busy',0),F('바람의파이터','축구하러 갈사람','on',1),F('솜사탕ㅎㅎ','','away',1),F('Oi달빛소년iO','시험기간 잠수','study',1),F('딸기우유♥','수학숙제 보여줄사람~!','on',2),F('토토로사랑','','off',0),F('얼음왕자v','폰 바꿨음 번호 물어봐','off',1),F('꼬마마법사','ㅂrㅂr2','off',2),F('노란우산','비오는 날이 좋아','off',2)],
+const def=()=>({me:{id:'☆버디짱☆',nick:'방학이 최고야~~♬',st:'on',intro:'놀러와줘서 고마워요 (방긋)\n일촌 말고 버디해요~ ㅋㅋ',real:'김버디'},gr:['내친구','우리반','학원'],
+fr:[F('mr.버디','매일매일 부츠 신고 뛰어요','on'),F('★은하별★','오늘 야자 째고 싶다 ㅠㅠ','on'),F('ㅇrㄱi공쥬','♡행복하자 우리♡','on',0),F('xX까만별Xx','건들지마라...','busy',0),F('바람의파이터','축구하러 갈사람','on',1),F('솜사탕ㅎㅎ','','away',1),F('Oi달빛소년iO','시험기간 잠수','study',1),F('딸기우유♥','수학숙제 보여줄사람~!','on',2),F('토토로사랑','','off',0),F('얼음왕자v','폰 바꿨음 번호 물어봐','off',1),F('꼬마마법사','ㅂrㅂr2','off',2),F('노란우산','비오는 날이 좋아','off',2)],
 notes:[{k:'in',w:'솜사탕ㅎㅎ',x:'내일 준비물 색종이래~ 까먹지마!!',t:now()-20*H,rd:1},{k:'in',w:'얼음왕자v',x:'야 나 폰 바꿈ㅋㅋ 번호 문자로 보낼게',t:now()-50*H,rd:1},{k:'out',w:'★은하별★',x:'낼 학교에서 봐~ (안녕)',t:now()-19*H,rd:1}],
 log:{'★은하별★':[{w:1,x:'숙제 다 했어?',t:now()-26*H},{w:0,x:'아니 아직 ㅋㅋㅋ (메롱)',t:now()-26*H+4e4}]},hp:{},sms:[],memo:[{x:'토요일 3시 떡볶이집 앞에서 모임'},{x:'버디빈 이모티콘 24개 다 써보기!'}],fav:[['버디버디 홈페이지','www.buddybuddy.co.kr'],['버디홈피','home.buddybuddy.co.kr']],req:[],share:['방학계획표.hwp','단체사진_소풍.jpg'],mye:[],
-set:{zoom:'',theme:'xp',dbl:'note',snd:true,pop:true,auto:false,automsg:'지금은 자리에 없어요~ 이따 쪽지 남길게요!',list:'both',sort:0,hpic:true,bg:'#ffffff',enter:true,sim:true,tick:true},login:{id:'buddy',save:true,auto:false}});
+set:{zoom:'',theme:'xp',dbl:'note',snd:true,pop:true,auto:false,automsg:'지금은 자리에 없어요~ 이따 쪽지 남길게요!',list:'both',sort:0,hpic:true,bg:'#ffffff',enter:true,sim:true,tick:true},login:{id:'buddy',save:true,auto:false,hide:false}});
 let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));S.set=Object.assign(def().set,S.set)}catch(e){S=def()}
+if(!S.v){S.v=2;if(!S.fr.some(f=>f.id==='mr.버디'))S.fr.unshift(def().fr[0]);if(S.gr[0]==='내 친구')S.gr[0]='내친구'}
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},150)};
 const fr=id=>S.fr.find(f=>f.id===id),two=n=>String(n).padStart(2,'0'),clock=t=>{const d=new Date(t||now()),h=d.getHours();return(h<12?'오전 ':'오후 ')+(h%12||12)+':'+two(d.getMinutes())},day=t=>{const d=new Date(t);return`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`};
+const stamp=t=>{const d=new Date(t);return`${two(d.getMonth()+1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`};
 /* ── 이미지 칸 ── 넣은 그림은 이 브라우저에만 저장됨 */
 const M={},db=new Promise(r=>{try{const q=indexedDB.open('buddybuddy',1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
 const put=(k,v)=>db.then(d=>{if(d){const s=d.transaction('i','readwrite').objectStore('i');v?s.put(v,k):s.delete(k)}});
 const paint=()=>document.querySelectorAll('[data-im]').forEach(e=>{const u=M[e.dataset.im];if(e.src!==undefined&&e.tagName==='IMG'){if(u)e.src=u;return}e.classList.toggle('e',!u);e.style.backgroundImage=u?`url("${u}")`:'';if(e.dataset.l!=null)e.textContent=u?'':e.dataset.l});
 const IMG={M,paint,ready:db.then(d=>new Promise(r=>{if(!d)return r();const q=d.transaction('i').objectStore('i').openCursor();q.onsuccess=()=>{const c=q.result;if(c){M[c.key]=c.value;c.continue()}else r()};q.onerror=()=>r()})),
- slot:(k,w,h,c,l)=>`<span class="im ${c||''}${M[k]?'':' e'}" data-im="${esc(k)}" ${l!=null?`data-l="${esc(l)}"`:''} style="width:${w}px;height:${h}px;${M[k]?`background-image:url(&quot;${M[k]}&quot;)`:''}">${l!=null&&!M[k]?esc(l):''}</span>`,
+ slot:(k,w,h,c,l)=>`<span class="im ${c||''}${M[k]?'':' e'}" data-im="${esc(k)}" ${l!=null?`data-l="${esc(l)}"`:''} style="width:${/%/.test(w)?w:w+'px'};height:${/%/.test(h)?h:h+'px'};${M[k]?`background-image:url(&quot;${M[k]}&quot;)`:''}">${l!=null&&!M[k]?esc(l):''}</span>`,
  set(k,v){if(v)M[k]=v;else delete M[k];put(k,v);paint()},
  file:(acc)=>new Promise(r=>{const i=document.createElement('input');i.type='file';if(acc)i.accept=acc;i.style.cssText='position:fixed;left:-99px';i.onchange=()=>{r(i.files[0]||null);i.remove()};i.oncancel=()=>{r(null);i.remove()};document.body.append(i);i.click()}),
  /* 큰 사진은 줄이고, 움직이는 GIF는 그대로 둠 */
@@ -40,8 +42,11 @@ const SIM={any,text:s=>{const r=R.find(q=>q[0].test(s));return any(r?r[1]:Z)},
  later(f,a,b){return setTimeout(f,a+Math.random()*((b||a)-a))},
  tick(){if(!g.LOGGED||!S.set.tick||!S.set.sim)return;const f=any(S.fr.filter(q=>!q.blk));if(!f)return;if(f.st==='off')SIM.state(f.id,'on');else if(Math.random()<.35)SIM.state(f.id,any(['off','away','on','eat']));else if(f.st==='on'&&Math.random()<.5)SIM.note(f.id,any(['뭐해~~? 심심해 ㅠㅠ','낼 학교 몇시까지 가?? (생각)','ㅋㅋㅋ 내 홈피 놀러와~ (룰루)','이따 게임 한판 ㄱㄱ? (최고)']))}};
 setInterval(()=>SIM.tick(),75000);
-Object.assign(g,{S,ST,save,fr,clock,day,IMG,SN:{play,tune},EM,toast,SIM,reset(){localStorage.removeItem(KEY);clearTimeout(tm);indexedDB.deleteDatabase('buddybuddy');location.reload()}});
-/* 청록색 창 틀: 왼쪽 위 흰 탭 + 오른쪽 단추. 실제 6.0 창 모양 */
-g.skin=(icn,name,btns,inner)=>`<div class="bb"><div class="hd"><h3>${ic(icn)}${name}</h3>${btns.map(b=>`<button type="button" data-a="${b[1]}">${b[0]}</button>`).join('')}</div><div class="in">${inner}</div></div>`;
+Object.assign(g,{S,ST,save,fr,clock,day,stamp,IMG,SN:{play,tune},EM,toast,SIM,reset(){localStorage.removeItem(KEY);clearTimeout(tm);indexedDB.deleteDatabase('buddybuddy');location.reload()}});
+/* 청록 창 틀(실제 XP 시절 화면): 위쪽 흰 줄(아이콘·이름 | 글자 단추), 아래 연한 칸, 맨 밑 한 줄 소식 */
+const AD=['애니쪽지로 마음을 전해 보세요~♬','버디빈 새 이모티콘 24종 등장!!','내 버디홈피 꾸미기 대~잔치!!','버디챗에서 새 친구를 만나 보세요'];
+g.skin=(icn,name,btns,inner,ad)=>`<div class="bb"><div class="hd">${/^[a-z]+$/.test(icn)&&['bubble','letter','buddy','music','memo','hompy','talkpc','event'].includes(icn)?ib(icn):ic(icn)}<h3>${name}</h3><span class="g"></span>${btns.map(b=>`<a data-a="${b[1]}">${b[0]}</a>`).join('<i></i>')}</div><div class="in">${inner}${ad?`<div class="ad">${SIM.any(AD)}</div>`:''}</div></div>`;
+/* 6.0 애니쪽지 창 모양: 왼쪽 위 흰 탭 */
+g.skinA=(icn,name,btns,inner)=>`<div class="bb old"><div class="hd"><h3>${ic(icn)}${name}</h3>${btns.map(b=>`<button type="button" data-a="${b[1]}">${b[0]}</button>`).join('')}</div><div class="in">${inner}</div></div>`;
 g.ins=(t,s)=>{const a=t.selectionStart==null?t.value.length:t.selectionStart,b=t.selectionEnd==null?a:t.selectionEnd;t.value=t.value.slice(0,a)+s+t.value.slice(b);t.focus();t.selectionStart=t.selectionEnd=a+s.length;t.dispatchEvent(new Event('input'))};
 })(window);

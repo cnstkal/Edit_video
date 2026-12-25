@@ -1,4 +1,4 @@
-/* 버디버디 그림: 버디빈, 날개 신발, 뒷그림, 장식. 모두 캔버스에 그림. tools/bake.js가 이걸로 img/ 파일을 만든다 */
+/* 버디버디 그림: 버디빈, 뒷그림, 장식. 모두 캔버스에 그림. tools/bake.js가 이걸로 img/ 파일을 만든다 */
 (function(g){
 const OL='#4b2f1e',pa=(c,d,f,s,w)=>{const p=new Path2D(d);if(f){c.fillStyle=f;c.fill(p)}if(s!==0){c.strokeStyle=s||OL;c.lineWidth=w||1.6;c.lineJoin=c.lineCap='round';c.stroke(p)}},
 el=(c,x,y,a,b,f,s,w)=>{c.beginPath();c.ellipse(x,y,a,b==null?a:b,0,0,7);if(f){c.fillStyle=f;c.fill()}if(s!==0){c.strokeStyle=s||OL;c.lineWidth=w||1.6;c.stroke()}},
@@ -14,9 +14,6 @@ function back(c,n,w,h,t){t=t||0;const G=(a,b)=>{const q=c.createLinearGradient(0
  if(n===4){G('#1c2a66','#5a5cae');for(let i=0;i<16;i++)star(c,(i*47)%w,(i*29)%(h*.75),2+Math.abs(Math.sin(t*3+i))*2.200,'#fff6a8');el(c,w*.8,h*.18,11,11,'#ffe98a',0);el(c,w*.8+5,h*.18-3,10,10,'#25347a',0)}
  if(n===5){G('#a8e2f7','#eafbe0');c.fillStyle='#8fd062';c.fillRect(0,h*.76,w,h*.24);for(let i=0;i<8;i++)flw(c,(i*29)%w+6,h*.8+(i%3)*h*.07,1,['#ff7fa8','#fff','#ffb42e'][i%3])}}
 const hrt=(c,x,y,s,f)=>at(c,x,y,s/10,0,()=>pa(c,'M0 9C-16-1-10-13 0-5C10-13 16-1 0 9Z',f,0)),star=(c,x,y,s,f,st)=>{let d='';for(let i=0;i<10;i++){const r=i%2?s*.42:s,a=-Math.PI/2+i*Math.PI/5;d+=(i?'L':'M')+(x+Math.cos(a)*r).toFixed(2)+' '+(y+Math.sin(a)*r).toFixed(2)}pa(c,d+'Z',f,st||0)};
-/* 날개 달린 신발. 64칸 */
-function shoe(c,m){const A=m==='g'?['#9ad62f','#6fae16','#e9f9c8','#44720a']:['#ffd23c','#eda514','#fff3bd','#8a5a08'];pa(c,'M38 30C44 14 55 6 62 5C60 12 61 14 57 18C61 19 60 24 55 26C57 30 53 34 48 34C46 38 42 39 38 38Z','#fff',m==='g'?'#6b9a4a':'#8aa9bd',2.200);pa(c,'M44 30C49 22 54 18 57 18M44 34C49 30 52 27 55 26',null,m==='g'?'#a9c99a':'#b8cfdc',1.800);
- pa(c,'M25 18C31 14 40 16 43 22C46 32 47 42 48 50C48 54 46 56 42 56L12 56C3 56 1 48 6 43C12 38 22 36 24 30Z',A[0],A[3],2.400);pa(c,'M4 50C16 54 34 53 48 49L48 52C48 55 46 57 42 57L12 57C7 57 4 54 4 50Z','#fff',A[3],2);pa(c,'M24 19C30 22 38 22 42 21',null,A[1],3.500);pa(c,'M22 33L30 37M19 37L27 41M15 40L22 44',null,A[2],2.600);pa(c,'M8 45C10 42 14 41 16 41',null,A[2],2.600)}
 /* 버디빈: 24칸. k 이름, t 0~1 되풀이 */
 const BN=['방긋','하하','윙크','사랑','뽀뽀','엉엉','삐짐','화남','깜짝','졸려','부끄','메롱','멋짐','아파','생각','축하','안녕','최고','냠냠','룰루','열공','추워','더워','반짝'],BC=['#ffd83a','#ffd83a','#a9dc4a','#ff9dbb','#ff9dbb','#8fcdf2','#ffb04a','#ff6a4d','#ffd83a','#b9a7ea','#ff9dbb','#a9dc4a','#ffd83a','#c6d86a','#8fcdf2','#ffb04a','#a9dc4a','#ffd83a','#ffb04a','#b9a7ea','#a9dc4a','#8fcdf2','#ff8a5a','#ffd83a'];
 function bean(c,n,t){const k=BN[n],w=Math.sin(t*6.283),e=(x,y,m)=>{if(m==='^')pa(c,`M${x-1.700} ${y+1}L${x} ${y-1}L${x+1.700} ${y+1}`,null,'#3a2318',1.100);else if(m==='-')pa(c,`M${x-1.600} ${y}H${x+1.600}`,null,'#3a2318',1.200);else if(m==='x')pa(c,`M${x-1.300} ${y-1.300}l2.600 2.600m0-2.600l-2.600 2.600`,null,'#3a2318',1.100);else if(m==='o')el(c,x,y,2,2.300,'#fff','#3a2318',.9);else el(c,x,y,1.200,1.700,'#3a2318',0)};
@@ -33,5 +30,5 @@ function deco(c,n,w,h,t){const C=['#ff5c8a','#ffc62e','#5ac0f0','#8bd04a','#b98a
  if(n===3){const u=(t*.45+q)%1;at(c,p+Math.sin(t*3+i)*4,u*(h+12)-6,1,t*4+i,()=>{c.fillStyle=C[i%5];c.fillRect(-2.500,-1.500,5,3)})}if(n===4){const u=(t*.22+q)%1;el(c,p+Math.sin(t+i)*6,u*(h+8)-4,1.500+i%3,1.500+i%3,'#fff',0);}
  if(n===5&&i<5){const u=(t*.16+q)%1;at(c,(i*47+14)%w,h+30-u*(h+80),.8,Math.sin(t*2+i)*.08,()=>{pa(c,'M0 14C-3 22 3 28 0 36',null,'#888',1);el(c,0,0,11,13,C[i]);pa(c,'M-5-5C-4-8-2-9 0-9',null,'rgba(255,255,255,.8)',2)})}
  if(n===6){const u=(t*.25+q)%1,r=3+i%4*2;el(c,p+Math.sin(t*2+i)*4,h-u*(h+20)+10,r,r,'rgba(255,255,255,.25)','rgba(255,255,255,.9)',1)}}}
-g.BA={L,OL,pa,el,at,tx,back,deco,hrt,star,flw,shoe,bean,BN};
+g.BA={L,OL,pa,el,at,tx,back,deco,hrt,star,flw,bean,BN};
 })(window);
