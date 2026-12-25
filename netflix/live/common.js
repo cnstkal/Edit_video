@@ -40,7 +40,7 @@ const myb=(i,c)=>`<button type="button" class="${c||'n-ib'} ${isMy(i)?'on':''}" 
  rate=i=>`<div class="n-rt">${RT.map(r=>`<button type="button" data-a="lk" data-v="${i}|${r[0]}" class="${lk(i)===r[0]?'on':''}">${ic(lk(i)===r[0]?r[2]:r[1],24)}<span>${r[3]}</span></button>`).join('')}</div>`;
 /* 재생 단추 글 */const plt=i=>{const a=at(i);return a&&a.r>0||a&&a.e!=='1-1'&&a.e!=='m'?'이어보기':'재생'};
 /* ── 검색 ── */
-P.hq=q=>{q=q.trim();if(!q)return;const p=me();p.q=[q,...p.q.filter(x=>x!==q)].slice(0,8);keep()};A.qx=v=>{const p=me();p.q=p.q.filter(x=>x!==v);chg()};A.qall=()=>{me().q=[];chg()};
+P.hq=q=>{q=q.trim();const p=me();if(!q||!p)return;p.q=[q,...p.q.filter(x=>x!==q)].slice(0,8);keep()};A.qx=v=>{const p=me();p.q=p.q.filter(x=>x!==v);chg()};A.qall=()=>{me().q=[];chg()};
 /* ── 저장(모바일): 샘플 영상 파일을 이 브라우저에 진짜로 받아 둠 ── */
 let dg=0;P.dlg=()=>dg;A.dl=v=>{const[i,e]=v.split('|'),p=me(),k=i+'|'+e,h=p.dl.indexOf(k);if(h>=0)return ask('저장한 콘텐츠를 삭제할까요?',t(i).t+' '+epn(t(i),e),()=>{p.dl.splice(h,1);chg()},'삭제');if(dg)return toast('하나씩 저장하고 있어요');const vk=t(i).v,ref=()=>{dg=0;p.dl.unshift(k);chg();toast('저장했어요. 나의 넷플릭스에서 볼 수 있어요')};if(F['dl-'+vk]||F[vk])return ref();dg=k;R.re();fetch('v/'+vk+MP).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>file.put('dl-'+vk,b)).then(ref).catch(()=>{dg=0;R.re();toast('저장하지 못했어요. 연결을 확인해 주세요')})};
 const dlb=(i,e,z)=>{const k=i+'|'+e,o=me().dl.includes(k);return `<button type="button" class="n-ib ${o?'on':''} ${dg===k?'ing':''}" data-a="dl" data-v="${k}" aria-label="${o?'저장됨':'저장'}">${ic(o?'dlok':'dl',z||24)}</button>`};
@@ -67,7 +67,7 @@ const files=()=>new Promise(r=>{const q=indexedDB.open(FRC.key,1);q.onerror=()=>
  pull=async s=>{let o;try{o=JSON.parse(s)}catch(e){return}if(!o||!o.pf)return;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o);if(JSON.stringify(S).includes('"f-'))await files();if(cur&&!me()){set('');P.kick&&P.kick()}const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.value)return a.addEventListener('blur',()=>R.re(),{once:true});R.re()};
 addEventListener('storage',e=>{if(e.key===FRC.key&&e.newValue)pull(e.newValue)});addEventListener('pageshow',e=>{if(e.persisted)pull(localStorage.getItem(FRC.key))});
 /* 미리보기: 소리 없는 영상 */
-P.pv=(e,i)=>{const p=me();if(!e||!p||!p.set.prev||$('video',e))return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.className='n-pv';v.src=vs(t(i).v);v.onplaying=()=>v.classList.add('ok');e.append(v);v.play().catch(()=>v.remove());return v};
+P.pv=(e,i)=>{const p=me();if(!e||!p||!p.set.prev||!t(i)||$('video',e))return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.className='n-pv';v.src=vs(t(i).v);v.onplaying=()=>v.classList.add('ok');e.append(v);v.play().catch(()=>v.remove());return v};
 const vs=v=>F['dl-'+v]||F[v]||'v/'+v+MP;
 const len0=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 Object.assign(P,{MP,ic,word,mark,pu,got,im,tint,av,t,age,len,isn,eps,epn,nxt,me,set,ok,ls,all,isMy,lk,wt,at,cw,rec,liked,sim,pick,find,rows,hero,card,row,meta,none,sim0,myb,RT,rti,rate,plt,dlb,ago,chg,vs,len0,sw,cur:()=>cur});
