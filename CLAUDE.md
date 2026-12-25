@@ -112,6 +112,9 @@
 - 영상 `v/a~d`는 `tools/bake.sh`가 `tiktok/v`를 가로로 잘라 이어 붙인 64초 샘플. 화면에는 늘 '샘플 영상'이라고 적고 시간은 실제 길이로 보여 준다. 자막 글은 `NFD.CU`.
 - 모션: `m/base.js` NX(포스터 `po`, 줄 `row`, 재생기 `player`, 눕힌 화면 `land`, PC 창 `win`·`VP`), `m/scenes.js` 01~05, `m/pc-parts.js` 06·07. 그림을 받은 뒤 `ios/app.js`를 켠다.
 
+## LINE (`line/`)
+- 모바일만. `index.html` 모션 앱(`m/base.js`), `live.html` 직접 써보기(`live.js`+`live.css`, 뼈대 `live/ui.js`). 사람·글·사진·스티커는 코드로 그린 샘플, 결제·송금·통화는 연습 화면이라고 적는다.
+
 ## 당근 (`daangn/`)
 - 모바일만. PC 버전은 사용자가 만들지 말라고 했으니 추가하지 않는다. `index.html` 모션 앱, `live.html` 직접 써보기. 저장 칸 `edit-video-daangn`.
 - 아이콘 `art.js`는 당근이 공개한 Seed Icon에서 옮긴 것(`icons/LICENSE`, `icons/NOTICE`를 같이 둔다). 로고는 `DGA.LG`에 새로 그림.
