@@ -80,6 +80,7 @@
 ## 줌 PC (`zoom/`)
 - Windows 창이다. 폰 틀·아래 탭을 넣지 않는다. `index.html` 모션 앱, `live.html` 직접 써보기. 아이콘·로고 `art.js`(ZA), 가상 인물은 `fromm/art.js`의 `FA.por`.
 - 모션: `zoom/m/`의 `base.js` ZM(창 1200×750, 본 창 `frame`·`home`·`chat`, 회의 창 `meet`·`gal`·`tile`·`bar`, 창 `modal`·`pop`, 화살표 `mouse`), `01`~`07` 묶음. 사진을 받은 뒤 `ios/app.js`를 켠다.
+- 참가자: `m/people.js`가 명단(최대 20명)을 `O.opt.zppl`에 담는다. `V`에 `pp:처음 인원`을 주면 명단 칸이 붙고 `fn(t, 자리 번호들)`로 불린다. 새 회의 모션은 인원을 고정하지 말고 이 명단을 쓴다.
 - 직접 써보기: `zoom/live/`의 `data.js` 샘플, `main.js` 창·메뉴(`window.ZX`), `home.js` 홈·예약·참가, `meet.js` 회의(`ZX.MT`), `chat.js`, `cal.js` 캘린더·연락처·전화, `hub.js`, `sets.js`, `panel.js` 단축키·제작 도구(F2). 뼈대는 `fromm/live/core.js`.
 - 화면 기준은 왼쪽 메뉴로 바뀐 6.7.0 이후. 카메라·마이크·화면 공유·전화는 흉내이고 화면에 그렇게 적어 둔다.
 

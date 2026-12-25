@@ -75,3 +75,4 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:p
 .lsr{display:flex;align-items:center;gap:6px;margin-bottom:6px}.lsr b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lsr .ghost{min-height:44px;padding:0 14px}.acts>.ghost{flex:1}
 
 .cmf{display:block;font-size:12px;color:var(--mu);min-width:0}.cmf input{margin-top:4px;color:#17171a}.cmx{grid-column:1/-1}.plc>.tkh{justify-content:space-between}.plc>.tkh .ghost{width:auto;flex:none;padding:0 14px;white-space:nowrap}
+.plc>summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
