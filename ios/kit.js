@@ -113,9 +113,11 @@ function G(o,fn){
 }
 /* 위아래 가장자리가 부드럽게 사라지는 스크롤 영역 */
 function fade(x0,y0,w,h,f,fn){G({mask:function(c){var g=c.createLinearGradient(0,y0,0,y0+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(f/h,'#000');g.addColorStop(1-f/h,'#000');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x0,y0,w,h);}},function(){clip(x0,y0,w,h,0,fn)})}
-function clip(a,b,w,h,r,fn){x.save();x.beginPath();x.roundRect(a,b,w,h,r||0);x.clip();fn();x.restore()}
+/* 폰 모양을 끄면(O.bare) 화면 전체 크기의 둥근 모서리를 없앰 */
+function sq(a,b,w,h,r){return O.bare&&r>0&&a<=2&&b<=2&&(w>=388&&h>=841||w>=841&&h>=388)?0:r}
+function clip(a,b,w,h,r,fn){r=sq(a,b,w,h,r);x.save();x.beginPath();x.roundRect(a,b,w,h,r||0);x.clip();fn();x.restore()}
 /* ── 도형 ── */
-function rr(a,b,w,h,r,f,st,lw){if(w<=0||h<=0)return;area=Math.min(w*h,334836);x.beginPath();x.roundRect(a,b,w,h,Math.min(r,w/2,h/2));if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=lw||1;x.stroke()}area=80}
+function rr(a,b,w,h,r,f,st,lw){if(w<=0||h<=0)return;r=sq(a,b,w,h,r);area=Math.min(w*h,334836);x.beginPath();x.roundRect(a,b,w,h,Math.min(r,w/2,h/2));if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=lw||1;x.stroke()}area=80}
 function cir(a,b,r,f,st,lw){if(r<=0)return;area=Math.min(3*r*r,334836);x.beginPath();x.arc(a,b,r,0,7);if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=lw||1;x.stroke()}area=80}
 function line(p,c,lw,cap){x.beginPath();p.forEach(function(q,i){i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.strokeStyle=c;x.lineWidth=lw;x.lineCap=cap||'round';x.lineJoin='round';x.stroke()}
 function grad(a,b,c,d,cs){var g=x.createLinearGradient(a,b,c,d);cs.forEach(function(q,i){g.addColorStop(i/(cs.length-1),q)});return g}
@@ -271,7 +273,9 @@ function render(ctx,c,t,o){
   var w=typeof c.box[0]==='function'?c.box[0]():c.box[0],h=c.box[1],s;
   if(c.full){s=Math.min(W,H)/393;w=W/s;h=H/s}else s=Math.min(W*.9/w,H*.9/h,Math.min(W,H)/180);
   box0=w;var k=o.exit!==false&&!c.own?E(t,c.dur+xx,OUT):0,cx=w/2,cy=h/2;
-  x.setTransform(s,0,0,s,(W-w*s)/2,(H-h*s)/2);
+  /* 폰 모양 끔: 화면을 영상 비율에 꽉 채움. 비율이 많이 다르거나 O.fit==='all' 이면 다 보이게. o.vp 는 위(0)~아래(1) 중 보일 자리 */
+  var py=.5;if(O.bare&&!c.full&&(w===393&&h===852||w===852&&h===393)){var ra=W/w,rb=H/h,rk=Math.max(ra,rb)/Math.min(ra,rb);if(O.fit!=='all'&&rk<1.4){s=Math.max(ra,rb);if(rb<ra)py=o.vp!=null?o.vp:O.fit==='top'?0:O.fit==='low'?1:O.fit==='mid'?.5:c.vp==null?0:c.vp}else s=Math.min(ra,rb)}
+  x.setTransform(s,0,0,s,(W-w*s)/2,(H-h*s)*py);
   G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){var q=Math.min(t,c.dur+xx);if(xx&&!c.free){if(c.loop){var T=c.dur+xx,m=Math.max(1,Math.round(T/c.dur));q=q>=T?c.dur:q/T*m*c.dur%c.dur}else if(STR[c.id])q*=c.dur/(c.dur+xx);else if(c.hold==null)X=xx;else if(c.live){X=xx;H=c.hold}else q=q<c.hold?q:q<c.hold+xx?c.hold:q-xx}
     act=true;inT=0;try{c.draw(q,w,h)}finally{act=false;X=0;H=null}});c.hit=hit;
   x.setTransform(1,0,0,1,0,0);

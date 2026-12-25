@@ -12,10 +12,12 @@ function still(it,fresh){var c=clip(it.id),k=it.id+JSON.stringify(it.o),g=JSON.s
     var same=function(p,q){for(var j=0;j<p.length;j++)if(Math.abs(p[j]-q[j])>10)return false;return true};while(a<n&&same(F[a],F[0]))a++;while(b>0&&same(F[b],F[n]))b--;return{g:g,a:a>=n?0:Math.max(0,T*(a-1)/n-.35),b:a>=n?T:Math.min(T,T*(b+1)/n+.6)}})}
 /* 순서표: 칸마다 시작 시각 at, 모션 안의 구간 a~b, 속도 v, 길이 d */
 function plan(fresh){if(P&&!fresh)return P;var X=S.cut==='c'?0:.25,t=0,L=S.seq.map(function(it,i){return as(it,function(c){if(S.len[c.id]&&c.hold===undefined)K.scan(c);var x=H.xt(c),z=i===S.seq.length-1,ex=z&&!!S.exit&&!c.own,T=c.dur+x,r=S.trim===false||S.len[c.id]?{a:0,b:T}:still(it,fresh),b=ex?K.total(c,true,x):z?Math.min(T,r.b+.5):r.b,v=H.spd(c);if(b-r.a<.7)r={a:0,b:b=T};return{it:it,c:c,a:r.a,b:b,x:x,ex:ex,v:v,T:(b-r.a)/v}})});
+  /* 이어지는 동안 화면 자리가 튀지 않게 모두 같은 자리로 */
+  var hi=0;if(O.bare)L.forEach(function(g){H.aim(g.c);hi+=g.c.vp?1:-1});L.forEach(function(g){g.vp=O.fit?null:hi>0?1:0});
   L.forEach(function(g,i){g.f=i?Math.min(X,g.T/3,L[i-1].T/3):0;g.at=t-g.f;t=g.at+g.T});return P={L:L,T:t}}
 function idx(t){var L=plan().L,i=L.length-1;while(i>0&&t<L[i].at)i--;return i}
 var A1,B1;
-function one(x,g,t,bg){as(g.it,function(c){K.render(x,c,g.a+Math.min(g.T,Math.max(0,t-g.at))*g.v,{exit:g.ex,x:g.x,bg:bg})})}
+function one(x,g,t,bg){as(g.it,function(c){K.render(x,c,g.a+Math.min(g.T,Math.max(0,t-g.at))*g.v,{exit:g.ex,x:g.x,bg:bg,vp:g.vp})})}
 /* t초 장면. 넘어가는 동안은 두 장면을 섞음 */
 function draw(x,t,bg){var L=plan().L,i=idx(t),g=L[i],k=g.f?(t-g.at)/g.f:1;if(k>=1)return one(x,g,t,bg);k=k*k*(3-2*k);var w=x.canvas.width,h=x.canvas.height;A1=A1||el('canvas').getContext('2d');B1=B1||el('canvas').getContext('2d');[A1,B1].forEach(function(q){if(q.canvas.width!==w||q.canvas.height!==h){q.canvas.width=w;q.canvas.height=h}});one(A1,L[i-1],t);one(B1,g,t);
   x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.globalAlpha=1-k;x.drawImage(A1.canvas,0,0);x.globalAlpha=k;x.globalCompositeOperation='lighter';x.drawImage(B1.canvas,0,0);if(bg){x.globalAlpha=1;x.globalCompositeOperation='destination-over';x.fillStyle=bg;x.fillRect(0,0,w,h)}x.restore()}
