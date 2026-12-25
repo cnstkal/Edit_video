@@ -271,7 +271,12 @@ function base(W,H,c,vp){
   if(c.full){s=Math.min(W,H)/393;w=W/s;h=H/s}else s=Math.min(W*.9/w,H*.9/h,Math.min(W,H)/180);
   /* 폰 모양 끔: 화면을 영상 비율에 꽉 채움. 비율이 많이 다르거나 O.fit==='all' 이면 다 보이게. o.vp 는 위(0)~아래(1) 중 보일 자리 */
   var py=.5;if(O.bare&&!c.full&&(w===393&&h===852||w===852&&h===393)){var ra=W/w,rb=H/h,rk=Math.max(ra,rb)/Math.min(ra,rb);if(O.fit!=='all'&&rk<1.4){s=Math.max(ra,rb);if(rb<ra)py=vp!=null?vp:O.fit==='top'?0:O.fit==='low'?1:O.fit==='mid'?.5:c.vp==null?0:c.vp}else s=Math.min(ra,rb)}
+  /* 창 크기가 모션마다 다른 앱(K.DESK=부품 묶음 번호)을 이을 때: 모두 같은 배율 */
+  var gp=window.K.grp;if(gp&&!c.full&&c.f!==window.K.DESK)gp.forEach(function(b){s=Math.min(s,W*.9/b[0],H*.9/b[1])});
   return{s:s,w:w,h:h,e:(W-w*s)/2,f:(H-h*s)*py}}
+/* 마우스: P=[[초,x,y,누름]…] 를 따라감. 앱마다 화살표 그림 draw, 한 번 움직이는 가장 긴 시간 cap, 누름 모양 pr 만 다름.
+   이어 붙일 때는 K.mq 가 경로를 가져가고, seq.js 가 전체 영상에 하나뿐인 커서로 그린다 */
+function mouse(t,P,draw,cap,pr){var a=P[0][1],b=P[0][2],k=0,i;for(i=1;i<P.length;i++){var q=P[i],d=Math.min(cap,q[0]-P[i-1][0]),u=E(t,q[0]-d,d);a=lerp(a,q[1],u);b=lerp(b,q[2],u)}P.forEach(function(q){if(q[3])k=Math.max(k,pr(t,q[0]))});if(window.K.mq&&window.K.mq(a,b,k,P,cap,pr,x))return;draw(a,b,k)}
 /* 한 장면 그리기 */
 function render(ctx,c,t,o){
   var xx=o.x||0;LEN=c.dur+xx;X=0;H=null;cur=c;hit={};
@@ -287,6 +292,6 @@ function render(ctx,c,t,o){
 function quiet(f){var a=act;act=false;try{return f()}finally{act=a}}
 /* 소리용: 그리기 코드가 K.at('이름',초)로 알려 주는 시각과, 모션 안 시각 a 가 늘린 영상(xx초 더 긴)에서 나타나는 시각들 */
 function when(c,xx,a){if(!xx||c.free)return[a];var T=c.dur+xx;if(c.loop){var m=Math.max(1,Math.round(T/c.dur)),r=[];for(var j=0;j<m;j++)r.push((a/c.dur+j)*T/m);return r}if(STR[c.id])return[a*T/c.dur];return[c.hold!=null&&a>c.hold?a+xx:a]}
-window.K={base:base,en:en,still:function(){if(used)used.en=1;return O.still},scanA:scanA,at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
+window.K={base:base,mouse:mouse,en:en,still:function(){if(used)used.en=1;return O.still},scanA:scanA,at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
 clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
 })();

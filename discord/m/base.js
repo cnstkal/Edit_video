@@ -60,7 +60,7 @@ dim=k=>rr(0,0,W,H,9,'rgba(0,0,0,'+(.7*c01(k)).toFixed(3)+')'),
 modal=(k,w,h,fn)=>{if(k<=0)return;dim(k);const x=(W-w)/2,y=(H-h)/2;G({a:c01(k*1.500),s:.9+.1*k,x:W/2,y:H/2},()=>{rr(x,y,w,h,12,c('b3'),c('ln'),1);fn(x,y)})},
 pr=(t,a)=>c01(1-Math.abs(t-a-.06)/.12),typ=(s,t,a,d)=>{const L=Array.from(s);return L.slice(0,Math.floor(c01((t-a)/d)*L.length+.001)).join('')},
 arrow=(x,y,k)=>{G({s:1.500-.15*k,x,y},()=>{const g=C();g.save();g.translate(x,y);g.beginPath();[[0,0],[0,16.500],[3.800,13],[6.300,19],[9,17.900],[6.500,12],[11.600,12]].forEach((a,i)=>g[i?'lineTo':'moveTo'](a[0],a[1]));g.closePath();K.quiet(()=>{g.fillStyle='#fff';g.fill();g.strokeStyle='#000';g.lineWidth=1;g.lineJoin='round';g.stroke()});g.restore()})},
-mouse=(t,P)=>{if(opt('mc')==='n')return;let x=P[0][1],y=P[0][2],k=0;for(let i=1;i<P.length;i++){const a=P[i],p=P[i-1],d=Math.min(.6,a[0]-p[0]),u=E(t,a[0]-d,d);x=lerp(x,a[1],u);y=lerp(y,a[2],u)}P.forEach(a=>{if(a[3])k=Math.max(k,pr(t,a[0]))});K.mq&&K.mq(x,y,k)||arrow(x,y,k)};
+mouse=(t,P)=>{if(opt('mc')!=='n')K.mouse(t,P,arrow,.6,pr)};
 /* 영상 등록 */
 const N=['','start-','chat-','dm-','voice-','alert-','set-','asset-'],reg=(f,id,n,box,d,sp,rl,fn,o)=>{o=o||{};const p=sp.split('|');K.D(f,K.clips.length+1,'dc-'+N[f]+id,n,box,d,[p[0],p[1],p[2],'',p[3]].join('|'),fn,{own:o.own});const z=K.clips[K.clips.length-1];z.rl=rl;z.src='';z.ond=0;z.poster=o.poster;z.opts=(o.opts||[]).concat(o.th===0?[]:[TH],o.mc?[MC]:[])},
 V=(f,id,n,d,sp,rl,fn,o)=>reg(f,id,n,[W+40,H+40],d,sp,rl,t=>G({dx:20,dy:14},()=>fn(t)),o),F=(id,n,box,d,sp,fn,o)=>reg(7,id,n,box,d,sp+'|빈 자리|부품',3,fn,o);

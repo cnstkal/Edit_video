@@ -13,14 +13,16 @@ function buf(id){return got[id]||(got[id]=(function(){var s=all().find(function(
   if(s.make){var B=s.make(),b=new AudioBuffer({length:B.n,numberOfChannels:2,sampleRate:SR});b.copyToChannel(Float32Array.from(B.L),0);b.copyToChannel(Float32Array.from(B.R),1);return Promise.resolve(b)}
   return (s.b?s.b.arrayBuffer():fetch('../audio/'+s.src).then(function(r){if(!r.ok)throw new Error('소리 파일을 받지 못했어요');return r.arrayBuffer()})).then(function(a){return new OfflineAudioContext(2,1,SR).decodeAudioData(a)}).then(lead)})().catch(function(e){delete got[id];throw e}))}
 /* 이 모션의 소리 [[이름, 시작초, 끝초|0]] : 저장되는 영상 기준 시각 */
-function cues(c){var G=H.chain&&H.chain(),r=[];if(!G)return cue1(c,H.plan(c));G.L.forEach(function(g){SEQ.as(g.it,function(){cue1(g.c,g).forEach(function(q){var o=g.at+(g.lag||0);r.push([q[0],q[1]+o,q[2]?Math.min(q[2],g.T)+o:0])})})});return r}
-function cue1(c,p){var u=H.set.snd[c.id],f=SNDMAP[c.id],r=[];if(u)return u.map(function(q){return q.slice()}).filter(function(q){return !p.it||q[1]<p.T});if(!f)return r;
+function cues(c){var G=H.chain&&H.chain(),r=[];if(!G)return cue1(c,H.plan(c));G.L.forEach(function(g,i){SEQ.as(g.it,function(){cue1(g.c,Object.assign({},g,{T:g.run})).forEach(function(q){var o=g.at+g.lag;r.push([q[0],q[1]+o,q[2]?Math.min(q[2],g.run)+o:0,i])})})});return join(r,G)}
+/* 칸이 바뀌어도 이어지는 소리(벨소리 등)는 한 번만 틀어 끝까지 잇고, 경계에서 겹쳐 두 번 나는 소리는 하나만 */
+function join(l,G){var r=[];l.sort(function(a,b){return a[1]-b[1]});l.forEach(function(q){var p=r.filter(function(e){return e[0]===q[0]&&e[3]!==q[3]}).pop(),g=G.L[q[3]];if(p&&p[2]&&q[2]&&q[1]-p[2]<Math.max(.4,g.lag+g.f+.1)){p[2]=Math.max(p[2],q[2]);p[3]=q[3];return}if(p&&!q[2]&&!p[2]&&q[1]-p[1]<.09)return;r.push(q)});return r}
+function cue1(c,p){var u=H.set.snd[c.id],f=SNDMAP[c.id],r=[];if(u)return u.map(function(q){q=q.slice();if(p.it){var v=H.plan(c).v,f=function(t){return(t*v-p.a)/p.v};q[1]=f(q[1]);if(q[2]){q[2]=q[2]>1e8?p.T:Math.min(p.T,f(q[2]));q[1]=Math.max(0,q[1])}}return q}).filter(function(q){return !p.it||q[1]>-.02&&q[1]<p.T&&(!q[2]||q[2]>q[1])});if(!f)return r;
   if(typeof f==='function'){var v=el('canvas').getContext('2d');v.canvas.width=54;v.canvas.height=96;K.marks={};K.render(v,c,0,{exit:false,x:p.x});f=f(function(k){return(K.O.opt||{})[k]||''},K.marks)}
   f.forEach(function(q){K.when(c,p.x,q[1]).forEach(function(a,i){if(i&&q[2])return;var e=q[2]?Math.min(p.T,((q[2]>1e8?1e9:K.when(c,p.x,q[2])[0])-p.a)/p.v):0;a=(a-p.a)/p.v;if(a<p.T-.02&&(q[2]?e>.02:a>-.02))r.push([q[0],Math.max(0,a),e])})});return r.sort(function(a,b){return a[1]-b[1]})}
 /* 영상 길이에 맞춰 한 줄로 섞기 */
 async function mix(c,T,fade){var l=cues(c),bs;if(!l.length)return null;await lib();bs=await Promise.all(l.map(function(q){return buf(q[0])}));var x=new OfflineAudioContext(2,Math.max(1,Math.round(T*SR)),SR),n=0;
-  l.forEach(function(q,i){var b=bs[i];if(!b||q[1]>=T)return;var s=x.createBufferSource(),g=x.createGain(),e=q[2]?Math.min(T,q[2]):Math.min(T,q[1]+b.duration-(b.lead||0)),j;for(j=i+1;j<l.length;j++)if(l[j][0]===q[0]&&l[j][1]>q[1]){e=Math.min(e,l[j][1]);break}
-    if(e<=q[1])return;s.buffer=b;s.loop=!!q[2];s.loopStart=b.lead||0;s.loopEnd=b.duration;g.gain.setValueAtTime(1,Math.max(q[1],e-.04));g.gain.linearRampToValueAtTime(0,e);s.connect(g).connect(x.destination);s.start(q[1],b.lead||0);s.stop(e);n++});
+  l.forEach(function(q,i){var b=bs[i];if(!b||q[1]>=T)return;var s=x.createBufferSource(),g=x.createGain(),e=q[2]?Math.min(T,q[2]):Math.min(T,q[1]+b.duration-(b.lead||0)),j;for(j=i+1;j<l.length;j++)if(l[j][0]===q[0]&&l[j][3]===q[3]&&l[j][1]>q[1]){e=Math.min(e,l[j][1]);break}
+    if(e<=q[1])return;s.buffer=b;s.loop=!!q[2];s.loopStart=b.lead||0;s.loopEnd=b.duration;g.gain.setValueAtTime(1,Math.max(q[1],e-(q[2]&&q[3]!=null?.18:.04)));g.gain.linearRampToValueAtTime(0,e);s.connect(g).connect(x.destination);s.start(q[1],b.lead||0);s.stop(e);n++});
   if(!n)return null;var o=await x.startRendering();if(fade)[0,1].forEach(function(ch){var d=o.getChannelData(ch),w=Math.min(d.length,Math.round(fade*SR));for(var i=0;i<w;i++)d[d.length-1-i]*=i/w});return o}
 /* 미리 듣기 */
 function halt(){if(node){try{node.stop()}catch(e){}node=null}}
