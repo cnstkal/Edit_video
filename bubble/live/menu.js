@@ -1,0 +1,15 @@
+/* 버블 이모티콘, 방 메뉴, 번역 언어, 채팅방 배경. fromm/live/chat.js 뒤에 불러와 그쪽 것을 덮어씀 */
+(function(){
+const R=FR,{S,file,art,ic,av,sw,page,sheet,toast,A,chg,esc,BG,lg}=R,on=R.trOn,X=BA;
+/* 이모티콘: 고르면 바로 보냄 */
+A.emo=()=>{const a=art(R.cur());if(!a.fr)return toast(R.CH.lock);if(a.left<1)return toast('아티스트의 다음 메시지를 기다려 주세요');sheet('emo',b=>{b.innerHTML='<h3>이모티콘</h3><div>'+['🥰','😂','🥺','😭','😍','🤗','🫶','👍','💌','💜','🎉','✨','🌷','🌙','🍀','☕️'].map(e=>`<button type="button" data-a="emo1" data-v="${e}">${e}</button>`).join('')+'</div>'})};
+A.emo1=v=>{R.back();R.push1({id:R.id(),w:'me',t:Date.now(),e:v})};
+/* 방 메뉴·방 설정: 이 아티스트 방에만 적용 */
+const it=(k,v,t,x)=>`<button type="button" class="it" data-a="${k}" data-v="${v}"><span>${t}</span>${x!=null?`<em>${esc(x)}</em>`:''}${ic('chev',17)}</button>`;
+A.rmenu=v=>sheet('side',b=>{const a=art(v),M=R.med(v).slice(-3).reverse();b.innerHTML=`<div class="sp"><button type="button" data-a="prof" data-v="${v}">${av(v,76)}</button><b>${esc(a.n)}</b><small>${esc(a.g)}</small></div>${it('album',v,'사진·동영상',R.med(v).length)}${M.length?`<div class="g3">${M.map(m=>`<button type="button" data-a="alb1" data-v="${v}|${m.id}"><img src="${m.p?R.img(m.p):R.vpos(m.v)}" alt=""></button>`).join('')}</div>`:''}<div class="it"><span>채팅방 알림</span>${sw('alarm',a.al).replace('data-a',`data-v="${v}" data-a`)}</div>${it('setbgp',v,'채팅방 배경',a.bgp?'내 사진':(BG[a.bg]||BG[0])[0])}<div class="it"><span>번역 버튼</span>${sw('trsw',on(a)).replace('data-a',`data-v="${v}" data-a`)}</div>${it('lang',v,'번역 언어',LGN[lg(a)])}${a.fr?it('annl',v,'기념일','D+'+R.days(a)):''}${it('prof',v,'아티스트 프로필')}`});
+A.trsw=v=>{const a=art(v);a.tro=on(a)?0:1;chg()};
+A.lang=v=>sheet('lng',b=>{const a=v&&art(v),c=v?lg(a):S.set.lg;b.innerHTML=`<h3>${v?'번역 언어':'내 언어'}</h3>`+Object.keys(LGN).map(k=>`<button type="button" class="it" data-a="lang1" data-v="${v||''}|${k}"><span>${LGN[k]}</span>${c===k?ic('chk',20,'ck1'):''}</button>`).join('')+'<p class="fine">준비된 샘플 번역으로 보여 줘요. 실제 번역 서비스와 이어져 있지 않아요.</p>'});
+A.lang1=v=>{const q=v.split('|');q[0]?art(q[0]).lg=q[1]:S.set.lg=q[1];R.back();chg()};
+A.setbgp=v=>page('w',e=>{const a=art(v),c=R.CH.bg(a);e.innerHTML=R.hd('채팅방 배경')+`<div class="sc"><div class="bgv" style='background:${c}'><div class="ms th f"><small class="nm"><i>ARTIST</i>${esc(a.n)}</small><div class="bb">${esc(X.say(a.nick||S.nick,'{n}~ 뭐하고 있어?'))}</div></div><div class="ms mi f"><div class="ln2"><div class="bb">보고싶었어요~</div></div></div></div><div class="bgg">${BG.map((g,i)=>`<button type="button" class="${!a.bgp&&a.bg===i?'on':''}" style="background:${g[1]}" data-a="setbg" data-v="${v}|${i}"><span>${g[0]}</span></button>`).join('')}<button type="button" class="ph ${a.bgp?'on':''}" data-a="bgph" data-v="${v}">${ic('pic',24)}<span>앨범에서 고르기</span></button></div><p class="fine">${esc(a.n)} 채팅방에만 적용돼요.</p></div>`});
+A.setbg=v=>{const q=v.split('|'),a=art(q[0]);a.bg=+q[1];a.bgp='';chg()};A.bgph=v=>file.pick('image/*').then(f=>{if(!f)return;const k='bg-'+v+R.id();file.put(k,f).then(()=>{art(v).bgp=k;chg()})});
+})();
