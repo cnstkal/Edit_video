@@ -13,7 +13,8 @@ function buf(id){return got[id]||(got[id]=(function(){var s=all().find(function(
   if(s.make){var B=s.make(),b=new AudioBuffer({length:B.n,numberOfChannels:2,sampleRate:SR});b.copyToChannel(Float32Array.from(B.L),0);b.copyToChannel(Float32Array.from(B.R),1);return Promise.resolve(b)}
   return (s.b?s.b.arrayBuffer():fetch('../audio/'+s.src).then(function(r){if(!r.ok)throw new Error('소리 파일을 받지 못했어요');return r.arrayBuffer()})).then(function(a){return new OfflineAudioContext(2,1,SR).decodeAudioData(a)}).then(lead)})().catch(function(e){delete got[id];throw e}))}
 /* 이 모션의 소리 [[이름, 시작초, 끝초|0]] : 저장되는 영상 기준 시각 */
-function cues(c){var u=H.set.snd[c.id],p=H.plan(c),f=SNDMAP[c.id],r=[];if(u)return u.map(function(q){return q.slice()});if(!f)return r;
+function cues(c){var G=H.chain&&H.chain(),r=[];if(!G)return cue1(c,H.plan(c));G.L.forEach(function(g){SEQ.as(g.it,function(){cue1(g.c,g).forEach(function(q){r.push([q[0],q[1]+g.at,q[2]?Math.min(q[2],g.T)+g.at:0])})})});return r}
+function cue1(c,p){var u=H.set.snd[c.id],f=SNDMAP[c.id],r=[];if(u)return u.map(function(q){return q.slice()}).filter(function(q){return !p.it||q[1]<p.T});if(!f)return r;
   if(typeof f==='function'){var v=el('canvas').getContext('2d');v.canvas.width=54;v.canvas.height=96;K.marks={};K.render(v,c,0,{exit:false,x:p.x});f=f(function(k){return(K.O.opt||{})[k]||''},K.marks)}
   f.forEach(function(q){K.when(c,p.x,q[1]).forEach(function(a,i){if(i&&q[2])return;var e=q[2]?Math.min(p.T,((q[2]>1e8?1e9:K.when(c,p.x,q[2])[0])-p.a)/p.v):0;a=(a-p.a)/p.v;if(a<p.T-.02&&(q[2]?e>.02:a>-.02))r.push([q[0],Math.max(0,a),e])})});return r.sort(function(a,b){return a[1]-b[1]})}
 /* 영상 길이에 맞춰 한 줄로 섞기 */
@@ -23,12 +24,12 @@ async function mix(c,T,fade){var l=cues(c),bs;if(!l.length)return null;await lib
   if(!n)return null;var o=await x.startRendering();if(fade)[0,1].forEach(function(ch){var d=o.getChannelData(ch),w=Math.min(d.length,Math.round(fade*SR));for(var i=0;i<w;i++)d[d.length-1-i]*=i/w});return o}
 /* 미리 듣기 */
 function halt(){if(node){try{node.stop()}catch(e){}node=null}}
-function play(){halt();if(!H.set.sound||!ready||!ac||ac.state!=='running')return;node=ac.createBufferSource();node.buffer=ready;node.connect(ac.destination);node.start()}
+function play(o){halt();if(!H.set.sound||!ready||!ac||ac.state!=='running')return;node=ac.createBufferSource();node.buffer=ready;node.connect(ac.destination);node.start(0,Math.max(0,o||0))}
 function wake(){if(!H||!H.set.sound)return;if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().then(function(){H.again()},function(){})}
 /* 모션·길이·속도·설정이 바뀌면 다시 섞음 */
-function update(){if(!H)return;clearTimeout(timer);halt();ready=null;var v=++ver;if(!H.set.sound){show();return}timer=setTimeout(function(){show();var c=H.cur();lib().then(function(){if(v===ver)show();return mix(c,H.plan(c).T,H.plan(c).fade)}).then(function(b){if(v!==ver)return;ready=b;H.again()},function(e){if(v===ver){msg.hidden=false;msg.textContent=e.message+'. 인터넷을 확인하고 다시 켜 주세요.'}})},220)}
+function update(){if(!H)return;clearTimeout(timer);halt();ready=null;var v=++ver;if(!H.set.sound){show();return}timer=setTimeout(function(){show();var c=H.cur();lib().then(function(){if(v===ver)show();return H.chain&&H.chain()?mix(c,H.chain().T,0):mix(c,H.plan(c).T,H.plan(c).fade)}).then(function(b){if(v!==ver)return;ready=b;H.again()},function(e){if(v===ver){msg.hidden=false;msg.textContent=e.message+'. 인터넷을 확인하고 다시 켜 주세요.'}})},220)}
 function put(l){if(l)H.set.snd[H.cur().id]=l;else delete H.set.snd[H.cur().id];H.keep();update()}
-function show(){var on=H.set.sound,c=H.cur();chk.checked=!!on;box.hidden=!on;if(!on)return;var l=cues(c),lo=window.AU&&AU.list.length>50;rows.innerHTML='';msg.hidden=!!l.length;msg.textContent=lo?'이 모션에 정해 둔 소리는 없어요. 아래에서 골라 넣을 수 있어요.':'소리를 불러오는 중…';if(!lo)return;
+function show(){var on=H.set.sound,c=H.cur();chk.checked=!!on;box.hidden=!on;if(!on)return;var l=cues(c),lo=window.AU&&AU.list.length>50;rows.innerHTML='';msg.hidden=!!l.length;msg.textContent=lo?'이 모션에 정해 둔 소리는 없어요. 아래에서 골라 넣을 수 있어요.':'소리를 불러오는 중…';if(!lo)return;box.lastChild.hidden=false;if(H.chain&&H.chain()){msg.hidden=false;msg.textContent='고른 모션마다 정해 둔 소리가 순서대로 들어가요.';box.lastChild.hidden=true;return}
   l.forEach(function(q,i){var r=el('div','cue'),s=el('select'),n=el('input'),d=el('button','ghost','삭제'),g={};s.setAttribute('aria-label','소리 '+(i+1));all().forEach(function(a){if(!g[a.c]){g[a.c]=el('optgroup');g[a.c].label=a.c;s.append(g[a.c])}var o=el('option','',a.name);o.value=a.id;g[a.c].append(o)});s.value=q[0];s.onchange=function(){q[0]=s.value;put(l)};
     n.type='number';n.min=0;n.step=.1;n.value=+q[1].toFixed(2);n.setAttribute('aria-label','소리 '+(i+1)+' 시작 (초)');n.onchange=function(){var v=Math.max(0,+n.value||0);if(q[2]&&q[2]<=v)q[2]=1e9;q[1]=v;put(l)};d.type='button';d.setAttribute('aria-label','소리 '+(i+1)+' 삭제');d.onclick=function(){l.splice(i,1);put(l)};r.append(s,n,el('span','','초부터'),d);rows.append(r)})}
 function init(h){H=h;var a=el('label','ln fade','소리 넣기 (저장할 때 같이)');chk=el('input');chk.type='checkbox';a.append(chk);box=el('div','cues');rows=el('div');msg=el('p','none');
