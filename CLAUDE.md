@@ -130,3 +130,10 @@
 - `live/data.js` 노래·아티스트·플레이리스트 자료(모두 지어낸 샘플, 노래 번호는 `AL` 순서로 매겨지니 순서를 바꾸지 말 것), `live/player.js` 실제 재생과 기기 옮기기(BroadcastChannel), `live/common.js` 둘이 함께 쓰는 화면, `live/mob.js`·`live/pc.js` 각 화면.
 - 소리는 `soundcloud/a`의 직접 만든 샘플 음원, 뮤직비디오는 `tiktok/v` 샘플 영상. 실제 노래를 넣지 않는다.
 - 모션은 `m/base.js`(PX) 위에 `scenes.js`(01~04), `pc-parts.js`(05·06). 언제나 어두운 화면.
+
+## 직접 써보기 공용 (`live/`, `phone/`)
+- 모든 앱에 직접 써보기가 있다. 인스타·유튜브·네이버·카카오톡·X·페이스북·틴더·비리얼은 `앱/live.html`+`live.js`+`live.css`이고 뼈대는 `fromm/live/core.js` 위에 `live/ui.js`(전역 LV: `LV.app` 시작·아래 탭, `room` 대화방, `cms` 댓글, `story`, `reels`, `write`, `share`, `menu`, `sets`, 제작 도구 패널)·`live/ui.css`(l-)·`live/people.js`(가상 인물)·`live/icons.js`(Phosphor, MIT). 앱 파일은 `window.FRC={key,def,go(LV,FR,S,A)}` 하나.
+- 화면의 글·사진은 '글자·사진 눌러서 고치기'로 모두 바뀐다(`S.tx[원래 글]`, 파일 `px-이름`). 그림은 꼭 `LV.im`이나 `data-p`로 그려야 바꿀 수 있다.
+- 찾기 칸은 `LV.sbox(…,이름)`+`LV.qr(이름)`이고 결과는 `LV.app`의 `q:{이름}`이 그린다(입력칸을 다시 그리면 한글이 끊김).
+- 아이폰 기능 15개(캘린더·전화·카메라·제어 센터·기기·Face ID·홈·iOS·아일랜드·키보드·지도·음악·메모·팝업·Safari)는 `phone/live.html?app=폴더이름` 하나로 연다. `phone/live.js` 잠금·홈·제어 센터·아일랜드·팝업·설정·메시지(OS), `phone/apps.js` 앱들(o- 등 짧은 접두사). 전화·카메라·위치는 흉내이고 화면에 적어 둔다.
+- `fromm/live/style.css`의 짧은 클래스(cd·md·gy·dn·in1·in2 등)와 겹치지 않게 한다.
