@@ -1,0 +1,11 @@
+/* 모션과 같은 모습으로 만들 때 쓰는 공용 모양 */
+.kib{width:44px;height:44px;display:grid;place-items:center;flex:none;position:relative}.kib u{position:absolute;text-decoration:none;left:23px;top:4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff3040;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}.kib .dt{position:absolute;right:7px;top:8px;width:9px;height:9px;border-radius:50%;background:#ff3040}
+#app{word-break:keep-all;overflow-wrap:anywhere}
+.hrow{overflow:auto hidden;scrollbar-width:none;display:flex}.hrow::-webkit-scrollbar{display:none}
+/* 떠 있는 유리 막대 */
+.pvg #dock,#dock:has(>.gn){position:absolute;left:0;right:0;bottom:20px;height:60px;padding:0;border:0;background:none;display:flex;justify-content:center;gap:10px;pointer-events:none}.gn{position:relative;pointer-events:auto;width:345px;height:60px;border-radius:30px;padding:4px;display:flex;background:var(--gl,rgba(249,249,251,.82));backdrop-filter:blur(22px) saturate(1.600);-webkit-backdrop-filter:blur(22px) saturate(1.600);box-shadow:0 8px 28px rgba(0,0,0,.14),inset 0 0 0 .7px rgba(255,255,255,.7)}.gn>i{position:absolute;top:4px;bottom:4px;padding:0 4px;box-sizing:border-box}.gn>i b{display:block;height:100%;border-radius:26px;background:var(--gp,rgba(0,0,0,.07))}.gn>i.mv{animation:gnm .42s cubic-bezier(.3,1.250,.5,1)}@keyframes gnm{from{transform:translateX(var(--f))}}#dock .gn button{flex:1;position:relative;z-index:1;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center}#dock .gn u{left:calc(50% + 3px);top:6px}
+.root:has(.gn) .sc{padding-bottom:104px}.kb .gn,.kup .gn{display:none}
+.root:has(.l-rl) .gn{--gl:rgba(40,40,44,.62);--gp:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.root:has(.l-rl):has(.gn){background:#000;padding-top:0}.root:has(.l-rl):has(.gn) #dock button{color:#fff}
+.l-rl .mv{position:absolute;left:-10%;top:-3%;width:120%;height:106%;max-width:none;object-fit:cover;animation:pan 12s ease-in-out infinite alternate}@keyframes pan{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.k-ov2{position:absolute;z-index:3;left:0;right:0;top:0;padding-top:var(--st);color:#fff;pointer-events:none}.k-ov2 *{pointer-events:auto}
+body.led #app *{pointer-events:auto}body.led .d-sp{display:none}

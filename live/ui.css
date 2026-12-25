@@ -37,3 +37,4 @@
 .kb .root,.kb .pg{padding-bottom:318px}.kb #dock{display:none}.kb .sh>.box{bottom:318px}.kb .l-cms .box{height:52%}.kb .ask{align-items:start;padding-top:170px}.l-in textarea{overflow:auto}
 .l-rb{position:absolute!important;left:8px;top:calc(var(--st) + 2px);z-index:5;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
 .root{isolation:isolate}p>.ic,b>.ic{display:inline-block;vertical-align:-.15em}
+.l-eq{flex:none;display:flex;justify-content:space-around;padding:7px 8px 0;border-top:.7px solid var(--ln)}.l-eq button{font-size:25px;width:40px;height:36px}.l-eq+.l-in{border-top:0}

@@ -1,0 +1,16 @@
+/* 직접 써보기 모습을 모션(프리뷰)과 같게 하는 공용 부품. ui.js 다음에 불러옴.
+   LV.skin({av:[[위,아래 색]…]}) 사진 'av0'…(실루엣)·'kp0'…'kp9'(모션의 그림), LV.k(이름,크기,{f 채움,w 굵기}) 모션 아이콘(앱의 live-icons.js 가 window.LVM 에 둠) */
+(function(){
+const X=LV,b=X.b,u8=s=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="300" height="300">'+s+'</svg>');X.pm=X.pm||{};
+X.face=(c,o)=>u8(`<linearGradient id="g" x2="${o&&o.v?0:1}" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient><path fill="url(#g)" d="M0 0h100v100H0z"/><g fill="#fff" fill-opacity=".92"><circle cx="50" cy="42" r="16.500"/><ellipse cx="50" cy="91" rx="31" ry="25"/></g>`);
+X.skin=o=>{(o.av||[]).forEach((c,i)=>X.pm['av'+i]=X.face(c,o));for(let i=0;i<10;i++)X.pm['kp'+i]='../live/p/'+i+'.jpg';for(let i=0;i<28;i++){X.pm['nv'+i]='../live/n/'+i+'.jpg';if(i<8)X.pm['td'+i]='../live/t/'+i+'.jpg';if(i<6){X.pm['yt'+i]='../live/y/'+i+'.jpg';X.pm['ys'+i]='../live/ys/'+i+'.jpg'}}if(o.bk!==0)X.bk=X.k(o.bk||'back',o.bz||26);if(o.xk!==0)X.xk=X.k('x',o.xz||24)};
+/* 아이콘. ns 선 없이 채움만 */
+X.k=(n,z,o)=>{o=o||{};z=z||24;const s=h=>`<svg class="ic" viewBox="0 0 24 24" style="width:${z}px;height:${z}px" aria-hidden="true">${h}</svg>`;
+ if(n==='more')return s('<g fill="currentColor"><circle cx="5" cy="12" r="1.950"/><circle cx="12" cy="12" r="1.950"/><circle cx="19" cy="12" r="1.950"/></g>');if(n==='morev')return s('<g fill="currentColor"><circle cx="12" cy="5" r="1.950"/><circle cx="12" cy="12" r="1.950"/><circle cx="12" cy="19" r="1.950"/></g>');
+ if(n==='grid9')return s('<g fill="currentColor">'+[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${2.600+i%3*7}" y="${2.600+(i/3|0)*7}" width="4.800" height="4.800" rx=".8"/>`).join('')+'</g>');if(n==='gif')return s('<rect x="2" y="4" width="20" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.900"/><text x="12" y="15.200" text-anchor="middle" font-size="8.400" font-weight="800" fill="currentColor" letter-spacing="0">GIF</text>');
+ const p=(window.LVM||{})[n]||['M12 12h0'],f=o.ns||p[1];return s(`<path d="${p[0]}" fill="${f||o.f?(o.f&&o.f!==1?o.f:'currentColor'):'none'}" ${p[1]?'fill-rule="evenodd"':''} ${f?'':`stroke="currentColor" stroke-width="${o.w||p[2]||1.900}" stroke-linecap="round" stroke-linejoin="round"`}/>${o.x||''}`)};
+X.kb=(a,n,l,o)=>b(a,X.k(n,(o||{}).z||26,o),Object.assign({l,c:'kib'},o,o&&o.bd?{}:{}));
+X.vb=(z,c)=>`<svg class="ic vb" viewBox="0 0 40 40" style="width:${z}px;height:${z}px" aria-label="인증됨"><path fill="${c||'#0095f6'}" d="${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12-Math.PI/2,r=i%2?16.300:20;return(i?'L':'M')+(20+Math.cos(a)*r).toFixed(1)+' '+(20+Math.sin(a)*r).toFixed(1)}).join('')}z"/><path d="M12.500 20.500 18 26l10-11.500" fill="none" stroke="#fff" stroke-width="3.800" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+/* 떠 있는 유리 탭 막대. l:[[탭, 켜짐 아이콘 HTML, 꺼짐 HTML, 라벨, 배지, 글]] ex:옆 단추 HTML */
+let at=null;X.gnav=(l,t,ex)=>{const i=Math.max(0,l.findIndex(e=>e[0]===t)),f=at==null?i:at;at=i;return`<div class="gn"><i class="${f!==i?'mv':''}" style="width:${100/l.length}%;left:${i*100/l.length}%;--f:${(f-i)*100}%"><b></b></i>${l.map((e,j)=>b('tab',(j===i?e[1]:e[2])+(e[5]?`<span>${e[5]}</span>`:'')+(e[4]?`<u>${e[4]}</u>`:''),{v:e[0],c:j===i?'on':'',l:e[3]})).join('')}</div>${ex||''}`};
+})();
