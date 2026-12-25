@@ -25,7 +25,9 @@ function rnd(s){var v=Math.sin(s*127.1+311.7)*43758.5453;return v-Math.floor(v)}
 function P(){return O.dark?{gray:'#262629',ink:'#fff',sub:'#98989f',glass:'rgba(46,46,50,.94)',line:'rgba(255,255,255,.12)',edge:'rgba(255,255,255,.22)',fill:'rgba(120,120,128,.32)',blue:'#0a84ff',card:'#1c1c1e'}
   :{gray:'#e9e9eb',ink:'#000',sub:'#8a8a8e',glass:'rgba(249,249,251,.94)',line:'rgba(60,60,67,.13)',edge:'rgba(255,255,255,.95)',fill:'rgba(120,120,128,.14)',blue:'#007aff',card:'#fff'}}
 /* 영상에 나오는 모든 문구는 L을 거친다: 쓰인 문구를 기록하고, 사용자가 바꾼 값(O.edit)이 있으면 그것을 쓴다 */
-function L(ko,en){if(Array.isArray(ko))return ko.map(function(v,i){return L(v,en[i])});var d=O.lang==='en'?en:ko;if(typeof ko!=='string')return d;
+/* 앱에 원래 있는 단추·메뉴 이름은 고정: 쓰는 사람이 실제 앱에서 바꿀 수 없는 글자라 수정 탭에 칸을 만들지 않는다 */
+var UIW={};'취소|완료|알림|검색|삭제|저장|복사|공유|확인|채팅|더 보기|전체|링크 복사|편집|차단|즐겨찾기|설정|다시 시도|최신순|로그아웃|답장|고정|종료|전송됨|저장됨|읽음|연결 중…|수락|보내기|만들기|거절|허용 안 함|팔로잉|팔로우|초대|지우기|옵션|알림 끄기|신고|시작하기|스티커|수정|사진 선택|받는 사람:|모두 읽음|모두 보기|로그인|다음|관심 없음|계속|허용|한 번 허용|필터|추가|전달|열기|실행 취소|보내는 중|보관함|다운로드|나가기|고정됨|결과 없음|게시|프린트|팔로워|친구 추가|친구 요청|차단하기|신고하기|새 게시물|받기|둘러보기|답글 달기|닫기|다크 모드|구독하기|공개 범위|계정 삭제|GIF 검색|AirDrop|더보기|최근 항목|최근 검색|활동 중|연결됨|스피커|북마크|비밀번호'.split('|').forEach(function(k){UIW[k]=1});
+function L(ko,en){if(Array.isArray(ko))return ko.map(function(v,i){return L(v,en[i])});var d=O.lang==='en'?en:ko;if(typeof ko!=='string')return d;if(UIW[ko]===1||/(입력|입력하세요|입력해 주세요|입력…|달기\.\.\.|추가\.\.\.|검색)$/.test(ko)){if(used)used.fix[d]=1;return d}
   if(used&&d.trim())used.t[ko]=d;var e=O.edit[ko];if(e==null||e===d)return d;e=e===''?' ':e;val[e]=1;return e}
 function T(s){return L(s,s)}
 /* 고정 문구: 수정 탭에 칸을 만들지 않는다 */

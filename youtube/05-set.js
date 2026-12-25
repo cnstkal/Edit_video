@@ -11,9 +11,9 @@ const face=(c,x,y,r)=>{if(!c[6])return ava(c[0],x,y,r);YT.media(x-r,y-r,r*2,r*2,
 /* 수정 탭의 댓글 칸 */
 const cmUI=(v,save,h)=>{const box=document.createElement('div');let list=(v||DEF()).map(c=>Object.assign({},c));
  const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},btn=(s,c,f)=>{const b=el('button',c,s);b.type='button';b.onclick=e=>{e.stopPropagation();f()};return b};
- const draw=()=>{box.textContent='';list.forEach((c,i)=>{const d=el('div','plc'),top=el('div','tkh'),g=el('div','texts'),k='tk_cm'+c.id;top.append(el('b','','댓글 '+(i+1)),btn('지우기','ghost',()=>{list.splice(i,1);save(list,1);draw()}));d.append(top);h.photos(d,[k],{p:{[k]:'프로필 사진'},own:1,solo:1});
+ const draw=()=>{box.textContent='';list.forEach((c,i)=>{const d=el('div','plc'),top=el('div','tkh'),g=el('div','texts'),k='tk_cm'+c.id;if(h.m==='p'){d.append(el('b','','댓글 '+(i+1)+' · '+c.n));h.photos(d,[k],{p:{[k]:'프로필 사진'},own:1,solo:1});box.append(d);return}top.append(el('b','','댓글 '+(i+1)),btn('지우기','ghost',()=>{list.splice(i,1);save(list,1);draw()}));d.append(top);if(h.m!=='t')h.photos(d,[k],{p:{[k]:'프로필 사진'},own:1,solo:1});
    [['n','닉네임'],['d','날짜'],['x','댓글 내용'],['l','좋아요 수'],['r','답글 수']].forEach(([key,name])=>{const l=el('label','cmf'+(key==='x'?' cmx':''),name),n=el('input');n.value=c[key];n.oninput=()=>{c[key]=n.value;save(list,1)};l.append(n);g.append(l)});const hl=el('label','ln','채널 주인 하트'),hi=el('input');hi.type='checkbox';hi.checked=!!c.h;hi.onchange=()=>{c.h=hi.checked?1:0;save(list,1)};hl.append(hi);d.append(g,hl);box.append(d)});
-  box.append(btn('＋ 댓글 추가','main',()=>{list.push({id:Date.now().toString(36),a:list.length%6,n:'@user'+(list.length+1),d:L('방금','Just now'),x:L('새 댓글','New comment'),l:'0',r:'0'});save(list,1);draw()}));
+  if(h.m==='p')return;box.append(btn('＋ 댓글 추가','main',()=>{list.push({id:Date.now().toString(36),a:list.length%6,n:'@user'+(list.length+1),d:L('방금','Just now'),x:L('새 댓글','New comment'),l:'0',r:'0'});save(list,1);draw()}));
   if(v||list.length)box.append(btn('댓글 처음으로 되돌리기','ghost',()=>{list=DEF();save(null,1);draw()}))};
  draw();return box};
 const CMO={k:'cmts',n:'댓글',type:'ui',v:null,ui:cmUI};
