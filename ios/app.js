@@ -7,8 +7,8 @@ try{store=JSON.parse(localStorage.getItem(A.key)||'{}');if(!store.v2)store.exit=
 (function(M){var one=function(q){var f=q&&M[q.id],r=f&&f(q.o||{});if(r){q.id=r[0];q.o=Object.assign({},q.o,r[1])}};if(!M)return;(Array.isArray(set.seq)?set.seq:[]).forEach(one);var m={id:set.id};one(m);set.id=m.id})(K.MOVE);
 var FD=$('fade'),PT=$('part'),cur=K.clips.find(function(c){return c.id===set.id})||K.clips[0],fold=cur.f,t0=0,ps=-1,busy=false,stop=false,view=$('cv').getContext('2d'),timer;
 function keep(){SEQ.dirty();try{localStorage.setItem(A.key,JSON.stringify(set))}catch(e){if(!keep.w){keep.w=1;alert('저장 공간이 꽉 차서 지금 바꾼 내용은 창을 닫으면 사라져요.')}}}
-function sync(){if(!set.nc){set.nc=1;delete set.col;K.clips.forEach(function(c){(c.opts||[]).forEach(function(q){if(CLO(q)){delete set.opt[q.k];(set.seq||[]).forEach(function(i){if(i.id===c.id)delete i.o[q.k]})}})})}O.lang=set.lang;O.dark=!!set.dark;O.tbGray=set.side!=='blue';O.touch=set.touch;O.still=rise()==='n';O.edit=set.edit;O.opt=set.opt;O.nobar=!!set.nobar;O.bare=shape('phone')==='n';O.fit=shape('fit');K.mark();SEQ.pickup();SEQ.dirty()}
-/* 폰 모양 켜고 끄기: 모든 앱에 같이 적용. 끄면 어느 자리를 보일지 fit: ''(움직이는 쪽)|top|mid|low|all */
+function sync(){if(!set.nc){set.nc=1;delete set.col;K.clips.forEach(function(c){(c.opts||[]).forEach(function(q){if(CLO(q)){delete set.opt[q.k];(set.seq||[]).forEach(function(i){if(i.id===c.id)delete i.o[q.k]})}})})}O.lang=set.lang;O.dark=!!set.dark;O.tbGray=set.side!=='blue';O.touch=set.touch;O.still=rise()==='n';O.edit=set.edit;O.opt=set.opt;O.nobar=!!set.nobar;O.bare=shape('phone')==='n';O.fit='all';O.lst=set.lst=set.lst||{};O.add=set.add=set.add||{};K.mark();SEQ.pickup();SEQ.dirty()}
+/* 폰 모양 켜고 끄기: 모든 앱에 같이 적용. 화면은 언제나 전부 보인다 */
 function shape(k,v){try{if(v!=null)localStorage.setItem('edit-video-'+k,v);return localStorage.getItem('edit-video-'+k)||''}catch(e){return shape[k]=v!=null?v:shape[k]||''}}
 function phone(c){return c.box[0]===393&&c.box[1]===852&&!c.full}
 /* 위쪽과 아래쪽 중 어디가 더 많이 움직이는지 보고 보일 자리를 정함 */
@@ -31,7 +31,7 @@ var side=document.querySelector('.side'),PANE={},TAB=el('nav','tabs st');
 (function(){var od=side.querySelector('.ed'),rest=[].slice.call(side.querySelectorAll('.opt:not(.ed)')),E0=$('edit');TAB.setAttribute('aria-label','작업');
   [['list','모션'],['seq','이어서'],['edit','수정'],['set','설정']].forEach(function(p){var b=el('button','',p[1]),d=PANE[p[0]]=el('div','pane');b.type='button';b.dataset.t=p[0];b.onclick=function(){tab(p[0])};TAB.append(b)});
   PANE.list.append($('chips'),$('list'));PANE.edit.append(E0);rest.forEach(function(r){r.open=r===rest[0]||r.open;PANE.set.append(r)});od.remove();side.append(TAB,PANE.list,PANE.seq,PANE.edit,PANE.set)})();
-function tab(k,q){if(!PANE[k])k='list';set.tab=k;Object.keys(PANE).forEach(function(n){PANE[n].hidden=n!==k});[].forEach.call(TAB.children,function(b){b.setAttribute('aria-pressed',b.dataset.t===k)});document.body.classList.toggle('sqon',k==='seq');if(!q){keep();fit()}}
+function tab(k,q){if(!PANE[k])k='list';set.tab=k;Object.keys(PANE).forEach(function(n){PANE[n].hidden=n!==k});[].forEach.call(TAB.children,function(b){b.setAttribute('aria-pressed',b.dataset.t===k)});EDT.grip();document.body.classList.toggle('sqon',k==='seq');if(!q){keep();fit()}}
 /* 미리보기 속 글자를 누르면 그 글자 칸으로 */
 $('cv').style.cursor='pointer';
 $('cv').addEventListener('click',function(e){if(busy)return;var r=this.getBoundingClientRect();if(SEQ.on()){SEQ.hitc((e.clientX-r.left)/r.width*this.width,(e.clientY-r.top)/r.height*this.height,this);return}now();var X=(e.clientX-r.left)/r.width*this.width,Y=(e.clientY-r.top)/r.height*this.height,s=span(cur),T=(s.b-s.a)/spd(cur),t=s.a+Math.min(T,pz!=null?pz:(performance.now()-t0)/1000)*spd(cur),g=8,h=K.hits(cur,view,t,{exit:s.ex,x:s.x}).filter(function(q){return X>q[1]-g&&X<q[3]+g&&Y>q[2]-g&&Y<q[4]+g}).pop();tab('edit');if(!h)return;
@@ -92,35 +92,30 @@ function opts(box,lite){function ch(soft){keep();sync();fit();info();lens();SEQ.
     else{var g=el('div','seg wrap');q.l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===v);b.onclick=function(e){e.stopPropagation();if(busy)return;set.opt[q.k]=p[0];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});ch()};g.append(b)});w.append(g)}
     box.append(w)})}
 function sec(box,n,k){var d=el('section','sec');d.append(el('h3','',n));if(k)d.append(el('p','none',k));box.append(d);return d}
-function word(k,v,name){var i=el('input');i.dataset.w=1;i.value=set.edit[k]!=null?set.edit[k]:v;i.setAttribute('aria-label',v+' '+name);i.placeholder='(비움)';i.oninput=function(){if(i.value===v)delete set.edit[k];else set.edit[k]=i.value;K.mark();keep();later()};return i}
+function word(k,v,name){var i=el('input');i.dataset.w=1;i.dataset.k=k;i.value=set.edit[k]!=null?set.edit[k]:v;i.setAttribute('aria-label',v+' '+name);i.placeholder='(비움)';i.oninput=function(){if(i.value===v)delete set.edit[k];else set.edit[k]=i.value;K.mark();keep();later();EDT.same(i)};return i}
 /* 모션을 바꾸면 화면부터 바꾸고 수정 칸은 뒤에서 채움. 급하면 now()로 바로 채움 */
 var wt=null;
 function soon(){if(wt)wt();$('edit').innerHTML='';vids={};bl.hidden=rl.hidden=false;lens();var id=setTimeout(function(){wt=K.scanA(cur,function(u){wt=null;edit(u)})},60);wt=function(){clearTimeout(id)}}
 function now(){if(wt)edit()}
-function edit(u){if(wt){wt();wt=null}u=u||K.scan(cur);var box=$('edit'),tx=Object.keys(u.t),ps=Object.keys(u.p),d,g;vids={};ps.forEach(function(k){vids[k]=1});bl.hidden=!u.bar;rl.hidden=!u.en;lens();info();box.innerHTML='';
+function edit(u){if(wt){wt();wt=null}u=u||K.scan(cur);var box=$('edit'),ps=Object.keys(u.p),d;vids={};ps.forEach(function(k){vids[k]=1});bl.hidden=!u.bar;rl.hidden=!u.en;lens();info();box.innerHTML='';
   if(OP(cur).length)opts(sec(box,'모양·동작'));
-  if(tx.length+u.raw.length){d=sec(box,'문구','미리보기에서 글자를 눌러도 바로 고칠 수 있어요.');g=el('div','texts');tx.forEach(function(k){g.append(word(k,u.t[k],'문구'))});u.raw.forEach(function(k){g.append(word('~'+k,k,'문구'))});d.append(g);more(d,g.children,12,'문구')}
-  if(u.emo.length){d=sec(box,'이모지');g=el('div','texts emo');u.emo.forEach(function(k){g.append(word('~'+k,k,'이모지'))});d.append(g);more(d,g.children,14,'이모지')}
-  if(tx.length+u.raw.length+u.emo.length){var z=el('button','ghost wide','문구 처음으로 되돌리기');z.type='button';z.onclick=function(){tx.concat(u.raw.concat(u.emo).map(function(k){return'~'+k})).forEach(function(k){delete set.edit[k]});K.mark();keep();edit();list()};d.append(z)}
-  ps=ps.filter(function(k){return k.indexOf('tk_')});if(ps.length){d=sec(box,'사진·영상');photos(d,ps,u)}
+  EDT.edit(box,u,cur);
   d=sec(box,'속도·길이');d.append(SPD.v,SPD.l,lb,bl,rl,FD)}
 function photos(box,ps,u){if(!u.own)ps=ps.filter(function(k){return k.indexOf('tk_')});
   ps.forEach(function(k){var r=el('div','photo'),th=el('canvas'),d=el('div'),l=el('label','ghost',O.img[k]?'변경':'사진·영상 넣기'),f=el('input'),im=O.img[k];th.width=th.height=112;var x=th.getContext('2d');
     if(im){var s=(im.alpha?Math.min:Math.max)(112/im.width,112/im.height);x.drawImage(im,(112-im.width*s)/2,(112-im.height*s)/2,im.width*s,im.height*s)}else{x.strokeStyle='#8b8c95';x.lineWidth=5;x.lineCap=x.lineJoin='round';x.strokeRect(30,34,52,44);x.beginPath();x.moveTo(32,74);x.lineTo(48,54);x.lineTo(58,66);x.lineTo(66,58);x.lineTo(80,74);x.stroke()}
     d.append(el('b','',u.p[k]),el('span','',im?((im.vid?'영상 · ':'')+(names[k]||'넣은 사진')):'기본 그림'));f.type='file';f.accept='image/*,video/*';f.onchange=function(){if(f.files[0]){names[k]=f.files[0].name;setImg(k,f.files[0]).then(function(){edit();list();SEQ.tray()})}};l.append(f);r.append(th,d,l);
     if(im){var b=el('button','ghost','삭제');b.type='button';b.onclick=function(){drop(k);put(k);edit();list();SEQ.tray()};r.append(b)}box.append(r)});
-  more(box,box.querySelectorAll('.photo'),4,'사진');
-  if(ps.length>1){var m=el('label','ghost wide','사진·영상 여러 개 한꺼번에 넣기'),fi=el('input');fi.type='file';fi.accept='image/*,video/*';fi.multiple=true;fi.onchange=function(){var fs=[].slice.call(fi.files,0,ps.length);Promise.all(fs.map(function(f,i){names[ps[i]]=f.name;return setImg(ps[i],f)})).then(function(){edit();list();SEQ.tray()})};m.append(fi);box.append(m)}}
+  if(u.solo)return;more(box,box.querySelectorAll('.photo'),4,'사진');many(box,ps)}
+function many(box,ps){if(ps.length>1){var m=el('label','ghost wide','사진·영상 여러 개 한꺼번에 넣기'),fi=el('input');fi.type='file';fi.accept='image/*,video/*';fi.multiple=true;fi.onchange=function(){var fs=[].slice.call(fi.files,0,ps.length);Promise.all(fs.map(function(f,i){names[ps[i]]=f.name;return setImg(ps[i],f)})).then(function(){edit();list();SEQ.tray()})};m.append(fi);box.append(m)}}
 /* ── 설정 ── */
 function ui(){sync();[].forEach.call(document.querySelectorAll('.seg[data-k] button'),function(b){b.type='button';b.setAttribute('aria-pressed',String(set[b.parentNode.dataset.k])===b.dataset.v)});fit();info()}
 function again(){var s=SEQ.start();t0=s?performance.now()-s*1000:0}
 document.addEventListener('click',function(e){var b=e.target.closest('.seg[data-k] button');if(!b||busy)return;set[b.parentNode.dataset.k]=b.dataset.v;keep();ui();edit();list();t0=0;SND.update()});
-/* 폰 모양 칸: 저장 단추 아래 */
+/* 폰 모양 칸: 설정 탭 맨 위 */
 var SHP=el('div','shp');
-function shp(){var on=!O.bare,any=J0();SHP.hidden=!any;SHP.querySelector('input').checked=on;var g=SHP.lastChild;g.hidden=on;[].forEach.call(g.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.v===O.fit)})}
-function J0(){return SEQ.on()?SEQ.plan().L.some(function(q){return phone(q.c)}):phone(cur)}
-(function(){var l=el('label','ln fade','폰 모양 (끄면 네모난 화면으로 꽉 차요)'),i=el('input'),g=el('div','f'),w=el('div','seg');function ch(){ui();aim(cur);keep();list();t0=0}i.type='checkbox';i.onchange=function(){if(busy){i.checked=!O.bare;return}shape('phone',i.checked?'':'n');ch()};l.append(i);g.append(el('span','','보일 자리'),w);
-  [['','자동'],['top','위'],['mid','가운데'],['low','아래'],['all','전부']].forEach(function(p){var b=el('button','',p[1]);b.type='button';b.dataset.v=p[0];b.onclick=function(){if(busy)return;shape('fit',p[0]);ch()};w.append(b)});g.append(el('p','none','9:16은 폰 화면보다 짧아서 위나 아래가 조금 잘려요. 전부를 고르면 안 잘리고 양옆이 비어요.'));SHP.append(l,g);document.querySelector('.view .acts').after(SHP)})();
+function shp(){SHP.querySelector('input').checked=!O.bare}
+(function(){var l=el('label','ln fade','폰 모양 (끄면 네모난 화면)'),i=el('input'),z=el('section','sec sets');function ch(){ui();aim(cur);keep();list();t0=0}i.type='checkbox';i.onchange=function(){if(busy){i.checked=!O.bare;return}shape('phone',i.checked?'':'n');ch()};l.append(i);SHP.append(l);z.append(el('h3','','소리·폰 모양'),SHP);PANE.set.prepend(z)})();
 /* 상단바 끄기·영상 길이: 속도 칸 옆에 넣음 */
 var rl=el('label','ln fade','등장 효과 (화면이 열릴 때 하나씩 올라오기)'),ri=el('input'),bl=el('label','ln fade','위쪽 시간·아일랜드·신호 표시'),bi=el('input'),lr=el('input'),ln=el('input'),lz=el('button','ghost','원래대로'),lb=el('p','none lenp'),lw;
 (function(){bi.type='checkbox';bi.checked=!set.nobar;bi.onchange=function(){set.nobar=!this.checked;keep();ui();list();t0=0};bl.append(bi);ri.type='checkbox';ri.checked=rise()!=='n';ri.onchange=function(){rise(this.checked?'y':'n');ui();list();t0=0};rl.append(ri);
@@ -192,7 +187,8 @@ function emj(s){return K.APPLE?Promise.resolve():Promise.race([document.fonts.lo
 if(!K.APPLE){emj();document.fonts.addEventListener('loadingdone',function(){if(!busy)later()})}
 /* 전에 넣은 사진 불러오기 */
 db.then(function(d){if(!d)return;var q=d.transaction('img').objectStore('img').openCursor(),w=[];q.onsuccess=function(){var c=q.result;if(c){w.push([c.key,c.value]);c.continue()}else if(w.length)Promise.all(w.map(function(p){names[p[0]]=p[1].n;return load(p[1].b).then(function(v){O.img[p[0]]=v},function(){})})).then(function(){edit();list()})}});
-SND.init({set:set,keep:keep,at:document.querySelector('.view .acts'),cur:function(){return cur},again:function(){t0=0},chain:function(){return SEQ.on()?SEQ.plan():null},plan:function(c){var s=span(c),v=spd(c);return{a:s.a,x:s.x,v:v,T:(s.b-s.a)/v,fade:s.ex?.25:0}}});
+EDT.init({set:set,keep:keep,sec:sec,el:el,more:more,many:many,photos:photos,word:word,put:put,drop:drop,setImg:setImg,names:names,later:later,edit:function(){edit()},list:list,cur:function(){return cur},on:function(){return SEQ.on()},busy:function(){return busy},hold:function(t){pz=t;SK.sync()},tab:function(){return set.tab},time:function(){var s=span(cur);return s.a+(pz!=null?pz:Math.min((performance.now()-t0)/1000,(s.b-s.a)/spd(cur)))*spd(cur)}});
+SND.init({set:set,keep:keep,at:SHP,cur:function(){return cur},again:function(){t0=0},chain:function(){return SEQ.on()?SEQ.plan():null},plan:function(c){var s=span(c),v=spd(c);return{a:s.a,x:s.x,v:v,T:(s.b-s.a)/v,fade:s.ex?.25:0}}});
 SEQ.init({photos:photos,quiet:function(){SND.halt();Object.keys(O.img).forEach(function(k){var v=O.img[k]&&O.img[k].vid;if(v)v.pause()})},more:function(d,g,n){more(d,g.children,n,'문구')},aim:aim,set:set,keep:keep,xt:xt,spd:spd,busy:function(){return busy},cur:function(){return cur},pick:function(c){pick(c);SEQ.head()},info:info,opts:opts,tab:tab,ui:ui,list:list,marks:function(){SEQ.marks($('list'))},jump:function(s){t0=s?performance.now()-s*1000:0},stage:function(){document.querySelector('.top').scrollIntoView({behavior:'smooth',block:'start'})}},PANE.list,PANE.seq);
 tab(set.tab,1);sync();aim(cur);ui();speed();edit();list();requestAnimationFrame(loop);fonts.then(function(){list();fit()});
 window.EV={key:key};

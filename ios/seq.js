@@ -21,7 +21,7 @@ function cov(p){var n=0;for(var j=1;j<p.length;j+=2)if(p[j]>200)n++;return n}
 function full(p){var h={},n=0,m=0,b=0,j;for(j=0;j<p.length;j+=2)if(p[j+1]>200){var v=p[j]>>3;m++;h[v]=(h[v]||0)+1;if(h[v]>n){n=h[v];b=v}}return m?1-n/m:0}
 function luma(p){var s=0,n=0;for(var j=0;j<p.length;j+=2)if(p[j+1]>200){s+=p[j];n++}return n?s/n:128}
 /* 처음과 끝에 멈춰 있는 시간을 찾고, 장면마다 작은 사진을 남김 */
-function look(it,fresh,inn){var c=clip(it.id),k=it.id+JSON.stringify([it.o,it.e||0])+(inn?JSON.stringify(inn):''),g=JSON.stringify([S.edit,S.lang,it.d?0:S.len[it.id],O.still,O.dark,O.nobar,O.bare,O.fit]),r=cache[k];if(r&&(r.g===g||!fresh)){if(r.g!==g){clearTimeout(look.w);look.w=setTimeout(function(){if(on()&&!H.busy()){P=null;plan(1);window.SEQ.changed()}},900)}return r}
+function look(it,fresh,inn){var c=clip(it.id),k=it.id+JSON.stringify([it.o,it.e||0])+(inn?JSON.stringify(inn):''),g=JSON.stringify([S.edit,S.lang,it.d?0:S.len[it.id],O.still,O.dark,O.nobar,O.bare,O.fit,O.lst,O.add]),r=cache[k];if(r&&(r.g===g||!fresh)){if(r.g!==g){clearTimeout(look.w);look.w=setTimeout(function(){if(on()&&!H.busy()){P=null;plan(1);window.SEQ.changed()}},900)}return r}
   if(inn)ST.set(it,{in:inn,first:{},last:{},rec:1});
   return cache[k]=as(it,function(){var st=K.st;var pc=!isPhone(c)&&!!rect(c),W=pc?192:108,Q=pc?120:192,v=el('canvas'),x=v.getContext('2d',{willReadFrequently:true}),x0=H.xt(c),T=c.dur+x0,n=Math.min(60,Math.max(24,Math.ceil(T*9))),F=[],Z=[],i,a=0,b=n,ms={};v.width=W;v.height=Q;K.mq=function(X,Y,k,P,cap,pr,cx){grab(ms,X,Y,P,cap,pr,cx.getTransform(),K.base(W,Q,c),T*i/n);return true};
     try{for(i=0;i<=n;i++){K.render(x,c,T*i/n,{exit:false,x:x0});var d=x.getImageData(0,0,W,Q).data;F.push(d);Z.push(shrink(d,W,Q))}
