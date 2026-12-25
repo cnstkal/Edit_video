@@ -271,6 +271,8 @@ function render(ctx,c,t,o){
 }
 /* 이 안에서 그린 색·글자는 수정 탭 목록에 넣지 않음(기본 그림용) */
 function quiet(f){var a=act;act=false;try{return f()}finally{act=a}}
-window.K={quiet:quiet,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
+/* 소리용: 그리기 코드가 K.at('이름',초)로 알려 주는 시각과, 모션 안 시각 a 가 늘린 영상(xx초 더 긴)에서 나타나는 시각들 */
+function when(c,xx,a){if(!xx||c.free)return[a];var T=c.dur+xx;if(c.loop){var m=Math.max(1,Math.round(T/c.dur)),r=[];for(var j=0;j<m;j++)r.push((a/c.dur+j)*T/m);return r}if(STR[c.id])return[a*T/c.dur];return[c.hold!=null&&a>c.hold?a+xx:a]}
+window.K={at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
 clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
 })();

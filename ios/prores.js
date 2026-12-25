@@ -100,21 +100,29 @@ Mov.prototype.add=function(px){
   for(i=0;i<S.length;i++){f.set(this.cache[i],p);p+=this.cache[i].length}
   this.sizes.push(size);this.bytes+=size;this.parts.push(new Blob([f]));
 };
-Mov.prototype.finish=function(){
+/* pcm: 48kHz 16비트 스테레오 Int16Array. 있으면 소리 길을 하나 더 넣음(1초씩 번갈아 담음) */
+Mov.prototype.finish=function(pcm){
   var W=this.W,H=this.H,n=this.sizes.length,T=this.fps,Z=[0,0,0,0],one=[0,1,0,0],mat=one.concat(Z,Z,Z,one,Z,Z,Z,[64,0,0,0]);
   var ftyp=box('ftyp',str('qt  '),be(4,0x200),str('qt  ')),start=ftyp.length+16;
   var name=str('Apple ProRes 4444');while(name.length<31)name.push(0);
   var ent=box('ap4h',be(6,0),be(2,1),Z,str('appl'),Z,be(4,1023),be(2,W),be(2,H),[0,72,0,0,0,72,0,0],Z,be(2,1),[17],name,be(2,32),[255,255],
     box('colr',str('nclc'),be(2,1),be(2,1),be(2,1)),box('fiel',[1,0]),box('pasp',be(4,1),be(4,1)));
-  var off=[],o=start;this.sizes.forEach(function(s){off.push(o);o+=s});
+  var off=[],o=start,data=[],ao=[],ac=[],N=pcm?pcm.length/2:0,ap=0,parts=this.parts,k;
+  this.sizes.forEach(function(s,i){if(N&&i%T===0&&ap<N){k=i+T>=n?N-ap:Math.min(N-ap,48000);data.push(new Blob([pcm.subarray(ap*2,(ap+k)*2)]));ao.push(o);ac.push(k);ap+=k;o+=k*4}off.push(o);o+=s;data.push(parts[i])});
   var co=[],sz=[];off.forEach(function(v,i){Array.prototype.push.apply(co,be(8,v))});this.sizes.forEach(function(v){Array.prototype.push.apply(sz,be(4,v))});
   var hdl=function(a,b,nm){return box('hdlr',Z,str(a),str(b),str('appl'),be(8,0),[nm.length],str(nm))};
   var stbl=box('stbl',box('stsd',Z,be(4,1),ent),box('stts',Z,be(4,1),be(4,n),be(4,1)),box('stsc',Z,be(4,1),be(4,1),be(4,1),be(4,1)),box('stsz',Z,Z,be(4,n),sz),box('co64',Z,be(4,n),co));
-  var moov=box('moov',box('mvhd',Z,Z,Z,be(4,T),be(4,n),one,[1,0],be(10,0),mat,be(24,0),be(4,2)),
+  var snd=[];
+  if(N){var sc=[],e=0;ac.forEach(function(v,i){if(i&&v===ac[i-1])return;e++;sc=sc.concat(be(4,i+1),be(4,v),be(4,1))});var cb=[];ao.forEach(function(v){Array.prototype.push.apply(cb,be(8,v))});
+    snd=box('trak',box('tkhd',[0,0,0,15],Z,Z,be(4,2),Z,be(4,n),be(8,0),be(2,0),be(2,0),[1,0,0,0],mat,be(4,0),be(4,0)),
+      box('mdia',box('mdhd',Z,Z,Z,be(4,48000),be(4,N),be(4,0)),hdl('mhlr','soun','SoundHandler'),
+        box('minf',box('smhd',Z,Z),hdl('dhlr','alis','DataHandler'),box('dinf',box('dref',Z,be(4,1),box('alis',[0,0,0,1]))),
+          box('stbl',box('stsd',Z,be(4,1),box('sowt',be(6,0),be(2,1),Z,Z,be(2,2),be(2,16),Z,be(2,48000),[0,0])),box('stts',Z,be(4,1),be(4,N),be(4,1)),box('stsc',Z,be(4,e),sc),box('stsz',Z,be(4,4),be(4,N)),box('co64',Z,be(4,ao.length),cb)))))}
+  var moov=box('moov',box('mvhd',Z,Z,Z,be(4,T),be(4,n),one,[1,0],be(10,0),mat,be(24,0),be(4,N?3:2)),
     box('trak',box('tkhd',[0,0,0,15],Z,Z,be(4,1),Z,be(4,n),be(8,0),be(8,0),mat,be(2,W),[0,0],be(2,H),[0,0]),
       box('mdia',box('mdhd',Z,Z,Z,be(4,T),be(4,n),be(4,0)),hdl('mhlr','vide','VideoHandler'),
-        box('minf',box('vmhd',[0,0,0,1],be(8,0)),hdl('dhlr','alis','DataHandler'),box('dinf',box('dref',Z,be(4,1),box('alis',[0,0,0,1]))),stbl))));
-  return new Blob([new Uint8Array(ftyp),new Uint8Array(be(4,1).concat(str('mdat'),be(8,this.bytes+16)))].concat(this.parts,[new Uint8Array(moov)]),{type:'video/quicktime'});
+        box('minf',box('vmhd',[0,0,0,1],be(8,0)),hdl('dhlr','alis','DataHandler'),box('dinf',box('dref',Z,be(4,1),box('alis',[0,0,0,1]))),stbl))),snd);
+  return new Blob([new Uint8Array(ftyp),new Uint8Array(be(4,1).concat(str('mdat'),be(8,this.bytes+N*4+16)))].concat(data,[new Uint8Array(moov)]),{type:'video/quicktime'});
 };
 window.ProResMov=Mov;
 })();
