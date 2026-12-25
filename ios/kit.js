@@ -84,7 +84,7 @@ function put(im,a,b,s,r){if(im.alpha){var k=s/Math.max(im.width,im.height);x.dra
 /* 한 장면씩 살피며 글자·사진·색을 모음. scanA는 화면이 멈추지 않게 잘게 나눠서 함 */
 function sc0(c){c.roll=0;var v=document.createElement('canvas').getContext('2d');v.canvas.width=48;v.canvas.height=96;return{c:c,v:v,i:0,F:[],r:{t:{},p:{},r:{},c:{},f:0}}}
 function sc1(q){used=q.r;q.r.f=q.i;rawOn=colOn=false;try{render(q.v,q.c,q.c.dur*q.i/36,{exit:false})}finally{used=null;mark()}q.F.push(q.v.getImageData(0,0,48,96).data);return ++q.i>36}
-function sc2(q){tidy(q.r);still(q.c,q.F,q.v);return q.r}
+function sc2(q){tidy(q.r);var mi=q.c.mine;if(mi){var nm=function(s){return !mi(s)};q.r.raw=q.r.raw.filter(nm);q.r.emo=q.r.emo.filter(nm);Object.keys(q.r.p).forEach(function(k){if(/^nv/.test(k))delete q.r.p[k]})}still(q.c,q.F,q.v);return q.r}
 function scan(c){var q=sc0(c);while(!sc1(q));return sc2(q)}
 function scanA(c,cb){var q=sc0(c),off=false;(function go(){if(off)return;var n=performance.now();do{if(sc1(q)){cb(sc2(q));return}}while(performance.now()-n<7);setTimeout(go,4)})();return function(){off=true}}
 /* 화면이 열릴 때 하나씩 올라오는 등장 효과. f 움직임(S·E), a 시작, g 차례만큼 늦는 시간. 끄면 처음부터 놓여 있음 */

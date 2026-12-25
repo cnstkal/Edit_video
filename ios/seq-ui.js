@@ -27,7 +27,7 @@ function detail(w,it,i){var c=clip(it.id),g=Q.plan().L[i],d=slide('재생 시간
   if((c.opts||[]).length&&H.cur()===c)H.opts(w,1);var hold=el('div','sqw');w.append(hold);
   setTimeout(function(){if(!hold.isConnected||H.busy())return;var u=Q.as(it,function(q){return K.scan(q)}),box2=el('div','texts'),n=0,word=function(k,v){var f=el('input'),e=it.e||{},b=S.edit[k]!=null?S.edit[k]:v;f.value=e[k]!=null?e[k]:b;f.setAttribute('aria-label',v+' 문구');f.placeholder='(비움)';f.oninput=function(){it.e=it.e||{};if(f.value===b)delete it.e[k];else it.e[k]=f.value;if(!Object.keys(it.e).length)delete it.e;Q.dirty();H.keep()};f.onfocus=function(){if(pz==null)seek(Math.min(Q.plan().L[i].end-.1,Q.plan().L[i].at+(Q.plan().L[i].T)*.8))};box2.append(f);n++};
     Object.keys(u.t).forEach(function(k){word(k,u.t[k])});u.raw.concat(u.emo).forEach(function(k){word('~'+k,k)});if(n){hold.append(el('h4','','문구'),el('p','none','여기서 고친 글자는 이 칸에만 바뀌어요.'),box2);H.more(hold,box2,10)}
-    var ps=Object.keys(u.p);if(ps.length){var pb=el('div');hold.append(el('h4','','사진·영상'),pb);H.photos(pb,ps,u)}},30);
+    var ps=Object.keys(u.p).filter(function(k){return k.indexOf('tk_')});if(ps.length){var pb=el('div');hold.append(el('h4','','사진·영상'),pb);H.photos(pb,ps,u)}},30);
   var a=el('div','acts');a.append(btn('한 번 더 넣기','한 번 더 넣기',function(){S.seq.splice(i+1,0,JSON.parse(JSON.stringify(it)));save();go(i+1)}),btn('빼기','빼기',function(){out(i)}));w.append(a)}
 /* 두 칸 사이 */
 function gap(i){var g=Q.plan().L[i],it=S.seq[i],d=el('div','sqj'),b=btn('','넘어가는 방법 바꾸기',function(){jn=jn===i?-1:i;pickP=-1;if(jn>0)sel=-1;tray();if(jn>0)from(i)},' ');b.append(el('span','','↓'),el('span','',label(g)));d.append(b);if(jn!==i)return d;d.classList.add('on');

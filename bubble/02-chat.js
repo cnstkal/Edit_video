@@ -1,14 +1,29 @@
-/* 02 채팅방 진입, 새 메시지, 말풍선, 연속 메시지, 답장, 이름 부르기, 번역, 이모티콘 */
+/* 02 채팅하기(보낼 것을 골라 차례대로, ios/talk.js), 들어가기·새 메시지, 번역, 복사 */
 (function(){
 const {lerp,E,S,IO,T,G,clip,rr,cir,grad,tw,touch,roll}=K,{c01,opt,lb,lp,lt,lu,seg,cut,ty,kb,DIR,KT,tl,tm}=IG,{q,av,ph,vid,por,hit,pr,seq,AP,tr,up,push,ib,toast,cur,pp,hom}=FO,{W,PU,TX,SB,LV,V,F,logo,app,ht,ring,bdg,dbar,AR,MY,SAY,head,bg,btn,bub,voice,stick,trb,splash,row,LS,list,DM,room,vbar,ann,prof,tk,shop,pick,done,alarms,bgp,HC}=BU,D=(p,o)=>Object.assign({parts:p},o);
 const J=(L,m)=>L.concat(m);
-V(2,'open','채팅방 진입',2.600,'아티스트 줄, 대화방, 함께한 날 막대|줄을 누르면 대화방이 옆에서 밀려 들어옴 (나갈 때는 반대로)|메인 목록|대화방',2,t=>{const x=opt('dir')==='x',a=.7,k=x?1-S(t,a,.42,1):S(t,a,.42,1);push(k,()=>list({r:{0:{p:x?0:pr(t,a),n:x?'':'3'}}}),()=>room({pb:x?pr(t,a):0}));x?hit(28,79,t,a):hit(210,195,t,a)},D([.6,1.600],{opts:[DIR('들어가기','나가기')]}));
-V(2,'new','새로운 메시지 수신 (목록)',3.200,'아티스트 줄, 안 읽은 숫자|맨 아래 줄이 위로 올라오며 글이 바뀌고 숫자가 톡 튀어나옴|메인 목록|맨 위의 새 메시지',2,t=>{const a=.9,k=S(t,a,.5,.88),j=t>a;list({r:{0:{dy:92*k},1:{dy:92*k},2:Object.assign({dy:-184*k,n:j?'1':'',k:S(t,a+.2,.35,.5)},j?{s:SAY(T('{n}[아] 나 연습 끝났어!')),tm:T('방금')}:{})}})},D([.8,2.200]));
-V(2,'bubble','메시지 말풍선 등장',2.400,'아티스트 사진, ARTIST 표시, 말풍선, 시간|아래에서 톡 튀어나오며 앞 메시지를 밀어 올림|대화방|새 말풍선',2,t=>{const k=S(t,.6,.42,.7),me=opt('m')==='me';room({m:J(DM(),k>.01?[me?{me:1,x:T('저도 같이 걷고 싶어요💜'),k,f:1,tm:T('오후 02:35')}:{x:SAY(T('오늘도 {n}[이가] 있어서 행복해💜')),k,f:1,tm:T('오후 02:35')}]:[])})},D([.6,1.600],{opts:[seg('m','누구',[['','아티스트'],['me','나']])]}));
-V(2,'burst','연속 메시지 수신',4.600,'말풍선 세 개와 사진|첫 줄에만 얼굴과 이름이 나오고 다음 메시지가 좁은 간격으로 이어서 도착|대화방|메시지 묶음',2,t=>{const B=[.6,1.500,2.300,3.100],L=[{x:SAY(T('{n}[아]!!')),f:1},{x:T('나 지금 카페 왔는데')},{x:T('여기 라테가 진짜 맛있어')},{p:1,tm:T('오후 02:40')}];room({m:J(DM(),L.map((m,i)=>Object.assign(m,{k:S(t,B[i],.42,.72)})).filter(m=>m.k>.01))})},D([.6,3.900]));
-V(2,'send','팬 답장 전송',5,'입력칸, 키보드, 종이비행기 단추, 보라 말풍선|글을 쓰면 종이비행기가 보라색이 되고 누르면 말풍선이 올라옴|대화방|보낸 답장',2,t=>{const a=.5,y=ty(t,1,T('빨리 보고싶어요~'),9),b=y.end+.4;K.at('send',b);const k=S(t,a,.4,1),n=S(t,b+.03,.4,.7);room({m:J(DM(),n>.01?[{me:1,x:T('빨리 보고싶어요~'),k:n,f:1,tm:T('오후 02:35')}]:[]),b:lerp(774,KT-58,k),kb:k>.01,s:t<b?y.s:'',on:t>a?t:null,ps:pr(t,b)});kb(k,y);hit(170,803,t,a);hit(367,KT-29,t,b)},D([.4,4.300]));
-V(2,'name','내 이름을 부르는 메시지',2.800,'이름이 든 말풍선|아티스트가 팬 이름을 불러 주는 메시지가 도착. 수정 탭에서 이름을 바꾸면 조사까지 맞춰 바뀜|대화방|이름이 든 메시지',2,t=>{const a=S(t,.6,.42,.72),b=S(t,1.400,.42,.72);room({m:J(DM().slice(0,4),[{x:SAY(T('{n}[아]~!')),f:1,k:a},{x:SAY(T('오늘 하루도 {n} 덕분에 힘났어')),k:b,tm:T('오후 02:50')}].filter(m=>m.k>.01))})},D([.6,2.100]));
+const R=K.talk.row;
+K.talk(V,2,'talk','채팅하기','말풍선, 사진, 동영상, 음성, 이모티콘, 입력칸, 키보드|정한 순서대로 하나씩 오고 감. 내 글은 치고 종이비행기를 눌러 보냄|대화방|나눈 대화',2,{you:'아티스트',DM,room,list:p=>list({r:{0:{p}}}),B:774,up:58,sx:367,sy:29,ly:195,tm:'14:35',time:m=>{m=(m%1440+1440)%1440;const h=Math.floor(m/60);return(h<12?'오전 ':'오후 ')+String(h%12||12).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},tre:/^(오전|오후) \d/,say:s=>SAY(s==null?'':s),def:()=>[R('a1','a','x','{n}[아]!!'),R('a2','a','x','나 지금 카페 왔는데'),R('a3','a','p',null,{n:1}),R('a4','me','x','빨리 보고싶어요~'),R('a5','a','e','🫶')],hit,pr,hint:'{n}이라고 쓰면 내 이름이 들어가요. {n}[아], {n}[이], {n}[은]처럼 쓰면 조사도 맞춰져요. 인용 답장과 내가 보내는 사진·동영상·음성은 실제 앱에서 확인하지 못해 다른 말풍선 모양에 맞춰 그렸어요.'});
+K.mix(V,2,'open','채팅방 들어가기·새 메시지 도착','채팅 목록, 안 읽은 숫자, 대화방|줄을 누르면 대화방이 옆에서 들어오거나, 새 메시지가 온 줄이 맨 위로 올라옴|채팅 목록|대화방·새 메시지',2,['lo','동작'],[
+ ['','들어가기',2.600,[.6,1.600],t=>{const x=false,a=.7,k=x?1-S(t,a,.42,1):S(t,a,.42,1);push(k,()=>list({r:{0:{p:x?0:pr(t,a),n:x?'':'3'}}}),()=>room({pb:x?pr(t,a):0}));x?hit(28,79,t,a):hit(210,195,t,a)}],
+ ['x','나가기',2.600,[.6,1.600],t=>{const x=true,a=.7,k=x?1-S(t,a,.42,1):S(t,a,.42,1);push(k,()=>list({r:{0:{p:x?0:pr(t,a),n:x?'':'3'}}}),()=>room({pb:x?pr(t,a):0}));x?hit(28,79,t,a):hit(210,195,t,a)}],
+ ['n','새 메시지 도착',3.200,[.8,2.200],t=>{const a=.9,k=S(t,a,.5,.88),j=t>a;list({r:{0:{dy:92*k},1:{dy:92*k},2:Object.assign({dy:-184*k,n:j?'1':'',k:S(t,a+.2,.35,.5)},j?{s:SAY(T('{n}[아] 나 연습 끝났어!')),tm:T('방금')}:{})}})}]]);
 V(2,'translate','번역 화면 전환',3.200,'번역 단추, 원문, 점선, 번역문|단추를 누르면 말풍선이 아래로 늘어나며 점선 밑에 보라색 번역문이 나타남 (다시 누르면 원문만)|원문|원문과 번역문',2,t=>{const x=opt('dir')==='x',a=.8,k=x?1-S(t,a,.35,1):S(t,a,.4,.9);const o={x:SAY(T('{n}~!\n점심 맛있게 먹어')),f:1,tr:BA.say(T('Jin'),T('{n}~!\nEnjoy your lunch')),tk:k,tb:pr(t,a),tm:T('오후 01:01')};room({m:[DM()[0],o,{me:1,x:'What are you having for lunch today?',f:1,tm:T('오후 01:02')},{p:1,f:1,tm:T('오후 02:30')}]});hit(222,(x?390:436)-(x?0:0),t,a)},D([.7,1.700],{opts:[DIR('번역 보기','원문만 보기')]}));
-V(2,'sticker','이모티콘 메시지',2.600,'큰 이모티콘, 시간|톡 튀어나와 좌우로 흔들림|대화방|이모티콘',2,t=>{const k=S(t,.5,.42,.65);room({m:J(DM().slice(0,3),k>.01?[{e:'🫶',k,sk:Math.max(0,t-.5),f:1,tm:T('오후 02:05')}]:[])})},D([.5,1.900]));
 V(2,'copy','메시지 복사',2.800,'말풍선, 복사 단추, 알림 글|길게 누르면 복사 단추가 튀어나오고 누르면 알림이 나옴|대화방|복사 알림',2,t=>{const a=1.200,b=1.900,k=S(t,a,.3,.7)*(1-E(t,b+.05,.15)),R=room({}),y=(R[5]||700)-28;if(k>0){G({a:c01(k*1.500),s:.8+.2*k,x:110,y},()=>K.shade(18,4,'rgba(0,0,0,.16)',()=>lb(()=>rr(68,y-22,86,44,12,W))));G({a:c01(k*1.500)},()=>{ib('copy',90,y,17);tl(T('복사'),105,y+5.500,15,400,TX)})}toast(IO(t,b+.1,2.900,.35),T('복사했어요'));touch(150,y+50,IO(t,a-.5,a+.1,.12));hit(111,y,t,b)},D([1.100,2.500]));
+/* 예전에 따로 있던 모션: 이어서 목록에 들어 있으면 이 모션의 같은 내용으로 바꿈 */
+const MV=(talk,o)=>['bu-chat-talk',Object.assign({talk},o)];
+Object.assign(K.MOVE,{
+ 'bu-chat-bubble':o=>MV([o.m==='me'?R('b1','me','x','저도 같이 걷고 싶어요💜'):R('b1','a','x','오늘도 {n}[이가] 있어서 행복해💜')],{tty:'x'}),
+ 'bu-chat-burst':()=>MV([R('b1','a','x','{n}[아]!!'),R('b2','a','x','나 지금 카페 왔는데'),R('b3','a','x','여기 라테가 진짜 맛있어'),R('b4','a','p',null,{n:1})]),
+ 'bu-chat-send':()=>MV([R('b1','me','x','빨리 보고싶어요~')]),
+ 'bu-chat-new':()=>['bu-chat-open',{lo:'n'}],
+ 'bu-chat-open':o=>o.dir==='x'?['bu-chat-open',{lo:'x'}]:null,
+ 'bu-media-photo':()=>MV([R('b1','a','x','이거 봐 봐'),R('b2','a','p',null,{n:1})]),
+ 'bu-media-voice':()=>MV([R('b1','a','x','자기 전에 들어 봐'),R('b2','a','d',null,{d:7})]),
+ 'bu-media-view':o=>o.dir==='x'?['bu-media-view',{vw:'x'}]:null,
+ 'bu-media-swipe':()=>['bu-media-view',{vw:'s'}],
+ 'bu-media-control':()=>['bu-media-video',{vd:'c'}],
+ 'bu-chat-name':()=>MV([R('b1','a','x','{n}[아]~!'),R('b2','a','x','오늘 하루도 {n} 덕분에 힘났어')]),
+ 'bu-chat-sticker':()=>MV([R('b1','a','e','🫶')]),
+});
 })();
