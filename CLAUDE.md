@@ -116,7 +116,7 @@
 - 모바일만. `index.html` 모션 앱(`m/base.js`), `live.html` 직접 써보기(`live.js`+`live.css`, 뼈대 `live/ui.js`). 사람·글·사진·스티커는 코드로 그린 샘플, 결제·송금·통화는 연습 화면이라고 적는다.
 
 ## 네이버웹툰 (`webtoon/`)
-- 모바일만. `index.html` 모션 앱(`m.js`, 공용 `live/mm.js`), `live.html` 직접 써보기(`live.js`, 공용 댓글 `live/cmt.js`). 표지·컷 그림은 `art.js`가 코드로 그린다. 작품은 모두 지어낸 것, 쿠키는 연습이라고 적는다.
+- 모바일만. `index.html` 모션 앱(`m.js`), `live.html` 직접 써보기(`live.js`, 공용 댓글 `live/cmt.js`). 작품·대사·컷 비율은 `data.js`(WTD·WTX·WTH), 그림은 `img/`(`w1` 표지, `a-w1` 큰 그림, `l-w1` 제목 글씨, `p7-3` 7묶음 3번 컷, `z0` 컷츠). 그림은 Pepper&Carrot(CC BY 4.0)이라 `CREDITS.txt`를 지우지 않는다. 작품은 모두 지어낸 것, 쿠키는 연습이라고 적는다. 아래 탭 순서(웹툰·추천완결·컷츠·MY·더보기)는 실제 앱을 직접 열어 확인하지 못한 추정이다.
 
 ## 네이버 블로그 (`blog/`)
 - 모바일만. `index.html` 모션 앱(`m.js`), `live.html` 직접 써보기(`data.js` 처음 자료, `live.js` 피드·블로그·글·이웃·검색·소식·클립, `edit.js` 글쓰기·발행·클립 만들기, `mine.js` 통계·관리). 글은 칸(`bl`) 배열로 저장한다. 통계 숫자·상품·지도는 샘플이라고 적는다.

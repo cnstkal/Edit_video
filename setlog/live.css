@@ -36,3 +36,5 @@ body.sdk{--p:#fff;--fg:#f5f5f3;--mu:#97979c;--ln:#262628;--fl:#1f1f21;--bgc:#0e0
 /* 화면을 두르는 분홍 테두리 */
 .s-rm:after,.s-fs:after{content:"";position:absolute;inset:0;border:3px solid #f767f5;border-radius:var(--rr,55px);pointer-events:none;z-index:9}
 body.mob{--rr:0px}body.mob .s-py{height:calc(100dvh - var(--st) - var(--hb) - 168px)}
+
+.s-ct{width:32px;height:32px;border-radius:16px;background:var(--fl);font-size:18px;font-weight:700}.s-ct:disabled{opacity:.35}.it em{min-width:34px;text-align:center}

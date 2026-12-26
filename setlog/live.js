@@ -1,7 +1,7 @@
 /* 셋로그 화면: 로그 목록, 로그방(하루로그·Zip), 만들기·참여, 채팅 목록 */
 FRC.go=function(X,R,S,A){
 const{ic,b,ib,num,none,by,hd,av,im}=X,{esc,page,sheet,back,$,$$,chg,ask,say1,keep}=R,{dk,ds,add,H}=SLT,B={Z:{}},Z=B.Z,un=u=>X.us(u).n;
-X.pm={};Object.keys(SC.PP).forEach(u=>X.pm['f-'+u]=SC.ava(u).toDataURL());
+X.pm={};[['ian','이안','ian.log','기록 중'],['noa','노아','noa_2s','2초면 돼']].forEach(q=>{if(!S.u[q[0]])S.u[q[0]]={n:q[1],h:q[2],bio:q[3],p:'f-'+q[0]}});Object.keys(S.u).concat('me').forEach(u=>X.pm['f-'+u]=SC.ava(u).toDataURL());
 B.all=()=>S.lg.concat(S.pl);B.find=i=>{for(const l of B.all()){let c=l.cl.find(q=>q.id===i);if(c)return{l,c,k:'cl'};c=l.zp.find(q=>q.id===i);if(c)return{l,c,k:'zp'}}};
 SLD(X,R,S,A,B);SLM(X,R,S,A,B);const{L,today,now,PL}=B;
 /* 앱을 닫아 둔 동안의 친구 샘플 영상 채우기 */

@@ -7,7 +7,7 @@ CP={coffee:['아아 수혈','오늘 두 잔째','여기 맛있다'],desk:['과�
 const seed=(l,from,to,noMe)=>{const out=[];let k=dk(from),n=0;while(ds(k)<to&&n++<9){for(const u of l.ms){if(u==='me'&&noMe)continue;for(let h=7;h<26;h++){const q=l.id+k+u+h,r=hs(q);if(r>(l.pr||.66))continue;const t=ds(k)+(h-4)*H+Math.floor(hs(q+'m')*52+3)*6e4;if(t<from||t>=to)continue;const s=(SL.find(z=>h>=z[0]&&h<z[1])||SL[7])[2],sc=s[Math.floor(hs(q+'s')*s.length)],c=CP[sc];out.push({id:'s'+l.id+k+u+h,u,t,s:sc,x:hs(q+'x')<.5?c[Math.floor(hs(q+'c')*c.length)]:'',rx:{},cm:[]})}}k=add(k,1)}return out};
 return{H,dk,ds,add,hs,seed,CP,SL}})();
 window.FRC={key:'edit-video-setlog',def:o=>{const{H,M,D}=o,n=Date.now(),{seed,ds,add,dk}=SLT,today=ds(dk(n)),
-U={yuna:['유나','yuna_day','사진보다 영상파'],sol:['한솔','solsol','운동하고 먹고'],dami:['다미','damidami','고양이 두 마리'],jun:['준우','junu.log','야근 중'],sera:['세라','sera_yo','비 오는 날 좋아함'],min:['민재','minjae','강아지 산책 담당'],bori:['보리','bori','요리 기록']},
+U={yuna:['유나','yuna_day','사진보다 영상파'],sol:['한솔','solsol','운동하고 먹고'],dami:['다미','damidami','고양이 두 마리'],jun:['준우','junu.log','야근 중'],sera:['세라','sera_yo','비 오는 날 좋아함'],min:['민재','minjae','강아지 산책 담당'],bori:['보리','bori','요리 기록'],ian:['이안','ian.log','기록 중'],noa:['노아','noa_2s','2초면 돼']},
 L=(id,nm,e,co,code,ms,pr)=>({id,n:nm,e,co,code,ms,own:id==='l1'?'me':ms[1]||ms[0],pr,al:1,t0:n-40*D,cl:[],zp:[],sd:n}),
 lg=[L('l1','우리 넷이서 하루','🍀','#dff3d6','731204',['me','yuna','sol','dami'],.7),L('l2','연희동 산책모임','🐕','#ffe6c7','205518',['me','min','sera'],.6),L('l3','언니랑','🧸','#ffdbe3','964027',['me','bori'],.55)],
 pl=[L('l4','새벽 러닝 크루','🏃','#d8e8ff','482913',['jun','sol','min','sera'],.6),L('l5','필름 카메라 방','🎞️','#eadfff','357160',['sera','yuna','jun','dami','bori'],.6)];

@@ -1,6 +1,6 @@
 /* 셋로그 영상 카드 위 글과 단추, 스마일 얼굴. 직접 써보기와 모션이 같이 씀 */
 (function(){
-const FF='Pretendard,-apple-system,"Noto Sans KR",sans-serif',C={me:'#f767f5',yuna:'#ff7a45',sol:'#6d8bff',dami:'#ffc93d',jun:'#3fc6c0',sera:'#a77bff',min:'#5cc46a',bori:'#ff8fb1'},P={};
+const FF='Pretendard,-apple-system,"Noto Sans KR",sans-serif',C={me:'#f767f5',yuna:'#ff7a45',sol:'#6d8bff',dami:'#ffc93d',jun:'#3fc6c0',sera:'#a77bff',min:'#5cc46a',bori:'#ff8fb1',ian:'#4fb3ff',noa:'#e2574c'},P={};
 const face=SC.face=(g,x,y,r,c,up)=>{g.save();g.translate(x,y);if(!up)g.scale(1,-1);g.fillStyle=c;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.strokeStyle=g.fillStyle='#1b1020';g.lineWidth=r*.11;g.lineCap='round';g.beginPath();g.arc(0,-r*.02,r*.58,.16,Math.PI-.16);g.stroke();[-1,1].forEach(s=>{g.beginPath();g.ellipse(s*r*.2,-r*.36,r*.065,r*.17,0,0,7);g.fill()});g.restore()};
 SC.col=u=>C[u]||'#f767f5';SC.ava=(u,z)=>{const c=document.createElement('canvas');c.width=c.height=z||160;face(c.getContext('2d'),c.width/2,c.width/2,c.width/2+.5,SC.col(u));return c};
 const ico=(g,n,x,y,z,f,c)=>{const k=n+f,p=P[k]=P[k]||new Path2D((LVI[n]||['',''])[f?1:0]);g.save();g.translate(x-z/2,y-z/2);g.scale(z/256,z/256);g.fillStyle=c||'#fff';g.fill(p);g.restore()},
