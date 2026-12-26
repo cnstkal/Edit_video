@@ -124,6 +124,12 @@
 ## 스레드 (`threads/`)
 - 모바일만. `index.html` 모션 앱(`m.js`), `live.html` 직접 써보기(`data.js` 처음 자료, `live.js` 피드·글·답글·메뉴, `compose.js` 글쓰기, `more.js` 검색·프로필·활동·메시지·피드 관리·설정). 답글도 글 목록 `S.ps`에 함께 두고 `par`(윗글)로 잇는다. 이어 쓴 글은 `th:1`, 인용은 `qt`. CSS 이름은 `h-`로 시작한다(공용과 겹침 막기).
 
+## 무신사 (`musinsa/`)
+- 모바일만(PC 만들지 않음). 언제나 흰 화면. `index.html` 모션(`m.js`), `live.html` 직접 써보기. 저장 칸 `edit-video-musinsa`, 클래스는 `m-`(공용과 겹치는 `big`·`ln`은 `bg1`·`ln0`로).
+- `goods.js` 상품·스냅 목록(MSG), `data.js` 브랜드·콘텐츠·처음 상태(MS), `common.js` 조각(MSC), `home.js`·`rank.js`(랭킹·검색·브랜드)·`snap.js`·`item.js`(상세·후기·옵션)·`cart.js`(장바구니·주문·배송)·`my.js`(좋아요·마이·쿠폰·알림).
+- 사진은 실제 옷 사진(CC0)과 Open Images(CC BY 2.0)를 배경 지우고 연회색 5:6으로 맞춘 것. 상품마다 한 장씩, 다시 쓰지 않는다. 출처는 `CREDITS.txt`이고 사진을 바꾸면 같이 고친다. 브랜드 이름은 지어낸 것만.
+- 가격은 정가 `pr`과 할인율 `dc`에서만 계산한다. 결제·배송은 늘 '데모'라고 적는다.
+
 ## 셋로그 (`setlog/`)
 - `index.html` 모션, `live.html` 직접 써보기(모바일만). 저장 칸 `edit-video-setlog`. `scene.js`(SC)는 샘플 영상을 시간으로 그리는 장면 모음이라 모션과 직접 써보기가 같이 쓴다.
 - 하루는 새벽 4시~다음 날 4시(`data.js`의 SLT). 하루로그는 저장하지 않고 `l.cl`에서 그때그때 만든다(`day.js`의 `slots`·`cells`·`frame`): 같은 시간 = 한 화면, 빠진 사람 = 검은 칸, 한 칸 2초. 화면의 `canvas[data-cv]`는 한 반복문이 모두 그린다.

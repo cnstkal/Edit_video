@@ -1,0 +1,86 @@
+무신사 샘플 사진 출처
+
+1) 옷·신발·모자 사진(p*.webp, rp*.webp): Clothing dataset (Alexey Grigorev 외), CC0 1.0
+   https://github.com/alexeygrigorev/clothing-dataset
+   배경을 지우고 크기를 맞춤.
+
+2) 가방·액세서리·뷰티와 스냅 사진(s*.webp): Open Images V7에 실린 Flickr 사진, CC BY 2.0
+   https://creativecommons.org/licenses/by/2.0/
+   스냅은 얼굴이 나오지 않게 잘랐고, 상품은 배경을 지움. 상품 이름·브랜드·작성자 이름은 모두 지어낸 것으로 사진 속 사람·물건과 관계없음.
+
+- "Packed up and heading out to wait for the shuttle van to the airport." / Mike P. / https://www.flickr.com/photos/ncmichael2k3/18550518059
+- "Herschel Supply backpacks" / Alberto Ziveri / https://www.flickr.com/photos/albertoziveri/9415914033
+- "2012_12_220002 - new backpack (t3)" / Gwydion M. Williams / https://www.flickr.com/photos/45909111@N00/8318506305
+- "Bilora Omega 50 - 2425 (1)" / The Photo Company NL / https://www.flickr.com/photos/bilora/5692915190
+- "ROOTS Essentials Small Travel Bag" / edkohler / https://www.flickr.com/photos/edkohler/4661404274
+- "The back of the briefcase" / JooJoobs.Etsy.com / https://www.flickr.com/photos/96753330@N02/8915685423
+- "i.t. to open in Singapore June 201308.17-IMG_7501" / SUPERADRIANME / https://www.flickr.com/photos/superadrianme/8640939486
+- "IMG_7448 copy" / A Continuous Lean / https://www.flickr.com/photos/mkwilliams/4575707959
+- "Vintage G4 12&quot; Powerbook handbag" / Denna  Jones / https://www.flickr.com/photos/dennajones/2381701367
+- "980 ريال لويس فوتون" / أم حمد لتوفير ارقى الماركات / https://www.flickr.com/photos/queen_of_bhr/6122417532
+- "Learning about #handbags #gucci #firenze #1960" / Christine und Hagen Graf / https://www.flickr.com/photos/hagengraf/15516736712
+- "Kenneth-Cole-Reaction-Computer-Case-Leather-Laptop-Briefcase" / fictures / https://www.flickr.com/photos/fictures/13177728613
+- "Yellow Handbag" / Jamie / https://www.flickr.com/photos/jamiesrabbits/3681406949
+- "Black Handbag" / innercity51 / https://www.flickr.com/photos/95907734@N00/3421198706
+- "Date Night purse (pattern by DUMD)" / anneheathen / https://www.flickr.com/photos/annethelibrarian/16927234630
+- "Amy Butler Sophia Bag" / Kristen Valenti / https://www.flickr.com/photos/monkeyfootdesigns/2335813709
+- "Time to go..." / Javier Morales / https://www.flickr.com/photos/javmorcas/11951154875
+- "Four wheels, extending handle and further handles on two sides" / Rhian / https://www.flickr.com/photos/rhian/14758176429
+- "Heys Luggage" / ngader / https://www.flickr.com/photos/ngader/300557644
+- "100 Random Yellow Things #YellowFever" / Vernon Chan / https://www.flickr.com/photos/vernieman/5914414894
+- "Tragegurt Shoulder Strap" / Hiltibold / https://www.flickr.com/photos/hiltibold/17371047936
+- "Anderson's Woven Waxed Linen Belt | MR PORTER" / Wicker Paradise / https://www.flickr.com/photos/wicker-furniture/7369279372
+- "Rigger Belt" / Program Executive Office Soldier / https://www.flickr.com/photos/peosoldier/4996494975
+- "Raybun.......#instagram #timepass #photographer #shoot #click #byanil" / Anil Chudasama / https://www.flickr.com/photos/anilchudasama01/16943006542
+- "mer and me at lunch" / Dennis Yang / https://www.flickr.com/photos/dennis/5569306918
+- "Dans la boîte" / TATANE Stéphane JOLY / https://www.flickr.com/photos/tatananas/6601633755
+- "Metal watch -  taken using Xiaomi MI3" / Ram Karthik / https://www.flickr.com/photos/ramkarthik/14738084718
+- "Oyster Perpetual" / sonictk / https://www.flickr.com/photos/sonictk/336250425
+- "Victoria in Purple Set" / Lisa Garcia / https://www.flickr.com/photos/47374547@N06/5164727923
+- "Lancome Tresor" / Gonna Fly Now / https://www.flickr.com/photos/23062599@N05/2508639493
+- "Feature work for Zen Magazine" / Matt Paish / https://www.flickr.com/photos/mattpaish/6001435736
+- "Givenchy" / e9ine / https://www.flickr.com/photos/31094950@N02/2945039423
+- "Scent bottle 98" / jimd2007 / https://www.flickr.com/photos/7738503@N05/2347877750
+- "Fotografia em Still - Produtos" / Olivia Proença / https://www.flickr.com/photos/oliviap_c/6096957016/
+- "Day 137: Lipstick" / Sodanie Chea / https://www.flickr.com/photos/sodaniechea/7211014714
+- "DSC_0838" / Hanbyul❤ / https://www.flickr.com/photos/lilyxhong/7025426935
+- "Maybelline The Rocket Mascara" / N Adey Photography / https://www.flickr.com/photos/nadeyphotography/9259184550
+- "dead-sexy-tube" / brehan  todd / https://www.flickr.com/photos/brehantoddjewelry/5262218007
+- "Untitled" / Samantha Levin Fine Art / https://www.flickr.com/photos/artanagnorisis/5510641909
+- "IMG_0106" / Callum Hopkins / https://www.flickr.com/photos/caleuanhopkins/6736021075
+- "DIY: Hi-Low Maxi Skirt Tutorial" / Bramblewood Fashion / https://www.flickr.com/photos/bramblewoodfashion/7312079114
+- "Sara" / Mikaela Castle / https://www.flickr.com/photos/100679589@N04/15202290714
+- "Ivo Thijssen, candidate Member of European Parliament" / Sebastiaan ter Burg / https://www.flickr.com/photos/ter-burg/11363475536
+- "Mariana Enck" / Daniel M Viero / https://www.flickr.com/photos/danielviero/15138255456
+- "IMG_9789" / Boo Ph / https://www.flickr.com/photos/httpwwwboophotographycomphotos/7781146740
+- "IMG_6093" / Christos Loufopoulos / https://www.flickr.com/photos/ophilos/8668011423
+- "Dan Balan" / Dan Balan / https://www.flickr.com/photos/dan_balan/4973252587
+- "Mari Smith" / Mari Smith / https://www.flickr.com/photos/marismith/10830173406
+- "Eman Jaradat and her cool green Converse hightops" / Joi Ito / https://www.flickr.com/photos/joi/3555445622
+- "fashion" / JJP BOLGER Photography / https://www.flickr.com/photos/jamesbolger/5224513907
+- "Reuniunea BPN a PSD - 08.12 (3)" / Partidul Social Democrat / https://www.flickr.com/photos/psdbiroupresa/15362355853
+- "DSC_0783" / Attila Hajdu / https://www.flickr.com/photos/attilahajdu/6235587886
+- "a_12_3819" / Anders Henrikson / https://www.flickr.com/photos/anders-h-foto/8505147518
+- "DSC_5346" / mustapha ennaimi / https://www.flickr.com/photos/ennaimi/15878607359
+- "Patrick Rhone" / Simple REV / https://www.flickr.com/photos/simplerev/15305267858
+- "DIY Fashionista Images 4" / Geneva Vanderzeil apairandasparediy.com / https://www.flickr.com/photos/66755335@N05/8078596832
+- "CourtnePeldon016 strapless red" / Sal Ami / https://www.flickr.com/photos/79597794@N07/14378675148/
+- "Fishing 2011 036" / Brian Chow / https://www.flickr.com/photos/free-stuff/6070482966
+- "_DSC6349" / Brian Bilek / https://www.flickr.com/photos/khelvan/6202314961
+- "20100515-christy-dane-wedding_017" / Ryan / https://www.flickr.com/photos/riverspring/4616824623
+- "Peabody Awards" / Peabody Awards / https://www.flickr.com/photos/peabodyawards/14695936406
+- "Martín Rebella" / Ir - Frente Amplio / https://www.flickr.com/photos/ir_uruguay/13988108350
+- "john the beekeeper and his bees in golden gate park" / Jordan Fischer / https://www.flickr.com/photos/jordanfischer/2341263192
+- "1009200413130389[1]" / Sicko Atze van Dijk / https://www.flickr.com/photos/sic/60159839
+- "UNIQLO Shiny Nylon Down Coat" / typexnick / https://www.flickr.com/photos/ringkong/8126432425
+- "Britt_Andresen" / News Oresund / https://www.flickr.com/photos/newsoresund/16950757276
+- "Matthew MacLaurin at PDC2008" / D.Begley / https://www.flickr.com/photos/begley/2984789590
+- "Pia to Select-9375" / Sam Preap / https://www.flickr.com/photos/sampreap/8534614225
+- "The son of a man" / Gervasio Varela / https://www.flickr.com/photos/baturix/6776983579
+- "다시 연애 하고 싶다" / Chunghyo Bak / https://www.flickr.com/photos/ronanpark/4489026697
+- "Black Bow" / Garry Knight / https://www.flickr.com/photos/garryknight/6642432915
+- "sarah-palin" / cpo57 / https://www.flickr.com/photos/grappie/8944010321
+- "Jeremy" / Valentin Ottone / https://www.flickr.com/photos/saneboy/4141600828
+- "Matt of MyChildren MyBride" / Ethan Beazley / https://www.flickr.com/photos/ethanbeazleyphotography/4154050767
+- "truth" / Mergene Caterial Sanchez Rayos / https://www.flickr.com/photos/127805767@N03/15846357181
+- "Will Hart - Police Officer Wardrobe3 - 1991" / Will Hart / https://www.flickr.com/photos/cthulhuwho1/4889471843
