@@ -1,35 +1,39 @@
-/* 배민 홈 */
+/* 배민 홈: 주소, 검색, 서비스 탭, 음식 종류, 배너, 개인 추천, 오늘의 발견, 가게 목록이 한 화면에 이어짐 */
 window.BMH=function(X,R,S,A,B){
-const{ic,b,ib,num,im}=X,{esc,$}=R,{sec,rail,s:s_,ad,near,won}=B,{hs}=BMD,Z=B.Z;
+const{ic,b,ib,num,im}=X,{esc,$,page}=R,{sec,rail,s:s_,ad,near,won}=B,{hs}=BMD,Z=B.Z;Z.hx={f:{}};
 const all=()=>BMD.S.filter(s=>near(s)&&B.opn(s)),srt=(l,f)=>l.slice().sort((a,b)=>f(b)-f(a));
-const mn=q=>{const o=B.mi(q);return o&&o.m?`<button type="button" class="k-mm" data-a="mn" data-v="${q}">${im(o.m.im,'',o.m.n)}<b>${esc(o.m.n)}</b><small>${esc(o.s.n)}</small><em>${won(B.pr(o.m))}</em></button>`:''};B.mm=mn;
-/* 시간에 맞춘 오늘의 발견 */
-const now=()=>{const h=new Date().getHours();return h<5?['밤늦게 생각나는 한 그릇',['chicken','jokbal','japanese']]:h<11?['아침은 가볍게',['cafe','dosirak','salad']]:h<14?['점심 뭐 먹지?',['korean','chinese','dosirak']]:h<17?['오후엔 달콤하게',['cafe','bunsik']]:['저녁은 든든하게',['jjim','pizza','korean','jokbal']]};
-/* 주문 기록으로 고른 종류 */
-B.taste=()=>{const n={};S.od.forEach(o=>{const s=s_(o.s);if(s&&!s.mart)n[s.c]=(n[s.c]||0)+3});S.jj.forEach(q=>{const s=s_(q.i);if(s)n[s.c]=(n[s.c]||0)+1});return srt(all(),s=>(n[s.c]||0)+s.rt+hs(s.id)*2)};
-const SV=[['ls','w|b','배민배달','moped','한 집만 빠르게'],['ls','w|s','가게배달','storefront','동네 맛집'],['ls','w|p','픽업','handbag','배달팁 0원'],['mt0','','장보기·쇼핑','shopping-cart','마트·편의점'],['mt','mtb','B마트','lightning','30분 안에'],['gft','','선물하기','gift','마음 한 끼'],['mt','mtp','전국특가','package','산지직송'],['clb','','배민클럽','crown-simple','무료배달']];
-const live=()=>S.od.filter(o=>!o.cx&&o.st<B.end(o));
-B.home=()=>{const a=ad(),L=all(),[nt,nc]=now(),re=[...new Map(S.od.filter(o=>s_(o.s)&&!s_(o.s).mart).map(o=>[o.s,o])).values()].slice(0,6),tops=srt(L.flatMap(s=>s.m.filter(m=>m.top).map(m=>[m.id,s.rv*hs(m.id+a.z)])),q=>q[1]).slice(0,10),lv=live();
-return`<header class="k-h"><div>${b('adr',`<b>${esc(a.n)}</b>${ic('caret-down',16)}<small>${esc(a.a)} ${esc(a.d)}</small>`,{c:'k-adr'})}${ib('ibx','bell','알림',{bd:B.unn()||''})}${ib('ct','shopping-cart','장바구니',{bd:B.cn()||''})}</div>${b('sc',ic('magnifying-glass',21)+'가게나 메뉴를 찾아보세요',{c:'k-q'})}</header><div class="sc">
-${lv.map(o=>b('os',`${im(s_(o.s).mart?B.mi(o.l[0].m).m.im:o.s)}<span><b>${B.sn(o)}</b><small>${esc(s_(o.s).n)} · ${B.eta(o)}</small></span>${ic('caret-right',18)}`,{v:o.id,c:'k-live'})).join('')}
-<nav class="k-sv">${SV.map((q,i)=>b(q[0],`<i>${ic(q[3],i<2?38:28,1)}</i><b>${q[2]}</b>${i<2?`<small>${q[4]}</small>`:''}`,{v:q[1],c:i<2?'w2':''})).join('')}</nav>
-<div class="k-bnr"><div class="k-bs">${BMD.BN.map(q=>`<button type="button" data-a="${q.a[0]}" data-v="${q.a[1]}">${im(q.p)}<span><b>${q.t}</b><small>${q.s}</small></span></button>`).join('')}</div><em>1 / ${BMD.BN.length}</em></div>
-<nav class="k-ct">${BMD.C.map(c=>b('ls',`<i>${im(c[2])}</i>${c[1]}`,{v:'c|'+c[0]})).join('')}</nav>
-${sec(`${esc(S.me.n)}님, 또 시켜 볼까요?`,'주문한 적 있는 가게예요',re.length?`<div class="k-re">${re.map(o=>{const s=s_(o.s);return`<div>${b('sh',im(o.s)+`<span><b>${esc(s.n)}</b><small>${o.l.map(q=>esc(B.mi(q.m).m.n)).join(', ')}</small><em>${near(s)?`${s.t[0]}~${s.t[1]}분`:'지금 주소로는 배달이 안 돼요'}</em></span>`,{v:o.s})}${b('ro','다시 담기',{v:o.id,c:'k-ob s',d:!near(s)})}</div>`}).join('')}</div>`:'')}
-${sec('좋아하실 것 같아요','주문 기록과 찜으로 골랐어요',rail(B.taste().slice(0,8)))}
-${sec('오늘의 발견',nt,rail(srt(L.filter(s=>nc.includes(s.c)),s=>hs(s.id+new Date().getDate())).slice(0,8)))}
-${sec('많이 찾는 메뉴','',rail(tops.map(q=>q[0]),mn))}
-${sec('요즘 인기 맛집','',rail(srt(L,s=>s.rv).slice(0,8)),['ls','rt'])}
-${b('clb',`<span><b>배민클럽</b><small>${S.club?'이번 달 아낀 배달팁 '+won(S.od.filter(o=>o.way==='d').length*2500):'배달팁 없이 시켜 보세요'}</small></span>${ic('crown-simple',34,1)}`,{c:'k-clb'})}
-${sec('할인 중인 가게','쿠폰을 바로 받을 수 있어요',rail(srt(L.filter(s=>s.f.k),s=>s.f.k).slice(0,8)),['ls','dc'])}
-${sec('지금 빨리 오는 가게','',rail(srt(L,s=>-s.t[1]).slice(0,8)),['ls','fast'])}
-${sec('혼밥하기 좋은 가게','1인분도 됩니다',rail(srt(L.filter(s=>s.f.w),s=>s.rt+hs(s.id)).slice(0,8)),['ls','solo'])}
-${S.rc.length?sec('최근 본 가게','',rail(S.rc.map(s_).filter(s=>s&&!s.mart&&near(s)).slice(0,8))):''}
-<p class="k-fine">가게·메뉴·리뷰는 샘플이고 결제와 배달은 데모예요. 실제 배달의민족과 이어져 있지 않아요.</p></div>`};
+const mn=q=>{const o=B.mi(q);return o&&o.m?`<button type="button" class="k-mm" data-a="mn" data-v="${q}">${im(o.m.im,'',o.m.n)}<b>${esc(o.m.n)}</b><em>${won(B.pr(o.m))}</em><small>${esc(o.s.n)}</small></button>`:''};B.mm=mn;
+/* 한그릇 칸 */
+const hg=B.hg=([s,m])=>`<button type="button" class="k-hg" data-a="mn" data-v="${m.id}"><span>${im(m.im,'',m.n)}<i>${m.hg}<small>%</small></i>${m.top?'<u>인기</u>':''}${S.club?`<p>${B.sv(13)}한그릇 배달팁 무료</p>`:'<p>최소주문금액 없음</p>'}</span><b>${esc(m.n)}</b><em><q>${m.hg}%</q>${won(m.pr)}<s>${won(m.p0)}</s></em><small>${esc(s.n)}</small><small>${B.rate(s)}</small></button>`,hgs=B.hgs=c=>srt(all().filter(s=>!c||s.c===c).flatMap(s=>s.m.filter(m=>m.hg).map(m=>[s,m])),q=>q[1].hg+hs(q[1].id)*9);
+/* 주문·찜 기록으로 고른 가게와 그 까닭 */
+B.taste=()=>{const n={};S.od.forEach(o=>{const s=s_(o.s);if(s&&!s.mart)n[s.c]=(n[s.c]||0)+3});S.jj.forEach(q=>{const s=s_(q.i);if(s)n[s.c]=(n[s.c]||0)+1});B.tn=n;return srt(all(),s=>(n[s.c]||0)+s.rt+hs(s.id)*2)};
+const why=s=>B.oc(s)?'다시 찾은 가게':B.jj(s.id)?'찜한 가게':B.tn[s.c]>=3?`자주 시킨 ${BMD.cat(s.c)}`:B.tn[s.c]?'찜한 가게와 비슷해요':`${ad().g}에서 많이 봐요`;
+/* 오늘의 발견 */
+const h0=()=>{const h=new Date().getHours();return h<5?['밤늦게 한 입',['chicken','jokbal','japanese']]:h<11?['가벼운 아침',['cafe','dosirak','salad']]:h<14?['점심 한 끼',['korean','chinese','dosirak']]:h<17?['오후의 달콤함',['cafe','bunsik']]:['든든한 저녁',['jjim','pizza','korean','jokbal']]},FD=()=>[h0(),['뜨끈한 국물',['jjim','chinese','korean','japanese']],['혼자 먹기 좋은',0,s=>s.f.w],['달콤한 디저트',['cafe']],['가볍고 산뜻하게',['salad','dosirak']],['별점 4.9 이상',0,s=>s.rt>=4.9]];
+const SV=[['','음식배달'],['p','픽업'],['m','장보기·쇼핑'],['h','한그릇'],['g','선물하기']],live=()=>S.od.filter(o=>!o.cx&&o.st<B.end(o));
+A.hsv=v=>{if(v==='m')return A.mt0();if(v==='h')return A.hgr();if(v==='g')return A.gft();Z.sv=v;if(S.tab!=='home')S.tab='home';R.root();const c=$('.root .sc');if(c)c.scrollTop=0};A.fdt=n=>{Z.fd=+n;R.root()};
+const pin=l=>`<div class="k-pm">${BMAP.svg({p:1})}${l.slice(0,6).map((s,i)=>{const q=[[24,20],[58,14],[80,34],[16,56],[44,42],[66,66]][i];return b('sh',`${im(s.id)}<span>${esc(s.n)}</span>`,{v:s.id+'|p',l:s.n}).replace('<button','<button style="left:'+q[0]+'%;top:'+q[1]+'%"')}).join('')}<small>샘플 지도예요</small></div>`;
+const food=()=>{const L=all(),re=[...new Map(S.od.filter(o=>s_(o.s)&&!s_(o.s).mart).map(o=>[o.s,o])).values()].slice(0,6),F=FD(),f=F[Z.fd||0],fl=srt(L.filter(s=>f[1]?f[1].includes(s.c):f[2](s)),s=>hs(s.id+new Date().getDate())).slice(0,6).map(s=>s.m.filter(m=>m.top)[0]||s.m[0]),pk=B.pick(Z.hx);
+return`<nav class="k-ct">${b('hgr','<i class="mk"><b>한그릇</b></i>한그릇')}${b('ls',`<i class="mk c1">${B.cf(34)}</i>배민클럽`,{v:'club'})}${BMD.C.map(c=>b('ls',`<i>${im(c[2])}</i>${c[1]}`,{v:'c|'+c[0]})).join('')}</nav>
+<div class="k-bnr"><div class="k-bs">${BMD.BN.map(q=>`<button type="button" data-a="${q.a[0]}" data-v="${q.a[1]}" style="background:${q.c};color:${q.f}"><span><small>${q.s}</small><b>${q.t}</b></span>${im(q.p)}</button>`).join('')}</div><em>1 / ${BMD.BN.length}</em></div>
+${sec(`${esc(S.me.n)}님을 위한 추천`,'주문 기록과 찜으로 골랐어요',rail(B.taste().slice(0,8),s=>B.mini(s,why(s))))}
+${sec('최근 주문한 가게','',re.length?`<div class="k-re">${re.map(o=>{const s=s_(o.s);return`<div>${b('sh',im(B.mi(o.l[0].m).m.im)+`<span><b>${esc(s.n)}</b><small>${o.l.map(q=>esc(B.mi(q.m).m.n)).join(', ')}</small><em>${near(s)?`약 ${s.t[0]}분`:'지금 주소로는 배달이 안 돼요'}</em></span>`,{v:o.s})}${b('ro','같은 메뉴 담기',{v:o.id,c:'k-ob s',d:!near(s)})}</div>`}).join('')}</div>`:'',['tab_','od'])}
+<section class="k-sc k-fd"><header><h3>오늘의 발견</h3></header><nav class="k-fl">${F.map((q,i)=>b('fdt',q[0],{v:i,c:i===(Z.fd||0)?'on':''})).join('')}</nav><div>${fl.map(m=>{const s=B.mi(m.id).s;return`<button type="button" data-a="mn" data-v="${m.id}">${im(m.im,'',m.n)}<span><b>${esc(m.n)}</b><em>${won(m.pr)}</em><small>${esc(s.n)} · 약 ${s.t[0]}분</small></span></button>`}).join('')}</div></section>
+${sec('딱 하나만 시켜도 되는 한그릇','최소주문금액 없이 할인 중',`<div class="k-rl">${hgs().slice(0,8).map(hg).join('')}</div>`,['hgr',''])}
+${b('ls',`${B.cf(66)}<b>무제한 배달팁 무료<br>배민클럽 혜택보기</b>`,{v:'club',c:'k-cbn'})}
+${sec('쿠폰 주는 가게','',rail(srt(L.filter(s=>s.f.k),s=>s.f.k).slice(0,8)),['ls','dc'])}
+${S.rc.length?sec('최근 본 가게','',rail(S.rc.map(s_).filter(s=>s&&!s.mart&&near(s)).slice(0,8)),['rct','']):''}
+<section class="k-sc k-all"><header><h3>${esc(ad().g)} 맛집 ${pk.length}</h3></header>${B.fl(Z.hx)}${pk.map(s=>B.card(s)).join('')||B.no('조건에 맞는 가게가 없어요','필터를 줄여 보세요.',['lsx','필터 지우기'])}</section>`},
+pick=()=>{const l=srt(all().filter(s=>s.f.p),s=>-B.dist(s));return`${pin(l)}<section class="k-sc k-all"><header><h3>가까운 픽업 가게 ${l.length}</h3><p>배달팁과 최소주문 없이 미리 주문해요</p></header>${l.map(s=>B.card(s,{pk:1})).join('')}</section>`};
+B.home=()=>{const a=ad();return`<header class="k-h"><div>${b('adr',`<b>${esc(a.n)}</b><small>${esc(a.d)}</small>${ic('caret-down',15,1)}`,{c:'k-adr',l:'배달 주소 바꾸기'})}${b('cpn','<i>%</i>',{c:'ib k-pc',l:'쿠폰함'})}${ib('ibx','bell','알림',{bd:B.unn()||''})}${ib('ct','shopping-cart','장바구니',{bd:B.cn()||''})}</div>${b('sc','<span>음식이나 가게를 검색해보세요.</span>'+ic('magnifying-glass',23),{c:'k-q'})}<nav class="k-tb">${SV.map(q=>b('hsv',q[1],{v:q[0],c:(Z.sv||'')===q[0]?'on':''})).join('')}</nav></header><div class="sc" data-k="${Z.sv||''}">
+${live().map(o=>b('os',`<i>${ic(o.way==='p'?'handbag':'moped',24,1)}</i><span><b>${B.sn(o)}</b><small>${esc(s_(o.s).n)}</small></span><em>${B.eta(o)}</em>${ic('caret-right',16)}`,{v:o.id,c:'k-live'})).join('')}${Z.sv==='p'?pick():food()}
+<p class="k-fine">가게·메뉴·리뷰는 샘플이고 결제와 배달은 데모예요. 실제 배달의민족과 이어져 있지 않아요.</p></div>${B.cn()?B.cbar():''}`};
 /* 배너 숫자와 자동 넘김 */
-document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('k-bs')){const m=t.parentNode.querySelector('em');if(m)m.textContent=`${Math.round(t.scrollLeft/t.clientWidth)+1} / ${t.children.length}`}},true);
-setInterval(()=>{const t=$('.root .k-bs');if(!t||R.L.length||S.tab!=='home')return;const n=(Math.round(t.scrollLeft/t.clientWidth)+1)%t.children.length;t.scrollTo({left:n*t.clientWidth,behavior:'smooth'})},4500);
-/* 배민클럽 */
-A.clb=()=>R.page('k-cl',e=>{const l=BMD.S.filter(s=>near(s)&&s.f.c);e.innerHTML=`${B.bar('배민클럽')}<div class="sc"><div class="k-ch0">${ic('crown-simple',46,1)}<h2>${S.club?'클럽으로 배달팁을<br>아끼고 있어요':'배달팁 걱정 없이<br>자주 시키세요'}</h2><p>${S.club?'이번 달 아낀 배달팁':'한 달 이용료 1,990원 (샘플)'}</p>${S.club?`<b>${won(S.od.filter(o=>o.way==='d').length*2500)}</b>`:''}</div><ul class="k-bn2"><li>${ic('moped',26,1)}<span><b>클럽 표시 가게 무료배달</b><small>최소주문금액만 채우면 돼요</small></span></li><li>${ic('ticket',26,1)}<span><b>매달 클럽 쿠폰</b><small>4,000원 쿠폰을 쿠폰함에서 받으세요</small></span></li><li>${ic('shopping-cart',26,1)}<span><b>장보기도 할인</b><small>B마트 특가를 먼저 볼 수 있어요</small></span></li></ul>${b('clo',S.club?'클럽 쉬기':'클럽 시작하기 (데모)',{c:S.club?'k-ob w':'k-pb w'})}${sec('클럽 무료배달 가게','',l.slice(0,8).map(s=>B.card(s)).join(''))}</div>`});
-A.clo=()=>S.club?R.ask('배민클럽을 쉴까요?','무료배달이 바로 꺼져요. 데모라 요금은 없어요.',()=>{S.club=0;R.chg()},'쉬기'):(S.club=1,R.chg());
+document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('k-bs')){const m=t.parentNode.querySelector(':scope>em');if(m)m.textContent=`${Math.round(t.scrollLeft/t.clientWidth)+1} / ${t.children.length}`}},true);
+setInterval(()=>{const t=$('.root .k-bnr .k-bs');if(!t||R.L.length||S.tab!=='home')return;const n=(Math.round(t.scrollLeft/t.clientWidth)+1)%t.children.length;t.scrollTo({left:n*t.clientWidth,behavior:'smooth'})},4500);
+/* ── 한그릇 ── */
+A.hgr=()=>{const z={c:'',s:'pop'};page('k-hp',e=>{let l=hgs(z.c);if(z.s==='low')l=srt(l,q=>-q[1].pr);if(z.s==='rt')l=srt(l,q=>q[0].rt);const cs=BMD.C.filter(c=>hgs(c[0]).length);e.innerHTML=`${B.bar('한그릇',{nc:1})}<div class="k-hh"><small>지금 할인 중인 메뉴만 모았어요</small><h2>최소주문금액 없이<br>${S.club?'한그릇도 배달팁 무료!':'딱 한그릇만 시켜요!'}</h2></div><div class="k-hw"><nav class="k-tb">${b('hgc','전체',{v:'',c:z.c?'':'on'})}${cs.map(c=>b('hgc',c[1],{v:c[0],c:z.c===c[0]?'on':''})).join('')}</nav><div class="sc" data-k="${z.c}">${b('hgs',{pop:'기본순',low:'낮은 가격순',rt:'별점순'}[z.s]+ic('caret-down',13),{c:'k-so'})}<div class="k-h2">${l.map(hg).join('')}</div></div></div>${B.cbar()}`;const n=$('.k-tb .on',e);n&&n.scrollIntoView({inline:'center',block:'nearest'})},{wh:1});A.hgc=c=>{z.c=c;R.re()};A.hgs=()=>X.menu([['pop','기본순'],['low','낮은 가격순'],['rt','별점순']].map(q=>['',q[1],()=>{z.s=q[0];R.re()},0,z.s===q[0]]),'정렬')};
+/* ── 배민클럽 ── */
+A.clb=()=>page('k-clu',e=>{const l=BMD.S.filter(s=>near(s)&&s.f.c),sv=S.od.filter(o=>o.way==='d'&&!o.cx).length*2500;e.innerHTML=`${B.bar('배민클럽')}<div class="sc"><div class="k-ch0">${B.cf(96)}<h2>${S.club?`${esc(S.me.n)}님이 아낀 배달팁`:'시켜도 시켜도<br>배달팁 0원'}</h2>${S.club?`<b>${won(sv)}</b>`:'<p>한 달 이용료 1,990원 (샘플)</p>'}</div><ul class="k-bn2"><li>${ic('moped',26,1)}<span><b>무제한 배달팁 무료</b><small>배민클럽 표시 가게, 알뜰배달</small></span></li><li>${ic('fork-knife',26,1)}<span><b>한그릇도 배달팁 무료</b><small>최소주문금액 없이 하나만 시켜도 돼요</small></span></li><li>${ic('ticket',26,1)}<span><b>매주 새로운 전용 쿠폰</b><small>쿠폰함에서 받으세요</small></span>${b('cpn','받기',{c:'k-ob s'})}</li></ul>${b('clo',S.club?'클럽 쉬기':'클럽 시작하기 (데모)',{c:S.club?'k-ob w':'k-pb w'})}<section class="k-sc k-all"><header><h3>배민클럽 가게</h3>${b('ls','전체보기'+ic('caret-right',14),{v:'club'})}</header>${l.slice(0,8).map(s=>B.card(s)).join('')}</section></div>`});
+A.clo=()=>S.club?R.ask('배민클럽을 쉴까요?','배달팁 무료가 바로 꺼져요. 데모라 요금은 없어요.',()=>{S.club=0;R.chg()},'쉬기'):(S.club=1,R.chg());
 };
