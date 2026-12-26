@@ -1,4 +1,4 @@
-/* Super Chat·Super Sticker·채널 멤버십과 영상 위 알림 (YLP). 모두 가상 결제 */
+/* Super Chat·Super Sticker·채널 멤버십 (YLP). 모두 가상 결제 */
 window.YLP=function(X,R,S,A,B){
 const{ic,b,av,us}=X,{esc,$,$$,keep}=R,D=YLD,won=B.won;let P={};
 B.mem=i=>{const l=B.L(i),m=l&&S.mb[l.u];return m?m.t:0};
@@ -19,9 +19,5 @@ const mdraw=e=>{const u=us(Q.u),h=S.mb[Q.u],m=D.MB[Q.t-1];if(Q.ok){e.innerHTML=`
 e.innerHTML=`<i class="gr"></i><div class="yl-mh">${av(Q.u,52)}<div><h3>${esc(u.n)} 멤버십</h3><p>${h?`지금 ${esc(D.MB[h.t-1][0])}예요`:'혜택을 고르고 채널을 응원해 보세요'}</p></div></div><div class="sc">${D.MB.map((q,j)=>b('ylmt',`<header><i class="yl-bd t${j+1}">${ic(j>1?'crown-simple':'star',13,1)}</i><b>${q[0]}</b><em>월 ${won(q[1])}</em></header><ul>${q[2].map(x=>`<li>${ic('check',15)}${x}</li>`).join('')}</ul>`,{v:j+1,c:'yl-mt '+(Q.t===j+1?'on':'')})).join('')}<p class="yl-fn">등급·혜택·금액은 샘플이에요.</p></div>${h&&h.t===Q.t?b('ylmx','멤버십 해지',{c:'yl-go g'}):b('ylmj',`${h?'등급 바꾸기':'가입'} · 월 ${won(m[1])} (데모)`,{c:'yl-go'})}`};
 const mre=()=>R.L.filter(q=>/yl-mem/.test(q.cls)).forEach(l=>{const s=$('.sc',l.el),y=s?s.scrollTop:0;l.re();const n=$('.sc',l.el);if(n)n.scrollTop=y});
 A.ylmt=v=>{Q.t=+v;mre()};A.ylmj=()=>{const nw=!S.mb[Q.u];S.mb[Q.u]={t:Q.t,at:Date.now()};S.sb[Q.u]=1;log('mb',`${us(Q.u).n} 채널의 ${D.MB[Q.t-1][0]}가 되었어요 (데모)`,Q.i,Q.u);if(Q.i&&nw)B.mine(Q.i,{k:'mb',t:Q.t});Q.ok=1;R.chg()};A.ylmx=()=>R.ask('멤버십을 해지할까요?','배지와 멤버 전용 이모지를 쓸 수 없게 돼요.',()=>{delete S.mb[Q.u];log('mb',`${us(Q.u).n} 채널 멤버십을 해지했어요`,Q.i,Q.u);R.back();R.chg()},'해지');
-/* 영상 위 알림: 방송마다 줄을 세워 하나씩 */
-const AQ=[];let on=0;B.alert=(i,m)=>{if(!S.yc.al||!$(`[data-al="${i}"]`))return;if(AQ.length>8)return;AQ.push([i,m]);if(!on)next()};
-const next=()=>{const q=AQ.shift();if(!q){on=0;return}on=1;const[i,m]=q,T=$$(`[data-al="${i}"]`).filter(e=>!e.closest('.yl-off'));if(!T.length)return next();const mb=m.k==='mb',t=mb?2:B.tier(m.a),r=mb?[0,'#0a7d3e','#0f9d58','#fff',0,0,5]:D.TR[t],n=esc(m.me?S.me.n:m.n),sp=t>=5?`<div class="yl-cf">${Array.from({length:22},(_,j)=>`<i style="--x:${(j*37)%100}%;--d:${(j%7)*.12}s;--h:${j*47%360}"></i>`).join('')}</div>`:'',
-h=`<div class="yl-a ${mb?'mb':m.s!=null?'st':'sc'} t${t}" style="--a:${r[1]};--b:${r[2]};--c:${r[3]}">${sp}<div>${m.s!=null?B.stk(m.s,t>2?104:78):`<em>${ic(mb?'star':'heart',26,1)}</em>`}<section><b>${n}</b><strong>${mb?esc(D.MB[(m.t||1)-1][0])+' 가입':won(m.a)}</strong>${m.x?`<p>${esc(m.x)}</p>`:''}</section></div></div>`;T.forEach(e=>e.innerHTML=h);setTimeout(()=>T.forEach(e=>e.firstChild&&e.firstChild.classList.add('out')),r[6]*1e3-400);setTimeout(()=>{T.forEach(e=>e.innerHTML='');next()},r[6]*1e3)};
-B.clr=()=>{AQ.length=0};
+/* 영상 위에는 아무것도 띄우지 않는다. Super Chat·Sticker·가입은 채팅에만 뜬다(사용자 요청) */
 };
