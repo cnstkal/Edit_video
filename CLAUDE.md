@@ -124,6 +124,10 @@
 ## 스레드 (`threads/`)
 - 모바일만. `index.html` 모션 앱(`m.js`), `live.html` 직접 써보기(`data.js` 처음 자료, `live.js` 피드·글·답글·메뉴, `compose.js` 글쓰기, `more.js` 검색·프로필·활동·메시지·피드 관리·설정). 답글도 글 목록 `S.ps`에 함께 두고 `par`(윗글)로 잇는다. 이어 쓴 글은 `th:1`, 인용은 `qt`. CSS 이름은 `h-`로 시작한다(공용과 겹침 막기).
 
+## 레딧 (`reddit/`)
+- `index.html` 모션 앱(`m.js`, 04 묶음은 PC 창), `live.html` 모바일, `pc.html` PC. 저장 칸 `edit-video-reddit`(모바일·PC 공유, 같이 열어 두면 `storage` 이벤트로 맞춘다).
+- 기능과 조각은 `common.js`(투표·커뮤니티·카드·피드·메뉴), `talk.js`(댓글·알림·검색·프로필·설정), `write.js`(글쓰기·임시저장)에만 고친다. 배치는 `mob.js`·`pc.js`. 화면 옮기기는 `B.go`. 투표는 `v`(1·0·-1) 하나로 두어 겹칠 수 없다. 댓글은 `p.cm` 한 줄 목록에 `par`로 잇는다. 클래스는 `r-` 공용, `w-` PC.
+
 ## 당근 (`daangn/`)
 - 모바일만. PC 버전은 사용자가 만들지 말라고 했으니 추가하지 않는다. `index.html` 모션 앱, `live.html` 직접 써보기. 저장 칸 `edit-video-daangn`.
 - 아이콘 `art.js`는 당근이 공개한 Seed Icon에서 옮긴 것(`icons/LICENSE`, `icons/NOTICE`를 같이 둔다). 로고는 `DGA.LG`에 새로 그림.
