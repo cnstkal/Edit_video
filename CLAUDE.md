@@ -124,6 +124,13 @@
 ## 스레드 (`threads/`)
 - 모바일만. `index.html` 모션 앱(`m.js`), `live.html` 직접 써보기(`data.js` 처음 자료, `live.js` 피드·글·답글·메뉴, `compose.js` 글쓰기, `more.js` 검색·프로필·활동·메시지·피드 관리·설정). 답글도 글 목록 `S.ps`에 함께 두고 `par`(윗글)로 잇는다. 이어 쓴 글은 `th:1`, 인용은 `qt`. CSS 이름은 `h-`로 시작한다(공용과 겹침 막기).
 
+## 배달의민족 (`baemin/`)
+- 모바일만(PC 만들지 않음). `index.html` 모션(`m.js`), `live.html` 직접 써보기. 저장 칸 `edit-video-baemin`, 클래스는 `k-`.
+- `goods.js` 가게 35곳·메뉴·장보기 상품(BMG), `data.js` 메뉴 옵션·리뷰·처음 상태(BMD), `common.js` 가게 칸·주소·쿠폰·목록(BMC), `home.js`, `shop.js`(가게·옵션·리뷰), `cart.js`(장바구니·주문서·지도·단계), `mart.js`, `gift.js`, `my.js`(찜·마이·알림·검색).
+- 장바구니 `S.ct`는 가게 하나만 담는다. 담기는 꼭 `B.put`으로(다른 가게면 비울지 묻는다). 배달되는 가게는 주소의 `z`와 가게 `ar`로 정한다.
+- 주문 단계는 `B.tick`이 넘긴다(배달 8, 픽업 5, 택배 5단계). 지도는 그림이라 '샘플 위치'라고 적고 실제 위치 추적처럼 쓰지 않는다. 결제는 늘 '데모'.
+- 사진은 Open Images(CC BY 2.0) 실제 음식 사진, 메뉴마다 한 장. 바꾸면 `CREDITS.txt`도 고친다.
+
 ## 무신사 (`musinsa/`)
 - 모바일만(PC 만들지 않음). 언제나 흰 화면. `index.html` 모션(`m.js`), `live.html` 직접 써보기. 저장 칸 `edit-video-musinsa`, 클래스는 `m-`(공용과 겹치는 `big`·`ln`은 `bg1`·`ln0`로).
 - `goods.js` 상품·스냅 목록(MSG), `data.js` 브랜드·콘텐츠·처음 상태(MS), `common.js` 조각(MSC), `home.js`·`rank.js`(랭킹·검색·브랜드)·`snap.js`·`item.js`(상세·후기·옵션)·`cart.js`(장바구니·주문·배송)·`my.js`(좋아요·마이·쿠폰·알림).
