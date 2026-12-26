@@ -124,6 +124,12 @@
 ## 스레드 (`threads/`)
 - 모바일만. `index.html` 모션 앱(`m.js`), `live.html` 직접 써보기(`data.js` 처음 자료, `live.js` 피드·글·답글·메뉴, `compose.js` 글쓰기, `more.js` 검색·프로필·활동·메시지·피드 관리·설정). 답글도 글 목록 `S.ps`에 함께 두고 `par`(윗글)로 잇는다. 이어 쓴 글은 `th:1`, 인용은 `qt`. CSS 이름은 `h-`로 시작한다(공용과 겹침 막기).
 
+## 트위치 (`twitch/`)
+- 모바일(`live.html`+`mob.js`+`live.css`)과 PC(`pc.html`+`pc.js`+`pc.css`)는 배치가 다르고 `edit-video-twitch` 한 칸에 같이 저장한다(두 창을 열어 두면 `storage`로 맞춤). `index.html`은 모션(`m.js`). 클래스는 공용·모바일 `t-`, PC `w-`.
+- `scene.js` 샘플 방송 그림(TWS), `data.js` 지어낸 스트리머·카테고리·영상·클립·처음 상태(TWD), `common.js` 카드·재생기·동기화(TWB), `chat.js` 채팅·구독·Bits·알림(TWC), `view.js` 채널·찾아보기·검색·클립·스토리·대시보드·설정(TWK).
+- 화면 옮기기는 `B.go.*`로만 한다(모바일은 겹쳐 뜨는 화면, PC는 주소 `#/c/…`). 영상 칸은 `B.cvs`, 새 채팅은 `B.cadd`. 다시보기 채팅은 `아이디~v`.
+- 실제 게임·스트리머 이름과 트위치 이모트는 쓰지 않는다. 영상에는 '샘플 영상', 방송 시작·구독·Bits에는 '데모'라고 적는다. PC 시청 화면은 영상과 채팅이 늘 같이 보여야 한다.
+
 ## 배달의민족 (`baemin/`)
 - 모바일만(PC 만들지 않음). `index.html` 모션(`m.js`), `live.html` 직접 써보기. 저장 칸 `edit-video-baemin`, 클래스는 `k-`.
 - `goods.js` 가게 35곳·메뉴·장보기 상품(BMG), `data.js` 메뉴 옵션·리뷰·처음 상태(BMD), `common.js` 가게 칸·주소·쿠폰·목록(BMC), `home.js`, `shop.js`(가게·옵션·리뷰), `cart.js`(장바구니·주문서·지도·단계), `mart.js`, `gift.js`, `my.js`(찜·마이·알림·검색).
