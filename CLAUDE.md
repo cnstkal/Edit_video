@@ -121,6 +121,9 @@
 ## 네이버 블로그 (`blog/`)
 - 모바일만. `index.html` 모션 앱(`m.js`), `live.html` 직접 써보기(`data.js` 처음 자료, `live.js` 피드·블로그·글·이웃·검색·소식·클립, `edit.js` 글쓰기·발행·클립 만들기, `mine.js` 통계·관리). 글은 칸(`bl`) 배열로 저장한다. 통계 숫자·상품·지도는 샘플이라고 적는다.
 
+## 스레드 (`threads/`)
+- 모바일만. `index.html` 모션 앱(`m.js`), `live.html` 직접 써보기(`data.js` 처음 자료, `live.js` 피드·글·답글·메뉴, `compose.js` 글쓰기, `more.js` 검색·프로필·활동·메시지·피드 관리·설정). 답글도 글 목록 `S.ps`에 함께 두고 `par`(윗글)로 잇는다. 이어 쓴 글은 `th:1`, 인용은 `qt`. CSS 이름은 `h-`로 시작한다(공용과 겹침 막기).
+
 ## 당근 (`daangn/`)
 - 모바일만. PC 버전은 사용자가 만들지 말라고 했으니 추가하지 않는다. `index.html` 모션 앱, `live.html` 직접 써보기. 저장 칸 `edit-video-daangn`.
 - 아이콘 `art.js`는 당근이 공개한 Seed Icon에서 옮긴 것(`icons/LICENSE`, `icons/NOTICE`를 같이 둔다). 로고는 `DGA.LG`에 새로 그림.
