@@ -21,3 +21,5 @@
 #pop.in{visibility:visible}#pop button{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:8px 16px;font-size:14px;text-align:left;white-space:normal}#pop span{flex:1;overflow:hidden;text-overflow:ellipsis}
 body.pn .t-pu{right:340px}
 .w-bd:not(:has(.w-ch))+.w-wt{right:16px}
+/* 전체 화면: 문서 전체를 크게 하고 재생기 묶음만 앞에 펴므로 메뉴·판도 그 위에 뜸 */
+.t-stg.fs{position:fixed;z-index:55}.t-stg.fs .t-ovw{inset:58px 20px 64px}.t-stg.fs .t-ov{--ow:350px}.t-stg.fs .t-ct{padding:8px 12px}.fsa #tlb{display:none}.t-stg.fs canvas{object-fit:contain}.t-cn{padding-right:2px}.t-sn{margin-top:-2px}.t-rl b{font-size:14px}.t-osd .box,.t-asd .box{width:430px}#app:has(.t-stg.fs) .root,#app:has(.t-stg.fs) .w-bd,#app:has(.t-stg.fs) .sc{overflow:visible}
