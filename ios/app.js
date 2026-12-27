@@ -101,6 +101,9 @@ function opts(box,kd){function ch(soft){keep();sync();fit();info();lens();SEQ.he
     else if(q.type==='own'){/* 직접 만드는 값: q.make(지금 값, 끝나면 부를 함수) */
       var h=el('div','acts'),mk=el('button',v?'ghost':'main',v?q.redo:q.go);mk.type='button';mk.onclick=function(){if(busy)return;q.make(set.opt[q.k],function(x){if(x)set.opt[q.k]=x;else delete set.opt[q.k];delete set.len[cur.id];sync();pick(cur);list()})};h.append(mk);
       if(v){var rm=el('button','ghost','지우기');rm.type='button';rm.onclick=function(){if(busy||!confirm(q.ask))return;delete set.opt[q.k];delete set.len[cur.id];sync();pick(cur);list()};h.append(rm)}w.append(h)}
+    else if(q.type==='mseq'){/* 여러 개를 고르면 고른 순서대로 번호가 붙고, 다시 누르면 빠짐. 고른 게 없으면 기본(첫 번째) */
+      var g=el('div','seg wrap'),sel=function(){var r=set.opt[q.k];return String(r==null||r===''?q.v:r).split(',').filter(Boolean)},paint=function(){var s=sel();[].forEach.call(g.children,function(b,i){var c=q.l[i][0],j=s.indexOf(c);b.textContent=(j>=0?(j+1)+'. ':'')+q.l[i][1];b.setAttribute('aria-pressed',j>=0)})};
+      q.l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.onclick=function(e){e.stopPropagation();if(busy)return;var s=sel(),j=s.indexOf(p[0]);if(j>=0)s.splice(j,1);else s.push(p[0]);set.opt[q.k]=s.join(',');paint();ch()};g.append(b)});paint();w.append(g)}
     else{var g=el('div','seg wrap');q.l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===v);b.onclick=function(e){e.stopPropagation();if(busy)return;set.opt[q.k]=p[0];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});ch();/* 합친 모션에서 다른 것을 고르면 수정 칸도 새로 */if(q.re){var y=scrollY;pick(cur);list();scrollTo(0,y)}};g.append(b)});w.append(g)}
     box.append(w)})}
 function sec(box,n,k){var d=el('section','sec');d.append(el('h3','',n));if(k)d.append(el('p','none',k));box.append(d);return d}
