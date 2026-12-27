@@ -35,7 +35,7 @@ function F(ko,en){var d=O.lang==='en'?en:ko;if(used)used.fix[d]=1;return d}
 /* 자리마다 따로 바꾸는 문구: 기본 글자가 같아도 key 가 다르면 따로 고쳐진다 */
 function tk(k,s){var b=O.edit[s]!=null?O.edit[s]||' ':s,e=O.edit[k];if(e!=null){e=e===''?' ':e;val[e]=1}else e=b;if(used&&b.trim()){used.t[k]=b;used.tk[k]=1;used.tq.push([k,e])}return e}
 /* 더하고 빼고 순서를 바꿀 수 있는 목록. d 기본 번호들, o {n 이름, t(번호) 제목, mk(번호) 새 항목 자료 만들기} */
-O.lst={};O.add={};
+O.lst={};
 function list(k,d,o){var l=O.lst[k];if(used)used.l[k]={d:d,o:o};if(!l)return d;l.forEach(function(i){if(typeof i==='string')o.mk(i)});return l}
 /* ── 살필 때 글자·사진이 놓인 자리 적기(수정 탭의 '여기' 그림용). ga 묶음 투명도, cl 자르는 칸들, want 자리를 기다리는 사진 ── */
 var ga=1,cl=[],want=null,fresh=false;
@@ -302,7 +302,7 @@ function render(ctx,c,t,o){
   var q0=base(W,H,c,o.vp),w=q0.w,h=q0.h,s=q0.s;box0=w;var k=o.exit!==false&&!c.own?E(t,c.dur+xx,OUT):0,cx=w/2,cy=h/2;
   x.setTransform(s,0,0,s,q0.e,q0.f);
   G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){var q=Math.min(t,c.dur+xx);if(xx&&!c.free){if(c.loop){var T=c.dur+xx,m=Math.max(1,Math.round(T/c.dur));q=q>=T?c.dur:q/T*m*c.dur%c.dur}else if(STR[c.id])q*=c.dur/(c.dur+xx);else if(c.hold==null)X=xx;else if(c.live){X=xx;H=c.hold}else q=q<c.hold?q:q<c.hold+xx?c.hold:q-xx}
-    act=true;inT=0;try{c.draw(q,w,h)}finally{act=false;X=0;H=null}if(!used&&!hot&&O.add[c.id]&&window.K.extra)window.K.extra(c,t,w,h)});c.hit=hit;
+    act=true;inT=0;try{c.draw(q,w,h)}finally{act=false;X=0;H=null}});c.hit=hit;
   x.setTransform(1,0,0,1,0,0);
 }
 /* 이 안에서 그린 색·글자는 수정 탭 목록에 넣지 않음(기본 그림용) */

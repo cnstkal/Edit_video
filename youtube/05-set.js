@@ -37,5 +37,5 @@ const item=(c,x,y,o)=>{o=o||{};const p=P(),q=geo(c,x,y,o),{A,B,I,R,tx}=q,lk=(o.l
   if(ht>0)G({s:ht,x:tx+165,y:I+2,a:c01(ht*2)},()=>{ava(0,tx+162.300,I,8);icon('heart',tx+169.700,I+5.300,14,p.sh);icon('heart',tx+169.700,I+5.300,11,'#f0323c')});
   if(q.rp){const s=fx(O.lang==='en'?c[5]+' replies':'답글 '+c[5]+'개'),w=tw(s,15.5,600),X=tx+w+10.500,f=1-2*(o.ro||0);txt(s,tx,R+5.300,15.5,600,p.ink);line([[X-4.7,R-1.8*f],[X,R+2.900*f],[X+4.7,R-1.8*f]],p.ink,1.500)}});
  return{like:[tx+7,I],heart:[tx+165,I],rep:[tx+30,R],dots:[369,A],face:[x+24,A]}};
-K.noAdd=true;Object.assign(YT,{cms,CM,face,item,ih,cmOpt:CMO});
+Object.assign(YT,{cms,CM,face,item,ih,cmOpt:CMO});
 })();
