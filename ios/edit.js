@@ -57,7 +57,7 @@ function places(box,u,c,mk,ctx){var P=half(ctx(function(){return split(c,u)})),n
       d.append(w,F);to.append(d)})});
   /* 그림은 한 장씩 쉬어 가며 그림: 탭을 눌렀을 때 화면이 멈추지 않게 */
   (function go(){var f=wait.shift();if(!f)return;setTimeout(function(){f();go()},wait.first?30:0);wait.first=1})();
-  if(XK.length){var xb=el('div','plc');xb.append(el('b','plt','부가 숫자·시간 '+XK.length+'개'));var xg=el('div','texts');XK.forEach(function(k){xg.append(mk(k,get(k)))});xb.append(xg);box.append(xb);n++}
+  if(XK.length){var xb=el('div','plc');xb.append(el('b','plt','부가 숫자·시간 '+XK.length+'개'));var xg=el('div','texts');XK.forEach(function(k){xg.append(mk(k,get(k)))});xb.append(xg);if(/^ka-/.test(c.id))box.prepend(xb);else box.append(xb);n++}
   if(P.rest.length+P.rp.length){var o=el('details','more'),g=el('div','texts');o.append(el('summary','','잠깐 나오거나 가려진 것 '+(P.rest.length+P.rp.length)+'개'));P.rest.forEach(function(k){g.append(mk(k,get(k)))});o.append(g);if(P.rp.length)H.photos(o,P.rp,{p:u.p,solo:1});box.append(o)}
   if(!n&&!P.rest.length&&!P.rp.length)box.append(el('p','none','이 모션에는 바꿀 '+(M==='t'?'글자가':M==='p'?'사진이':'글자나 사진이')+' 없어요.'));return P}
 /* 목록 항목 더하고 빼기 */
