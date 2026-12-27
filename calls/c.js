@@ -12,20 +12,50 @@ const dev=(t,m,side,fn)=>{const on=op('wv')?0:m,sh=Math.sin(t*52)*1.500*on*(Math
   G({dx:sh},()=>{if(!op('fr')){const b=(x,y,h,p)=>rr(x,y,7,h,2.800,grad(0,y,0,y+h,['#5b5c63','#9a9ba3','#5b5c63']));b(-14,150,34);b(-14,212,66);b(-14,292,66);b(400-4*side,242,100);rr(-10,-10,413,872,65,grad(-10,0,403,0,['#85868e','#3c3d43','#2a2b30','#3c3d43','#85868e']));rr(-7,-7,407,866,62,'#050506')}fn()});
   if(side>.01)G({a:side,s:lerp(1.300,1,side),x:418,y:292},()=>{cir(418,292,19,'rgba(110,162,255,.45)',W,2.500)})})};
 const p1=(t,a)=>E(t,a-.1,.09)-E(t,a+.040,.12);
-F(10,106,'decline-fullscreen-to-home','전체 화면에서 거절 → 홈 화면',Z,3,'전화 화면, 프로필, 이름, 거절·응답, 메시지·나중에 알림, 홈 화면|거절을 누름 → 버튼이 작아졌다 돌아옴 → 전화 화면이 바로 사라짐 → 쓰던 홈 화면이 보임|전화 수신 화면|홈 화면',2,t=>{over(t,1.150,HO,{pd:press(t,.95)});touch(BX[0],R2,IO(t,.75,1.150,.12))},Q(.9,1.700));set(MD);
-F(10,107,'decline-fullscreen-to-app','전체 화면에서 거절 → 쓰던 앱',Z,3,'전화 화면, 프로필, 이름, 거절·응답, 메시지·나중에 알림, 앱 화면|거절을 누름 → 버튼이 작아졌다 돌아옴 → 전화 화면이 바로 사라짐 → 쓰던 앱이 그대로 보임|전화 수신 화면|앱 화면',2,t=>{over(t,1.150,AP,{pd:press(t,.95)});touch(BX[0],R2,IO(t,.75,1.150,.12))},Q(.9,1.700));set(MD);
-F(10,108,'decline-side-button-lockscreen','측면 버튼 두 번 눌러 거절 (잠금 화면)',FB,3.600,'기기 테두리, 측면 버튼, 밀어서 통화하기, 벨소리 표시, 잠금 화면|벨이 울림 → 측면 버튼을 빠르게 두 번 누름 → 벨소리와 진동이 멈추며 전화 화면이 사라짐 → 잠금 화면|전화 수신 화면|잠금 화면',2,t=>dev(t,1-E(t,1.280,.12),p1(t,1.300)+p1(t,1.600),()=>over(t,1.620,LK,{lock:1})),Q(1.150,2.200));set(MD,FR,WV);
-F(10,109,'decline-banner-button','위쪽 배너에서 거절',Z,2.800,'홈 화면, 전화 배너, 거절·응답 버튼|배너의 거절을 누름 → 버튼이 작아졌다 돌아옴 → 배너가 다이내믹 아일랜드로 줄어들며 사라짐|전화 배너|홈 화면',2,t=>{scr(()=>{HO();ban(clamp(1-S(t,1.150,.36,1),0,1),{pd:press(t,.95)})});touch(IX+93.500,IY+42,IO(t,.75,1.150,.12))},Q(.9,1.700));
 F(10,110,'decline-banner-only','배너만: 거절하면 사라짐',NB(130),2.600,'전화 배너, 거절·응답 버튼|배너의 거절을 누름 → 버튼이 작아졌다 돌아옴 → 배너가 줄어들며 사라짐|전화 배너|다이내믹 아일랜드',2,t=>{ban(clamp(1-S(t,1.150,.36,1),0,1),{pd:press(t,.95)});touch(IX+93.500,IY+42,IO(t,.75,1.150,.12))},{parts:[.9,1.650]});
 /* 위로 쓸어 올리기: 손가락을 따라 올라가며 눌리듯 줄어듦 */
 const up=t=>{const d=E(t,1,.24),k=S(t,1.180,.34,1),q=clamp(1-k,0,1);G({s:1-.05*d*q,x:IX,y:IY,dy:-13*d*q},()=>ban(q*(1-.12*d)));G({dy:-66*E(t,.95,.3)},()=>touch(IX-20,IY+66,IO(t,.65,1.220,.12)))};
-F(10,111,'decline-banner-swipe-up','배너를 위로 쓸어 올려 거절',Z,2.800,'홈 화면, 전화 배너|배너를 위로 쓸어 올림 → 배너가 손가락을 따라 밀려 올라감 → 다이내믹 아일랜드로 줄어들며 사라짐|전화 배너|홈 화면',2,t=>scr(()=>{HO();up(t)}),Q(.9,1.700));
+/* 전화 거절 2: 한 모션. 고른 동작에 따라 이어 그림 */
+F(10,109,'decline-banner-button','전화 거절 2',Z,2.800,'홈 화면, 전화 배너, 거절·응답 버튼|배너의 거절을 누름 → 버튼이 작아졌다 돌아옴 → 배너가 다이내믹 아일랜드로 줄어들며 사라짐|전화 배너|홈 화면',2,t=>{switch((K.O.opt||{})['jn_decline-banner-button']){
+case 'decline-banner-swipe-up':{return scr(()=>{HO();up(t)});break}
+default:{scr(()=>{HO();ban(clamp(1-S(t,1.150,.36,1),0,1),{pd:press(t,.95)})});touch(IX+93.500,IY+42,IO(t,.75,1.150,.12));}}},K.one('jn_decline-banner-button',['decline-banner-button','decline-banner-swipe-up'],[Q(.9,1.700),
+ Q(.9,1.700)]));
+K.acts('jn_decline-banner-button',[['decline-banner-button','위쪽 배너에서 거절'],['decline-banner-swipe-up','배너를 위로 쓸어 올려 거절']],{'decline-banner-button':{dur:2.8,parts:[0.9,1.7],box:[393,852],spec:{"el":"홈 화면, 전화 배너, 거절·응답 버튼","steps":"배너의 거절을 누름 → 버튼이 작아졌다 돌아옴 → 배너가 다이내믹 아일랜드로 줄어들며 사라짐","enter":"전화 배너","hold":"","exit":"홈 화면"},rl:null,ond:0,poster:null,k:[]},
+'decline-banner-swipe-up':{dur:2.8,parts:[0.9,1.7],box:[393,852],spec:{"el":"홈 화면, 전화 배너","steps":"배너를 위로 쓸어 올림 → 배너가 손가락을 따라 밀려 올라감 → 다이내믹 아일랜드로 줄어들며 사라짐","enter":"전화 배너","hold":"","exit":"홈 화면"},rl:null,ond:0,poster:null,k:[]}});
 F(10,112,'decline-banner-swipe-up-only','배너만: 쓸어 올려 거절',NB(130),2.600,'전화 배너|배너를 위로 쓸어 올림 → 손가락을 따라 밀려 올라감 → 줄어들며 사라짐|전화 배너|다이내믹 아일랜드',2,up,{parts:[.9,1.650]});
-F(10,113,'decline-side-button-banner','측면 버튼 두 번 눌러 거절 (배너)',FB,3.600,'기기 테두리, 측면 버튼, 전화 배너, 벨소리 표시, 홈 화면|벨이 울림 → 측면 버튼을 빠르게 두 번 누름 → 벨소리가 멈추며 배너가 사라짐|전화 배너|홈 화면',2,t=>dev(t,1-E(t,1.280,.12),p1(t,1.300)+p1(t,1.600),()=>scr(()=>{HO();ban(clamp(1-S(t,1.620,.36,1),0,1))})),Q(1.150,2.200));set(FR,WV);
-F(10,114,'silence-side-button-lockscreen','측면 버튼 한 번: 무음 (전화 화면 유지)',FB,4,'기기 테두리, 측면 버튼, 밀어서 통화하기, 벨소리 표시|벨이 울림 → 측면 버튼을 한 번 누름 → 벨소리와 진동만 멈춤 → 전화 화면은 그대로 남음|벨이 울리는 전화 화면|조용해진 전화 화면',2,t=>dev(t,1-E(t,1.480,.15),p1(t,1.500),()=>ring(t,{lock:1,ph:1,rm:1,keep:1})),Q(1.350,2));set(MD,FR,WV);
-F(10,115,'silence-side-button-banner','측면 버튼 한 번: 무음 (배너 유지)',FB,4,'기기 테두리, 측면 버튼, 전화 배너, 벨소리 표시|벨이 울림 → 측면 버튼을 한 번 누름 → 벨소리와 진동만 멈춤 → 배너는 그대로 남음|벨이 울리는 배너|조용해진 배너',2,t=>dev(t,1-E(t,1.480,.15),p1(t,1.500),()=>scr(()=>{HO();ban(1)})),Q(1.350,2));set(FR,WV);
-F(10,116,'decline-ring-stop','거절과 함께 벨소리·진동 멈춤',FB,3.400,'기기 테두리, 전화 화면, 거절 버튼, 벨소리 표시, 홈 화면|벨이 울림 → 거절을 누름 → 벨소리와 진동이 멈추고 전화 화면이 사라짐|벨이 울리는 전화 화면|홈 화면',2,t=>dev(t,1-E(t,1.350,.12),0,()=>{over(t,1.400,HO,{pd:press(t,1.200)});touch(BX[0],R2,IO(t,1,1.400,.12))}),Q(1.150,2));set(MD,FR,WV);
-F(10,117,'decline-vs-silence','거절과 무음 비교',[720,760],4.600,'기기 두 대, 측면 버튼, 설명 글|왼쪽은 한 번 눌러 벨소리만 멈추고 전화 화면이 남음 → 오른쪽은 두 번 눌러 전화 화면이 닫힘|벨이 울리는 기기 두 대|왼쪽 전화 화면, 오른쪽 잠금 화면',3,t=>{[0,1].forEach(i=>G({s:.68,x:0,y:0,dx:10+i*360,dy:10},()=>dev(t,1-E(t,1.480,.15),p1(t,1.500)+(i?p1(t,1.800):0),()=>i?over(t,1.820,LK,{lock:1}):ring(t,{lock:1,ph:1,rm:1,keep:1}))));const k=S(t,2.300,.5,.82);G({a:clamp(k,0,1),dy:(1-k)*16},()=>[[L('한 번: 무음','Once: Silence'),'#5e6b85'],[L('두 번: 거절','Twice: Decline'),RC]].forEach((r,i)=>{const x=180+i*360,w=tw(r[0],25,700)+48;rr(x-w/2,668,w,54,27,r[1]);mid(r[0],x,704,25,700,W)}))},Q(1.350,3));set(MD,FR,WV);
+/* 전화 거절 1: 한 모션. 고른 동작에 따라 이어 그림 */
+F(10,106,'decline-fullscreen-to-home','전화 거절 1',Z,3,'전화 화면, 프로필, 이름, 거절·응답, 메시지·나중에 알림, 홈 화면|거절을 누름 → 버튼이 작아졌다 돌아옴 → 전화 화면이 바로 사라짐 → 쓰던 홈 화면이 보임|전화 수신 화면|홈 화면',2,t=>{switch((K.O.opt||{})['jn_decline-fullscreen-to-home']){
+case 'decline-fullscreen-to-app':{over(t,1.150,AP,{pd:press(t,.95)});touch(BX[0],R2,IO(t,.75,1.150,.12));break}
+case 'decline-side-button-lockscreen':{return dev(t,1-E(t,1.280,.12),p1(t,1.300)+p1(t,1.600),()=>over(t,1.620,LK,{lock:1}));break}
+case 'decline-side-button-banner':{return dev(t,1-E(t,1.280,.12),p1(t,1.300)+p1(t,1.600),()=>scr(()=>{HO();ban(clamp(1-S(t,1.620,.36,1),0,1))}));break}
+case 'silence-side-button-lockscreen':{return dev(t,1-E(t,1.480,.15),p1(t,1.500),()=>ring(t,{lock:1,ph:1,rm:1,keep:1}));break}
+case 'silence-side-button-banner':{return dev(t,1-E(t,1.480,.15),p1(t,1.500),()=>scr(()=>{HO();ban(1)}));break}
+case 'decline-ring-stop':{return dev(t,1-E(t,1.350,.12),0,()=>{over(t,1.400,HO,{pd:press(t,1.200)});touch(BX[0],R2,IO(t,1,1.400,.12))});break}
+case 'decline-vs-silence':{[0,1].forEach(i=>G({s:.68,x:0,y:0,dx:10+i*360,dy:10},()=>dev(t,1-E(t,1.480,.15),p1(t,1.500)+(i?p1(t,1.800):0),()=>i?over(t,1.820,LK,{lock:1}):ring(t,{lock:1,ph:1,rm:1,keep:1}))));const k=S(t,2.300,.5,.82);G({a:clamp(k,0,1),dy:(1-k)*16},()=>[[L('한 번: 무음','Once: Silence'),'#5e6b85'],[L('두 번: 거절','Twice: Decline'),RC]].forEach((r,i)=>{const x=180+i*360,w=tw(r[0],25,700)+48;rr(x-w/2,668,w,54,27,r[1]);mid(r[0],x,704,25,700,W)}));break}
+default:{over(t,1.150,HO,{pd:press(t,.95)});touch(BX[0],R2,IO(t,.75,1.150,.12));}}},K.one('jn_decline-fullscreen-to-home',['decline-fullscreen-to-home','decline-fullscreen-to-app','decline-side-button-lockscreen','decline-side-button-banner','silence-side-button-lockscreen','silence-side-button-banner','decline-ring-stop','decline-vs-silence'],[{opts:[MD]},
+ {opts:[MD]},
+ {opts:[MD,FR,WV]},
+ {opts:[FR,WV]},
+ {opts:[MD,FR,WV]},
+ {opts:[FR,WV]},
+ {opts:[MD,FR,WV]},
+ {opts:[MD,FR,WV]}]));
+set(...K.one('jn_decline-fullscreen-to-home',['decline-fullscreen-to-home','decline-fullscreen-to-app','decline-side-button-lockscreen','decline-side-button-banner','silence-side-button-lockscreen','silence-side-button-banner','decline-ring-stop','decline-vs-silence'],[{opts:[MD]},
+ {opts:[MD]},
+ {opts:[MD,FR,WV]},
+ {opts:[FR,WV]},
+ {opts:[MD,FR,WV]},
+ {opts:[FR,WV]},
+ {opts:[MD,FR,WV]},
+ {opts:[MD,FR,WV]}]).opts);
+K.acts('jn_decline-fullscreen-to-home',[['decline-fullscreen-to-home','전체 화면에서 거절 → 홈 화면'],['decline-fullscreen-to-app','전체 화면에서 거절 → 쓰던 앱'],['decline-side-button-lockscreen','측면 버튼 두 번 눌러 거절 (잠금 화면)'],['decline-side-button-banner','측면 버튼 두 번 눌러 거절 (배너)'],['silence-side-button-lockscreen','측면 버튼 한 번: 무음 (전화 화면 유지)'],['silence-side-button-banner','측면 버튼 한 번: 무음 (배너 유지)'],['decline-ring-stop','거절과 함께 벨소리·진동 멈춤'],['decline-vs-silence','거절과 무음 비교']],{'decline-fullscreen-to-home':{dur:3,parts:[0.9,1.7],box:[393,852],spec:{"el":"전화 화면, 프로필, 이름, 거절·응답, 메시지·나중에 알림, 홈 화면","steps":"거절을 누름 → 버튼이 작아졌다 돌아옴 → 전화 화면이 바로 사라짐 → 쓰던 홈 화면이 보임","enter":"전화 수신 화면","hold":"","exit":"홈 화면"},rl:null,ond:0,poster:null,k:["md:,v"]},
+'decline-fullscreen-to-app':{dur:3,parts:[0.9,1.7],box:[393,852],spec:{"el":"전화 화면, 프로필, 이름, 거절·응답, 메시지·나중에 알림, 앱 화면","steps":"거절을 누름 → 버튼이 작아졌다 돌아옴 → 전화 화면이 바로 사라짐 → 쓰던 앱이 그대로 보임","enter":"전화 수신 화면","hold":"","exit":"앱 화면"},rl:null,ond:0,poster:null,k:["md:,v"]},
+'decline-side-button-lockscreen':{dur:3.6,parts:[1.15,2.2],box:[500,900],spec:{"el":"기기 테두리, 측면 버튼, 밀어서 통화하기, 벨소리 표시, 잠금 화면","steps":"벨이 울림 → 측면 버튼을 빠르게 두 번 누름 → 벨소리와 진동이 멈추며 전화 화면이 사라짐 → 잠금 화면","enter":"전화 수신 화면","hold":"","exit":"잠금 화면"},rl:null,ond:0,poster:null,k:["md:,v","fr:,x","wv:,x"]},
+'decline-side-button-banner':{dur:3.6,parts:[1.15,2.2],box:[500,900],spec:{"el":"기기 테두리, 측면 버튼, 전화 배너, 벨소리 표시, 홈 화면","steps":"벨이 울림 → 측면 버튼을 빠르게 두 번 누름 → 벨소리가 멈추며 배너가 사라짐","enter":"전화 배너","hold":"","exit":"홈 화면"},rl:null,ond:0,poster:null,k:["fr:,x","wv:,x"]},
+'silence-side-button-lockscreen':{dur:4,parts:[1.35,2],box:[500,900],spec:{"el":"기기 테두리, 측면 버튼, 밀어서 통화하기, 벨소리 표시","steps":"벨이 울림 → 측면 버튼을 한 번 누름 → 벨소리와 진동만 멈춤 → 전화 화면은 그대로 남음","enter":"벨이 울리는 전화 화면","hold":"","exit":"조용해진 전화 화면"},rl:null,ond:0,poster:null,k:["md:,v","fr:,x","wv:,x"]},
+'silence-side-button-banner':{dur:4,parts:[1.35,2],box:[500,900],spec:{"el":"기기 테두리, 측면 버튼, 전화 배너, 벨소리 표시","steps":"벨이 울림 → 측면 버튼을 한 번 누름 → 벨소리와 진동만 멈춤 → 배너는 그대로 남음","enter":"벨이 울리는 배너","hold":"","exit":"조용해진 배너"},rl:null,ond:0,poster:null,k:["fr:,x","wv:,x"]},
+'decline-ring-stop':{dur:3.4,parts:[1.15,2],box:[500,900],spec:{"el":"기기 테두리, 전화 화면, 거절 버튼, 벨소리 표시, 홈 화면","steps":"벨이 울림 → 거절을 누름 → 벨소리와 진동이 멈추고 전화 화면이 사라짐","enter":"벨이 울리는 전화 화면","hold":"","exit":"홈 화면"},rl:null,ond:0,poster:null,k:["md:,v","fr:,x","wv:,x"]},
+'decline-vs-silence':{dur:4.6,parts:[1.35,3],box:[720,760],spec:{"el":"기기 두 대, 측면 버튼, 설명 글","steps":"왼쪽은 한 번 눌러 벨소리만 멈추고 전화 화면이 남음 → 오른쪽은 두 번 눌러 전화 화면이 닫힘","enter":"벨이 울리는 기기 두 대","hold":"","exit":"왼쪽 전화 화면, 오른쪽 잠금 화면"},rl:null,ond:0,poster:null,k:["md:,v","fr:,x","wv:,x"]}});
 /* 최근 통화: 새 줄이 맨 위에 끼어듦 */
 F(10,118,'decline-recents-missed','거절한 전화가 최근 통화에 부재중으로 표시',Z,3.400,'전화 앱, 최근 통화 목록, 빨간 이름의 부재중 전화|최근 통화 목록 → 맨 위에 빨간 이름의 부재중 전화가 들어오며 나머지가 아래로 밀림|최근 통화 목록|부재중 전화가 추가된 목록',2,t=>scr(()=>{const d=O.dark,i=d?W:'#111',BL='#0a84ff',k=S(t,.9,.5,.88);rr(-2,-2,397,856,0,d?'#000':'#fff');bar(i);txt(L('최근 통화','Recents'),22,128,32,700,i);
   const row=(r,j,y)=>{rr(82,y,311,.8,0,d?'#2c2c2e':'#e3e3e8');avatar(j,48,y+37,23,ini(r[0]));txt(r[0],84,y+33,17,600,r[1]?'#ff3b30':i);txt(N.lab(),84,y+54,14.500,400,'#8e8e93');txt(r[2],340,y+43,14.500,400,'#8e8e93','right');cir(362,y+37,10,null,BL,1.500);mid('i',362,y+42,13,600,BL)};

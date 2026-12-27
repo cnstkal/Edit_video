@@ -4,34 +4,40 @@ const {O,D,clamp,lerp,E,Lin,S,IO,rnd,P,L,G,fade,rr,cir,line,grad,shade,glass,txt
 const sub=(s,x,y,a,al,dy)=>G({a:a,dy:dy||0},()=>txt(s,x,y,11.5,600,P().sub,al||'right'));
 
 /* ───── A ───── */
-D(1,1,'message_send_blue','파란색 메시지 전송',[fitw('me',46),90],1.5,'파란 말풍선|오른쪽 아래에서 작게 시작 → 위로 올라오며 커짐 → 제자리|오른쪽 아래 기준 확대 + 위로 이동 (스프링)|말풍선 정지|옅어지며 사라짐',(t,w,h)=>{
-  const k=S(t,0,.46,.76),z=bub(O.me);msg(O.me,1,w-14,(h-z.h)/2,{s:lerp(.5,1,k),a:Lin(t,0,.1),dy:(1-k)*34,tail:clamp(k*1.2-.2,0,1)})});
-D(1,2,'message_receive_gray','회색 메시지 수신',[fitw('you',46),90],1.5,'회색 말풍선|왼쪽 아래에서 등장 → 글자와 함께 커짐 → 제자리|왼쪽 아래 기준 확대 (스프링)|말풍선 정지|옅어지며 사라짐',(t,w,h)=>{
-  const k=S(t,0,.5,.78),z=bub(O.you);msg(O.you,0,14,(h-z.h)/2,{s:lerp(.45,1,k),a:Lin(t,0,.14),dy:(1-k)*16})});
 [['blue',1],['gray',0]].forEach(([c,me])=>D(1,3,'message_group_'+c,'연속 메시지 그룹 ('+(me?'파랑':'회색')+')',[300,170],3,'말풍선 3개|첫 메시지 등장 → 다음 메시지가 밀어 올림 → 꼬리가 마지막 말풍선으로 옮겨감|아래에서 확대 등장|붙어 있는 묶음, 꼬리는 마지막에만|함께 옅어짐',(t,w,h)=>{
   stack(t,[{s:me?O.me:O.you,t:0,me},{s:L('영화 어때?','Movie night?'),t:.75,me},{s:L('예매는 내가 할게','I’ll get the tickets'),t:1.5,me}],12,w-12,h-14)}));
-D(1,4,'message_status','메시지 전송 상태',[fitw('me',46),100],3.6,'파란 말풍선, 상태 글자|말풍선 → 전송됨 → 읽음 → 읽음 시간 변경|글자가 살짝 내려오며 나타남|상태 글자 유지|함께 옅어짐',(t,w)=>{
-  const m=msg(O.me,1,w-14,18,{}),y=m.y+m.h+16,x=w-18,a=E(t,.3,.25),b=E(t,1.4,.28),c=E(t,2.6,.3);
-  sub(L('전송됨','Delivered'),x,y,a*(1-b),0,(1-a)*-5);
-  G({a:b},()=>{const n=L('읽음 ','Read '),p=L('오후 ',''),q=L('',' PM'),tm=['2:41','2:43'],r=x-tw(q,11.5,600);txt(q,x,y,11.5,600,P().sub,'right');
-    K.clip(0,y-11,w,15,0,()=>{G({a:1-c,dy:-c*11},()=>txt(tm[0],r,y,11.5,600,P().sub,'right'));G({a:c,dy:(1-c)*11},()=>txt(tm[1],r,y,11.5,600,P().sub,'right'))});txt(n+p,r-tw(tm[1],11.5,600)-1,y,11.5,600,P().sub,'right')})});
 D(1,5,'typing_indicator','입력 중 표시',[150,90],3.6,'회색 말풍선, 점 3개|작은 원 → 말풍선 확대 → 점이 차례로 밝아짐 → 사라짐|왼쪽 아래 기준 확대|점 3개가 순서대로 밝기 변화|왼쪽 아래로 줄어듦',(t,w,h)=>{
   const k=S(t,0,.42,.72)-S(t,3.15,.3,1),g=P().gray,y=22;
   G({s:k,x:32,y:72,a:k*2},()=>{rr(34,y,70,40,20,g);cir(41,y+36,7.5,g);cir(31,y+47,3.6,g);
     for(let i=0;i<3;i++){const v=.5+.5*Math.cos((t*1.15-i*.17)*2*Math.PI);cir(54+i*15,y+20,4.6,O.dark?`rgba(235,235,245,${.28+.5*v})`:`rgba(60,60,67,${.24+.42*v})`)}})},{own:1});
-D(1,6,'inline_reply','인라인 답장',[320,220],5.2,'회색 말풍선, 답장 화살표, 입력창, 연결선, 파란 답장|말풍선을 오른쪽으로 밀기 → 화살표 → 입력창 → 답장 전송 → 선으로 연결|밀리는 만큼 화살표가 커짐|원본과 답장이 선으로 연결|함께 옅어짐',(t,w)=>{
-  const d=62*(E(t,.25,.42)-S(t,.82,.42,.86)),z=bub(O.you),y=14,sn=2.9,k=S(t,sn,.46,.78),f=S(t,1.15,.45,.86)-S(t,sn,.35,1);
+/* 메시지 주고받기: 한 모션. 고른 동작에 따라 이어 그림 */
+D(1,1,'message_send_blue','메시지 주고받기',[fitw('me',46),90],1.5,'파란 말풍선|오른쪽 아래에서 작게 시작 → 위로 올라오며 커짐 → 제자리|오른쪽 아래 기준 확대 + 위로 이동 (스프링)|말풍선 정지|옅어지며 사라짐',(t,w,h)=>{switch((K.O.opt||{})['jn_message_send_blue']){
+case 'message_receive_gray':{const k=S(t,0,.5,.78),z=bub(O.you);msg(O.you,0,14,(h-z.h)/2,{s:lerp(.45,1,k),a:Lin(t,0,.14),dy:(1-k)*16});break}
+case 'message_status':{const m=msg(O.me,1,w-14,18,{}),y=m.y+m.h+16,x=w-18,a=E(t,.3,.25),b=E(t,1.4,.28),c=E(t,2.6,.3);
+  sub(L('전송됨','Delivered'),x,y,a*(1-b),0,(1-a)*-5);
+  G({a:b},()=>{const n=L('읽음 ','Read '),p=L('오후 ',''),q=L('',' PM'),tm=['2:41','2:43'],r=x-tw(q,11.5,600);txt(q,x,y,11.5,600,P().sub,'right');
+    K.clip(0,y-11,w,15,0,()=>{G({a:1-c,dy:-c*11},()=>txt(tm[0],r,y,11.5,600,P().sub,'right'));G({a:c,dy:(1-c)*11},()=>txt(tm[1],r,y,11.5,600,P().sub,'right'))});txt(n+p,r-tw(tm[1],11.5,600)-1,y,11.5,600,P().sub,'right')});break}
+case 'inline_reply':{const d=62*(E(t,.25,.42)-S(t,.82,.42,.86)),z=bub(O.you),y=14,sn=2.9,k=S(t,sn,.46,.78),f=S(t,1.15,.45,.86)-S(t,sn,.35,1);
   G({s:clamp(d/52,0,1),a:d/45,x:22,y:y+z.h/2},()=>{cir(22,y+z.h/2,13,P().fill);ic('reply',22,y+z.h/2,16,P().sub,2.2)});
   msg(O.you,0,10+d,y,{});touch(60+d,y+20,E(t,.1,.15)*(1-E(t,.8,.2)));
   if(k>0){const r=bub(L('그때 봐!','See you then!')),ry=118,ex=w-14-r.w-4,p=E(t,sn+.12,.45);
     G({a:p},()=>{const c=C();c.beginPath();c.moveTo(30,y+z.h+7);c.lineTo(30,ry+r.h/2-16);c.quadraticCurveTo(30,ry+r.h/2,46,ry+r.h/2);c.lineTo(lerp(46,ex-9,p),ry+r.h/2);c.strokeStyle=P().gray;c.lineWidth=2.4;c.lineCap='round';c.stroke()});
     msg(L('그때 봐!','See you then!'),1,w-14,ry,{s:lerp(.5,1,k),a:Lin(t,sn,.1),dy:(1-k)*50})}
-  const tx=type(L('그때 봐!','See you then!'),t,1.7,11);G({a:f,dy:(1-f)*26},()=>{field(10,166,w-20,tx,L('답장','Reply'),t);sendBtn(w-29,185,S(t,1.75,.3,.7),press(t,sn-.14))})});
-D(1,7,'catch_up_arrow','새 메시지 위치 이동',[300,330],4.2,'따라잡기 화살표, 회색 말풍선들|화살표 등장 → 누름 → 안 읽은 첫 메시지로 스크롤 → 화살표 사라짐|화살표가 작은 크기에서 확대|대화가 부드럽게 스크롤|화살표 축소',(t,w,h)=>{
-  const ls=[L('어디야?','Where are you?'),L('나 도착했어','I’m here'),L('입구 앞이야','By the entrance'),L('커피 살까?','Want coffee?'),L('아메리카노?','Americano?'),L('답 없으면 시킨다','Ordering for you'),L('시켰어 ㅋㅋ','Ordered haha'),L('창가 자리야','Window seat'),L('천천히 와','Take your time')],
+  const tx=type(L('그때 봐!','See you then!'),t,1.7,11);G({a:f,dy:(1-f)*26},()=>{field(10,166,w-20,tx,L('답장','Reply'),t);sendBtn(w-29,185,S(t,1.75,.3,.7),press(t,sn-.14))});break}
+case 'catch_up_arrow':{const ls=[L('어디야?','Where are you?'),L('나 도착했어','I’m here'),L('입구 앞이야','By the entrance'),L('커피 살까?','Want coffee?'),L('아메리카노?','Americano?'),L('답 없으면 시킨다','Ordering for you'),L('시켰어 ㅋㅋ','Ordered haha'),L('창가 자리야','Window seat'),L('천천히 와','Take your time')],
    p=E(t,1.5,1.15),off=lerp(-(ls.length*50-h+24),24,p),a=S(t,.15,.42,.7)-S(t,2.75,.3,1);
   fade(0,0,w,h,26,()=>{G({a:p},()=>{line([[12,off+6],[w-12,off+6]],P().line,1);const s=L('읽지 않은 메시지','Unread Messages');rr(w/2-62,off-6,124,24,12,P().glass);txt(s,w/2,off+10.5,12,600,P().sub,'center')});ls.forEach((s,i)=>msg(s,0,10,off+26+i*50,{}))});
-  G({s:a*(1-.12*press(t,1.35)),x:w-34,y:h-52,a:a*2},()=>{glass(w-54,h-72,40,40,20);ic('catchup',w-34,h-52,20,P().blue,2.4)});touch(w-34,h-52,IO(t,1.25,1.5,.2))});
+  G({s:a*(1-.12*press(t,1.35)),x:w-34,y:h-52,a:a*2},()=>{glass(w-54,h-72,40,40,20);ic('catchup',w-34,h-52,20,P().blue,2.4)});touch(w-34,h-52,IO(t,1.25,1.5,.2));break}
+default:{const k=S(t,0,.46,.76),z=bub(O.me);msg(O.me,1,w-14,(h-z.h)/2,{s:lerp(.5,1,k),a:Lin(t,0,.1),dy:(1-k)*34,tail:clamp(k*1.2-.2,0,1)});}}},K.one('jn_message_send_blue',['message_send_blue','message_receive_gray','message_status','inline_reply','catch_up_arrow'],[null,
+ null,
+ null,
+ null,
+ null]));
+K.acts('jn_message_send_blue',[['message_send_blue','파란색 메시지 전송'],['message_receive_gray','회색 메시지 수신'],['message_status','메시지 전송 상태'],['inline_reply','인라인 답장'],['catch_up_arrow','새 메시지 위치 이동']],{'message_send_blue':{dur:1.5,parts:null,spec:{"el":"파란 말풍선","steps":"오른쪽 아래에서 작게 시작 → 위로 올라오며 커짐 → 제자리","enter":"오른쪽 아래 기준 확대 + 위로 이동 (스프링)","hold":"말풍선 정지","exit":"옅어지며 사라짐"},rl:null,ond:null,poster:null,k:[],box:[fitw('me',46),90]},
+'message_receive_gray':{dur:1.5,parts:null,spec:{"el":"회색 말풍선","steps":"왼쪽 아래에서 등장 → 글자와 함께 커짐 → 제자리","enter":"왼쪽 아래 기준 확대 (스프링)","hold":"말풍선 정지","exit":"옅어지며 사라짐"},rl:null,ond:null,poster:null,k:[],box:[fitw('you',46),90]},
+'message_status':{dur:3.6,parts:null,spec:{"el":"파란 말풍선, 상태 글자","steps":"말풍선 → 전송됨 → 읽음 → 읽음 시간 변경","enter":"글자가 살짝 내려오며 나타남","hold":"상태 글자 유지","exit":"함께 옅어짐"},rl:null,ond:null,poster:null,k:[],box:[fitw('me',46),100]},
+'inline_reply':{dur:5.2,parts:null,box:[320,220],spec:{"el":"회색 말풍선, 답장 화살표, 입력창, 연결선, 파란 답장","steps":"말풍선을 오른쪽으로 밀기 → 화살표 → 입력창 → 답장 전송 → 선으로 연결","enter":"밀리는 만큼 화살표가 커짐","hold":"원본과 답장이 선으로 연결","exit":"함께 옅어짐"},rl:null,ond:null,poster:null,k:[]},
+'catch_up_arrow':{dur:4.2,parts:null,box:[300,330],spec:{"el":"따라잡기 화살표, 회색 말풍선들","steps":"화살표 등장 → 누름 → 안 읽은 첫 메시지로 스크롤 → 화살표 사라짐","enter":"화살표가 작은 크기에서 확대","hold":"대화가 부드럽게 스크롤","exit":"화살표 축소"},rl:null,ond:null,poster:null,k:[]}});
 
 /* ───── B ───── */
 const TN={heart:'하트',up:'엄지 위',down:'엄지 아래',haha:'HAHA',bang:'느낌표',q:'물음표'},FN={heart:'heart',up:'thumbs_up',down:'thumbs_down',haha:'haha',bang:'exclamation',q:'question'};
@@ -40,27 +46,35 @@ const base=(w,y,o)=>O.tbGray?msg(O.you,0,(w-bub(O.you).w)/2-4,y,o):msg(O.me,1,(w
 const bx=m=>[m.x+m.w-1,m.y-9];
 TB.forEach(n=>D(2,8,'tapback_'+FN[n],'Tapback 추가 · '+TN[n],[()=>clamp(bub(O.tbGray?O.you:O.me).w+70,200,330),110],1.8,'말풍선, 반응 아이콘|말풍선 → 오른쪽 위에 아이콘 → 살짝 커졌다 정착|작은 크기에서 확대 + 약한 탄성|말풍선에 붙은 채 유지|함께 옅어짐',(t,w)=>{const m=base(w,48),[a,b]=bx(m);badge(n,a,b,S(t,.2,.42,.55),O.tbGray)}));
 TB.forEach(n=>D(2,8,'tapback_remove_'+FN[n],'Tapback 제거 · '+TN[n],[()=>clamp(bub(O.tbGray?O.you:O.me).w+70,200,330),110],1.2,'말풍선, 반응 아이콘|붙어 있던 아이콘이 줄어들며 사라짐|없음(붙은 상태로 시작)|말풍선 유지|아이콘 축소 후 말풍선이 옅어짐',(t,w)=>{const m=base(w,48),[a,b]=bx(m);badge(n,a,b,1+.1*E(t,.15,.12)-1.1*E(t,.27,.22),O.tbGray)}));
-D(2,9,'tapback_change','Tapback 반응 변경',[330,150],3.6,'말풍선, 반응 막대, 아이콘|길게 누름 → 반응 막대 → 다른 반응 선택 → 아이콘 전환|막대가 모서리에서 펼쳐짐|선택 표시|막대 접힘',(t,w)=>{
-  const pr=IO(t,.1,.55,.4),sel=E(t,1.55,.15),open=S(t,.5,.42,.74)-S(t,2,.32,1),f=E(t,2.1,.32);let m;
+/* 반응·말풍선 효과 1: 한 모션. 고른 동작에 따라 이어 그림 */
+D(2,9,'tapback_change','반응·말풍선 효과 1',[330,150],3.6,'말풍선, 반응 막대, 아이콘|길게 누름 → 반응 막대 → 다른 반응 선택 → 아이콘 전환|막대가 모서리에서 펼쳐짐|선택 표시|막대 접힘',(t,w,h)=>{switch((K.O.opt||{})['jn_tapback_change']){
+case 'message_long_press_menu':{const o=S(t,.42,.42,.78)-S(t,2.75,.34,1),pr=IO(t,0,.42,.4),z=bub(O.me),y=78;G({a:.3*clamp(o,0,1)},()=>{C().fillStyle='#000';C().fillRect(-900,-900,2700,2700)});
+  menu(w-12-236,y+z.h+14,236,msgMenu(),o,-1,0,w-20);G({s:1-.05*pr+.04*o,x:w-40,y:y+z.h/2},()=>msg(O.me,1,w-12,y,{}));tapbar(w-12-292,14,o,t,.45,-1,0,w-16-z.w);touch(w-80,y+20,IO(t,0,.5,.2));break}
+default:{const pr=IO(t,.1,.55,.4),sel=E(t,1.55,.15),open=S(t,.5,.42,.74)-S(t,2,.32,1),f=E(t,2.1,.32);let m;
   G({s:1-.05*pr+.03*(S(t,.5,.4,.8)-S(t,2,.4,1)),x:w/2,y:105},()=>{m=base(w,88);const [a,b]=bx(m);G({a:1-clamp(open*1.5,0,1)},()=>badge('heart',a,b,1,O.tbGray,()=>{const c=Math.cos(f*Math.PI);G({sx:Math.max(.02,Math.abs(c)),x:a,y:b},()=>{const n=c>0?'heart':'haha';tap(n,a,b,18,K.tapc(n,O.tbGray))})}))});
-  tapbar((w-292)/2,14,open,t,.5,t<1.55?0:3,t<1.55?1-sel:S(t,1.55,.3,.7),O.tbGray?m.x+m.w:m.x);touch(m.x+m.w/2,m.y+20,IO(t,0,.6,.2));touch((w-292)/2+169,38,IO(t,1.45,1.75,.2))});
-D(2,10,'message_long_press_menu','메시지 길게 누르기 메뉴',[320,400],3.4,'말풍선, 어두운 배경, 반응 막대, 메뉴|길게 누름 → 말풍선이 떠오르고 주변이 어두워짐 → 막대·메뉴 펼침 → 닫힘|말풍선 쪽에서 확대|메뉴 열린 상태|역순으로 접히고 어두움이 걷힘',(t,w,h)=>{
-  const o=S(t,.42,.42,.78)-S(t,2.75,.34,1),pr=IO(t,0,.42,.4),z=bub(O.me),y=78;G({a:.3*clamp(o,0,1)},()=>{C().fillStyle='#000';C().fillRect(-900,-900,2700,2700)});
-  menu(w-12-236,y+z.h+14,236,msgMenu(),o,-1,0,w-20);G({s:1-.05*pr+.04*o,x:w-40,y:y+z.h/2},()=>msg(O.me,1,w-12,y,{}));tapbar(w-12-292,14,o,t,.45,-1,0,w-16-z.w);touch(w-80,y+20,IO(t,0,.5,.2))},{own:0});
+  tapbar((w-292)/2,14,open,t,.5,t<1.55?0:3,t<1.55?1-sel:S(t,1.55,.3,.7),O.tbGray?m.x+m.w:m.x);touch(m.x+m.w/2,m.y+20,IO(t,0,.6,.2));touch((w-292)/2+169,38,IO(t,1.45,1.75,.2));}}},K.one('jn_tapback_change',['tapback_change','message_long_press_menu'],[null,
+ {own:0}]));
+K.acts('jn_tapback_change',[['tapback_change','Tapback 반응 변경'],['message_long_press_menu','메시지 길게 누르기 메뉴']],{'tapback_change':{dur:3.6,parts:null,box:[330,150],spec:{"el":"말풍선, 반응 막대, 아이콘","steps":"길게 누름 → 반응 막대 → 다른 반응 선택 → 아이콘 전환","enter":"막대가 모서리에서 펼쳐짐","hold":"선택 표시","exit":"막대 접힘"},rl:null,ond:null,poster:null,k:[]},
+'message_long_press_menu':{dur:3.4,parts:null,box:[320,400],spec:{"el":"말풍선, 어두운 배경, 반응 막대, 메뉴","steps":"길게 누름 → 말풍선이 떠오르고 주변이 어두워짐 → 막대·메뉴 펼침 → 닫힘","enter":"말풍선 쪽에서 확대","hold":"메뉴 열린 상태","exit":"역순으로 접히고 어두움이 걷힘"},rl:null,ond:null,poster:null,k:[]}});
 
 /* ───── C 말풍선 효과 ───── */
-D(3,11,'effect_slam','말풍선 효과 · Slam',[320,150],1.9,'파란 말풍선|크게 나타남 → 빠르게 떨어짐 → 쿵 → 미세한 흔들림 → 정지|확대 상태에서 가속하며 낙하|말풍선 정지|옅어짐',(t,w)=>{
-  const p=Lin(t,.05,.26),q=p*p*p,z=bub(O.me),y=62,u=Math.max(0,t-.31),sh=u>0?Math.exp(-u*9)*Math.sin(u*55):0;
-  msg(O.me,1,(w+z.w)/2+4,y,{cx:w/2,cy:y+z.h/2,s:(2.7-1.7*q)*(u>0?1-.07*Math.exp(-u*14)*Math.cos(u*32):1),r:-.16*(1-q)+sh*.012,a:Lin(t,0,.1),dy:-26*(1-q)+sh*2.6})});
-D(3,11,'effect_loud','말풍선 효과 · Loud',[340,190],2.3,'파란 말풍선|등장 → 크게 부풀며 떨림 → 원래 크기|제자리에서 확대|커진 상태에서 글자와 함께 떨림|옅어짐',(t,w)=>{
-  const z=bub(O.me),y=96,k=S(t,0,.5,.72),b=S(t,1.15,.5,.8),am=clamp(k,0,1)*(1-clamp(b,0,1)),mx=Math.min(1.75,300/z.w);
-  msg(O.me,1,(w+z.w)/2+4,y,{cx:w/2+z.w*.25,cy:y+z.h,s:lerp(.4,1,clamp(k*2,0,1))+(mx-1)*(k-b),a:Lin(t,0,.1),r:Math.sin(t*46)*.02*am,dx:Math.sin(t*61)*1.4*am})});
-D(3,11,'effect_gentle','말풍선 효과 · Gentle',[fitw('me',50),110],2.8,'파란 말풍선, 작은 글자|작은 글자로 등장 → 천천히 원래 크기로|부드러운 확대|천천히 커지는 글자|옅어짐',(t,w)=>{
-  const z=bub(O.me),y=36,k=E(t,.55,1.5),q=S(t,0,.6,1);msg(O.me,1,(w+z.w)/2+4,y,{s:lerp(.72,1,k)*lerp(.8,1,q),a:E(t,0,.35),body:m=>G({s:lerp(.5,1,k),x:m.x+m.w/2,y:m.y+m.h/2},()=>m.ls.forEach((l,i)=>txt(l,m.x+13,m.y+23.5+i*22,17,400,'#fff')))})});
-D(3,11,'effect_invisible_ink','말풍선 효과 · Invisible Ink',[fitw('me',50),110],4.4,'파란 말풍선, 반짝이는 입자|입자로 가려진 상태 → 손가락으로 문지름 → 글자 드러남 → 다시 가려짐|입자가 덮인 채 등장|입자가 계속 반짝이며 움직임|옅어짐',(t,w)=>{
-  const z=bub(O.me),y=36,p=E(t,.9,1),bk=E(t,3.2,.8);msg(O.me,1,(w+z.w)/2+4,y,{s:lerp(.6,1,S(t,0,.45,.8)),a:Lin(t,0,.12),body:m=>{const fx=m.x-30+(m.w+60)*p,rv=q=>clamp((fx-q)/34,0,1)*(1-bk);
+/* 반응·말풍선 효과 2: 한 모션. 고른 동작에 따라 이어 그림 */
+D(3,11,'effect_slam','반응·말풍선 효과 2',[320,150],1.9,'파란 말풍선|크게 나타남 → 빠르게 떨어짐 → 쿵 → 미세한 흔들림 → 정지|확대 상태에서 가속하며 낙하|말풍선 정지|옅어짐',(t,w)=>{switch((K.O.opt||{})['jn_effect_slam']){
+case 'effect_loud':{const z=bub(O.me),y=96,k=S(t,0,.5,.72),b=S(t,1.15,.5,.8),am=clamp(k,0,1)*(1-clamp(b,0,1)),mx=Math.min(1.75,300/z.w);
+  msg(O.me,1,(w+z.w)/2+4,y,{cx:w/2+z.w*.25,cy:y+z.h,s:lerp(.4,1,clamp(k*2,0,1))+(mx-1)*(k-b),a:Lin(t,0,.1),r:Math.sin(t*46)*.02*am,dx:Math.sin(t*61)*1.4*am});break}
+case 'effect_gentle':{const z=bub(O.me),y=36,k=E(t,.55,1.5),q=S(t,0,.6,1);msg(O.me,1,(w+z.w)/2+4,y,{s:lerp(.72,1,k)*lerp(.8,1,q),a:E(t,0,.35),body:m=>G({s:lerp(.5,1,k),x:m.x+m.w/2,y:m.y+m.h/2},()=>m.ls.forEach((l,i)=>txt(l,m.x+13,m.y+23.5+i*22,17,400,'#fff')))});break}
+case 'effect_invisible_ink':{const z=bub(O.me),y=36,p=E(t,.9,1),bk=E(t,3.2,.8);msg(O.me,1,(w+z.w)/2+4,y,{s:lerp(.6,1,S(t,0,.45,.8)),a:Lin(t,0,.12),body:m=>{const fx=m.x-30+(m.w+60)*p,rv=q=>clamp((fx-q)/34,0,1)*(1-bk);
     let cx=m.x+13;G({mask:c=>{const g=c.createLinearGradient(m.x,0,m.x+m.w,0);for(let i=0;i<=16;i++)g.addColorStop(i/16,`rgba(0,0,0,${rv(m.x+m.w*i/16)})`);c.fillStyle=g;c.fillRect(m.x,m.y,m.w,m.h)}},()=>m.ls.forEach((l,i)=>txt(l,cx,m.y+23.5+i*22,17,400,'#fff')));
-    K.clip(m.x,m.y,m.w,m.h,18,()=>{const c=C();for(let i=0;i<m.w*m.h/7;i++){const a=rnd(i)*6.28+t*(.6+rnd(i+.3)),ox=m.x+rnd(i*1.7)*m.w,v=rv(ox),qx=ox+Math.cos(a)*3+v*(rnd(i+9)-.5)*34,qy=m.y+rnd(i*2.3+5)*m.h+Math.sin(a*1.3)*3+v*(rnd(i+4)-.5)*26,al=(.35+.65*Math.abs(Math.sin(t*3*(.5+rnd(i+2))+i)))*(1-v);if(al>.02){c.fillStyle=`rgba(255,255,255,${al*.95})`;const r=.75+rnd(i+7)*.75;c.fillRect(qx,qy,r,r)}}});touch(fx,m.y+22,IO(t,.85,1.9,.2))}})});
+    K.clip(m.x,m.y,m.w,m.h,18,()=>{const c=C();for(let i=0;i<m.w*m.h/7;i++){const a=rnd(i)*6.28+t*(.6+rnd(i+.3)),ox=m.x+rnd(i*1.7)*m.w,v=rv(ox),qx=ox+Math.cos(a)*3+v*(rnd(i+9)-.5)*34,qy=m.y+rnd(i*2.3+5)*m.h+Math.sin(a*1.3)*3+v*(rnd(i+4)-.5)*26,al=(.35+.65*Math.abs(Math.sin(t*3*(.5+rnd(i+2))+i)))*(1-v);if(al>.02){c.fillStyle=`rgba(255,255,255,${al*.95})`;const r=.75+rnd(i+7)*.75;c.fillRect(qx,qy,r,r)}}});touch(fx,m.y+22,IO(t,.85,1.9,.2))}});break}
+default:{const p=Lin(t,.05,.26),q=p*p*p,z=bub(O.me),y=62,u=Math.max(0,t-.31),sh=u>0?Math.exp(-u*9)*Math.sin(u*55):0;
+  msg(O.me,1,(w+z.w)/2+4,y,{cx:w/2,cy:y+z.h/2,s:(2.7-1.7*q)*(u>0?1-.07*Math.exp(-u*14)*Math.cos(u*32):1),r:-.16*(1-q)+sh*.012,a:Lin(t,0,.1),dy:-26*(1-q)+sh*2.6});}}},K.one('jn_effect_slam',['effect_slam','effect_loud','effect_gentle','effect_invisible_ink'],[null,
+ null,
+ null,
+ null]));
+K.acts('jn_effect_slam',[['effect_slam','말풍선 효과 · Slam'],['effect_loud','말풍선 효과 · Loud'],['effect_gentle','말풍선 효과 · Gentle'],['effect_invisible_ink','말풍선 효과 · Invisible Ink']],{'effect_slam':{dur:1.9,parts:null,box:[320,150],spec:{"el":"파란 말풍선","steps":"크게 나타남 → 빠르게 떨어짐 → 쿵 → 미세한 흔들림 → 정지","enter":"확대 상태에서 가속하며 낙하","hold":"말풍선 정지","exit":"옅어짐"},rl:null,ond:null,poster:null,k:[]},
+'effect_loud':{dur:2.3,parts:null,box:[340,190],spec:{"el":"파란 말풍선","steps":"등장 → 크게 부풀며 떨림 → 원래 크기","enter":"제자리에서 확대","hold":"커진 상태에서 글자와 함께 떨림","exit":"옅어짐"},rl:null,ond:null,poster:null,k:[]},
+'effect_gentle':{dur:2.8,parts:null,spec:{"el":"파란 말풍선, 작은 글자","steps":"작은 글자로 등장 → 천천히 원래 크기로","enter":"부드러운 확대","hold":"천천히 커지는 글자","exit":"옅어짐"},rl:null,ond:null,poster:null,k:[],box:[fitw('me',50),110]},
+'effect_invisible_ink':{dur:4.4,parts:null,spec:{"el":"파란 말풍선, 반짝이는 입자","steps":"입자로 가려진 상태 → 손가락으로 문지름 → 글자 드러남 → 다시 가려짐","enter":"입자가 덮인 채 등장","hold":"입자가 계속 반짝이며 움직임","exit":"옅어짐"},rl:null,ond:null,poster:null,k:[],box:[fitw('me',50),110]}});
 
 /* ───── C 전체 화면 효과(입자·그래픽만) ───── */
 const RC=['#ff3b30','#ff9500','#ffcc00','#34c759','#30b0ff','#5856d6','#ff2d92'];

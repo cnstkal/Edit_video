@@ -52,6 +52,6 @@ arrow=(x,y,k)=>{G({s:1.5-.15*k,x,y},()=>{const g=C();g.save();g.translate(x,y);g
 mouse=(t,P)=>{if(opt('mc')!=='n')K.mouse(t,P,arrow,.6,pr)};
 const N=['','start-','meet-','share-','chat-','plan-','alert-','asset-'],reg=(f,id,n,box,d,sp,rl,fn,o)=>{o=o||{};const p=sp.split('|');K.D(f,K.clips.length+1,'zm-'+N[f]+id,n,box,d,[p[0],p[1],p[2],'',p[3]].join('|'),fn,{own:o.own});const z=K.clips[K.clips.length-1];z.rl=rl;z.src='';z.ond=0;z.poster=o.poster;z.opts=(o.opts||[]).concat(o.th===0?[]:[TH],o.mc?[MC]:[])},
 /* o.pp 처음 인원: 참가자 명단을 고칠 수 있는 모션 */
-V=(f,id,n,d,sp,rl,fn,o)=>{o=o||{};const p=o.pp;reg(f,id,n,[W+40,H+40],d,sp,rl,t=>G({dx:20,dy:14},()=>{if(!p)return fn(t);const z=MM;MM=ZM.people.map(p);try{fn(t,MM.L)}finally{MM=z}}),p?Object.assign({},o,{opts:(o.opts||[]).concat([ZM.people.opt(p)])}):o)},F=(id,n,box,d,sp,fn,o)=>reg(7,id,n,box,d,sp+'|빈 자리|부품',3,fn,o);
+V=(f,id,n,d,sp,rl,fn,o)=>{o=o||{};const p=o.pp;reg(f,id,n,[W+40,H+40],d,sp,rl,t=>G({dx:20,dy:14},()=>{const p=o.pp;if(!p)return fn(t);const z=MM;MM=ZM.people.map(p);try{fn(t,MM.L)}finally{MM=z}}),p?Object.assign({},o,{opts:(o.opts||[]).concat([ZM.people.opt(p)])}):o)},F=(id,n,box,d,sp,fn,o)=>reg(7,id,n,box,d,sp+'|빈 자리|부품',3,fn,o);
 K.WIN=[20,14,1200,750,10];K.ptr=arrow;window.ZM={PP,ex,who:u=>MM[ex(u)],list:()=>MM.L,W,H,V,F,c,c01,opt,seg,thm,ready,pic,q,logo,tl,cut,nm,PT,av,bdg,frame,NV,home,EV,tile,cells,bar,BX,meet,gal,mh,msg,log,comp,chat,btn,dim,modal,fld,pop,sim,pr,typ,mouse,BL,RD,GN,LG,OR};
 })();

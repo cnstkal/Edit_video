@@ -118,7 +118,7 @@ function scanA(c,cb){var q=sc0(c),off=false;(function go(){if(off)return;var n=p
 function en(f,t,a,g){if(used)used.en=1;return O.still?(t>=a-.35?1:0):f.apply(null,[t,a+g].concat([].slice.call(arguments,4)))}
 function dif(a,b){var s=0,i;for(i=0;i<a.length;i+=4){var p=a[i+3]/255,q=b[i+3]/255;s+=Math.abs(a[i]*p-b[i]*q)+Math.abs(a[i+1]*p-b[i+1]*q)+Math.abs(a[i+2]*p-b[i+2]*q)+Math.abs(a[i+3]-b[i+3])}return s/a.length/255}
 /* 길이를 늘릴 때 머물 자리 찾기: 사라지거나 처음으로 돌아가는 모션은 한가운데, 나머지는 끝 */
-function still(c,F,v){c.hold=null;c.live=0;c.str=STR[c.id]||c.stretch;c.loop=/^effect_(ball|conf|fire|cele|shoot|laser|love|echo|spot)/.test(c.id);if(c.free||c.roll||c.str||c.loop)return;var n=F.length-1,m=0,i,al=function(d){var s=0;for(var j=3;j<d.length;j+=4)s+=d[j];return s},A=F.map(al),mx=Math.max.apply(0,A),df=F.map(function(f){return dif(f,F[0])});m=Math.max.apply(0,df);
+function still(c,F,v){c.hold=null;c.live=0;var sid=c.oid?c.oid():c.id;c.str=STR[sid]||c.stretch;c.loop=/^effect_(ball|conf|fire|cele|shoot|laser|love|echo|spot)/.test(sid);if(c.free||c.roll||c.str||c.loop)return;var n=F.length-1,m=0,i,al=function(d){var s=0;for(var j=3;j<d.length;j+=4)s+=d[j];return s},A=F.map(al),mx=Math.max.apply(0,A),df=F.map(function(f){return dif(f,F[0])});m=Math.max.apply(0,df);
   if(!(A[n]<mx*.35||m>.012&&df[n]<m*.25))return;
   var b=null,bs=-1;for(i=2;i<n-1;i++){var z=dif(F[i],F[i-1])+dif(F[i],F[i+1]),s=(A[n]<mx*.35?A[i]/mx:df[i]/m)-z/Math.max(m,.01)*1.5+(c.parts&&i/n*c.dur>=c.parts[0]&&i/n*c.dur<=c.parts[1]?.15:0)+i/n*.05;if(s>bs){bs=s;b=i}}
   if(b==null)return;c.hold=c.dur*b/n;
@@ -311,14 +311,40 @@ function render(ctx,c,t,o){
   O.key=!!(o.bg||o.key);if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,W,H)}
   var q0=base(W,H,c,o.vp),w=q0.w,h=q0.h,s=q0.s;box0=w;var k=o.exit!==false&&!c.own?E(t,c.dur+xx,OUT):0,cx=w/2,cy=h/2;
   x.setTransform(s,0,0,s,q0.e,q0.f);
-  G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){var q=Math.min(t,c.dur+xx);if(xx&&!c.free){if(c.loop){var T=c.dur+xx,m=Math.max(1,Math.round(T/c.dur));q=q>=T?c.dur:q/T*m*c.dur%c.dur}else if((STR[c.id]||c.stretch))q*=c.dur/(c.dur+xx);else if(c.hold==null)X=xx;else if(c.live){X=xx;H=c.hold}else q=q<c.hold?q:q<c.hold+xx?c.hold:q-xx}
+  G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){var q=Math.min(t,c.dur+xx);if(xx&&!c.free){if(c.loop){var T=c.dur+xx,m=Math.max(1,Math.round(T/c.dur));q=q>=T?c.dur:q/T*m*c.dur%c.dur}else if((STR[c.oid?c.oid():c.id]||c.stretch))q*=c.dur/(c.dur+xx);else if(c.hold==null)X=xx;else if(c.live){X=xx;H=c.hold}else q=q<c.hold?q:q<c.hold+xx?c.hold:q-xx}
     act=true;inT=0;try{c.draw(q,w,h)}finally{act=false;X=0;H=null}});c.hit=hit;
   x.setTransform(1,0,0,1,0,0);
 }
 /* 이 안에서 그린 색·글자는 수정 탭 목록에 넣지 않음(기본 그림용) */
 function quiet(f){var a=act;act=false;try{return f()}finally{act=a}}
 /* 소리용: 그리기 코드가 K.at('이름',초)로 알려 주는 시각과, 모션 안 시각 a 가 늘린 영상(xx초 더 긴)에서 나타나는 시각들 */
-function when(c,xx,a){if(!xx||c.free)return[a];var T=c.dur+xx;if(c.loop){var m=Math.max(1,Math.round(T/c.dur)),r=[];for(var j=0;j<m;j++)r.push((a/c.dur+j)*T/m);return r}if((STR[c.id]||c.stretch))return[a*T/c.dur];return[c.hold!=null&&a>c.hold?a+xx:a]}
+function when(c,xx,a){if(!xx||c.free)return[a];var T=c.dur+xx;if(c.loop){var m=Math.max(1,Math.round(T/c.dur)),r=[];for(var j=0;j<m;j++)r.push((a/c.dur+j)*T/m);return r}if((STR[c.oid?c.oid():c.id]||c.stretch))return[a*T/c.dur];return[c.hold!=null&&a>c.hold?a+xx:a]}
 window.K={ts:ts,go:go,bk:bk,kby:function(y,d){if(!O.nokb)return y;d=d||286;sunk=[y,d];return y+d},kbon:function(){if(used)used.kb=1;return !O.nokb},base:base,mouse:mouse,en:en,still:function(){if(used)used.en=1;return O.still},scanA:scanA,at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,zone:zone,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,F:F,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
 clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,tk:tk,list:list,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
+})();
+/* 비슷한 모션을 코드에서 하나로 합칠 때 쓰는 도구. 그리기 함수는 모션 파일 안의 switch 하나다.
+   K.one(열쇠, [옛 id…], [설정 객체…]): 합친 모션의 설정. 고른 동작의 값을 그때그때 읽고, 고르기 칸은 모두 모은다.
+   K.acts(열쇠, [[옛 id, 이름]…], {옛 id:{dur,parts,box,spec,ond,poster,k}}): 방금 등록한 모션에 동작마다 다른 값을 붙인다. */
+(function(){
+var reg=0,sig=function(q){return q.k+':'+(q.l||[]).map(function(e){return e[0]}).join()},cur=function(key){return(K.O.opt||{})[key]};
+K.one=function(key,ids,os){reg=1;var at=function(){var i=ids.indexOf(cur(key));return i<0?0:i},m={},seen={},keys={};
+  os.forEach(function(o){Object.keys(o||{}).forEach(function(k){keys[k]=1});((o||{}).opts||[]).forEach(function(q){if(q&&!seen[sig(q)]){seen[sig(q)]=1;(m.opts=m.opts||[]).push(q)}})});
+  Object.keys(keys).forEach(function(k){if(k!=='opts')Object.defineProperty(m,k,{enumerable:true,get:function(){if(reg){var none=0;for(var i=0;i<os.length;i++){var v=(os[i]||{})[k];if(v)return v;if(v===undefined)none=1}if(none)return}return(os[at()]||{})[k]}})});return m};
+/* 같은 이름인데 고를 값이 다른 고르기는 이름을 나눔 */
+K.ren=function(o,map){return Object.assign({},o,{opts:((o||{}).opts||[]).map(function(q){return map[q.k]?Object.assign({},q,{k:map[q.k]}):q})})};
+K.acts=function(key,names,by){reg=0;var c=K.clips[K.clips.length-1],first=names[0][0],mem={},
+  oid=function(){var v=cur(key);return by[v]?v:first},now=function(){return by[oid()]},
+  def=function(k,get,set){var d=Object.getOwnPropertyDescriptor(c,k);if(d&&!d.configurable)return;Object.defineProperty(c,k,{get:get,set:set||function(){},enumerable:true,configurable:true})};
+  c.act=key;c.oid=oid;
+  ['dur','parts','box','spec','rl','ond','poster'].forEach(function(k){var own=c[k];def(k,function(){var b=now();return k in b?b[k]:own})});
+  def('stretch',function(){return false});
+  /* 훑어 얻은 값(머무는 자리·스크롤)은 동작마다 따로 */
+  ['hold','live','roll','str','loop','hit'].forEach(function(k){def(k,function(){return(mem[oid()]||{})[k]},function(v){(mem[oid()]=mem[oid()]||{})[k]=v})});
+  c.opts=[{k:key,n:'보여 줄 것',type:'seg',v:'',re:1,l:names.map(function(e,i){return[i?e[0]:'',e[1]]})}].concat(c.opts||[]);
+  c.shown=function(){var k=now().k;return c.opts.filter(function(q){return q.k===key||k.indexOf(sig(q))>=0})}};
+/* 옛 저장 값 잇기: mv={옛 id:[합친 id,열쇠,값]}, rn=[[옛 id,옛 이름,새 이름]], order=합치기 전 모션 순서. app 은 저장 열쇠 */
+K.moved=function(app,mv,rn,order){var M=K.MOVE=K.MOVE||{},ids=Object.keys(mv);rn.forEach(function(r){if(ids.indexOf(r[0])<0)ids.push(r[0])});
+  ids.forEach(function(id){M[id]=function(o){var v=mv[id],n={};rn.forEach(function(r){if(r[0]===id&&o[r[1]]!=null)n[r[2]]=o[r[1]]});if(!v)return;n[v[1]]=v[2];return[v[0],n]}});
+  try{var s=JSON.parse(localStorage.getItem(app)),ch=0;if(s&&s.opt){rn.forEach(function(r){if(s.id===r[0]&&s.opt[r[1]]!=null){s.opt[r[2]]=s.opt[r[1]];ch=1}});if(ch)localStorage.setItem(app,JSON.stringify(s))}}catch(e){}
+  var at={};order.forEach(function(id,i){at[id]=i});K.clips.sort(function(a,b){return at[a.id]-at[b.id]})};
 })();

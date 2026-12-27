@@ -8,56 +8,69 @@ const chk=(x,y,k)=>G({s:k,x,y,a:k*2},()=>{cir(x,y,11,'#fff');cir(x,y,9.6,P().blu
 const grid=(x,y,w,n,r,t,t0,off)=>{const g=3,c=(w-g*2)/3;for(let i=0;i<n;i++){const k=t==null?1:S(t,t0+i*.025,.42,.85);G({a:k,s:lerp(.86,1,k),x:x+(i%3)*(c+g)+c/2,y:y+Math.floor(i/3)*(c+g)+c/2},()=>pic(i+(off||0),x+(i%3)*(c+g),y+Math.floor(i/3)*(c+g),c,c,r))}return c};
 
 /* ───── 15~18 ───── */
-D(5,15,'photo_attach','사진 첨부',[330,430],5,'사진 선택판, 선택 표시, 입력창 미리보기, 사진 말풍선|사진판 올라옴 → 사진 선택 → 입력창에 미리보기 → 전송 → 대화에 배치|판이 아래에서 올라옴|선택한 사진이 입력창에 붙어 있음|판이 내려가고 사진이 옅어짐',(t,w,h)=>{
-  const o=S(t,0,.5,.88)-S(t,2.1,.42,1),se=S(t,.95,.32,.65),py=196,c=(306-6)/3,pv=S(t,1.15,.5,.84),sd=S(t,3.05,.55,.84),f=S(t,.85,.45,.88)-S(t,3.05,.35,1),fy=lerp(lerp(182,126,pv),300,S(t,2.1,.5,.9));
-  G({dy:(1-o)*280,a:o*2},()=>{glass(4,py+34,w-8,212,28);clip(12,py+44,306,196,20,()=>{grid(12,py+44,306,6,0,t,.12);G({a:.28*se},()=>rr(12,py+44,c,c,0,'#fff'))});chk(12+c-16,py+44+c-16,se)});touch(12+c/2,py+44+c/2,IO(t,.8,1.1,.2));
-  G({a:f},()=>{const H=lerp(38,112,pv);glass(8,fy,w-16,H,19,.1);G({a:1-clamp(pv*3,0,1)},()=>txt(T('iMessage'),24,fy+25,17,400,P().sub));G({a:pv},()=>txt(L('메시지 추가','Add comment'),24,fy+99,17,400,P().sub));sendBtn(w-27,fy+H-19,S(t,1.35,.3,.7),press(t,2.9))});
-  const a=[12,py+44,c,c],b=[18,fy+10,66,66],d=[w-10-190,40,186,232],q=sd>0?mix(b,d,sd):mix(a,b,pv);if(t>1.15)G({a:1},()=>pic(0,q[0],q[1],q[2],q[3],lerp(lerp(2,12,clamp(pv,0,1)),18,clamp(sd,0,1))))});
-D(5,16,'photo_zoom','사진 확대',[330,500],3.6,'사진 썸네일, 전체 화면 뷰어 배경|썸네일 누름 → 가운데서 확대 → 배경이 어두워짐 → 닫으면 원래 자리로|썸네일 위치에서 확대|전체 화면으로 보임|썸네일 위치로 축소',(t,w,h)=>{
-  const k=S(t,.35,.48,.86)-S(t,2.3,.46,.88),q=mix([w-150,300,140,175],[0,44,w,412],k),pr=press(t,.18);
+/* 첨부: 한 모션. 고른 동작에 따라 이어 그림 */
+D(5,15,'photo_attach','첨부',[330,430],5,'사진 선택판, 선택 표시, 입력창 미리보기, 사진 말풍선|사진판 올라옴 → 사진 선택 → 입력창에 미리보기 → 전송 → 대화에 배치|판이 아래에서 올라옴|선택한 사진이 입력창에 붙어 있음|판이 내려가고 사진이 옅어짐',(t,w,h)=>{switch((K.O.opt||{})['jn_photo_attach']){
+case 'photo_zoom':{const k=S(t,.35,.48,.86)-S(t,2.3,.46,.88),q=mix([w-150,300,140,175],[0,44,w,412],k),pr=press(t,.18);
   G({a:clamp(k,0,1)},()=>{C().fillStyle='#000';C().fillRect(-900,-900,2700,2700)});G({s:1-.04*pr,x:q[0]+q[2]/2,y:q[1]+q[3]/2},()=>pic(0,q[0],q[1],q[2],q[3],18*(1-clamp(k,0,1))));
-  G({a:E(t,.75,.25)*(1-E(t,2.2,.2))},()=>{cir(28,20,17,'rgba(70,70,74,.7)');ic('x',28,20,15,'#fff',2.4);cir(w-28,20,17,'rgba(70,70,74,.7)');ic('more',w-28,20,17,'#fff')});touch(w-80,390,IO(t,.1,.35,.2));touch(28,20,IO(t,2.05,2.3,.2))});
-D(5,17,'photo_swipe','사진 넘기기',[330,430],3.4,'사진 여러 장|왼쪽으로 밀기 → 다음 사진 → 한 번 더|가볍게 확대되며 등장|사진이 이어서 이동|옅어짐',(t,w,h)=>{
-  const p=S(t,.55,.5,.96)+S(t,1.45,.5,.96)-S(t,2.35,.5,.96),k=S(t,0,.45,.88);G({a:Lin(t,0,.15),s:lerp(.92,1,k),x:w/2,y:h/2},()=>clip(0,0,w,h,24,()=>{for(let i=0;i<3;i++){const x=(i-p)*(w+18);if(Math.abs(x)<w+18)pic(i,x,0,w,h,0)}}));
-  [.55,1.45].forEach(a=>touch(w*.72-S(t,a,.4,1)*150,h*.6,IO(t,a-.1,a+.2,.2)))});
-D(5,18,'video_playback','동영상 첨부 및 재생',[300,390],5.4,'영상 말풍선, 재생·일시 정지 버튼, 진행 막대|썸네일 등장 → 재생 → 버튼 전환 → 일시 정지 → 재생 버튼 복귀|오른쪽 아래에서 확대|영상 재생, 진행 막대 이동|조작 버튼이 옅어짐',(t,w,h)=>{
-  const k=S(t,0,.48,.8),pl=t>1.1&&t<3.6,v=clamp(t-1.1,0,2.5),u=S(t,1.1,.3,.8)-S(t,3.6,.3,.8),ui=E(t,1.15,.25)*(1-E(t,2.05,.35))+E(t,3.3,.2),big=1-E(t,1.75,.3)+E(t,3.3,.2);
+  G({a:E(t,.75,.25)*(1-E(t,2.2,.2))},()=>{cir(28,20,17,'rgba(70,70,74,.7)');ic('x',28,20,15,'#fff',2.4);cir(w-28,20,17,'rgba(70,70,74,.7)');ic('more',w-28,20,17,'#fff')});touch(w-80,390,IO(t,.1,.35,.2));touch(28,20,IO(t,2.05,2.3,.2));break}
+case 'photo_swipe':{const p=S(t,.55,.5,.96)+S(t,1.45,.5,.96)-S(t,2.35,.5,.96),k=S(t,0,.45,.88);G({a:Lin(t,0,.15),s:lerp(.92,1,k),x:w/2,y:h/2},()=>clip(0,0,w,h,24,()=>{for(let i=0;i<3;i++){const x=(i-p)*(w+18);if(Math.abs(x)<w+18)pic(i,x,0,w,h,0)}}));
+  [.55,1.45].forEach(a=>touch(w*.72-S(t,a,.4,1)*150,h*.6,IO(t,a-.1,a+.2,.2)));break}
+case 'video_playback':{const k=S(t,0,.48,.8),pl=t>1.1&&t<3.6,v=clamp(t-1.1,0,2.5),u=S(t,1.1,.3,.8)-S(t,3.6,.3,.8),ui=E(t,1.15,.25)*(1-E(t,2.05,.35))+E(t,3.3,.2),big=1-E(t,1.75,.3)+E(t,3.3,.2);
   G({s:lerp(.55,1,k),a:Lin(t,0,.12),x:w-10,y:h-10,dy:(1-k)*30},()=>{pic(4,20,10,w-34,h-22,20,()=>{const c=C();for(let i=0;i<4;i++){const X=20+((rnd(i+2)*(w-34)+v*(24+i*9))%(w+60))-30,Y=50+i*26;c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.ellipse(X,Y,26,8,0,0,7);c.ellipse(X+13,Y-7,14,9,0,0,7);c.fill()}G({dx:20+90+v*34,dy:210+Math.sin(v*5)*4},()=>flw(0,0,74))});
     G({a:clamp(big,0,1),s:1-.1*(press(t,1)+press(t,3.5)),x:w/2,y:h/2},()=>{cir(w/2,h/2,31,'rgba(30,30,32,.5)');G({a:1-u,s:lerp(1,.5,u),x:w/2,y:h/2},()=>ic('play',w/2+2,h/2,31,'#fff'));G({a:u,s:lerp(.5,1,u),x:w/2,y:h/2},()=>ic('pause',w/2,h/2,31,'#fff'))});
     G({a:clamp(ui,0,1)},()=>{const x=36,W=w-110,y=h-36;rr(x-6,y-14,w-54,28,14,'rgba(30,30,32,.5)');rr(x+6,y-2,W,4,2,'rgba(255,255,255,.35)');rr(x+6,y-2,W*v/8,4,2,'#fff');cir(x+6+W*v/8,y,5,'#fff');txt(tm(v),w-30,y+4,11,600,'#fff','right')});
-    G({a:1-clamp(ui+u,0,1)},()=>txt(T('0:08'),w-28,h-26,12,600,'#fff','right'))});touch(w/2,h/2,IO(t,.95,1.2,.2)+IO(t,3.45,3.7,.2))});
+    G({a:1-clamp(ui+u,0,1)},()=>txt(T('0:08'),w-28,h-26,12,600,'#fff','right'))});touch(w/2,h/2,IO(t,.95,1.2,.2)+IO(t,3.45,3.7,.2));break}
+default:{const o=S(t,0,.5,.88)-S(t,2.1,.42,1),se=S(t,.95,.32,.65),py=196,c=(306-6)/3,pv=S(t,1.15,.5,.84),sd=S(t,3.05,.55,.84),f=S(t,.85,.45,.88)-S(t,3.05,.35,1),fy=lerp(lerp(182,126,pv),300,S(t,2.1,.5,.9));
+  G({dy:(1-o)*280,a:o*2},()=>{glass(4,py+34,w-8,212,28);clip(12,py+44,306,196,20,()=>{grid(12,py+44,306,6,0,t,.12);G({a:.28*se},()=>rr(12,py+44,c,c,0,'#fff'))});chk(12+c-16,py+44+c-16,se)});touch(12+c/2,py+44+c/2,IO(t,.8,1.1,.2));
+  G({a:f},()=>{const H=lerp(38,112,pv);glass(8,fy,w-16,H,19,.1);G({a:1-clamp(pv*3,0,1)},()=>txt(T('iMessage'),24,fy+25,17,400,P().sub));G({a:pv},()=>txt(L('메시지 추가','Add comment'),24,fy+99,17,400,P().sub));sendBtn(w-27,fy+H-19,S(t,1.35,.3,.7),press(t,2.9))});
+  const a=[12,py+44,c,c],b=[18,fy+10,66,66],d=[w-10-190,40,186,232],q=sd>0?mix(b,d,sd):mix(a,b,pv);if(t>1.15)G({a:1},()=>pic(0,q[0],q[1],q[2],q[3],lerp(lerp(2,12,clamp(pv,0,1)),18,clamp(sd,0,1))));}}},K.one('jn_photo_attach',['photo_attach','photo_zoom','photo_swipe','video_playback'],[null,
+ null,
+ null,
+ null]));
+K.acts('jn_photo_attach',[['photo_attach','사진 첨부'],['photo_zoom','사진 확대'],['photo_swipe','사진 넘기기'],['video_playback','동영상 첨부 및 재생']],{'photo_attach':{dur:5,parts:null,box:[330,430],spec:{"el":"사진 선택판, 선택 표시, 입력창 미리보기, 사진 말풍선","steps":"사진판 올라옴 → 사진 선택 → 입력창에 미리보기 → 전송 → 대화에 배치","enter":"판이 아래에서 올라옴","hold":"선택한 사진이 입력창에 붙어 있음","exit":"판이 내려가고 사진이 옅어짐"},rl:null,ond:null,poster:null,k:[]},
+'photo_zoom':{dur:3.6,parts:null,box:[330,500],spec:{"el":"사진 썸네일, 전체 화면 뷰어 배경","steps":"썸네일 누름 → 가운데서 확대 → 배경이 어두워짐 → 닫으면 원래 자리로","enter":"썸네일 위치에서 확대","hold":"전체 화면으로 보임","exit":"썸네일 위치로 축소"},rl:null,ond:null,poster:null,k:[]},
+'photo_swipe':{dur:3.4,parts:null,box:[330,430],spec:{"el":"사진 여러 장","steps":"왼쪽으로 밀기 → 다음 사진 → 한 번 더","enter":"가볍게 확대되며 등장","hold":"사진이 이어서 이동","exit":"옅어짐"},rl:null,ond:null,poster:null,k:[]},
+'video_playback':{dur:5.4,parts:null,box:[300,390],spec:{"el":"영상 말풍선, 재생·일시 정지 버튼, 진행 막대","steps":"썸네일 등장 → 재생 → 버튼 전환 → 일시 정지 → 재생 버튼 복귀","enter":"오른쪽 아래에서 확대","hold":"영상 재생, 진행 막대 이동","exit":"조작 버튼이 옅어짐"},rl:null,ond:null,poster:null,k:[]}});
 
 /* ───── 19~21 ───── */
-D(6,19,'live_sticker','Live Sticker 만들기',[310,440],5,'사진, 피사체 윤곽 빛, 스티커|길게 누름 → 윤곽을 따라 빛이 흐름 → 피사체 분리 → 흰 외곽선·그림자 → 말풍선에 붙음|피사체가 떠오름|스티커에 빛이 스침|옅어짐',(t,w,h)=>{
-  const l=S(t,1.5,.5,.72),o=E(t,1.85,.4),g=E(t,2.5,.45),d=S(t,3.2,.55,.78),X=w/2,Y=215;
+const STK=(i,x,y,s,o)=>i===0?flw(x,y,s,Object.assign({out:1},o)):i===1?shade(5,2,'rgba(0,0,0,.25)',()=>{ic('heart',x,y,s*1.16,'#fff');ic('heart',x,y,s*.96,'#ff3b6e')}):i===2?shade(5,2,'rgba(0,0,0,.25)',()=>{cir(x,y,s*.5,'#fff');cir(x,y,s*.43,'#ffd23f');cir(x-s*.14,y-s*.08,s*.05,'#5b3a00');cir(x+s*.14,y-s*.08,s*.05,'#5b3a00');const c=C();c.beginPath();c.arc(x,y+s*.03,s*.2,.3,2.84);c.strokeStyle='#5b3a00';c.lineWidth=s*.05;c.lineCap='round';c.stroke()}):shade(5,2,'rgba(0,0,0,.25)',()=>{const c=C(),st=(r,f)=>{c.beginPath();for(let j=0;j<10;j++){const q=j%2?r*.5:r;c.lineTo(x+Math.sin(j*.6283)*q,y-Math.cos(j*.6283)*q)}c.closePath();c.fillStyle=f;c.strokeStyle=f;c.lineJoin='round';c.lineWidth=s*.12;c.fill();c.stroke()};st(s*.52,'#fff');st(s*.4,'#30b0ff')});
+/* 스티커·음성 1: 한 모션. 고른 동작에 따라 이어 그림 */
+D(6,19,'live_sticker','스티커·음성 1',[310,440],5,'사진, 피사체 윤곽 빛, 스티커|길게 누름 → 윤곽을 따라 빛이 흐름 → 피사체 분리 → 흰 외곽선·그림자 → 말풍선에 붙음|피사체가 떠오름|스티커에 빛이 스침|옅어짐',(t,w,h)=>{switch((K.O.opt||{})['jn_live_sticker']){
+case 'sticker_attach':{const o=S(t,0,.5,.88)-S(t,2.3,.42,1),z=bub(O.you),x0=(w-z.w)/2-4,m=msg(O.you,0,x0,70,{}),pk=S(t,.85,.35,.75),mv=E(t,1.15,.75),dr=S(t,1.95,.32,.6);
+  G({dy:(1-o)*230,a:o*2},()=>{glass(6,190,w-12,190,28);rr(w/2-18,198,36,5,3,P().fill);[0,1,2,3,1,3,0,2].forEach((s,i)=>{const k=S(t,.15+i*.03,.4,.75);if(i!==0||t<.85)G({s:k,x:50+(i%4)*73,y:250+(i>3)*80},()=>STK(s,50+(i%4)*73,250+(i>3?80:0),54,{shine:null}))})});
+  if(t>=.85){const X=lerp(50,m.x+m.w+13,mv),Y=lerp(250,66,mv)-Math.sin(mv*Math.PI)*26;G({dx:X,dy:Y,s:1+.28*pk-.24*dr,r:.17*dr},()=>STK(0,0,0,54));touch(X,Y+10,IO(t,.75,1.95,.2))}break}
+case 'sticker_move_remove':{const z=bub(O.you),m=msg(O.you,0,(w-z.w)/2-4,60,{}),up=S(t,.3,.35,.75)-S(t,1.45,.32,.62),mv=E(t,.6,.75),k=S(t,2.2,.42,.8)-S(t,3.1,.3,1),de=E(t,3.15,.3),X=lerp(m.x+m.w+13,m.x-10,mv),Y=56-Math.sin(mv*Math.PI)*24;
+  G({dx:X,dy:Y,s:(1+.28*up+.1*k)*(1-de),a:1-de,r:lerp(.17,-.17,mv)},()=>STK(0,0,0,54));K.menu(X-6,104,190,[['info',L('스티커 세부사항','Sticker Details')],['trash',L('삭제','Delete'),1]],k,1,IO(t,2.9,3.15,.2),X+10,104);touch(X,Y+8,IO(t,.2,1.45,.2)+IO(t,1.95,2.3,.2));touch(X+90,176,IO(t,2.9,3.1,.2));break}
+default:{const l=S(t,1.5,.5,.72),o=E(t,1.85,.4),g=E(t,2.5,.45),d=S(t,3.2,.55,.78),X=w/2,Y=215;
   G({a:1-g,s:1-.04*l,x:X,y:200},()=>{pic(6,15,20,w-30,360,22);G({a:.35*l},()=>rr(15,20,w-30,360,22,'#000'));if(l<.02)flw(X,Y,170)});
   const z=bub(O.you),my=330;G({a:E(t,2.7,.35),dy:(1-E(t,2.7,.35))*12},()=>msg(O.you,0,(w-z.w)/2,my,{}));
   const sw=E(t,.35,1.1);if(sw>0&&sw<1){const c=C();c.save();c.translate(X,Y);const q=new Path2D();c.restore();G({mask:m=>{const a=sw*Math.PI*2-Math.PI/2,r=62;const gx=X+Math.cos(a)*85,gy=Y+Math.sin(a)*85,gg=m.createRadialGradient(gx,gy,0,gx,gy,r);gg.addColorStop(0,'#000');gg.addColorStop(1,'rgba(0,0,0,0)');m.fillStyle=gg;m.fillRect(gx-r,gy-r,2*r,2*r);m.clearRect(0,0,0,0)}},()=>shade(10,0,'#fff',()=>flw(X,Y,170,{out:.55})));flw(X,Y,170)}
-  if(t>1.45)G({dx:lerp(X,(w+z.w)/2+14,d),dy:lerp(Y,my-10,d)-14*l*(1-d),s:(1+.07*l)*lerp(1,.4,d),r:lerp(0,.16,d)},()=>flw(0,0,170,{out:o,shine:t>2&&t<2.9?E(t,2,.8)*1.3:null}));touch(X,Y,IO(t,.1,1.6,.25))});
-const STK=(i,x,y,s,o)=>i===0?flw(x,y,s,Object.assign({out:1},o)):i===1?shade(5,2,'rgba(0,0,0,.25)',()=>{ic('heart',x,y,s*1.16,'#fff');ic('heart',x,y,s*.96,'#ff3b6e')}):i===2?shade(5,2,'rgba(0,0,0,.25)',()=>{cir(x,y,s*.5,'#fff');cir(x,y,s*.43,'#ffd23f');cir(x-s*.14,y-s*.08,s*.05,'#5b3a00');cir(x+s*.14,y-s*.08,s*.05,'#5b3a00');const c=C();c.beginPath();c.arc(x,y+s*.03,s*.2,.3,2.84);c.strokeStyle='#5b3a00';c.lineWidth=s*.05;c.lineCap='round';c.stroke()}):shade(5,2,'rgba(0,0,0,.25)',()=>{const c=C(),st=(r,f)=>{c.beginPath();for(let j=0;j<10;j++){const q=j%2?r*.5:r;c.lineTo(x+Math.sin(j*.6283)*q,y-Math.cos(j*.6283)*q)}c.closePath();c.fillStyle=f;c.strokeStyle=f;c.lineJoin='round';c.lineWidth=s*.12;c.fill();c.stroke()};st(s*.52,'#fff');st(s*.4,'#30b0ff')});
-D(6,20,'sticker_attach','스티커 부착',[320,390],3.6,'스티커 선택창, 스티커, 말풍선|선택창 올라옴 → 스티커 집어 올림 → 말풍선 위로 이동 → 탁 붙음|창이 아래에서 올라옴|스티커가 기울어 붙어 있음|창이 내려가고 옅어짐',(t,w)=>{
-  const o=S(t,0,.5,.88)-S(t,2.3,.42,1),z=bub(O.you),x0=(w-z.w)/2-4,m=msg(O.you,0,x0,70,{}),pk=S(t,.85,.35,.75),mv=E(t,1.15,.75),dr=S(t,1.95,.32,.6);
-  G({dy:(1-o)*230,a:o*2},()=>{glass(6,190,w-12,190,28);rr(w/2-18,198,36,5,3,P().fill);[0,1,2,3,1,3,0,2].forEach((s,i)=>{const k=S(t,.15+i*.03,.4,.75);if(i!==0||t<.85)G({s:k,x:50+(i%4)*73,y:250+(i>3)*80},()=>STK(s,50+(i%4)*73,250+(i>3?80:0),54,{shine:null}))})});
-  if(t>=.85){const X=lerp(50,m.x+m.w+13,mv),Y=lerp(250,66,mv)-Math.sin(mv*Math.PI)*26;G({dx:X,dy:Y,s:1+.28*pk-.24*dr,r:.17*dr},()=>STK(0,0,0,54));touch(X,Y+10,IO(t,.75,1.95,.2))}});
-D(6,20,'sticker_move_remove','스티커 이동·제거',[320,250],4,'붙은 스티커, 말풍선, 메뉴|길게 눌러 들어 올림 → 다른 자리로 이동 → 다시 길게 눌러 메뉴 → 삭제|들리면서 살짝 커짐|새 위치에 붙음|스티커가 작아지며 사라짐',(t,w)=>{
-  const z=bub(O.you),m=msg(O.you,0,(w-z.w)/2-4,60,{}),up=S(t,.3,.35,.75)-S(t,1.45,.32,.62),mv=E(t,.6,.75),k=S(t,2.2,.42,.8)-S(t,3.1,.3,1),de=E(t,3.15,.3),X=lerp(m.x+m.w+13,m.x-10,mv),Y=56-Math.sin(mv*Math.PI)*24;
-  G({dx:X,dy:Y,s:(1+.28*up+.1*k)*(1-de),a:1-de,r:lerp(.17,-.17,mv)},()=>STK(0,0,0,54));K.menu(X-6,104,190,[['info',L('스티커 세부사항','Sticker Details')],['trash',L('삭제','Delete'),1]],k,1,IO(t,2.9,3.15,.2),X+10,104);touch(X,Y+8,IO(t,.2,1.45,.2)+IO(t,1.95,2.3,.2));touch(X+90,176,IO(t,2.9,3.1,.2))});
+  if(t>1.45)G({dx:lerp(X,(w+z.w)/2+14,d),dy:lerp(Y,my-10,d)-14*l*(1-d),s:(1+.07*l)*lerp(1,.4,d),r:lerp(0,.16,d)},()=>flw(0,0,170,{out:o,shine:t>2&&t<2.9?E(t,2,.8)*1.3:null}));touch(X,Y,IO(t,.1,1.6,.25));}}},K.one('jn_live_sticker',['live_sticker','sticker_attach','sticker_move_remove'],[null,
+ null,
+ null]));
+K.acts('jn_live_sticker',[['live_sticker','Live Sticker 만들기'],['sticker_attach','스티커 부착'],['sticker_move_remove','스티커 이동·제거']],{'live_sticker':{dur:5,parts:null,box:[310,440],spec:{"el":"사진, 피사체 윤곽 빛, 스티커","steps":"길게 누름 → 윤곽을 따라 빛이 흐름 → 피사체 분리 → 흰 외곽선·그림자 → 말풍선에 붙음","enter":"피사체가 떠오름","hold":"스티커에 빛이 스침","exit":"옅어짐"},rl:null,ond:null,poster:null,k:[]},
+'sticker_attach':{dur:3.6,parts:null,box:[320,390],spec:{"el":"스티커 선택창, 스티커, 말풍선","steps":"선택창 올라옴 → 스티커 집어 올림 → 말풍선 위로 이동 → 탁 붙음","enter":"창이 아래에서 올라옴","hold":"스티커가 기울어 붙어 있음","exit":"창이 내려가고 옅어짐"},rl:null,ond:null,poster:null,k:[]},
+'sticker_move_remove':{dur:4,parts:null,box:[320,250],spec:{"el":"붙은 스티커, 말풍선, 메뉴","steps":"길게 눌러 들어 올림 → 다른 자리로 이동 → 다시 길게 눌러 메뉴 → 삭제","enter":"들리면서 살짝 커짐","hold":"새 위치에 붙음","exit":"스티커가 작아지며 사라짐"},rl:null,ond:null,poster:null,k:[]}});
 
 /* ───── 22~24 ───── */
 const amp=(t,on)=>i=>on?.35+.65*Math.abs(Math.sin(t*7+i*1.3)*Math.cos(t*4.3+i*.7)):1;
-D(7,22,'audio_recording','오디오 메시지 녹음',[340,110],5,'녹음 막대, 파형, 시간, 정지·재생·전송 버튼|마이크 누름 → 막대 펼침 → 파형이 흐름 → 정지 → 재생·전송 버튼|마이크 자리에서 옆으로 펼쳐짐|파형이 왼쪽으로 흐름|옅어짐',(t,w)=>{
-  const k=S(t,.3,.48,.82),st=S(t,3.2,.38,.82),v=clamp(t-.4,0,2.8),y=32,H=46,W=lerp(46,w-16,k),x=w-8-W,p=P();
+/* 오디오 말풍선 */
+const aud=(m,t,pl,pr,me,dur)=>{const c1=me?'#fff':P().ink,c2=me?'rgba(255,255,255,.45)':P().sub,y=m.y+22,x=m.x;cir(x+24,y,14.5,me?'rgba(255,255,255,.22)':P().fill);G({a:1-pl,s:lerp(1,.5,pl),x:x+24,y},()=>ic('play',x+25,y,15,c1));G({a:pl,s:lerp(.5,1,pl),x:x+24,y},()=>ic('pause',x+24,y,15,c1));wave(x+48,y,m.w-98,24,28,pr,c1,c2,2.3);txt(tm(Math.ceil(dur*(1-pr))),x+m.w-14,y+4.5,12.5,500,c1,'right')};
+/* 스티커·음성 2: 한 모션. 고른 동작에 따라 이어 그림 */
+D(7,22,'audio_recording','스티커·음성 2',[340,110],5,'녹음 막대, 파형, 시간, 정지·재생·전송 버튼|마이크 누름 → 막대 펼침 → 파형이 흐름 → 정지 → 재생·전송 버튼|마이크 자리에서 옆으로 펼쳐짐|파형이 왼쪽으로 흐름|옅어짐',(t,w)=>{switch((K.O.opt||{})['jn_audio_recording']){
+case 'audio_waveform':{const k=S(t,0,.46,.78),pl=S(t,1.05,.28,.85)-S(t,4.3,.28,.85),pr=Lin(t,1.05,3.25);msg('',1,w-10,22,{w:252,h:44,s:lerp(.5,1,k),a:Lin(t,0,.1),dy:(1-k)*30,body:m=>aud(m,t,clamp(pl,0,1),pr,1,3)});touch(w-10-232,44,IO(t,.9,1.15,.2));break}
+case 'audio_transcription':{const k=S(t,0,.46,.8),g=S(t,.75,.5,.86),s=L('지금 출발했어. 십 분 뒤에 도착할 것 같아!','I just left. I should be there in about ten minutes!'),ls=K.wrap(s,224,15),H=44+g*(ls.length*20+10);let n=0;
+  msg('',0,10,16,{w:256,h:H,s:lerp(.5,1,k),a:Lin(t,0,.12),dy:(1-k)*16,body:m=>{aud(m,t,0,0,0,4);clip(m.x,m.y,m.w,m.h,18,()=>ls.forEach((l,i)=>{let cx=m.x+16;l.split(' ').forEach(q=>{const a=E(t,1+n++*.13,.25);G({a,dy:(1-a)*4},()=>txt(q,cx,m.y+60+i*20,15,400,P().ink));cx+=tw(q+' ',15)})}))}});break}
+default:{const k=S(t,.3,.48,.82),st=S(t,3.2,.38,.82),v=clamp(t-.4,0,2.8),y=32,H=46,W=lerp(46,w-16,k),x=w-8-W,p=P();
   G({s:lerp(.6,1,S(t,0,.35,.75)),a:Lin(t,0,.1),x:w-31,y:y+23},()=>{shade(16,4,'rgba(0,0,0,.14)',()=>rr(x,y,W,H,23,p.glass));G({a:.13*k*(1-st)},()=>rr(x,y,W,H,23,'#ff3b30'));G({a:1-k*2},()=>ic('mic',w-31,y+23,23,p.sub));
     G({a:(k-.4)*2},()=>{const c=lerp(0,1,st),wx=x+48,ww=W-150;clip(wx,y,ww,H,0,()=>{const n=Math.floor(v*16),sh=(v*16)%1;for(let i=0;i<34;i++){const j=n-i;if(j<0)break;const a=clamp((.2+.8*Math.abs(Math.sin(j*.55)*Math.cos(j*.23))),.12,1)*Math.min(1,(i+sh)*.7)*28;rr(wx+ww-(i+sh)*5.4,y+23-a/2,3,a,1.5,st>.5?p.sub:'#ff3b30')}});
       txt(tm(v),x+W-68,y+29,15,500,st>.5?p.sub:'#ff3b30','center');G({a:1-c,s:lerp(1,.5,c),x:x+W-26,y:y+23},()=>{cir(x+W-26,y+23,16,'rgba(255,59,48,.18)');ic('stop',x+W-26,y+23,17,'#ff3b30')});sendBtn(x+W-26,y+23,st*1.08);
-      G({s:S(t,3.25,.38,.7),x:x+26,y:y+23},()=>{cir(x+26,y+23,15,p.fill);ic('play',x+27,y+23,15,p.ink)});G({a:1-c},()=>cir(x+26,y+23,5*(.75+.25*Math.sin(t*6)),'#ff3b30'))})});touch(w-31,y+23,IO(t,.15,.4,.2)+IO(t,3.05,3.3,.2))});
-/* 오디오 말풍선 */
-const aud=(m,t,pl,pr,me,dur)=>{const c1=me?'#fff':P().ink,c2=me?'rgba(255,255,255,.45)':P().sub,y=m.y+22,x=m.x;cir(x+24,y,14.5,me?'rgba(255,255,255,.22)':P().fill);G({a:1-pl,s:lerp(1,.5,pl),x:x+24,y},()=>ic('play',x+25,y,15,c1));G({a:pl,s:lerp(.5,1,pl),x:x+24,y},()=>ic('pause',x+24,y,15,c1));wave(x+48,y,m.w-98,24,28,pr,c1,c2,2.3);txt(tm(Math.ceil(dur*(1-pr))),x+m.w-14,y+4.5,12.5,500,c1,'right')};
-D(7,23,'audio_waveform','오디오 메시지 전송·재생',[290,90],5,'파란 오디오 말풍선, 파형, 재생·일시 정지 버튼|오른쪽 아래에서 등장 → 재생 누름 → 일시 정지로 전환 → 파형 진행|오른쪽 아래 기준 확대|진행 표시 이동|옅어짐',(t,w)=>{
-  const k=S(t,0,.46,.78),pl=S(t,1.05,.28,.85)-S(t,4.3,.28,.85),pr=Lin(t,1.05,3.25);msg('',1,w-10,22,{w:252,h:44,s:lerp(.5,1,k),a:Lin(t,0,.1),dy:(1-k)*30,body:m=>aud(m,t,clamp(pl,0,1),pr,1,3)});touch(w-10-232,44,IO(t,.9,1.15,.2))});
-D(7,24,'audio_transcription','오디오 메시지 텍스트 변환',[290,150],3.6,'회색 오디오 말풍선, 변환된 글자|오디오 말풍선 등장 → 아래로 늘어남 → 글자가 단어씩 나타남|왼쪽 아래 기준 확대|오디오와 글자가 함께 보임|옅어짐',(t,w)=>{
-  const k=S(t,0,.46,.8),g=S(t,.75,.5,.86),s=L('지금 출발했어. 십 분 뒤에 도착할 것 같아!','I just left. I should be there in about ten minutes!'),ls=K.wrap(s,224,15),H=44+g*(ls.length*20+10);let n=0;
-  msg('',0,10,16,{w:256,h:H,s:lerp(.5,1,k),a:Lin(t,0,.12),dy:(1-k)*16,body:m=>{aud(m,t,0,0,0,4);clip(m.x,m.y,m.w,m.h,18,()=>ls.forEach((l,i)=>{let cx=m.x+16;l.split(' ').forEach(q=>{const a=E(t,1+n++*.13,.25);G({a,dy:(1-a)*4},()=>txt(q,cx,m.y+60+i*20,15,400,P().ink));cx+=tw(q+' ',15)})}))}})});
+      G({s:S(t,3.25,.38,.7),x:x+26,y:y+23},()=>{cir(x+26,y+23,15,p.fill);ic('play',x+27,y+23,15,p.ink)});G({a:1-c},()=>cir(x+26,y+23,5*(.75+.25*Math.sin(t*6)),'#ff3b30'))})});touch(w-31,y+23,IO(t,.15,.4,.2)+IO(t,3.05,3.3,.2));}}},K.one('jn_audio_recording',['audio_recording','audio_waveform','audio_transcription'],[null,
+ null,
+ null]));
+K.acts('jn_audio_recording',[['audio_recording','오디오 메시지 녹음'],['audio_waveform','오디오 메시지 전송·재생'],['audio_transcription','오디오 메시지 텍스트 변환']],{'audio_recording':{dur:5,parts:null,box:[340,110],spec:{"el":"녹음 막대, 파형, 시간, 정지·재생·전송 버튼","steps":"마이크 누름 → 막대 펼침 → 파형이 흐름 → 정지 → 재생·전송 버튼","enter":"마이크 자리에서 옆으로 펼쳐짐","hold":"파형이 왼쪽으로 흐름","exit":"옅어짐"},rl:null,ond:null,poster:null,k:[]},
+'audio_waveform':{dur:5,parts:null,box:[290,90],spec:{"el":"파란 오디오 말풍선, 파형, 재생·일시 정지 버튼","steps":"오른쪽 아래에서 등장 → 재생 누름 → 일시 정지로 전환 → 파형 진행","enter":"오른쪽 아래 기준 확대","hold":"진행 표시 이동","exit":"옅어짐"},rl:null,ond:null,poster:null,k:[]},
+'audio_transcription':{dur:3.6,parts:null,box:[290,150],spec:{"el":"회색 오디오 말풍선, 변환된 글자","steps":"오디오 말풍선 등장 → 아래로 늘어남 → 글자가 단어씩 나타남","enter":"왼쪽 아래 기준 확대","hold":"오디오와 글자가 함께 보임","exit":"옅어짐"},rl:null,ond:null,poster:null,k:[]}});
 
 /* ───── 25 디지털 터치 ───── */
 const DT=(id,n,d,sp,fn)=>D(7,25,'digital_touch_'+id,'Digital Touch · '+n,[300,300],d,sp,(t,w,h)=>{const c=C();c.save();fn(t,w,h,c);c.restore()},{own:1});

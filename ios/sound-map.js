@@ -60,6 +60,6 @@ var DR=function(k,t){return function(o,m){return at(k,m[k==='imessage-send'?'sen
 /* 위버스 */
 put('wv-my-push',at(N,.5));put('wv-my-push-open',at(N,.3));put('wv-post-comment',at(N,.7));
 /* 줌 (실제 줌 소리가 아니라 앱에 있던 소리) */
-put('zm-meet-chat',at(N,.9,1.6));put('zm-chat-recv',at(N,1.5));put('zm-chat-group',at(N,.2,1.3,2.4));put('zm-chat-unread',at(N,.5,1.15,1.7));put('zm-alert-toast',at(N,.5));put('zm-asset-toast zm-asset-msg',at(N,.15));put('zm-plan-call',function(o){return o('d')?at('call-connect',1.7):[[R,.3,1.7],['call-connect',1.7]]});put('zm-asset-call',function(o){return o('s')?[]:[[R,.1,2.2],['call-connect',2.2]]});
+put('zm-meet-chat',at(N,.9,1.6));put('zm-chat-recv',at(N,1.5));put('zm-chat-group',at(N,.2,1.3,2.4));put('zm-chat-unread',at(N,.5,1.15,1.7));put('zm-alert-toast',at(N,.5));put('zm-asset-toast zm-asset-msg',at(N,.15));put('zm-plan-call',function(o){return o('d')?at('call-connect',1.7):[[R,.3,1.7],['call-connect',1.7]]});put('zm-asset-call',function(o){return o('s2')?[]:[[R,.1,2.2],['call-connect',2.2]]});
 Object.defineProperty(M,'ok',{value:ok});window.SNDMAP=M;
 })();
