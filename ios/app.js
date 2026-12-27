@@ -112,7 +112,7 @@ function opts(box,kd){function ch(soft){keep();sync();fit();info();lens();SEQ.he
     else{var g=el('div','seg wrap');q.l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===v);b.onclick=function(e){e.stopPropagation();if(busy)return;set.opt[q.k]=p[0];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});ch();/* 합친 모션에서 다른 것을 고르면 수정 칸도 새로 */if(q.re){var y=scrollY;pick(cur);list();scrollTo(0,y)}};g.append(b)});w.append(g)}
     box.append(w)})}
 function sec(box,n,k){var d=el('section','sec');d.append(el('h3','',n));if(k)d.append(el('p','none',k));box.append(d);return d}
-function word(k,v,name){var i=el('input');i.dataset.w=1;i.dataset.k=k;i.value=set.edit[k]!=null?set.edit[k]:v;i.setAttribute('aria-label',v+' '+name);i.placeholder='(비움)';i.oninput=function(){if(i.value===v)delete set.edit[k];else set.edit[k]=i.value;K.mark();keep();later();EDT.same(i)};return i}
+function word(k,v,name){var i=el('input');i.dataset.w=1;i.dataset.k=k;i.value=set.edit[k]!=null?set.edit[k]:v;i.setAttribute('aria-label',v+' '+name);i.placeholder='비우면 안 보임';i.oninput=function(){if(i.value===v)delete set.edit[k];else set.edit[k]=i.value;K.mark();keep();later();EDT.same(i)};return i}
 /* 모션을 바꾸면 화면부터 바꾸고 수정 칸은 뒤에서 채움. 급하면 now()로 바로 채움 */
 var wt=null;
 function soon(){if(wt)wt();lzy=null;$('edit').innerHTML='';vids={};bl.hidden=rl.hidden=false;lens();var id=setTimeout(function(){wt=K.scanA(cur,function(u){wt=null;edit(u)},segSel(cur))},60);wt=function(){clearTimeout(id)}}
