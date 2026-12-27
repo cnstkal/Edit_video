@@ -1,7 +1,7 @@
 /* 저장과 기능. 자료(data/)는 바꾸지 않고, 내가 바꾼 것만 S에 둔다. 화면은 qoo·ins·daum.js */
 (function(){
 const KEY='edit-video-commu',H=36e5,h=s=>{let v=7;for(const c of s)v=(v*31+c.charCodeAt(0))>>>0;return v};
-const DEF=()=>({v:1,t0:Date.now(),in:1,me:'구경꾼',ps:[],del:[],up:{},sc:[],cm:{},cdel:[],cup:[],fav:{qoo:['square','talk'],ins:['portal']},join:{},cf:{},vw:{},seen:[],n:{per:15}});
+const DEF=()=>({v:1,t0:Date.now(),in:1,me:'구경꾼',ps:[],del:[],up:{},sc:[],cm:{},cdel:[],cup:[],fav:{qoo:['square','talk'],ins:['portal']},join:{},cf:{},vw:{},seen:[],n:{per:15},mk:[],fv:['c:banchan','c:film','b:film/g','c:cat','t:t1','c:bag','t:t3','b:cat/d'],rc:[],bell:['film/g','cat/d','bag/t'],al:0,dr:[],vv:{},fz:0});
 let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){S=DEF()}
 let v=0;const L=new Set(),ping=()=>{v++;C=null;L.forEach(f=>f())};let bad=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return 1}catch(_){return 0}};if(!localStorage.getItem(KEY))save();
@@ -14,8 +14,8 @@ CM.BD={qoo:[['square','스퀘어',['이슈','유머','정보','기사/뉴스','�
 ins:[['portal','인티포털',['이슈·소식','유머·감동','정보·기타'],0],['issue','이슈',['이슈'],0],['daily','일상',['잡담','고민','질문'],1],['ent','연예',['아이돌','배우','드영배','예능'],1],['anon','익명',['잡담','고민'],1],['fanfic','팬픽',['단편','연재','잡담'],0],['beauty','뷰티',['후기','정보','질문'],0],['market','장터',['판매','구매','나눔'],0],['notice','공지사항',[],0]]};
 CM.bd=(s,b)=>CM.BD[s].find(x=>x[0]===b);
 /* 카페: 자료 + 내가 바꾼 이름·소개·게시판 */
-CM.cafes=()=>CM.CAFE.map(c=>CM.cafe(c[0]));
-CM.cafe=k=>{const c=CM.CAFE.find(x=>x[0]===k);if(!c)return;const o=S.cf[k]||{},j=S.join[k];return{k,n:o.n||c[1],d:o.d||c[2],p:o.p||c[3],m:c[4]+((j==null?c[8]:j)?1:0)-c[8],g:c[5],cl:c[6],own:c[7],on:!!(j==null?c[8]:j),lv:c[9],bs:o.bs||c[10],vi:900+h(k)%5200}};
+const rec=()=>CM.CAFE.concat(S.mk);CM.cafes=()=>rec().filter(c=>c[5]!=='테이블').map(c=>CM.cafe(c[0]));CM.tables=()=>rec().filter(c=>c[5]==='테이블').map(c=>CM.cafe(c[0]));
+CM.cafe=k=>{const c=rec().find(x=>x[0]===k);if(!c)return;const o=S.cf[k]||{},j=S.join[k];return{k,n:o.n||c[1],d:o.d||c[2],p:o.p||c[3],m:c[4]+((j==null?c[8]:j)?1:0)-c[8],g:o.g||c[5],tb:c[5]==='테이블',mk:S.mk.includes(c),cl:o.cl||c[6],own:c[7],on:!!(j==null?c[8]:j),lv:c[9],bs:o.bs||c[10],vi:900+h(k)%5200}};
 CM.join=(k,on)=>CM.set(s=>{s.join[k]=on?1:0});
 /* 글쓴이 이름 */
 const NK={ins:['보리차','늦잠왕','노란우산','종이비행기','겨울귤','담요속','새벽라디오','모과청','파란컵','단추','호두파이','비온뒤','느린걸음','구름빵','연두'],daum:['산들바람','작은냄비','토요일오후','느티나무','커피두잔','해질녘','밤톨이','돌담길','초록대문','두부한모','먼산','골목끝집','까치밥','물수제비','오래된책']};
@@ -23,8 +23,8 @@ const pick=(s,k)=>NK[s][k%NK[s].length];
 /* 글자 자료 → 글 */
 const POST={};let R=null;
 const build=()=>{R=[];['qoo','ins','daum'].forEach(s=>CM.RAW[s].trim().split('\n').forEach((l,n)=>{const[b0,ct,t,x,p,o,c,p2]=l.split('|'),k=h(s+t),[cf,b]=s==='daum'?b0.split('/'):[0,b0],nt=o==='n',hot=o==='h',an=s==='qoo'?!nt:s==='ins'&&/daily|ent|anon/.test(b),
-at=S.t0-(nt?(3+k%24)*24*H:(.3+(k%4600)/60*1)*H),im=(p||p2)?[p||p2]:[],own=cf&&CM.CAFE.find(y=>y[0]===cf)[7],w=nt?(cf?own:'운영자'):an?'':cf?pick('daum',k):pick('ins',k);
-const q={id:s[0]+n.toString(36)+(k%1296).toString(36),s,cf,b,ct,t,x:x.replace(/¶/g,'\n'),im,w,an,nt,hot,at,vw:nt?20000+k%90000:hot?(s==='daum'?1800:9000)+k%(s==='daum'?7000:42000):90+k%1900,up:nt?k%30:hot?40+k%360:k%14,dn:hot?k%9:k%3};
+at=S.t0-(nt?(3+k%24)*24*H:(.3+(k%4600)/60*1)*H),vn=/^v@/.test(p)&&p.slice(2),im=!vn&&(p||p2)?[p||p2]:[],own=cf&&CM.CAFE.find(y=>y[0]===cf)[7],w=nt?(cf?own:'운영자'):an?'':cf?pick('daum',k):pick('ins',k);
+const q={id:s[0]+n.toString(36)+(k%1296).toString(36),s,cf,b,ct,t,vd:vn?[{u:`../tiktok/v/v${vn}.mp4`,po:`../../tiktok/v/v${vn}`}]:[],vt:s==='daum'&&CM.POLL[t]||null,x:x.replace(/¶/g,'\n'),im,w,an,nt,hot,at,vw:nt?20000+k%90000:hot?(s==='daum'?1800:9000)+k%(s==='daum'?7000:42000):90+k%1900,up:nt?k%30:hot?40+k%360:k%14,dn:hot?k%9:k%3};
 const ps=[];let last=[];q.cm=(c||'').split(';;').map(z=>z.trim()).filter(Boolean).map((z,i)=>{const d=(z.match(/^>*/)[0]).length,y=z.slice(d),e=h(t+y+i),me=d===1&&(cf||/market|fanfic|issue|portal/.test(b)&&s==='ins')||0;let wn=an?'':cf?pick('daum',e):pick('ins',e);if(!an&&!me&&wn===w)wn=pick(cf?'daum':'ins',e+1);const a=Math.min(Date.now()-6e4,at+(i+1)*(4+e%50)*6e4);
 const cc={id:q.id+'c'+i,x:y,w:me?w:wn,an,op:!!me,at:a,up:hot?e%60:e%5,par:d?last[d-1]:null,d,key:me?'op':e%997};last[d]=cc.id;last.length=d+1;return cc});R.push(q)}))};
 const num=q=>{/* 익인 번호: 처음 쓴 순서 */const m={};let n=0;q.cm.slice().sort((a,b)=>a.at-b.at).forEach(c=>{if(!c.an||c.op)return;if(!m[c.key])m[c.key]=++n;c.no=m[c.key]})};

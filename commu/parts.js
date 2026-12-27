@@ -1,7 +1,7 @@
 /* 세 곳이 같이 쓰는 것: 주소 이동, 창, 아이콘, 글쓰기 칸, 댓글 쓰기. 모양은 각 서비스 css가 정한다 */
 (function(){
 const e=React.createElement,html=CM.html=htm.bind((t,p,...c)=>{if(p&&p.class!=null){p.className=p.class;delete p.class}return e(t,p,...c)}),{useState,useEffect,useRef}=React;
-CM.Ic=({n,s=20,f,w=1.8})=>n==='fire'?html`<svg class='ic' width=${s} height=${s} viewBox='0 0 24 24' fill='currentColor'><path d=${CMP.FI}/></svg>`:html`<svg class='ic' width=${s} height=${s} viewBox='0 0 24 24' fill=${f?'currentColor':'none'} stroke='currentColor' strokeWidth=${n==='more'||n==='list'?w+.6:w} strokeLinecap='round' strokeLinejoin='round'><path d=${CMP.I[n]}/></svg>`;
+CM.Ic=({n,s=20,f,w=1.8})=>n==='fire'?html`<svg class='ic' width=${s} height=${s} viewBox='0 0 24 24' fill='currentColor'><path d=${CMP.FI}/></svg>`:html`<svg class='ic' width=${s} height=${s} viewBox='0 0 24 24' fill=${f?'currentColor':'none'} stroke='currentColor' strokeWidth=${n==='more'||n==='list'||n==='dots'?w+.6:w} strokeLinecap='round' strokeLinejoin='round'><path d=${CMP.I[n]}/></svg>`;
 CM.Cf=({h=22,c})=>html`<svg class='cflg' height=${h} width=${h*48/18} viewBox='0 0 48 18' fill=${c||'currentColor'} fillRule='evenodd' aria-label='cafe'><path d=${CMP.CF}/></svg>`;
 /* 주소: #/서비스/화면/…?k=v */
 CM.route=()=>{const[p,q]=location.hash.replace(/^#\/?/,'').split('?'),a=p.split('/').filter(Boolean).map(decodeURIComponent),o={};(q||'').split('&').filter(Boolean).forEach(x=>{const[k,v]=x.split('=');o[k]=decodeURIComponent(v||'')});return{s:['qoo','ins','daum'].includes(a[0])?a[0]:'qoo',a:a.slice(1),q:o}};

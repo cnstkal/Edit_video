@@ -2,8 +2,8 @@
 (function(){
 const{E,S,IO,G,O,T,rr,cir,line,press,touch,tw,lerp,clip,cover,slot}=K,I=IG,{c01,lb,lu,lp,tl,tm,seg}=I,W='#fff',A='img/';
 K.FOLD=['','01_Theqoo','02_Instiz','03_Daum_Cafe','04_PC'];
-MM.load({bagel:A+'f81.jpg',latte:A+'r36.jpg',cam:A+'e74.jpg',tent:A+'e64.jpg',pot:A+'u5.jpg',bab:A+'bab.jpg',cafe1:A+'bab.jpg',cafe2:A+'b3.jpg',cafe3:A+'k48.jpg',cafe4:A+'e64.jpg',mine:A+'f55.jpg'});
-const V=(f,id,n,d,sp,rl,fn,o)=>I.V(f,'cm-'+id,n,d,sp,rl,t=>{K.bc=(o&&o.bc)||W;fn(t);I.bar((o&&o.ink)||'#111')},o||{});
+MM.load({bagel:A+'f81.jpg',latte:A+'r36.jpg',cam:A+'e74.jpg',tent:A+'e64.jpg',pot:A+'u5.jpg',bab:A+'bab.jpg',cafe1:A+'bab.jpg',cafe2:A+'b3.jpg',cafe3:A+'k48.jpg',cafe4:A+'e64.jpg',mine:A+'f55.jpg',bread:A+'f71.jpg',bag:A+'b9.jpg',sushi:A+'f33.jpg',night:'../tiktok/v/v1.jpg',knit:A+'x8.jpg',candle:A+'r46.jpg',car:A+'e10.jpg',snow:A+'a6.jpg',cam2:A+'cam14.jpg',siam:A+'k44.jpg'});
+const V=(f,id,n,d,sp,rl,fn,o)=>I.V(f,'cm-'+id,n,d,sp,rl,t=>{K.bc=(o&&o.bc)||W;const k=fn(t);I.bar(typeof k==='string'?k:(o&&o.ink)||'#111')},o||{});
 /* 아이콘(24칸 선)과 글자 줄 */
 const PP={},pth=d=>PP[d]||(PP[d]=new Path2D(d)),ic=(n,x,y,z,c,f,w)=>{const g=K.c();g.save();g.translate(x-z/2,y-z/2);g.scale(z/24,z/24);if(n==='fire'){g.fillStyle=c;g.fill(pth(CMP.FI))}else{g.strokeStyle=c;g.lineWidth=w||1.9;g.lineCap=g.lineJoin='round';if(f){g.fillStyle=c;g.fill(pth(CMP.I[n]))}g.stroke(pth(CMP.I[n]))}g.restore()};
 const cf=(x,y,h,c)=>{const g=K.c();g.save();g.translate(x,y);g.scale(h/18,h/18);g.fillStyle=c;g.fill(pth(CMP.CF));g.restore()};
