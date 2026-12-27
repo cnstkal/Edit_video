@@ -94,8 +94,8 @@ function OP(c){var sg=segSel(c);return(c.shown?c.shown():c.opts||[]).filter(func
 /* 수정 탭에 내는 고르기: 전용 칸과, A.ed 를 켠 앱(카카오톡)의 모든 고르기 */
 function inEd(q){return q.type==='ui'||!!A.ed||!!cur.act}
 /* 연출: 화면 전환 방법과 키보드 표시. 모든 앱 공통이고 그 모션에 있는 것만 보임. ios/kit.js 의 ts·go·bk·kbon 이 적용 */
-function cues(box,u){var add=function(n,k,l){var w=el('div','f opt1'),g=el('div','seg wrap');w.append(el('span','',n));l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',(set[k]||'')===p[0]);b.onclick=function(e){e.stopPropagation();if(busy)return;if(p[0])set[k]=p[0];else delete set[k];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});sync();keep();if(SEQ.on())SEQ.tray();again();later()};g.append(b)});w.append(g);box.append(w)};
-  if(!u||u.trs)add('화면 전환','tr',[['','하드 컷'],['f','페이드 인·아웃'],['m','앱 움직임']]);if(u&&u.kb&&hasKb)add('키보드','nokb',[['','표시'],['n','미표시']])}
+function cues(box,u){var add=function(n,k,l,h){var w=el('div','f opt1'),g=el('div','seg wrap');w.append(el('span','',n));l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',(set[k]||'')===p[0]);b.onclick=function(e){e.stopPropagation();if(busy)return;if(p[0])set[k]=p[0];else delete set[k];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});sync();keep();if(SEQ.on())SEQ.tray();again();later()};g.append(b)});w.append(g);if(h)w.append(el('p','none',h));box.append(w)};
+  if(!u||u.trs)add('화면 전환','tr',[['','하드 컷'],['f','페이드 인·아웃'],['m','앱 움직임']],'새 화면이 나올 때: 하드 컷은 바로 바뀌고, 앱 움직임은 실제 앱처럼 밀려 들어와요.');if(u&&u.kb&&hasKb)add('키보드','nokb',[['','표시'],['n','미표시']])}
 var hasKb=A.key!=='edit-video-keys';
 /* kd: 't'·'p' 는 전용 칸(type ui)만 그 탭 몫으로, 's' 는 나머지 고르기, 비면 모두 */
 function opts(box,kd){function ch(soft){keep();sync();fit();info();lens();SEQ.head();if(soft!==1)again();later()}
@@ -108,7 +108,7 @@ function opts(box,kd){function ch(soft){keep();sync();fit();info();lens();SEQ.he
       if(v){var rm=el('button','ghost','지우기');rm.type='button';rm.onclick=function(){if(busy||!confirm(q.ask))return;delete set.opt[q.k];delete set.len[cur.id];sync();pick(cur);list()};h.append(rm)}w.append(h)}
     else if(q.type==='mseq'){/* 여러 개를 고르면 고른 순서대로 번호가 붙고, 다시 누르면 빠짐. 고른 게 없으면 기본(첫 번째) */
       var g=el('div','seg wrap'),sel=function(){var r=set.opt[q.k];return String(r==null?q.v:r).split(',')},paint=function(){var s=sel();[].forEach.call(g.children,function(b,i){var c=q.l[i][0],j=s.indexOf(c);b.textContent=(j>=0?(j+1)+'. ':'')+q.l[i][1];b.setAttribute('aria-pressed',j>=0)})};
-      q.l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.onclick=function(e){e.stopPropagation();if(busy)return;var s=sel(),j=s.indexOf(p[0]);if(j>=0)s.splice(j,1);else s.push(p[0]);set.opt[q.k]=s.join(',');paint();ch();/* 고르기에 따라 칸이 달라지는 것은 다시 그림 */if(q.re){var y=scrollY;pick(cur);list();scrollTo(0,y)}};g.append(b)});paint();w.append(g)}
+      q.l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.onclick=function(e){e.stopPropagation();if(busy)return;var s=sel(),j=s.indexOf(p[0]);if(j>=0)s.splice(j,1);else s.push(p[0]);set.opt[q.k]=s.join(',');paint();ch();/* 고르기에 따라 칸이 달라지는 것은 다시 그림 */if(q.re){var y=scrollY;pick(cur);list();scrollTo(0,y)}};g.append(b)});paint();w.append(g,el('p','none','여러 개를 누르면 번호 순서대로 이어서 보여요. 다시 누르면 빠져요.'))}
     else{var g=el('div','seg wrap');q.l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===v);b.onclick=function(e){e.stopPropagation();if(busy)return;set.opt[q.k]=p[0];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});ch();/* 합친 모션에서 다른 것을 고르면 수정 칸도 새로 */if(q.re){var y=scrollY;pick(cur);list();scrollTo(0,y)}};g.append(b)});w.append(g)}
     box.append(w)})}
 function sec(box,n,k){var d=el('section','sec');d.append(el('h3','',n));if(k)d.append(el('p','none',k));box.append(d);return d}
