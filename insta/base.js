@@ -4,7 +4,7 @@ const {O,clamp,lerp,E,S,IO,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,ic,wrap,pres
 K.FOLD=['','01_feed','02_story','03_reels','04_create','05_comments','06_dm','07_profile','08_search','09_activity_settings','10_assets'];
 const opt=(k,d)=>(O.opt||{})[k]||d||'',ly=()=>opt('ly'),lb=f=>{if(!ly()||ly()==='bg')f()},lp=f=>{if(!ly()||ly()==='ph')f()},lt=f=>{if(!ly()||ly()==='tx')f()},lu=f=>{if(!ly()||ly()==='ui')f()};
 const seg=(k,n,l)=>({k,n,type:'seg',v:'',l}),LY=seg('ly','저장할 레이어',[['','전체'],['bg','바탕만'],['ph','사진만'],['tx','글만'],['ui','버튼·메뉴만']]);
-const F=(f,id,name,box,dur,sp,rl,draw,o)=>{o=o||{};sp=sp.split('|');K.D(f,K.clips.length+1,id,name,box,dur,[sp[0],sp[1],sp[2],'',sp[3]].join('|'),(t,w,h)=>{SF.setDK(0);draw(t,w,h)},o);const c=K.clips[K.clips.length-1];c.rl=rl;c.src='';c.parts=o.parts||null;c.ond=0;c.opts=(o.opts||[]).concat(box===Z?[LY]:[]);if(o.act)acts(c,o)};
+const F=(f,id,name,box,dur,sp,rl,draw,o)=>{o=o||{};if(o.act)draw=seqDraw(o,dur,draw);sp=sp.split('|');K.D(f,K.clips.length+1,id,name,box,dur,[sp[0],sp[1],sp[2],'',sp[3]].join('|'),(t,w,h)=>{SF.setDK(0);draw(t,w,h)},o);const c=K.clips[K.clips.length-1];c.rl=rl;c.src='';c.parts=o.parts||null;c.ond=0;c.opts=(o.opts||[]).concat(box===Z?[LY]:[]);if(o.act)acts(c,o)};
 let bc=null;
 /* dk 1 이면 위 상태 막대가 흰색(스토리·릴스) */
 const V=(f,id,n,d,sp,rl,fn,o)=>F(f,id,n,Z,d,sp,rl,t=>{bc=o&&o.dk?W:null;scr(()=>{fn(t);if(bc!=='x')lu(()=>PH.bar(bc||ink()))},{bar:0})},o),bar=c=>bc=c||ink(),DIR=(a,b)=>seg('dir','동작',[['',a],['x',b]]);
@@ -53,8 +53,12 @@ const ty=(t,a,s,r)=>KY.ty(t,a,KY.strokes(s),r||11),kb=(k,y,o)=>{if(k>.005)lu(()=
 /* 동작이 여럿인 모션 하나. o.act 동작을 고르는 옵션 이름(그리기 함수가 switch 로 나눠 그림), o.by[동작]={dur,parts,sp,box,str} 기본 동작과 다른 길이·구간·설명.
    on('동작 동작',옵션) 그 동작에서만 보이는 옵션('-' 는 기본 동작) */
 const on=(v,o)=>Object.assign({},o,{on:v.split(' ')});
+/* 연출 여러 개: 고른 순서대로 이어 재생. 저장값 '동작,동작' 을 쪼개 한 동작씩 그림(동작 하나면 기존 방식) */
+const sq=k=>{const r=(O.opt||{})[k];return r==null?null:String(r).split(',')},sqDur=(o,own,code)=>{const b=(o.by||{})[code]||{};return 'dur' in b?b.dur:own},
+seqDraw=(o,own,draw)=>(t,w,h)=>{const L=sq(o.act);if(!L||L.length<2)return draw(t,w,h);let s=0;for(let i=0;i<L.length;i++){const d=sqDur(o,own,L[i]);if(t<s+d||i===L.length-1){const old=O.opt[o.act];O.opt[o.act]=L[i];try{draw(t-s,w,h)}finally{O.opt[o.act]=old}return}s+=d}};
 function acts(c,o){const mem={},now=()=>opt(o.act),by=()=>o.by[now()]||{},g=(k,get,set)=>Object.defineProperty(c,k,{get,set:set||(()=>{}),enumerable:true,configurable:true}),own={dur:c.dur,parts:c.parts,box:c.box,spec:c.spec};c.act=o.act;
- ['dur','parts','box'].forEach(k=>g(k,()=>k in by()?by()[k]:own[k]));g('stretch',()=>!!by().str);g('spec',()=>{const s=by().sp;if(!s)return own.spec;const p=s.split('|');return{el:p[0],steps:p[1],enter:p[2],hold:'',exit:p[3]}});
+ c.opts=c.opts.map(q=>q.k===o.act&&q.type==='seg'?Object.assign({},q,{type:'mseq'}):q);
+ ['parts','box'].forEach(k=>g(k,()=>sq(o.act)&&sq(o.act).length>1&&k==='parts'?null:(k in by()?by()[k]:own[k])));g('dur',()=>{const L=sq(o.act);if(L&&L.length>1)return L.reduce((a,code)=>a+sqDur(o,own.dur,code),0);return 'dur' in by()?by().dur:own.dur});g('stretch',()=>!!by().str);g('spec',()=>{const s=by().sp;if(!s)return own.spec;const p=s.split('|');return{el:p[0],steps:p[1],enter:p[2],hold:'',exit:p[3]}});
  /* 훑어 얻은 값(머무는 자리·스크롤)은 동작마다 따로 */
  ['hold','live','roll','str','loop'].forEach(k=>g(k,()=>(mem[now()]||{})[k],v=>{(mem[now()]=mem[now()]||{})[k]=v}));
  c.shown=()=>c.opts.filter(q=>!q.on||q.on.includes(now()||'-'))}
