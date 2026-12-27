@@ -15,8 +15,8 @@ BL.seed=seed;
 const DEF=()=>({v:1,on:0,nk:[nk('나1'),nk('나2'),nk('나3')],ni:0,fc:['samsung','toss','hyundai'],ft:['move','dev','money'],lk:['p4','p15','p39'],sc:['p4','p32','p38'],my:[],ed:{},dl:[],cm:[],cd:[],cx:{},cl:[],hd:[],js:['j1'],rv:[],vt:{},vw:{},rq:['연봉 협상','경력기술서'],dr:null,bar:'u',sim:1,
 al:[{id:'a1',k:'c',t:T0-1.4*H,x:'관심 토픽 IT·개발에 새 인기글이 올라왔습니다.',s:'신입 때 운영 서버에서 실수한 썰 풀어 주세요',to:['p','p15']},{id:'a2',k:'f',t:T0-5*H,x:'팔로우한 삼성전자에 새 글이 있습니다.',s:'삼성전자 다니는 분들, 셔틀 타면 자나요 책 읽나요',to:['p','p41']},{id:'a3',k:'s',t:T0-26*H,x:'스크랩한 글에 새 댓글이 달렸습니다.',s:'경력기술서, 한 일 말고 \'달라진 것\'을 쓰세요',to:['p','p38'],r:1},{id:'a4',k:'f',t:T0-49*H,x:'팔로우한 토스의 새 채용 공고가 있습니다.',s:'서버 개발자(결제)',to:['job','j15'],r:1}]});
 const get=(k,d)=>{try{return Object.assign(d,JSON.parse(localStorage.getItem(k)||'{}'))}catch(_){return d}};
-let S=get(KEY,DEF()),A=get(KA,{co:'',at:0}),v=0,bad=0;const L=new Set(),ping=()=>{v++;L.forEach(f=>f())};
-const put=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o));bad=0;return 1}catch(_){if(!bad){bad=1;setTimeout(()=>BL.say('저장 공간이 부족합니다','사진이 많아 브라우저에 더 저장할 수 없습니다. 올린 사진을 줄여 주세요.'))}return 0}};
+let S=get(KEY,DEF()),A=get(KA,{co:'',at:0}),v=0;const L=new Set(),ping=()=>{v++;L.forEach(f=>f())};
+const put=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o));}catch(_){}return 1};
 BL.S=()=>S;BL.A0=()=>A;BL.set=f=>{f(S);const r=put(KEY,S);ping();return r};BL.auth=co=>{A={co,at:co?Date.now():0};put(KA,A);ping()};BL.reset=()=>{S=DEF();S.on=1;put(KEY,S);ping()};
 BL.useS=()=>{React.useSyncExternalStore(f=>(L.add(f),()=>L.delete(f)),()=>v);return S};
 addEventListener('storage',e=>{if(!e.key||e.key===KEY)S=get(KEY,DEF());else if(e.key===KA)A=get(KA,{co:'',at:0});else return;ping()});

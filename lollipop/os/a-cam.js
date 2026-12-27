@@ -18,7 +18,7 @@ A.cam=()=>{let vd,st;const C={id:'cam',t:'카메라',ef:0,fr:0,tm:0,zm:0,sz:1,fa
   if(this.cd){const n=Math.ceil(this.cd-LP.t);D.ot(n,120,230,72,'#fff',LP.th().a,'center',1,9)}if(this.fl&&LP.t-this.fl<.15)D.r(0,40,240,320,'#fff')},
  tick(){LP.dirty=1;if(this.cd&&LP.t>=this.cd){this.cd=0;this.snap()}else if(this.cd&&Math.ceil(this.cd-LP.t)!==this.cb){this.cb=Math.ceil(this.cd-LP.t);LP.sn.fx('pop')}},
  snap(){const s=SZ[this.sz],c=document.createElement('canvas');c.width=s[1];c.height=s[2];this.pic(c.getContext('2d'),0,0,s[1],s[2]);this.shot=c;this.fl=LP.t;LP.sn.fx('shut');LP.ledshot=LP.t},
- save(){const c=this.shot;this.shot=null;c.toBlob(async b=>{try{await LP.addph(b);LP.alert('앨범에 저장했습니다')}catch(e){LP.alert('저장 공간이 부족합니다',0,'x')}},'image/jpeg',.86)},
+ save(){const c=this.shot;this.shot=null;c.toBlob(async b=>{try{await LP.addph(b);LP.alert('앨범에 저장했습니다')}catch(e){}},'image/jpeg',.86)},
  key(k){if(this.shot){if(k==='ml'||k==='ok')this.save();else if(k==='mr'||k==='clr'||k==='cam')this.shot=null;return}
   if(k==='ok'||k==='cam'){if(this.cd){this.cd=0;return}if(this.tm)this.cd=LP.t+TM[this.tm];else this.snap()}
   else if(k==='up'||k==='down')this.zm=Math.max(0,Math.min(8,this.zm+(k==='up'?1:-1)));

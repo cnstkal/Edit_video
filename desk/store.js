@@ -3,7 +3,7 @@
 const OS=window.OS,KEY='edit-video-desk',{useState,useEffect}=React;OS.html=htm.bind(React.createElement);
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}const D0=OS.DEF();S=S&&S.v===1?Object.assign(D0,S,{set:Object.assign(D0.set,S.set)}):D0;OS.S=S;
 /* 알림 갈래: 'a' 모두, 'w' 창 자리·순서, 'u' 저장하지 않는 화면 상태, 's:창' 그 창만, 'o:앱,앱' 그 앱들만. 그래서 창 하나를 만질 때 다른 창은 다시 그리지 않는다 */
-const L=new Set();let tm;const put=()=>{if(document.body.classList.contains('drg')){tm=setTimeout(put,300);return}clearTimeout(tm);tm=0;try{localStorage.setItem(KEY,JSON.stringify(OS.S))}catch(e){if(!OS.fulls){OS.fulls=1;OS.say('저장 공간이 가득 찼습니다','큰 사진을 휴지통에 넣고 비우면 다시 저장됩니다.')}}};
+const L=new Set();let tm;const put=()=>{if(document.body.classList.contains('drg')){tm=setTimeout(put,300);return}clearTimeout(tm);tm=0;try{localStorage.setItem(KEY,JSON.stringify(OS.S))}catch(e){}};
 const emit=(c='a')=>L.forEach(q=>q(c));OS.emit=c=>emit(typeof c==='string'?c:'a');OS.sub=f=>{L.add(f);return()=>L.delete(f)};const idle=window.requestIdleCallback||(f=>setTimeout(f,1));
 OS.set=(f,c)=>{f(OS.S);if(OS.syn)OS.syn();emit(c);if(!tm)tm=setTimeout(()=>idle(put,{timeout:900}),400)};OS.setW=f=>OS.set(f,'w');OS.save=put;addEventListener('pagehide',()=>tm&&put());addEventListener('visibilitychange',()=>document.hidden&&tm&&put());
 OS.use=ok=>{const[,f]=useState(0);useEffect(()=>OS.sub(c=>{if(!ok||ok(c))f(n=>n+1)}),[]);return OS.S};OS.chr=c=>c==='a'||c==='u'||c==='w';

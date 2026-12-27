@@ -3,9 +3,9 @@
 const KEY='edit-video-commu',H=36e5,h=s=>{let v=7;for(const c of s)v=(v*31+c.charCodeAt(0))>>>0;return v};
 const DEF=()=>({v:1,t0:Date.now(),in:1,me:'구경꾼',ps:[],del:[],up:{},sc:[],cm:{},cdel:[],cup:[],fav:{qoo:['square','talk'],ins:['portal']},join:{},cf:{},vw:{},seen:[],n:{per:15},mk:[],fv:['c:banchan','c:film','b:film/g','c:cat','t:t1','c:bag','t:t3','b:cat/d'],rc:[],bell:['film/g','cat/d','bag/t'],al:0,dr:[],vv:{},fz:0});
 let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){S=DEF()}
-let v=0;const L=new Set(),ping=()=>{v++;C=null;L.forEach(f=>f())};let bad=0;
+let v=0;const L=new Set(),ping=()=>{v++;C=null;L.forEach(f=>f())};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return 1}catch(_){return 0}};if(!localStorage.getItem(KEY))save();
-CM.S=()=>S;CM.set=f=>{const b=JSON.stringify(S);f(S);if(!save()){S=JSON.parse(b);save();CM.say('저장 공간이 부족해요','사진이 많아 브라우저에 더 저장할 수 없습니다. 사진을 줄여서 다시 등록해 주세요.');ping();return false}ping();return true};
+CM.S=()=>S;CM.set=f=>{f(S);save();ping();return true};
 CM.reset=()=>{S=DEF();save();ping()};CM.useS=()=>{React.useSyncExternalStore(f=>(L.add(f),()=>L.delete(f)),()=>v);return S};
 addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{S=JSON.parse(e.newValue);ping()}catch(_){}}});
 const id=CM.id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);

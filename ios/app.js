@@ -6,8 +6,8 @@ try{store=JSON.parse(localStorage.getItem(A.key)||'{}');if(!store.v2)store.exit=
 /* 합쳐진 모션: 이어서 목록과 마지막에 보던 모션을 새 것으로 옮김 */
 (function(M){var one=function(q){var f=q&&M[q.id],r=f&&f(q.o||{});if(r){q.id=r[0];q.o=Object.assign({},q.o,r[1])}};if(!M)return;(Array.isArray(set.seq)?set.seq:[]).forEach(one);var m={id:set.id};one(m);set.id=m.id})(K.MOVE);
 var FD=$('fade'),PT=$('part'),cur=K.clips.find(function(c){return c.id===set.id})||K.clips[0],fold=cur.f,t0=0,ps=-1,busy=false,stop=false,view=$('cv').getContext('2d'),timer;
-function keep(){SEQ.dirty();try{localStorage.setItem(A.key,JSON.stringify(set))}catch(e){if(!keep.w){keep.w=1;alert('저장 공간이 꽉 차서 지금 바꾼 내용은 창을 닫으면 사라져요.')}}}
-function sync(){if(set.nc!==2){set.nc=2;delete set.col;K.clips.forEach(function(c){(c.opts||[]).forEach(function(q){if(CLO(q)){delete set.opt[q.k];(set.seq||[]).forEach(function(i){if(i.id===c.id)delete i.o[q.k]})}})})}O.lang=set.lang;O.dark=!!set.dark;O.tbGray=set.side!=='blue';O.touch=set.touch;O.nosug=set.sug===false;O.still=rise()==='n';O.edit=set.edit;O.opt=set.opt;O.nobar=!!set.nobar;O.bare=shape('phone')==='n';O.fit='all';O.lst=set.lst=set.lst||{};delete set.add;K.mark();SEQ.pickup();SEQ.dirty()}
+function keep(){SEQ.dirty();try{localStorage.setItem(A.key,JSON.stringify(set))}catch(e){}}
+function sync(){if(set.nc!==2){set.nc=2;delete set.col;K.clips.forEach(function(c){(c.opts||[]).forEach(function(q){if(CLO(q)){delete set.opt[q.k];(set.seq||[]).forEach(function(i){if(i.id===c.id)delete i.o[q.k]})}})})}O.lang=set.lang;O.dark=!!set.dark;O.tbGray=set.side!=='blue';O.touch=set.touch;O.nosug=set.sug===false;O.still=rise()==='n';O.edit=set.edit;O.opt=set.opt;O.nobar=!!set.nobar;O.tr=set.tr||'';O.nokb=!!set.nokb;O.bare=shape('phone')==='n';O.fit='all';O.lst=set.lst=set.lst||{};delete set.add;K.mark();SEQ.pickup();SEQ.dirty()}
 /* 폰 모양 켜고 끄기: 모든 앱에 같이 적용. 화면은 언제나 전부 보인다 */
 function shape(k,v){try{if(v!=null)localStorage.setItem('edit-video-'+k,v);return localStorage.getItem('edit-video-'+k)||''}catch(e){return shape[k]=v!=null?v:shape[k]||''}}
 function phone(c){return c.box[0]===393&&c.box[1]===852&&!c.full}
@@ -84,9 +84,15 @@ function more(box,all,n,w){if(all.length<=n+1)return;var r=[].slice.call(all,n),
 /* 화면에 내지 않는 옵션: 색, 저장할 레이어(사용자 요청) */
 function CLO(q){return/(^|[^검])색|저장할 레이어/.test(q.n)}
 function OP(c){return(c.opts||[]).filter(function(q){return!CLO(q)})}
+/* 수정 탭에 내는 고르기: 전용 칸과, A.ed 를 켠 앱(카카오톡)의 모든 고르기 */
+function inEd(q){return q.type==='ui'||!!A.ed}
+/* 연출: 화면 전환 방법과 키보드 표시. 모든 앱 공통이고 그 모션에 있는 것만 보임. ios/kit.js 의 ts·go·bk·kbon 이 적용 */
+function cues(box,u){var add=function(n,k,l){var w=el('div','f opt1'),g=el('div','seg wrap');w.append(el('span','',n));l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',(set[k]||'')===p[0]);b.onclick=function(e){e.stopPropagation();if(busy)return;if(p[0])set[k]=p[0];else delete set[k];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});sync();keep();if(SEQ.on())SEQ.tray();again();later()};g.append(b)});w.append(g);box.append(w)};
+  if(!u||u.trs)add('화면 전환','tr',[['','하드 컷'],['f','페이드 인·아웃'],['m','앱 움직임']]);if(u&&u.kb&&hasKb)add('키보드','nokb',[['','표시'],['n','미표시']])}
+var hasKb=A.key!=='edit-video-keys';
 /* kd: 't'·'p' 는 전용 칸(type ui)만 그 탭 몫으로, 's' 는 나머지 고르기, 비면 모두 */
 function opts(box,kd){function ch(soft){keep();sync();fit();info();lens();SEQ.head();if(soft!==1)again();later()}
-  OP(cur).forEach(function(q){if(kd&&(kd==='s')===(q.type==='ui'))return;var v=set.opt[q.k];if(v==null||v===''&&q.type!=='seg')v=q.v;var w=el('div','f opt1');w.append(el('span','',q.n));
+  OP(cur).forEach(function(q){if(kd&&(kd==='s')===inEd(q))return;var v=set.opt[q.k];if(v==null||v===''&&q.type!=='seg')v=q.v;var w=el('div','f opt1');w.append(el('span','',q.n));
     if(q.type==='time'){var i=el('input');i.type='time';i.value=v;i.setAttribute('aria-label',q.n);i.onchange=function(){if(i.value){set.opt[q.k]=i.value;ch()}};w.append(i)}
     else if(q.type==='range'){var r=el('input'),n=el('input'),d=el('div','rg'),u=Math.log(q.max/q.min),put=function(x){x=Math.min(q.max,Math.max(q.min,x));set.opt[q.k]=+x.toFixed(q.int?0:2);ch();return set.opt[q.k]};r.type='range';r.min=0;r.max=1000;r.value=Math.log(v/q.min)/u*1000;n.type='number';n.min=q.min;n.max=q.max;n.step=q.int?1:.01;n.value=v;r.setAttribute('aria-label',q.n);n.setAttribute('aria-label',q.n+' ('+q.unit+')');r.oninput=function(){n.value=put(q.min*Math.exp(u*r.value/1000))};n.onchange=function(){if(+n.value>0){n.value=put(+n.value);r.value=Math.log(n.value/q.min)/u*1000}};d.append(r,n,el('b','',q.unit));w.append(d)}
     else if(q.type==='ui')w.append(q.ui(v,function(x,soft){if(x==null)delete set.opt[q.k];else set.opt[q.k]=x;ch(soft?1:0)},{photos:photos,m:kd}));
@@ -106,14 +112,14 @@ function edit(u){if(wt){wt();wt=null}u=u||K.scan(cur);var box=$('edit'),ps=Objec
 var lzy=null;
 function fill(){var u=lzy,box=$('edit');if(!u)return;lzy=null;last=u;box.innerHTML='';var g=el('div','seg ets'),m=set.et==='p'?'p':'t';
   [['t','텍스트'],['p','이미지']].forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===m);b.onclick=function(e){e.stopPropagation();if(!busy)half(p[0])};g.append(b)});box.append(g);
-  if(OP(cur).some(function(q){return q.type==='ui'})){var d=el('section','sec');box.append(d);opts(d,m)}
+  if(u.trs||u.kb&&hasKb||OP(cur).some(inEd)){var d=sec(box,'연출');opts(d,m);cues(d,u)}
   EDT.edit(box,u,cur,m)}
 /* 수정 탭 안의 텍스트·이미지 바꾸기 */
 var last=null;
 function half(m){if((set.et==='p'?'p':'t')===m)return;set.et=m;keep();if(last){lzy=lzy||last;fill()}}
 /* 이 모션의 고르기 옵션과 속도·길이: 설정 탭 맨 위 */
 var MS=el('div','sets');
-function motion(){MS.innerHTML='';if(OP(cur).some(function(q){return q.type!=='ui'}))opts(sec(MS,'이 모션의 동작'),'s');sec(MS,'속도·길이').append(SPD.v,SPD.l,lb,bl,rl,FD)}
+function motion(){MS.innerHTML='';if(OP(cur).some(function(q){return !inEd(q)}))opts(sec(MS,'이 모션의 동작'),'s');sec(MS,'속도·길이').append(SPD.v,SPD.l,lb,bl,rl,FD)}
 function photos(box,ps,u){if(!u.own)ps=ps.filter(function(k){return k.indexOf('tk_')});
   ps.forEach(function(k){var r=el('div','photo'),th=el('canvas'),d=el('div'),l=el('label','ghost',O.img[k]?'변경':'사진·영상 넣기'),f=el('input'),im=O.img[k];th.width=th.height=112;var x=th.getContext('2d');
     if(im){var s=(im.alpha?Math.min:Math.max)(112/im.width,112/im.height);x.drawImage(im,(112-im.width*s)/2,(112-im.height*s)/2,im.width*s,im.height*s)}else{x.strokeStyle='#8b8c95';x.lineWidth=5;x.lineCap=x.lineJoin='round';x.strokeRect(30,34,52,44);x.beginPath();x.moveTo(32,74);x.lineTo(48,54);x.lineTo(58,66);x.lineTo(66,58);x.lineTo(80,74);x.stroke()}
@@ -203,7 +209,7 @@ if(!K.APPLE){emj();document.fonts.addEventListener('loadingdone',function(){if(!
 db.then(function(d){if(!d)return;var q=d.transaction('img').objectStore('img').openCursor(),w=[];q.onsuccess=function(){var c=q.result;if(c){w.push([c.key,c.value]);c.continue()}else if(w.length)Promise.all(w.map(function(p){names[p[0]]=p[1].n;return load(p[1].b).then(function(v){O.img[p[0]]=v},function(){})})).then(function(){edit();list()})}});
 EDT.init({set:set,keep:keep,sec:sec,el:el,more:more,many:many,photos:photos,word:word,put:put,drop:drop,setImg:setImg,names:names,later:later,edit:function(){edit()},list:list,cur:function(){return cur},on:function(){return SEQ.on()},busy:function(){return busy},hold:function(t){pz=t;SK.sync()},tab:function(){return set.tab},time:function(){var s=span(cur);return s.a+(pz!=null?pz:Math.min((performance.now()-t0)/1000,(s.b-s.a)/spd(cur)))*spd(cur)}});
 SND.init({set:set,keep:keep,at:SHP,cur:function(){return cur},again:function(){t0=0},chain:function(){return SEQ.on()?SEQ.plan():null},plan:function(c){var s=span(c),v=spd(c);return{a:s.a,x:s.x,v:v,T:(s.b-s.a)/v,fade:s.ex?.25:0}}});
-SEQ.init({photos:photos,quiet:function(){SND.halt();Object.keys(O.img).forEach(function(k){var v=O.img[k]&&O.img[k].vid;if(v)v.pause()})},more:function(d,g,n){more(d,g.children,n,'문구')},aim:aim,set:set,keep:keep,xt:xt,spd:spd,busy:function(){return busy},cur:function(){return cur},pick:function(c){pick(c);SEQ.head()},info:info,opts:opts,tab:tab,ui:ui,list:list,marks:function(){SEQ.marks($('list'))},jump:function(s){t0=s?performance.now()-s*1000:0},stage:function(){document.querySelector('.top').scrollIntoView({behavior:'smooth',block:'start'})}},PANE.list,PANE.seq);
+SEQ.init({photos:photos,cues:cues,quiet:function(){SND.halt();Object.keys(O.img).forEach(function(k){var v=O.img[k]&&O.img[k].vid;if(v)v.pause()})},more:function(d,g,n){more(d,g.children,n,'문구')},aim:aim,set:set,keep:keep,xt:xt,spd:spd,busy:function(){return busy},cur:function(){return cur},pick:function(c){pick(c);SEQ.head()},info:info,opts:opts,tab:tab,ui:ui,list:list,marks:function(){SEQ.marks($('list'))},jump:function(s){t0=s?performance.now()-s*1000:0},stage:function(){document.querySelector('.top').scrollIntoView({behavior:'smooth',block:'start'})}},PANE.list,PANE.seq);
 requestAnimationFrame(loop);tab(set.tab,1);sync();aim(cur);ui();speed();soon();list();
 /* 다른 페이지로 갈 때 캔버스를 비움: 아이폰은 캔버스 메모리를 여러 페이지가 나눠 써서, 남겨 두면 다음 앱의 미리보기가 빈칸이 됨 */
 addEventListener('pagehide',function(e){if(e.persisted)[].forEach.call(document.querySelectorAll('canvas'),function(c){c.width=c.height=1})});addEventListener('pageshow',function(e){if(e.persisted)location.reload()});

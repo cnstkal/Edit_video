@@ -8,7 +8,14 @@ var clips=[],x=document.createElement('canvas').getContext('2d'),pool=[],dep=0;
 var APPLE=/Mac|iPhone|iPad|iPod/.test(navigator.userAgent),EMF=(APPLE?'"Apple Color Emoji"':'Emj,"Apple Color Emoji"'),FONT='Pretendard,"Apple SD Gothic Neo",'+EMF+',sans-serif,"Noto Color Emoji"';
 /* ── 시간 ── */
 function clamp(v,a,b){return v<a?a:v>b?b:v}
-function lerp(a,b,k){return a+(b-a)*k}
+function lerp(a,b,k){return a+((O.nokb?low(a,b):b)-a)*k}
+/* 키보드를 끄면(O.nokb) 키보드 위로 올라가던 입력칸·내용이 아래 제자리에 그대로 있게 함: lerp(쉬는 자리, 키보드 위 자리, 열림) */
+var KYT=516,sunk=null;
+function low(a,b){if(a>=735&&a<=835&&b>=KYT-170&&b<=KYT){sunk=[b,a-b];return a}return b}
+/* 화면 전환 방법 O.tr: 비면 하드 컷(기본), 'f' 페이드 인·아웃, 'm' 그 앱의 원래 움직임. ts 넘어간 만큼, go 들어오는 화면, bk 물러나는 화면 */
+function ts(k){if(used)used.trs=1;return O.tr?k:k>=.5?1:0}
+function go(k,d,ax){if(used)used.trs=1;if(O.tr==='m'){var o={};o[ax||'dx']=(1-k)*d;return o}return{a:O.tr?k:k>=.5?1:0}}
+function bk(k,d){if(used)used.trs=1;return O.tr==='m'?{dx:-d*k}:{}}
 /* 영상 길이 늘리기. X 늘어난 초, H 그 동안 머무는 자리(null이면 끝에서 이어짐) */
 var X=0,H=null,cur=null,LEN=0;   // LEN 정한 영상 길이(free 모션은 이 길이를 보고 스스로 맞춤)
 function mt(t){return H!=null&&t>H?(t<H+X?H:t-X):t}
@@ -242,7 +249,7 @@ function field(a,b,w,s,ph,t,o){o=o||{};var p=P(),h=o.h||38;glass(a,b,w,h,19,.1);
 function sendBtn(a,b,k,press){G({s:k*(1-.12*(press||0)),x:a,y:b,a:k*2},function(){cir(a,b,14.5,P().blue);ic('arrow',a,b,17,'#fff',2.8)})}
 function type(s,t,a,cps){return Array.from(s).slice(0,Math.floor(clamp((t-a)*(cps||12),0,1e3))).join('')}
 /* 손가락 위치 표시(기본 꺼짐) */
-function touch(a,b,k){if(O.touch&&k>0)G({a:k*.55},function(){cir(a,b,17*lerp(1.3,1,k),'rgba(140,140,150,.75)','rgba(255,255,255,.9)',1.5)})}
+function touch(a,b,k){if(sunk&&O.nokb&&b>=sunk[0]-14&&b<=KYT+4)b+=sunk[1];if(O.touch&&k>0)G({a:k*.55},function(){cir(a,b,17*lerp(1.3,1,k),'rgba(140,140,150,.75)','rgba(255,255,255,.9)',1.5)})}
 function press(t,a,d){return S(t,a,.2,1)-S(t,a+(d||.16),.3,.9)}
 /* ── 그림 소재 ── */
 var SK=[['#ff9a6b','#ffd9a0','#5b4a8a'],['#4aa3ff','#c5ecff','#2f8f63'],['#243b72','#8f79c9','#101a38'],['#ffcf5c','#fff0c2','#d9843b'],['#7fd6c2','#e3fbf0','#2a7f86'],['#f48fb1','#ffe3ec','#a34e86'],['#8ec5ff','#fdfbfb','#6a8dc7'],['#b8d86b','#f5fbd7','#4d8a3c'],['#ff7a7a','#ffd0b0','#7a2f4f']];
@@ -299,7 +306,7 @@ function base(W,H,c,vp){
 function mouse(t,P,draw,cap,pr){var a=P[0][1],b=P[0][2],k=0,i;for(i=1;i<P.length;i++){var q=P[i],d=Math.min(cap,q[0]-P[i-1][0]),u=E(t,q[0]-d,d);a=lerp(a,q[1],u);b=lerp(b,q[2],u)}P.forEach(function(q){if(q[3])k=Math.max(k,pr(t,q[0]))});if(window.K.mq&&window.K.mq(a,b,k,P,cap,pr,x))return;draw(a,b,k)}
 /* 한 장면 그리기 */
 function render(ctx,c,t,o){
-  var xx=o.x||0;LEN=c.dur+xx;X=0;H=null;cur=c;hit={};
+  var xx=o.x||0;LEN=c.dur+xx;X=0;H=null;cur=c;hit={};sunk=null;
   var W=ctx.canvas.width,H=ctx.canvas.height;x=ctx;dep=0;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);
   O.key=!!(o.bg||o.key);if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,W,H)}
   var q0=base(W,H,c,o.vp),w=q0.w,h=q0.h,s=q0.s;box0=w;var k=o.exit!==false&&!c.own?E(t,c.dur+xx,OUT):0,cx=w/2,cy=h/2;
@@ -312,6 +319,6 @@ function render(ctx,c,t,o){
 function quiet(f){var a=act;act=false;try{return f()}finally{act=a}}
 /* 소리용: 그리기 코드가 K.at('이름',초)로 알려 주는 시각과, 모션 안 시각 a 가 늘린 영상(xx초 더 긴)에서 나타나는 시각들 */
 function when(c,xx,a){if(!xx||c.free)return[a];var T=c.dur+xx;if(c.loop){var m=Math.max(1,Math.round(T/c.dur)),r=[];for(var j=0;j<m;j++)r.push((a/c.dur+j)*T/m);return r}if(STR[c.id])return[a*T/c.dur];return[c.hold!=null&&a>c.hold?a+xx:a]}
-window.K={base:base,mouse:mouse,en:en,still:function(){if(used)used.en=1;return O.still},scanA:scanA,at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,zone:zone,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,F:F,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
+window.K={ts:ts,go:go,bk:bk,kby:function(y,d){if(!O.nokb)return y;d=d||286;sunk=[y,d];return y+d},kbon:function(){if(used)used.kb=1;return !O.nokb},base:base,mouse:mouse,en:en,still:function(){if(used)used.en=1;return O.still},scanA:scanA,at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,zone:zone,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,F:F,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
 clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,tk:tk,list:list,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
 })();

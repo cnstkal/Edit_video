@@ -11,11 +11,11 @@ rooms:[['u4',1,[['u4','오늘 오름 영상 봤어?',26*H],['u0','봤지! 바람
 acts:[['fol','u3','',.5*H],['lk','u4','v9',H],['cm','u7','v9',H,'노을 색 최고예요'],['cm','u4','v9',2*H,'같이 가자!'],['at','u2','v2',5*H,'@haru.day 이것도 해 보세요'],['fol','u2','',26*H],['lk','u2','v10',30*H],['lk','u6','v9',52*H],['sys','','',3*H,'보안 알림','새 기기에서 로그인했어요. 본인이 아니면 비밀번호를 바꿔 주세요.'],['sys','','',4*D,'커뮤니티 가이드라인','가이드라인이 새로 정리되었어요. 바뀐 내용을 확인해 보세요.']].map(a=>({id:id(),k:a[0],u:a[1],v:a[2],t:n-a[3],x:a[4],s:a[5],rd:a[3]>6*H?1:0})),
 sea:['제주 오름','토스트 레시피'],hist:[],drafts:[],favt:[],set:{priv:0,dm:'fr',lkp:0,act:1,nl:1,nc:1,nf:1,nm:1,nd:1,reply:1,logo:0,save:1,hide:[]}}};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.vids||!S.users)S=DEF();
-let kt,full=0;const wr=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));full=0}catch(e){if(!full)toast('브라우저 저장 공간이 꽉 찼어요');full=1}},keep=()=>{clearTimeout(kt);kt=setTimeout(wr,150)};addEventListener('pagehide',()=>{clearTimeout(kt);wr()});
+let kt;const wr=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}},keep=()=>{clearTimeout(kt);kt=setTimeout(wr,150)};addEventListener('pagehide',()=>{clearTimeout(kt);wr()});
 /* ── 파일 ── 올린 영상·사진은 이 브라우저(IndexedDB)에만 둠 */
 const F={},db=new Promise(r=>{try{const q=indexedDB.open(KEY,1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}}),
 file={ready:db.then(d=>d&&new Promise(r=>{const q=d.transaction('f').objectStore('f').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return r();F[c.key]=URL.createObjectURL(c.value);c.continue()};q.onerror=()=>r()})),
- put:(k,b)=>{if(F[k])URL.revokeObjectURL(F[k]);F[k]=URL.createObjectURL(b);return db.then(d=>new Promise(r=>{if(!d)return r(0);try{const t=d.transaction('f','readwrite');t.objectStore('f').put(b,k);t.oncomplete=()=>r(1);t.onerror=t.onabort=()=>{toast('저장 공간이 모자라 새로 고치면 사라져요');r(0)}}catch(e){r(0)}}))},
+ put:(k,b)=>{if(F[k])URL.revokeObjectURL(F[k]);F[k]=URL.createObjectURL(b);return db.then(d=>new Promise(r=>{if(!d)return r(0);try{const t=d.transaction('f','readwrite');t.objectStore('f').put(b,k);t.oncomplete=()=>r(1);t.onerror=t.onabort=()=>r(0)}catch(e){r(0)}}))},
  del:k=>{if(!F[k])return;URL.revokeObjectURL(F[k]);delete F[k];db.then(d=>d&&d.transaction('f','readwrite').objectStore('f').delete(k))},
  clear:()=>db.then(d=>d&&new Promise(r=>{const t=d.transaction('f','readwrite');t.objectStore('f').clear();t.oncomplete=t.onerror=r})),
  pick:(acc,cap)=>new Promise(r=>{const i=document.createElement('input');i.type='file';i.accept=acc;if(cap)i.capture=cap;i.style.cssText='position:fixed;left:-99px';i.onchange=()=>{r(i.files[0]||null);i.remove()};i.oncancel=()=>{r(null);i.remove()};document.body.append(i);i.click()}),

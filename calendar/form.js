@@ -42,7 +42,7 @@ const detail=(e,o)=>{o=o||{};const A=detail.at={};page();clip(0,0,393,852,0,()=>
 /* 참석 표시: 1 수락 2 거절 0 응답 없음 3 보류 */
 CL.rsv=(r,x,y,k)=>G({s:k,x,y},()=>{cir(x,y,10.500,[ '#8e8e93',GR,RD,'#ff9500'][r]);if(r===1)check(x,y,19,1,W,2.300);else if(r===2)ic('x',x,y,9.500,W,2.600);else mid('?',x,y+5.200,14.500,700,W)});
 /* 밀어서 들어가는 화면 */
-const push=(k,A,B)=>{const u=c01(k);if(u<1)G({dx:-110*u},()=>{A();SF.dim(.12*u)});if(k>0)G({dx:(1-k)*393},()=>clip(0,0,393,852,0,B))};
+const push=(k,A,B)=>{k=K.ts(k);const u=c01(k);if(u<1)G({dx:-110*u},()=>{A();SF.dim(.12*u)});if(k>0)G(K.go(k,393),()=>clip(0,0,393,852,0,B))};
 /* ── 캘린더 목록 시트 ── ck 켜짐 4+3, nw 새 캘린더, del 지워지는 정도, nm 이름 바꾸기 */
 const list=(y,o)=>{o=o||{};const ck=o.ck||[1,1,1,1,1,1,1],A=list.at={},C=CAL();hs(y,L('캘린더','Calendars'),y=>clip(0,y+66,393,860-y,0,()=>{let Y=y+94-(o.sc||0);if(o.pull>0){SF.dim(0);const u=c01(o.pull);G({a:u},()=>spin(196.500,Y-16+20*u,11,o.t||0));Y+=34*u}
   const sec=(s,k)=>{txt(s,32,Y,16,600,sub());G({r:-PI/2*(1-k)+PI/2,x:352,y:Y-5},()=>ic('chev',352,Y-5,12,RD,2.600))},ro=(i,s,sb,c,k,h,x)=>{A[i]=Y+h/2;const p=o.pr&&o.pr[0]===i?o.pr[1]:0;if(p>0)G({a:.1*p},()=>rr(20,Y+3,353,h-6,20,ink()));cir(43.500,Y+h/2,11,null,O.dark?'#6a6a70':'#c7c7cc',1.500);G({s:lerp(.4,1,k),a:c01(k*1.500),x:43.500,y:Y+h/2},()=>{cir(43.500,Y+h/2,11.700,c);check(43.500,Y+h/2,19,1,W,2.200)});txt(s,72,Y+(sb?27:h/2+6),16.500,400,ink());if(sb)txt(sb,72,Y+46,13.500,400,sub());if(x!==0){const pi=o.pr&&o.pr[0]==='i'+i?o.pr[1]:0;G({s:1-.12*pi,x:349,y:Y+h/2},()=>q('cinf',349,Y+h/2,24,RD))}A['i'+i]=Y+h/2};

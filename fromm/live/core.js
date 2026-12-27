@@ -10,11 +10,11 @@ a3:{un:1,ms:[m('a',30*H,'비 온다'),m('a',30*H-2e4,{p:'n9',r:.75}),m('me',29.8
 al:[['m','a1',.4*H,'여기 오니까 {n} 생각났어',0],['m','a3',5*H,'{n} 우산 챙겼어?',0],['m','a2',22*H,'자기 전에 들어 봐',1],['t','',7*D,'3인 이용권이 시작됐어요',1],['n','',3*D,'앱이 업데이트되었어요. 바뀐 점을 확인해 보세요.',1]].map(a=>({id:id(),k:a[0],a:a[1],t:n-a[2],x:a[3],rd:a[4]})),
 tk:{n:3,end:n+18*D,next:0,off:0},set:{push:1,prev:1,auto:1,btns:0},tab:0}};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.arts||!S.tk)S=DEF();
-let kt;const wr=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('브라우저 저장 공간이 꽉 찼어요')}},keep=()=>{clearTimeout(kt);kt=setTimeout(wr,120)};addEventListener('pagehide',()=>{clearTimeout(kt);wr()});
+let kt;const wr=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},keep=()=>{clearTimeout(kt);kt=setTimeout(wr,120)};addEventListener('pagehide',()=>{clearTimeout(kt);wr()});
 /* 올린 파일은 이 브라우저(IndexedDB)에만 */
 const F={},db=new Promise(r=>{try{const q=indexedDB.open(KEY,1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}}),
 file={ready:db.then(d=>d&&new Promise(r=>{const q=d.transaction('f').objectStore('f').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return r();F[c.key]=URL.createObjectURL(c.value);c.continue()};q.onerror=()=>r()})),
- put:(k,b)=>{F[k]=URL.createObjectURL(b);return db.then(d=>new Promise(r=>{if(!d)return r(0);const t=d.transaction('f','readwrite');t.objectStore('f').put(b,k);t.oncomplete=()=>r(1);t.onerror=t.onabort=()=>{toast('저장 공간이 모자라 새로 고치면 사라져요');r(0)}}))},
+ put:(k,b)=>{F[k]=URL.createObjectURL(b);return db.then(d=>new Promise(r=>{if(!d)return r(0);const t=d.transaction('f','readwrite');t.objectStore('f').put(b,k);t.oncomplete=()=>r(1);t.onerror=t.onabort=()=>r(0)}))},
  clear:()=>db.then(d=>d&&new Promise(r=>{const t=d.transaction('f','readwrite');t.objectStore('f').clear();t.oncomplete=t.onerror=r})),
  pick:(acc,cap)=>new Promise(r=>{const i=document.createElement('input');i.type='file';i.accept=acc;if(cap)i.setAttribute('capture',cap);i.style.cssText='position:fixed;left:-99px';i.onchange=()=>{r(i.files[0]||null);i.remove()};i.oncancel=()=>{r(null);i.remove()};document.body.append(i);i.click()}),
  /* 사진·영상을 올리고 {p|v, r(세로/가로)} 를 돌려줌 */

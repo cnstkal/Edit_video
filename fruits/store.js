@@ -18,8 +18,8 @@ deal:{},dr:null,
 ch:[{id:'r1',s:'s1',i:'outer39',m:[{f:1,x:'패치 재킷 어깨 실측 알려 주실 수 있나요?',t:T0-5*H,r:1},{f:0,x:'안녕하세요! 어깨 47cm예요. 가죽이라 조금 늘어나 있어요.',t:T0-4.8*H},{f:1,x:'감사합니다. 고민해 보고 연락드릴게요.',t:T0-4.7*H,r:1},{f:0,x:'네, 이번 주말까지는 네고도 괜찮습니다 :)',t:T0-1.2*H}],un:1},{id:'r2',s:'p1',i:'top5',m:[{f:1,x:'셔츠 구매했습니다!',t:T0-50*H,r:1},{f:0,x:'감사합니다. 오늘 포장해서 내일 보내 드릴게요.',t:T0-49*H}],un:0}],
 al:[{id:'n1',k:'nego',x:'낡은서랍 빈티지 님이 새 메시지를 보냈습니다.',go:['room','r1'],p:'outer39',t:T0-1.2*H},{id:'n2',k:'like',x:'좋아요한 상품의 가격이 내려갔습니다. Contax T2 샴페인 골드 890,000원',go:['item','cam1'],p:'cam1',t:T0-7*H},{id:'n3',k:'fol',x:'온도빈티지 님이 새 상품 4개를 올렸습니다.',go:['seller','s7'],p:'b8',t:T0-19*H,r:1},{id:'n4',k:'key',x:'키워드 알림: Levi\'s · 31',go:['item','pants32'],p:'pants32',t:T0-30*H,r:1}]});
 let S;try{const o=JSON.parse(localStorage.getItem(KEY)||'null');S=Object.assign(DEF(),o||{})}catch(_){S=DEF()}
-let v=0;const L=new Set(),ping=()=>{v++;L.forEach(f=>f())};let bad=0;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));bad=0;return 1}catch(_){if(!bad){bad=1;setTimeout(()=>FF.say('저장 공간이 부족해요','사진이 많아 브라우저에 더 저장할 수 없습니다. 올린 상품이나 사진을 줄여 주세요.'))}return 0}};
+let v=0;const L=new Set(),ping=()=>{v++;L.forEach(f=>f())};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){}return 1};
 FF.S=()=>S;FF.set=f=>{f(S);save();ping()};FF.ping=ping;FF.reset=()=>{S=DEF();save();ping()};
 FF.useS=()=>{React.useSyncExternalStore(f=>(L.add(f),()=>L.delete(f)),()=>v);return S};
 addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{S=JSON.parse(e.newValue);ping()}catch(_){}}});

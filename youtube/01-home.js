@@ -4,7 +4,7 @@ const {O,clamp,lerp,E,Lin,S,IO,L,T,G,rr,cir,line,shade,txt,tw,touch,press}=K,{W,
 /* 홈 화면: sc 스크롤, hd 상단 숨김(0~1), list 카드 순서, sk 스켈레톤, chip 고른 카테고리 */
 const home=o=>{o=o||{};const sc=o.sc||0,hd=o.hd==null?c01(sc/140):o.hd;bgp();feed(148+(o.pull||0),sc,{list:o.list,sk:o.sk,t:o.t,co:o.co});top({y:79-hd*96,p:o.tpp,badge:o.badge});chips(108-hd*96,o.chip==null?0:o.chip,{});ui(()=>rr(0,0,393,54,0,P().bg));if(o.mini)mini(o.mini);if(o.tab!==0)tabbar(o.sel==null?0:o.sel,{p:o.tbp})};
 /* 밀어 넣기 전환: 아래 화면은 왼쪽으로 조금, 위 화면은 오른쪽에서 */
-const push=(k,a,b)=>{G({dx:-110*k},a);dim(k*.25);if(k>0)G({dx:(1-k)*400},()=>{shade(18,0,'rgba(0,0,0,.2)',()=>rr(0,0,393,852,0,P().bg));b()})};
+const push=(k,a,b)=>{k=K.ts(k);G(K.bk(k,110),a);dim(k*.25);if(k>0)G(K.go(k,400),()=>{shade(18,0,'rgba(0,0,0,.2)',()=>rr(0,0,393,852,0,P().bg));b()})};
 /* 탭 바꾸기: 앞 화면이 비치지 않게 바탕을 먼저 깔고 새 화면이 나타남 */
 const swap=(k,a,b,dark)=>{if(k<=0)return a();ui(()=>rr(-2,-2,400,860,0,dark?'#000':P().bg));G({a:.45+.55*k},b)};
 /* 구독 피드 */
