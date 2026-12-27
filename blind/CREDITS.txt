@@ -1,7 +1,7 @@
 블라인드 샘플 사진 출처
 
 Open Images V7에 실린 Flickr 사진, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ (크기에 맞게 잘라 씀)
-글과 사람은 모두 지어낸 것으로 사진과 관계없음. 회사 로고 경로는 Simple Icons(CC0)와 새로 쓴 글자. Blind 로고는 앱스토어 공식 화면에서 딴 경로.
+글과 사람은 모두 지어낸 것으로 사진과 관계없음. 회사 로고 경로는 Simple Icons(CC0)와 새로 쓴 글자. 앱 이름은 글자로 씀.
 
 - work: "Cappuccino! #lunch" / Walter Lim / https://www.flickr.com/photos/coolinsights/15256923880
 - move: "purple heart gold fountain open" / Holly von Winckel / https://www.flickr.com/photos/ornatelier/20629761591

@@ -1,0 +1,4 @@
+바탕 화면·파일·기사 사진 출처: blind/CREDITS.txt (Open Images, CC BY 2.0)
+선 아이콘: Lucide (ISC, lib/LUCIDE-LICENSE)
+React·htm: lib/LICENSE
+앱 아이콘·배경·표시: 직접 그림
