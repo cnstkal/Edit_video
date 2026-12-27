@@ -222,6 +222,12 @@ EDT.init({set:set,keep:keep,sec:sec,el:el,more:more,many:many,photos:photos,word
 SND.init({set:set,keep:keep,at:SHP,cur:function(){return cur},again:function(){t0=0},chain:function(){return SEQ.on()?SEQ.plan():null},plan:function(c){var s=span(c),v=spd(c);return{a:s.a,x:s.x,v:v,T:(s.b-s.a)/v,fade:s.ex?.25:0}}});
 SEQ.init({photos:photos,cues:cues,quiet:function(){SND.halt();Object.keys(O.img).forEach(function(k){var v=O.img[k]&&O.img[k].vid;if(v)v.pause()})},more:function(d,g,n){more(d,g.children,n,'문구')},aim:aim,set:set,keep:keep,xt:xt,spd:spd,busy:function(){return busy},cur:function(){return cur},pick:function(c){pick(c);SEQ.head()},info:info,opts:opts,tab:tab,ui:ui,list:list,marks:function(){SEQ.marks($('list'))},jump:function(s){t0=s?performance.now()-s*1000:0},stage:function(){document.querySelector('.top').scrollIntoView({behavior:'smooth',block:'start'})}},PANE.list,PANE.seq);
 requestAnimationFrame(loop);tab(set.tab,1);sync();aim(cur);ui();speed();soon();list();
+/* 새로고침해도 보던 자리(스크롤) 그대로. 손을 대면 더 옮기지 않는다 */
+(function(){var key=A.key+'-scroll',y=0,n=0,hit=0;try{y=+localStorage.getItem(key)||0;history.scrollRestoration='manual'}catch(e){}
+  var on=y>0;['wheel','touchstart','pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){on=false},{passive:true})});
+  function save(){if(!on)try{localStorage.setItem(key,Math.round(scrollY))}catch(e){}}
+  addEventListener('scroll',save,{passive:true});addEventListener('pagehide',save);
+  (function back(){if(!on)return;scrollTo({top:y,behavior:'instant'});hit=Math.abs(scrollY-y)<2?hit+1:0;if(hit<15&&++n<80)setTimeout(back,100);else on=false})()})();
 /* 다른 페이지로 갈 때 캔버스를 비움: 아이폰은 캔버스 메모리를 여러 페이지가 나눠 써서, 남겨 두면 다음 앱의 미리보기가 빈칸이 됨 */
 addEventListener('pagehide',function(e){if(e.persisted)[].forEach.call(document.querySelectorAll('canvas'),function(c){c.width=c.height=1})});addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
 fonts.then(function(){list();fit()});
