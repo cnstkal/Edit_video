@@ -8,6 +8,7 @@
 - 파일을 고치면 그 폴더 `index.html`의 `?v=` 숫자를 올린다. 다른 앱에서도 불러오면 그쪽도 올린다.
 
 ## 공용 부품
+- **모든 앱은 `index.html`이 모션 앱(모션 고르기·수정·설정 탭), `live.html`이 직접 써보기다(사용자 요청).** 요청서가 '새 프로젝트'나 React를 말해도 모션 앱을 빼지 않는다.
 - `ios/kit.js` 그리기 도구(K), `ios/app.js` 화면·저장, `ios/nozoom.js` 확대 방지(모든 페이지에 필수)
 - `faceid/base.js` FID, `home/base.js` HM, `island/base.js` DI, `control/base.js` CC, `calls/base.js` PH, `keys/base.js` KY, `maps/base.js` MP, `safari/base.js` SF, `calendar/base.js` CL, `notes/base.js` NO, `insta/base.js` IG(아이콘·버튼·시트·아래 탭, `insta/screens.js` 피드·스토리·릴스·댓글·프로필 화면, `insta/dmparts.js` 대화방), `youtube/base.js` YT(레이어 선택 `media`·`ui`, 불러오기 연출 `anim`·`ap`), `kakao/base.js` KK(말풍선·대화방·아이콘, `kakao/screens.js` 친구·채팅 목록·프로필·통화 화면; IG 다음에 불러옴), `x/base.js` XA(게시물 `post`·타임라인 `feed`·아래 탭 `nav`, `x/screens.js` 상세·작성·검색·알림·채팅·프로필·스페이스·설정 화면), `naver/base.js` NV(검색창 `hbar`·`sbox`, 아래 탭 `nav`, 단추 `btn`, 목록 `rows`, 시트 `sheet`; `naver/art.js` 기본 사진·상품 그림과 추천 표정 `NA`, `naver/screens.js` 홈·검색·결과 화면; 유튜브 `art.js` 다음에 불러옴), `bereal/base.js` BR(언제나 어두운 화면, 앞뒤 사진 `dual`, 흐림 `blur`; `bereal/screens.js` 피드·카메라·댓글·프로필·달력·푸시; 그림은 `naver/art.js`를 같이 씀), `facebook/base.js` FB(반응 `rx`, 아래 탭 `nav`, 단추 `btn`, 목록 `rows`, 시트 `sheet`; `facebook/screens.js` 피드·게시물·댓글·스토리·릴스·친구·그룹·프로필·메신저; 그림은 `naver/art.js`; 모션 이름 앞에 묶음 이름이 저절로 붙음), `tinder/base.js` TD(카드 더미 `deck`, 반응 단추 `acts`, 표시 `stamp`, 아래 탭 `nav`; `tinder/screens.js` 상세·매치·LIKE·둘러보기·채팅·프로필·설정·구독), `tiktok/base.js` TO(언제나 검은 화면, 피드 한 화면 `scene`, 위 탭 `head`, 아래 탭 `nav`, 아이콘 `q`; `tiktok/icons.js`의 아이콘은 직접 써보기와 같이 씀; `tiktok/screens.js` 댓글·공유·검색·프로필·DM·카메라·편집·게시·음원; 그림은 `youtube/art.js` 장면), `fromm/base.js` FO(언제나 밝은 화면, 아래 탭 `nav`, `fromm/screens.js` 목록·대화방 `room`·크게 보기 `vbar`·프로필·이용권·알림; 그림·로고·아이콘은 `fromm/art.js` FA), `bubble/base.js` BU(언제나 밝은 화면. FO 다음에 불러와 사진·아이콘·단추를 같이 씀; 로고 `logo`·하트 막대 `dbar`·말풍선 `bub`; `bubble/screens.js` 목록·대화방·기념일·이용권·배경), `popup/base.js` PO(어디서나 쓰는 팝업 창 `PO.dlg`), `music/base.js` MU (`music/clips.js`는 처음 만든 17개, `music/screens.js`는 여러 파일이 같이 쓰는 화면)
 
@@ -150,7 +151,7 @@
 - 게임·스포츠 방송은 그림을 그리지 않은 빈칸이고 사진·영상을 넣는 자리다. 후원 금액 단계·멤버십 값은 샘플이라고 적는다.
 
 ## 아프리카TV (`afreeca/`)
-- 다른 앱의 공용 부품을 쓰지 않는 새 프로젝트: 빌드 없는 React 18 + htm(`lib/`). `index.html` 모바일, `pc.html` PC 웹, 저장 칸 `edit-video-afreeca`(둘이 공유, `storage`로 맞춤). 모션 앱은 없다. 전역 `AF`.
+- `index.html` 모션 앱(`m.js` 도구 AFMO·01·02, `m1.js` 03~05, `m2.js` PC 창 06, 저장 칸 `edit-video-afreeca-m`), `live.html` 모바일, `pc.html` PC 웹. 직접 써보기는 다른 앱의 공용 부품을 쓰지 않는 빌드 없는 React 18 + htm(`lib/`)이고 저장 칸은 `edit-video-afreeca`(둘이 공유, `storage`로 맞춤). 로고·아이콘 경로는 모두 `paths.js`. 전역 `AF`.
 - **SOOP 이름·로고·화면을 절대 섞지 않는다(사용자 요청). 언제나 아프리카TV.** 기준은 공식 소개서 PDF의 2014~2015년 화면(PC 홈·플레이어, iOS·안드로이드 목록). 2019년 아래 탭 세부는 추정이라 설정에서 옛 왼쪽 메뉴와 바꿀 수 있다.
 - 자료는 `data/`(`bj.js`·`live.js`·`chat.js`·`balloon.js`·`vod.js`·`post.js`)에만, 내가 바꾼 것은 `store.js`의 `S`에만 둔다. `chat.js` 채팅·별풍선 효과, `player.js` 플레이어, `modal.js` 창, `pages.js` 둘이 같이 쓰는 화면, 배치는 `mobile.js`·`pc.js`. 화면 옮기기는 `AF.go`.
 - 채팅 메시지 하나는 언제나 한 행. 별풍선은 모두 가상이고 '연습용'이라고 적는다. 네모난 칸과 빽빽한 목록이 기준이니 둥근 카드로 바꾸지 않는다. 클래스는 `a-` 공용, `m-` 모바일, `w-` PC.
@@ -172,6 +173,13 @@
 - 발매 예정 상품은 `MS.P`에 없고 `MS.by`에만 있다(목록·랭킹에서 빠지고 상세에서는 알림만). 목록은 `B.inf`로 이어 붙인다. AI 요약과 번역은 준비된 글이라 '샘플 글'이라고 적는다. 안쪽을 확인 못 한 서비스(앱테크·990딜·체험단 등)는 넣지 않는다.
 - 사진은 실제 옷 사진(CC0)과 Open Images(CC BY 2.0)를 배경 지우고 연회색 5:6으로 맞춘 것. 상품마다 한 장씩, 다시 쓰지 않는다. 출처는 `CREDITS.txt`이고 사진을 바꾸면 같이 고친다. 브랜드 이름은 지어낸 것만.
 - 가격은 정가 `pr`과 할인율 `dc`에서만 계산한다. 결제·배송은 늘 '데모'라고 적고 실제 카드 번호는 받지 않는다.
+
+## 후루츠패밀리 (`fruits/`)
+- 모바일만. 직접 써보기는 다른 앱의 부품을 쓰지 않는 빌드 없는 React 18 + htm(`lib/`). `index.html` 모션 앱(`m.js` 도구 FFMO·01·02, `m1.js` 03~05), `live.html` 직접 써보기. 로고·아이콘 경로는 둘이 같이 쓰는 `paths.js`. 저장 칸 `edit-video-fruits`, 전역 `FF`(`FF.T` 탭, `FF.P` 겹쳐 뜨는 화면, `FF.D` 창). 화면 옮기기는 `FF.go`·`FF.swap`·`FF.back`.
+- 화면 기준은 앱스토어 공식 화면 6장(id1466193804, 9.33.0)과 fruitsfamily.com을 직접 연 것: 흰 바탕·검정, 3:4 사진에 좋아요 알약, 진한 브랜드명 + 회색 상품명, 당도(과일 %), 네고 제안 숫자판, 비슷한 상품 줄, 아래 채팅하기·구매하기. 아래 탭은 사용자 요청대로 홈·탐색·판매·좋아요·마이(실제 앱은 네 번째가 '거래'). OOTD·장바구니·결제·판매자 안쪽은 공개 그림이 없어 추정. **둥근 카드·그림자·색 장식을 더하지 않는다.**
+- 자료: `data/items.js`(한 줄 = 상품), `data/sellers.js`(샵 7·개인 7), `data/posts.js`(OOTD·기획전·카테고리). 내가 바꾼 것은 `store.js`의 `S`에만. 화면은 `home`·`find`(탐색·검색·필터·브랜드)·`item`·`buy`·`sell`·`chat`·`my`·`ootd`.
+- 사진은 Open Images(CC BY 2.0), 상품마다 한 장이고 상세의 2·3번째 칸은 같은 사진의 가까운 자리다. 실제 브랜드 이름은 사진에서 확인되는 것만 쓰고 가품·레플리카로 보이는 사진은 넣지 않는다. `o*`·`w*`는 얼굴이 안 나오게 자른 것. 바꾸면 `CREDITS.txt`도 고친다.
+- 주문 단계는 결제 뒤 20초마다 넘어간다(`FF.stage`). 결제는 '데모', 수수료 3.5%는 '샘플 요율'이라고 적는다.
 
 ## 셋로그 (`setlog/`)
 - `index.html` 모션, `live.html` 직접 써보기(모바일만). 저장 칸 `edit-video-setlog`. `scene.js`(SC)는 샘플 영상을 시간으로 그리는 장면 모음이라 모션과 직접 써보기가 같이 쓴다.
