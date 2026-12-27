@@ -4,7 +4,7 @@ const {O,clamp,lerp,E,S,IO,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,ic,wrap,pres
 K.FOLD=['','01_feed','02_story','03_reels','04_create','05_comments','06_dm','07_profile','08_search','09_activity_settings','10_assets'];
 const opt=(k,d)=>(O.opt||{})[k]||d||'',ly=()=>opt('ly'),lb=f=>{if(!ly()||ly()==='bg')f()},lp=f=>{if(!ly()||ly()==='ph')f()},lt=f=>{if(!ly()||ly()==='tx')f()},lu=f=>{if(!ly()||ly()==='ui')f()};
 const seg=(k,n,l)=>({k,n,type:'seg',v:'',l}),LY=seg('ly','저장할 레이어',[['','전체'],['bg','바탕만'],['ph','사진만'],['tx','글만'],['ui','버튼·메뉴만']]);
-const F=(f,id,name,box,dur,sp,rl,draw,o)=>{o=o||{};if(o.act)draw=seqDraw(o,dur,draw);sp=sp.split('|');K.D(f,K.clips.length+1,id,name,box,dur,[sp[0],sp[1],sp[2],'',sp[3]].join('|'),(t,w,h)=>{SF.setDK(0);draw(t,w,h)},o);const c=K.clips[K.clips.length-1];c.rl=rl;c.src='';c.parts=o.parts||null;c.ond=0;c.opts=(o.opts||[]).concat(box===Z?[LY]:[]);if(o.act)acts(c,o)};
+const F=(f,id,name,box,dur,sp,rl,draw,o)=>{o=o||{};sp=sp.split('|');K.D(f,K.clips.length+1,id,name,box,dur,[sp[0],sp[1],sp[2],'',sp[3]].join('|'),(t,w,h)=>{SF.setDK(0);draw(t,w,h)},o);const c=K.clips[K.clips.length-1];c.rl=rl;c.src='';c.parts=o.parts||null;c.ond=0;c.opts=(o.opts||[]).concat(box===Z?[LY]:[]);if(o.act)acts(c,o)};
 let bc=null;
 /* dk 1 이면 위 상태 막대가 흰색(스토리·릴스) */
 const V=(f,id,n,d,sp,rl,fn,o)=>F(f,id,n,Z,d,sp,rl,t=>{bc=o&&o.dk?W:null;scr(()=>{fn(t);if(bc!=='x')lu(()=>PH.bar(bc||ink()))},{bar:0})},o),bar=c=>bc=c||ink(),DIR=(a,b)=>seg('dir','동작',[['',a],['x',b]]);

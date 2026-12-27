@@ -289,7 +289,12 @@ function fitw(k,pad,min){return function(){return clamp(bub(O[k]).w+pad,min||190
 /* ── 등록 ── */
 var FOLD=['','01_Basic_Bubbles','02_Tapbacks','03_Message_Effects','04_Text_Effects','05_Photos_Videos','06_Stickers','07_Audio_DigitalTouch','08_Message_Management','09_iMessage_Apps','10_Group_Conversation'];
 /* D(폴더, 기능번호, 파일명, 이름, [폭,높이], 길이, '요소|순서|등장|유지|퇴장', 그리기, 옵션)  옵션: own=퇴장이 이미 포함됨, full=화면 전체 효과 */
-function D(f,no,id,name,box,dur,spec,draw,o){spec=spec.split('|');o=o||{};clips.push({f:f,no:no,id:id,name:name,box:box,dur:dur,own:o.own,full:o.full,spec:{el:spec[0],steps:spec[1],enter:spec[2],hold:spec[3],exit:spec[4]},draw:draw})}
+/* 연출(o.act)을 여러 개 고르면 고른 순서대로 이어 그림. 저장값 '동작,동작' 을 쪼개 동작마다 따로 그리고(동작 하나면 그대로), 길이는 각 동작 길이의 합 (o.by[동작].dur, 없으면 기본 길이) */
+function seqFix(key,by,dur,draw){var L=function(){var r=(K.O.opt||{})[key];return r==null?null:String(r).split(',')},dOf=function(code){var b=(by||{})[code]||{};return 'dur' in b?b.dur:dur};
+  var fn=function(t,w,h){var l=L();if(!l||l.length<2)return draw(t,w,h);var s=0;for(var i=0;i<l.length;i++){var d=dOf(l[i]);if(t<s+d||i===l.length-1){var OO=K.O.opt,old=OO[key];OO[key]=l[i];try{draw(t-s,w,h)}finally{OO[key]=old}return}s+=d}};
+  return{draw:fn,L:L,dOf:dOf}}
+function D(f,no,id,name,box,dur,spec,draw,o){spec=spec.split('|');o=o||{};var qk=o.act||o.seqKey,qb=o.by||o.seqBy,sq=qk&&qb?seqFix(qk,qb,dur,draw):null;if(sq)draw=sq.draw;clips.push({f:f,no:no,id:id,name:name,box:box,dur:dur,own:o.own,full:o.full,spec:{el:spec[0],steps:spec[1],enter:spec[2],hold:spec[3],exit:spec[4]},draw:draw});
+  if(sq)Object.defineProperty(clips[clips.length-1],'dur',{get:function(){var l=sq.L();if(l&&l.length>1)return l.reduce(function(a,k){return a+sq.dOf(k)},0);return dur},enumerable:true,configurable:true})}
 var OUT=.3;
 function total(c,exit,x){return c.dur+(x||0)+(exit!==false&&!c.own?OUT:0)}
 /* 모션이 놓이는 크기 s 와 자리 e,f */
@@ -329,7 +334,10 @@ clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,tk:tk,list:list,G:G,
 var reg=0,sig=function(q){return q.k+':'+(q.l||[]).map(function(e){return e[0]}).join()},cur=function(key){return(K.O.opt||{})[key]};
 K.one=function(key,ids,os){reg=1;var at=function(){var i=ids.indexOf(cur(key));return i<0?0:i},m={},seen={},keys={};
   os.forEach(function(o){Object.keys(o||{}).forEach(function(k){keys[k]=1});((o||{}).opts||[]).forEach(function(q){if(q&&!seen[sig(q)]){seen[sig(q)]=1;(m.opts=m.opts||[]).push(q)}})});
-  Object.keys(keys).forEach(function(k){if(k!=='opts')Object.defineProperty(m,k,{enumerable:true,get:function(){if(reg){var none=0;for(var i=0;i<os.length;i++){var v=(os[i]||{})[k];if(v)return v;if(v===undefined)none=1}if(none)return}return(os[at()]||{})[k]}})});return m};
+  Object.keys(keys).forEach(function(k){if(k!=='opts')Object.defineProperty(m,k,{enumerable:true,get:function(){if(reg){var none=0;for(var i=0;i<os.length;i++){var v=(os[i]||{})[k];if(v)return v;if(v===undefined)none=1}if(none)return}return(os[at()]||{})[k]}})});
+  /* 고르기는 순서 선택(번호)으로, 동작마다 길이·구간을 by 에 모아 연출 여러 개를 이어 그림(seqFix) */
+  m.opts=(m.opts||[]).map(function(q){return q&&q.k===key&&q.type==='seg'?Object.assign({},q,{type:'mseq'}):q});var by={};os.forEach(function(o,i){var e={};['dur','parts','box'].forEach(function(k){if(o&&k in o)e[k]=o[k]});if(ids[i]!=null)by[ids[i]]=e});if(ids.length)by['']=by[ids[0]]||{};m.seqKey=key;m.seqBy=by;
+  return m};
 /* 같은 이름인데 고를 값이 다른 고르기는 이름을 나눔 */
 K.ren=function(o,map){return Object.assign({},o,{opts:((o||{}).opts||[]).map(function(q){return map[q.k]?Object.assign({},q,{k:map[q.k]}):q})})};
 K.acts=function(key,names,by){reg=0;var c=K.clips[K.clips.length-1],first=names[0][0],mem={},
