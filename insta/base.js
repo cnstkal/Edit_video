@@ -4,7 +4,7 @@ const {O,clamp,lerp,E,S,IO,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,ic,wrap,pres
 K.FOLD=['','01_feed','02_story','03_reels','04_create','05_comments','06_dm','07_profile','08_search','09_activity_settings','10_assets'];
 const opt=(k,d)=>(O.opt||{})[k]||d||'',ly=()=>opt('ly'),lb=f=>{if(!ly()||ly()==='bg')f()},lp=f=>{if(!ly()||ly()==='ph')f()},lt=f=>{if(!ly()||ly()==='tx')f()},lu=f=>{if(!ly()||ly()==='ui')f()};
 const seg=(k,n,l)=>({k,n,type:'seg',v:'',l}),LY=seg('ly','저장할 레이어',[['','전체'],['bg','바탕만'],['ph','사진만'],['tx','글만'],['ui','버튼·메뉴만']]);
-const F=(f,id,name,box,dur,sp,rl,draw,o)=>{o=o||{};sp=sp.split('|');K.D(f,K.clips.length+1,id,name,box,dur,[sp[0],sp[1],sp[2],'',sp[3]].join('|'),(t,w,h)=>{SF.setDK(0);draw(t,w,h)},o);const c=K.clips[K.clips.length-1];c.rl=rl;c.src='';c.parts=o.parts||null;c.ond=0;c.opts=(o.opts||[]).concat(box===Z?[LY]:[])};
+const F=(f,id,name,box,dur,sp,rl,draw,o)=>{o=o||{};sp=sp.split('|');K.D(f,K.clips.length+1,id,name,box,dur,[sp[0],sp[1],sp[2],'',sp[3]].join('|'),(t,w,h)=>{SF.setDK(0);draw(t,w,h)},o);const c=K.clips[K.clips.length-1];c.rl=rl;c.src='';c.parts=o.parts||null;c.ond=0;c.opts=(o.opts||[]).concat(box===Z?[LY]:[]);if(o.act)acts(c,o)};
 let bc=null;
 /* dk 1 이면 위 상태 막대가 흰색(스토리·릴스) */
 const V=(f,id,n,d,sp,rl,fn,o)=>F(f,id,n,Z,d,sp,rl,t=>{bc=o&&o.dk?W:null;scr(()=>{fn(t);if(bc!=='x')lu(()=>PH.bar(bc||ink()))},{bar:0})},o),bar=c=>bc=c||ink(),DIR=(a,b)=>seg('dir','동작',[['',a],['x',b]]);
@@ -50,6 +50,14 @@ const top=(ti,o)=>{o=o||{};if(o.back!==0)ib(o.x?'x':'back',28,82,26,{p:o.pb,c:o.
 const toast=(k,s,o)=>{o=o||{};if(k<=.005)return;const y=o.y||712;G({a:c01(k*2),dy:(1-k)*40},()=>{lu(()=>rr(12,y,369,50,13,O.dark?'#f5f5f5':'#262626'));tl(s,28,y+31,15,500,O.dark?'#111':W,'left',o.r?250:330);if(o.r)tl(o.r,365-tw(o.r,15,600),y+31,15,600,O.dark?'#0064d1':'#6bb8ff')})};
 const spin=(x,y,r,t,c)=>lu(()=>PO.spin(x,y,r,t,c||sb())),push=(k,A,B)=>{k=K.ts(k);const u=k>.997?1:c01(k);if(u<1)G(K.bk(u,110),()=>{A();lb(()=>G({a:.12*u},()=>rr(-2,-2,397,860,0,'#000')))});if(k>.001)G(K.go(u,393),()=>clip(0,0,393,852,0,B))};
 const ty=(t,a,s,r)=>KY.ty(t,a,KY.strokes(s),r||11),kb=(k,y,o)=>{if(k>.005)lu(()=>G({dy:(1-c01(k))*350},()=>KY.kb(KT,Object.assign({l:O.lang==='en'?'en':'ko',hits:(y||{}).h,sh:(y||{}).sh},o))))};
+/* 동작이 여럿인 모션 하나. o.act 동작을 고르는 옵션 이름(그리기 함수가 switch 로 나눠 그림), o.by[동작]={dur,parts,sp,box,str} 기본 동작과 다른 길이·구간·설명.
+   on('동작 동작',옵션) 그 동작에서만 보이는 옵션('-' 는 기본 동작) */
+const on=(v,o)=>Object.assign({},o,{on:v.split(' ')});
+function acts(c,o){const mem={},now=()=>opt(o.act),by=()=>o.by[now()]||{},g=(k,get,set)=>Object.defineProperty(c,k,{get,set:set||(()=>{}),enumerable:true,configurable:true}),own={dur:c.dur,parts:c.parts,box:c.box,spec:c.spec};c.act=o.act;
+ ['dur','parts','box'].forEach(k=>g(k,()=>k in by()?by()[k]:own[k]));g('stretch',()=>!!by().str);g('spec',()=>{const s=by().sp;if(!s)return own.spec;const p=s.split('|');return{el:p[0],steps:p[1],enter:p[2],hold:'',exit:p[3]}});
+ /* 훑어 얻은 값(머무는 자리·스크롤)은 동작마다 따로 */
+ ['hold','live','roll','str','loop'].forEach(k=>g(k,()=>(mem[now()]||{})[k],v=>{(mem[now()]=mem[now()]||{})[k]=v}));
+ c.shown=()=>c.opts.filter(q=>!q.on||q.on.includes(now()||'-'))}
 const ask=(t,o,a,b,n)=>{lu(()=>rr(-2,-2,397,860,0,`rgba(0,0,0,${.32*(E(t,a,.22)-E(t,b,.22))})`));PO.run(t,o,a,b,n)};
-window.IG={ask,bar,O,W,RD,BL,GR,YL,Z,KT,c01,opt,lb,lp,lt,lu,seg,F,V,DIR,NVO,bgc,LN,fil,shc,sb,lk,bg,q,p2,vb,US,un,nm,face,ring,av,pic,movie,tl,tm,para,cnt,roll,btn,ib,sw,heart,big,nav,dim,sheet,sh,list,top,toast,spin,push,ty,kb,cut,tp,IOe,TI};
+window.IG={on,ask,bar,O,W,RD,BL,GR,YL,Z,KT,c01,opt,lb,lp,lt,lu,seg,F,V,DIR,NVO,bgc,LN,fil,shc,sb,lk,bg,q,p2,vb,US,un,nm,face,ring,av,pic,movie,tl,tm,para,cnt,roll,btn,ib,sw,heart,big,nav,dim,sheet,sh,list,top,toast,spin,push,ty,kb,cut,tp,IOe,TI};
 })();

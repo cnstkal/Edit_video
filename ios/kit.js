@@ -118,14 +118,14 @@ function scanA(c,cb){var q=sc0(c),off=false;(function go(){if(off)return;var n=p
 function en(f,t,a,g){if(used)used.en=1;return O.still?(t>=a-.35?1:0):f.apply(null,[t,a+g].concat([].slice.call(arguments,4)))}
 function dif(a,b){var s=0,i;for(i=0;i<a.length;i+=4){var p=a[i+3]/255,q=b[i+3]/255;s+=Math.abs(a[i]*p-b[i]*q)+Math.abs(a[i+1]*p-b[i+1]*q)+Math.abs(a[i+2]*p-b[i+2]*q)+Math.abs(a[i+3]-b[i+3])}return s/a.length/255}
 /* 길이를 늘릴 때 머물 자리 찾기: 사라지거나 처음으로 돌아가는 모션은 한가운데, 나머지는 끝 */
-function still(c,F,v){c.hold=null;c.live=0;c.str=STR[c.sid||c.id];c.loop=/^effect_(ball|conf|fire|cele|shoot|laser|love|echo|spot)/.test(c.sid||c.id);if(c.free||c.roll||c.str||c.loop)return;var n=F.length-1,m=0,i,al=function(d){var s=0;for(var j=3;j<d.length;j+=4)s+=d[j];return s},A=F.map(al),mx=Math.max.apply(0,A),df=F.map(function(f){return dif(f,F[0])});m=Math.max.apply(0,df);
+function still(c,F,v){c.hold=null;c.live=0;c.str=STR[c.id]||c.stretch;c.loop=/^effect_(ball|conf|fire|cele|shoot|laser|love|echo|spot)/.test(c.id);if(c.free||c.roll||c.str||c.loop)return;var n=F.length-1,m=0,i,al=function(d){var s=0;for(var j=3;j<d.length;j+=4)s+=d[j];return s},A=F.map(al),mx=Math.max.apply(0,A),df=F.map(function(f){return dif(f,F[0])});m=Math.max.apply(0,df);
   if(!(A[n]<mx*.35||m>.012&&df[n]<m*.25))return;
   var b=null,bs=-1;for(i=2;i<n-1;i++){var z=dif(F[i],F[i-1])+dif(F[i],F[i+1]),s=(A[n]<mx*.35?A[i]/mx:df[i]/m)-z/Math.max(m,.01)*1.5+(c.parts&&i/n*c.dur>=c.parts[0]&&i/n*c.dur<=c.parts[1]?.15:0)+i/n*.05;if(s>bs){bs=s;b=i}}
   if(b==null)return;c.hold=c.dur*b/n;
   /* 머무는 동안 시계·파형이 계속 움직여도 되는 모션인지 확인 */
   var bad=0;c.live=1;[b/n*c.dur+.02].concat([.35,.7,1].map(function(k){return c.hold+(c.dur-c.hold)*k})).forEach(function(t,j){render(v,c,t,{exit:false});var a=v.getImageData(0,0,48,96).data;render(v,c,j?t+3:t+1.5,{exit:false,x:3});if(dif(a,v.getImageData(0,0,48,96).data)>.02)bad=1});if(bad)c.live=0}
 /* 진행 막대나 길 안내처럼 천천히 이어지는 모션: 길이에 맞춰 늘어남 */
-var STR={'maps-navigation-drive':1,'maps-walking-navigation':1,'dynamic-island-maps-progress':1,'airdrop-progress':1,'airdrop-accept-progress':1,'safari-download-progress':1,'safari-asset-page':1,'calendar-now-line':1,'safari-download-list':1,'ig-story-auto':1,'ig-asset-progress':1};
+var STR={'maps-navigation-drive':1,'maps-walking-navigation':1,'dynamic-island-maps-progress':1,'airdrop-progress':1,'airdrop-accept-progress':1,'safari-download-progress':1,'safari-asset-page':1,'calendar-now-line':1,'safari-download-list':1};
 /* ── 그룹: 투명도·크기·이동을 묶음 전체에 한 번에 적용 ── */
 function G(o,fn){
   var a=o.a==null?1:clamp(o.a,0,1);if(a<=.003||o.s===0)return;
@@ -311,23 +311,14 @@ function render(ctx,c,t,o){
   O.key=!!(o.bg||o.key);if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,W,H)}
   var q0=base(W,H,c,o.vp),w=q0.w,h=q0.h,s=q0.s;box0=w;var k=o.exit!==false&&!c.own?E(t,c.dur+xx,OUT):0,cx=w/2,cy=h/2;
   x.setTransform(s,0,0,s,q0.e,q0.f);
-  G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){var q=Math.min(t,c.dur+xx);if(xx&&!c.free){if(c.loop){var T=c.dur+xx,m=Math.max(1,Math.round(T/c.dur));q=q>=T?c.dur:q/T*m*c.dur%c.dur}else if(STR[c.sid||c.id])q*=c.dur/(c.dur+xx);else if(c.hold==null)X=xx;else if(c.live){X=xx;H=c.hold}else q=q<c.hold?q:q<c.hold+xx?c.hold:q-xx}
+  G({a:1-k,s:1-.05*k,x:cx,y:cy},function(){var q=Math.min(t,c.dur+xx);if(xx&&!c.free){if(c.loop){var T=c.dur+xx,m=Math.max(1,Math.round(T/c.dur));q=q>=T?c.dur:q/T*m*c.dur%c.dur}else if((STR[c.id]||c.stretch))q*=c.dur/(c.dur+xx);else if(c.hold==null)X=xx;else if(c.live){X=xx;H=c.hold}else q=q<c.hold?q:q<c.hold+xx?c.hold:q-xx}
     act=true;inT=0;try{c.draw(q,w,h)}finally{act=false;X=0;H=null}});c.hit=hit;
   x.setTransform(1,0,0,1,0,0);
 }
 /* 이 안에서 그린 색·글자는 수정 탭 목록에 넣지 않음(기본 그림용) */
 function quiet(f){var a=act;act=false;try{return f()}finally{act=a}}
 /* 소리용: 그리기 코드가 K.at('이름',초)로 알려 주는 시각과, 모션 안 시각 a 가 늘린 영상(xx초 더 긴)에서 나타나는 시각들 */
-function when(c,xx,a){if(!xx||c.free)return[a];var T=c.dur+xx;if(c.loop){var m=Math.max(1,Math.round(T/c.dur)),r=[];for(var j=0;j<m;j++)r.push((a/c.dur+j)*T/m);return r}if(STR[c.sid||c.id])return[a*T/c.dur];return[c.hold!=null&&a>c.hold?a+xx:a]}
-/* 비슷한 모션 여러 개를 한 칸으로: join(새 id, 이름, [옵션 열쇠, 옵션 이름], [[원래 id, 고르기 이름],…]). 첫째가 기본.
-   그리기·길이·구간·옵션·소리는 고른 모션 것을 그대로 쓰고, 이어서 목록과 마지막에 보던 모션은 K.MOVE 로 옮긴다. 앱의 모션 파일을 모두 불러온 뒤에 부른다 */
-function join(id,name,q,L){var B=L.map(function(e){var c=clips.find(function(z){return z.id===e[0]});if(!c)throw new Error('join '+e[0]);return c}),val=function(i){return i?L[i][0]:''},
-  act=function(){var v=(O.opt||{})[q[0]],i=v?L.findIndex(function(e){return e[0]===v}):0;return B[i<0?0:i]},seg={k:q[0],n:q[1],type:'seg',v:'',re:1,l:L.map(function(e,i){return[val(i),e[1]]})},all=[seg],
-  own={id:id,name:name,f:B[0].f,no:B[0].no,joined:1};B.forEach(function(c){(c.opts||[]).forEach(function(o){if(!all.some(function(z){return z.k===o.k}))all.push(o)})});own.opts=all;
-  own.shown=function(){var c=act();return[seg].concat(c.shown?c.shown():c.opts||[])};
-  var P=new Proxy({},{get:function(_,k){if(k==='sid'){var c=act();return c.sid||c.id}return k in own?own[k]:act()[k]},set:function(_,k,v){if(k in own)own[k]=v;else act()[k]=v;return true},has:function(_,k){return k in own||k in act()}});
-  clips.splice(clips.indexOf(B[0]),1,P);B.slice(1).forEach(function(c){clips.splice(clips.indexOf(c),1)});
-  var M=window.K.MOVE=window.K.MOVE||{};L.forEach(function(e,i){if(e[0]!==id)M[e[0]]=function(){var r={};r[q[0]]=val(i);return[id,r]}});return P}
-window.K={join:join,ts:ts,go:go,bk:bk,kby:function(y,d){if(!O.nokb)return y;d=d||286;sunk=[y,d];return y+d},kbon:function(){if(used)used.kb=1;return !O.nokb},base:base,mouse:mouse,en:en,still:function(){if(used)used.en=1;return O.still},scanA:scanA,at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,zone:zone,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,F:F,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
+function when(c,xx,a){if(!xx||c.free)return[a];var T=c.dur+xx;if(c.loop){var m=Math.max(1,Math.round(T/c.dur)),r=[];for(var j=0;j<m;j++)r.push((a/c.dur+j)*T/m);return r}if((STR[c.id]||c.stretch))return[a*T/c.dur];return[c.hold!=null&&a>c.hold?a+xx:a]}
+window.K={ts:ts,go:go,bk:bk,kby:function(y,d){if(!O.nokb)return y;d=d||286;sunk=[y,d];return y+d},kbon:function(){if(used)used.kb=1;return !O.nokb},base:base,mouse:mouse,en:en,still:function(){if(used)used.en=1;return O.still},scanA:scanA,at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,zone:zone,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,F:F,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
 clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,tk:tk,list:list,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
 })();

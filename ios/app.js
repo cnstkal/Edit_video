@@ -85,7 +85,7 @@ function more(box,all,n,w){if(all.length<=n+1)return;var r=[].slice.call(all,n),
 function CLO(q){return/(^|[^검])색|저장할 레이어/.test(q.n)}
 function OP(c){return(c.shown?c.shown():c.opts||[]).filter(function(q){return!CLO(q)})}
 /* 수정 탭에 내는 고르기: 전용 칸과, A.ed 를 켠 앱(카카오톡)의 모든 고르기 */
-function inEd(q){return q.type==='ui'||!!A.ed||!!cur.joined}
+function inEd(q){return q.type==='ui'||!!A.ed||!!cur.act}
 /* 연출: 화면 전환 방법과 키보드 표시. 모든 앱 공통이고 그 모션에 있는 것만 보임. ios/kit.js 의 ts·go·bk·kbon 이 적용 */
 function cues(box,u){var add=function(n,k,l){var w=el('div','f opt1'),g=el('div','seg wrap');w.append(el('span','',n));l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',(set[k]||'')===p[0]);b.onclick=function(e){e.stopPropagation();if(busy)return;if(p[0])set[k]=p[0];else delete set[k];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});sync();keep();if(SEQ.on())SEQ.tray();again();later()};g.append(b)});w.append(g);box.append(w)};
   if(!u||u.trs)add('화면 전환','tr',[['','하드 컷'],['f','페이드 인·아웃'],['m','앱 움직임']]);if(u&&u.kb&&hasKb)add('키보드','nokb',[['','표시'],['n','미표시']])}
