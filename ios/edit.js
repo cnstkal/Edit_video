@@ -61,12 +61,14 @@ function places(box,u,c,mk,ctx){var P=half(ctx(function(){return split(c,u)})),n
   if(P.rest.length+P.rp.length){var o=el('details','more'),g=el('div','texts');o.append(el('summary','','잠깐 나오거나 가려진 것 '+(P.rest.length+P.rp.length)+'개'));P.rest.forEach(function(k){g.append(mk(k,get(k)))});o.append(g);if(P.rp.length)H.photos(o,P.rp,{p:u.p,solo:1});box.append(o)}
   if(!n&&!P.rest.length&&!P.rp.length)box.append(el('p','none','이 모션에는 바꿀 '+(M==='t'?'글자가':M==='p'?'사진이':'글자나 사진이')+' 없어요.'));return P}
 /* 목록 항목 더하고 빼기 */
-function lists(box,u){Object.keys(u.l).forEach(function(k){var o=u.l[k].o,l=(H.set.lst[k]||u.l[k].d).slice(),d=H.sec(box,o.n+' 목록','순서를 바꾸거나 새 '+o.n+'을 더하면 화면 목록에 그대로 나와요. 내용은 아래 그림에서 고쳐요.'),go=function(){H.set.lst[k]=l;H.keep();H.edit();H.list()};
-  l.forEach(function(i,n){var r=el('div','lsr'),t=o.t(i),up=btn('↑',function(){l.splice(n-1,0,l.splice(n,1)[0]);go()}),x=btn('빼기',function(){l.splice(n,1);go()});up.disabled=!n;x.disabled=l.length<2;up.setAttribute('aria-label',t+' 위로');x.setAttribute('aria-label',t+' 빼기');r.append(el('b','',(n+1)+'. '+t),up,x);d.append(r)});
+/* 카카오 채팅 목록: 고른 연출에 맞춰 방마다 단추(어느 방을 밀지·길게 누를지·나갈지) */
+var ROOMACT=[['chats-swipe','sw','밀기'],['chats-menu','lp','길게'],['chats-leave','lv','나가기']];
+function lists(box,u,c){Object.keys(u.l).forEach(function(k){var o=u.l[k].o,l=(H.set.lst[k]||u.l[k].d).slice(),d=H.sec(box,o.n+' 목록','순서를 바꾸거나 새 '+o.n+'을 더하면 화면 목록에 그대로 나와요. 내용은 아래 그림에서 고쳐요.'),go=function(){H.set.lst[k]=l;H.keep();H.edit();H.list()};
+  l.forEach(function(i,n){var r=el('div','lsr'),t=o.t(i),up=btn('↑',function(){l.splice(n-1,0,l.splice(n,1)[0]);go()}),x=btn('빼기',function(){l.splice(n,1);go()});up.disabled=!n;x.disabled=l.length<2;up.setAttribute('aria-label',t+' 위로');x.setAttribute('aria-label',t+' 빼기');r.append(el('b','',(n+1)+'. '+t));if(c&&c.id==='ka-chats-open'&&k==='kcl'){var on=String(H.set.opt.jn_cl||'').split(',');ROOMACT.forEach(function(a){if(on.indexOf(a[0])<0)return;var now=H.set.opt[a[1]],sel=(l.indexOf(now)<0?l[Math.min(1,l.length-1)]:now)===i,q=btn(a[2],function(){H.set.opt[a[1]]=i;K.mark();H.keep();H.edit();H.list()},sel?'ghost sel':'ghost');q.setAttribute('aria-pressed',sel);q.setAttribute('aria-label',t+' '+a[2]);r.append(q)})}r.append(up,x);d.append(r)});
   var a=el('div','acts');a.append(btn('새 '+o.n+' 추가',function(){var m=(H.set.lsn||0)+1;H.set.lsn=m;l.unshift('n'+m);go()},'main'));if(H.set.lst[k])a.append(btn('처음 목록으로',function(){delete H.set.lst[k];H.keep();H.edit();H.list()}));d.append(a)})}
 /* APP.nopic 에 든 모션(카카오톡 통화 화면)은 사진 칸을 만들지 않고 글·초 칸만 둠 */
 function nopic(c,u){var NP=window.APP&&window.APP.nopic;if(!NP||!NP.test(c.id))return u;return Object.assign({},u,{p:{},F:u.F.map(function(d){return d.filter(function(e){return !e.p})})})}
-function edit(box,u,c,m){M=m||null;u=nopic(c,u);if(c.form){form(box,c);return}if(M!=='p')lists(box,u);var d=H.sec(box,M==='p'?'이미지':M==='t'?'텍스트':'문구·사진','그림은 바뀌는 자리를 보여 줘요. 아래 칸에서 고쳐요.');
+function edit(box,u,c,m){M=m||null;u=nopic(c,u);if(c.form){form(box,c);return}if(M!=='p')lists(box,u,c);var d=H.sec(box,M==='p'?'이미지':M==='t'?'텍스트':'문구·사진','그림은 바뀌는 자리를 보여 줘요. 아래 칸에서 고쳐요.');
   var P=places(d,u,c,function(k,v){return H.word(k,v,'문구')},function(f){return f()});
   if(M!=='t')H.many(d,Object.keys(u.p).filter(function(k){return k.indexOf('tk_')}));
   if(M!=='p'&&Object.keys(P.V).length)d.append(btn('문구 처음으로 되돌리기',function(){Object.keys(P.V).forEach(function(k){delete H.set.edit[k]});K.mark();H.keep();H.edit();H.list()},'ghost wide'));}

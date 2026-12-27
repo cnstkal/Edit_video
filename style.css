@@ -84,3 +84,5 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:p
 
 /* 수정 칸 글 입력은 길어도 언제나 두 칸씩(사용자 요청) */
 .plc .texts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lsr .ghost.sel{background:var(--ac);color:#fff}
+.lsr{flex-wrap:wrap}.lsr b{flex:1 1 90px}.lsr .ghost{margin-left:0}
