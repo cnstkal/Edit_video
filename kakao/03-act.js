@@ -39,7 +39,7 @@ sn_plus:{len:r=>{const z=r.to;if(!z)return[3.600,3.600];const d=z.k==='p'||z.k==
 sn_call:{len:r=>{const q=callT(r);return[q.end+1.400,q.end+.5]},draw:c=>{const {t,a,r}=c,v=r.v==='v',inc=!!r.in,q=callT(r),cn=a+q.c,end=a+q.end,out=c01(S(t,end+.15,.4,1)),b=a+1.400;
   if(!inc){const s=S(t,a+.4,.42,1)-S(t,b,.35,1);if(t<b+.6){c.room(c.g?{}:{hp:{call:press(t,a+.17)}});A.pick(t,a+.4,b,v,s);if(!c.g)tp(318,80,t,a+.25);tp(196,v?770:688,t,b-.050)}else c.room()}else c.room();
   const k=inc?c01(S(t,a+.2,.4,1)):c01(S(t,b+.1,.45,1)),on=t>cn;if(k<=.002||out>=.999)return;
-  G({a:c01(k*1.500)*(1-out),dy:(1-k)*40},()=>{const w=c01(E(t,cn,.25));call(t,{st:on?t>end?K.F('통화 종료','Call ended'):mm(t-cn):r.no&&t>end&&!inc?K.F('통화 종료','Call ended'):inc?v?K.F('페이스톡','FaceTalk'):K.F('보이스톡','VoiceTalk'):K.F('연결 중','Connecting'),dots:1-c01(E(t,cn-.1,.3)),v:v?S(t,cn,.5,1):0,ui:inc?w:1,bt:inc&&!on?0:1,ring:inc?[1-w,0,press(t,cn-.13)]:null,fc:v&&!inc,p:{end:press(t,end-.13)},over:()=>{if(v&&on)A.self(t,1,{a:c01(S(t,cn,.5,1))})}})});
-  I.bar(k>.5&&out<.5?W:null);if(inc&&!r.no)tp(271.500,772,t,cn-.050);if(!inc||!r.no)tp(196.500,778.500,t,end-.050)}}};
+  G({a:c01(k*1.500)*(1-out),dy:(1-k)*40},()=>{const w=c01(E(t,cn,.25));call(t,{st:on?t>end?K.F('통화 종료','Call ended'):mm(t-cn):r.no&&t>end&&!inc?K.F('통화 종료','Call ended'):inc?v?K.F('페이스톡','FaceTalk'):K.F('보이스톡','VoiceTalk'):K.F('연결 중','Connecting'),dots:1-c01(E(t,cn-.1,.3)),v:v?S(t,cn,.5,1):0,vt:v,go:!v&&on?w:0,ui:inc?w:1,bt:inc&&!on?0:1,ring:inc?[1-w,0,press(t,cn-.13)]:null,fc:v&&!inc,p:{end:press(t,end-.13)},over:()=>{if(v&&on)A.self(t,1,{a:c01(S(t,cn,.5,1))})}})});
+  I.bar(k>.5&&out<.5?inc&&!on?'#191919':W:null);if(inc&&!r.no)tp(A.CP.yes[0],A.CP.yes[1],t,cn-.050);if(!r.no||(!inc&&r.no!=='m'))tp(196.500,778.500,t,end-.050)}}};
 A.TKS.ext=X;
 })();
