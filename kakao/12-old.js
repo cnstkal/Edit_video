@@ -23,3 +23,5 @@ const B=['ka-room-','ka-msg-','ka-drawer','ka-notice','ka-photo-','ka-video-','k
  K.clips.forEach(c=>{const one=ONE.includes(c.id),g=GRP.includes(c.id);if(!one&&!g)return;const add=[];if(one)add.push(ed(false,g?'1:1 대화 (위에서부터 차례대로)':'대화 (위에서부터 차례대로)'));if(g)add.push(ed(true,'단톡 대화 (위에서부터 차례대로)'));
   const o=c.opts,s=c.shown,m=c.mine;c.opts=o.concat(add);c.shown=()=>(s?s():o).filter(q=>q.k!=='talk'&&q.k!=='gtalk').concat(add);
   c.mine=t=>{if(m&&m(t))return true;const z=x=>String(x||'').replace(/\s/g,''),v=z(t);if(!v)return false;return[0,1].some((grp,i)=>{if(i===0&&!one||i===1&&!g)return false;const r=(O=>Array.isArray(O)?O:Q.from(i===1))((K.O.opt||{})[i?'gtalk':'talk']);return r.some(x=>{const y=z(x.x);return y&&(y.includes(v)||v.length>1&&y.includes(v.slice(0,-1)))})})}})})();
+/* 알림 배너·홈 화면도 수정 탭에서 따로 묶이게 이름표를 남김 */
+(function(){const b=PH.ban,w=window.HM&&HM.wall;PH.ban=function(k){if(k>.003)KS.v='알림';return b.apply(this,arguments)};if(w)HM.wall=function(){KS.v='홈 화면';return w.apply(this,arguments)}})();
