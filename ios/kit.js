@@ -340,8 +340,16 @@ K.acts=function(key,names,by){reg=0;var c=K.clips[K.clips.length-1],first=names[
   def('stretch',function(){return false});
   /* 훑어 얻은 값(머무는 자리·스크롤)은 동작마다 따로 */
   ['hold','live','roll','str','loop','hit'].forEach(function(k){def(k,function(){return(mem[oid()]||{})[k]},function(v){(mem[oid()]=mem[oid()]||{})[k]=v})});
-  c.opts=[{k:key,n:'보여 줄 것',type:'seg',v:'',re:1,l:names.map(function(e,i){return[i?e[0]:'',e[1]]})}].concat(c.opts||[]);
-  c.shown=function(){var k=now().k;return c.opts.filter(function(q){return q.k===key||k.indexOf(sig(q))>=0})}};
+  c.opts=[{k:key,n:'보여 줄 것',type:'mseq',v:'',re:1,l:names.map(function(e,i){return[i?e[0]:'',e[1]]})}].concat(c.opts||[]);
+  c.shown=function(){var k=now().k;return c.opts.filter(function(q){return q.k===key||k.indexOf(sig(q))>=0})};
+  /* 고른 동작이 여럿이면 고른 순서대로 이어 그리고 길이는 합침 */
+  var ownD=c.dur;K.seqPlay(c,key,function(code){var b=by[code]||by[first]||{};return 'dur' in b?b.dur:ownD})};
+/* 저장값 '동작,동작' 을 쪼개 동작마다 따로 그림(동작 하나면 그대로). 길이는 각 동작 길이의 합 */
+K.seqPlay=function(c,key,durOf){var base=c.draw,D=Object.getOwnPropertyDescriptor(c,'dur'),prev=D&&D.get,ownV=c.dur;
+  var codes=function(){var r=(K.O.opt||{})[key];return r==null?null:String(r).split(',')};
+  c.draw=function(t,w,h){var L=codes();if(!L||L.length<2)return base(t,w,h);var s=0;for(var i=0;i<L.length;i++){var d=durOf(L[i]);if(t<s+d||i===L.length-1){var O=K.O.opt,old=O[key];O[key]=L[i];try{base(t-s,w,h)}finally{O[key]=old}return}s+=d}};
+  var get0=prev||function(){return ownV};
+  Object.defineProperty(c,'dur',{get:function(){var L=codes();if(L&&L.length>1)return L.reduce(function(a,k){return a+durOf(k)},0);return get0()},set:function(){},enumerable:true,configurable:true})};
 /* 옛 저장 값 잇기: mv={옛 id:[합친 id,열쇠,값]}, rn=[[옛 id,옛 이름,새 이름]], order=합치기 전 모션 순서. app 은 저장 열쇠 */
 K.moved=function(app,mv,rn,order){var M=K.MOVE=K.MOVE||{},ids=Object.keys(mv);rn.forEach(function(r){if(ids.indexOf(r[0])<0)ids.push(r[0])});
   ids.forEach(function(id){M[id]=function(o){var v=mv[id],n={};rn.forEach(function(r){if(r[0]===id&&o[r[1]]!=null)n[r[2]]=o[r[1]]});if(!v)return;n[v[1]]=v[2];return[v[0],n]}});
