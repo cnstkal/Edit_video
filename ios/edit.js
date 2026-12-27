@@ -43,7 +43,7 @@ function half(P){P.S.forEach(function(s){s.g.forEach(function(g){g.all=[];g.e.fo
 /* 칸마다 무엇인지 적는 이름표(KHINT 가 있는 앱: 카카오톡). 채워진 칸도 무슨 칸인지 보이게 */
 var CAP={kc:{n:'방 이름',nu:'안 읽은 수',u:'안 읽은 수',g:'단톡 인원',m:'마지막 메시지',t:'마지막 시각',nt:'새 메시지 시각'}};
 function cap(k,v,title){v=String(v||'');if(title&&v===title)return'이름';if(/^\p{Extended_Pictographic}\uFE0F?$/u.test(v.trim()))return'이모지';var m=/^kc-.*-(nu|nt|n|u|g|m|t)$/.exec(k);if(m)return CAP.kc[m[1]];if(/^kfv?-.*-n$/.test(k))return'친구 이름';if(/^(kbio|kfvb)/.test(k))return'상태메시지';
-  if(/^(오전|오후)?\s*\d{1,2}:\d{2}(\s*[AP]M)?$/.test(v.trim()))return'시각';if(/^(\d{4}년\s*)?\d{1,2}월(\s*\d{1,2}일.*)?$/.test(v.trim()))return'날짜';if(/^[\d,]+$/.test(v.trim()))return'숫자';return'글'}
+  if(/^(오전|오후)?\s*\d{1,2}:\d{2}(\s*[AP]M)?$/.test(v.trim()))return'시각';if(window.KK&&[0,1,2,3,4,5,6,7,8,9].some(function(i){return KK.nm(i)===v}))return'이름';if(/^(\d{4}년\s*)?\d{1,2}월(\s*\d{1,2}일.*)?$/.test(v.trim()))return'날짜';if(/^[\d,]+$/.test(v.trim()))return'숫자';return'글'}
 function named(k,v,i,t){if(!window.KHINT)return i;var w=el('label','cmf');w.append(el('span','',t||cap(k,v)),i);return w}
 /* 화면 자리로 맨 위 시계·탭 숫자·개수를 알려 줌 */
 function where(b,v){if(!b)return cap('',v);if(b[1]<55)return'맨 위 시계';if(b[1]>760)return'아래 탭 빨간 숫자';if(b[1]<175&&b[1]>110)return'폴더 옆 숫자';return'제목 옆 개수'}
