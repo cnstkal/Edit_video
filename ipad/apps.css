@@ -70,3 +70,4 @@
 @container win (min-width:700px){.ap-store .sto>.sc:has(.sfe){display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-content:start}.ap-store .sto>.sc>:not(.sfe){grid-column:1/-1}.ap-store .sto>.sc>div:has(>.sli1){display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.ap-store .sto>.sc>div>.h2,.ap-store .smo{grid-column:1/-1}}
 @container win (min-width:900px){.ap-ftime .pg>.sc>*{max-width:720px;margin-left:auto;margin-right:auto}}
 .dfi{display:grid;place-items:center;overflow:hidden}.dfi svg{width:88%;height:auto}
+@container win (max-width:760px){.nte2 .phd{gap:6px;padding-left:12px;padding-right:12px}.nte2 .phd .gbs button{width:32px}}
