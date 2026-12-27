@@ -57,7 +57,7 @@ const on=(v,o)=>Object.assign({},o,{on:v.split(' ')});
 const sq=k=>{const r=(O.opt||{})[k];return r==null?null:String(r).split(',')},sqDur=(o,own,code)=>{const b=(o.by||{})[code]||{};return 'dur' in b?b.dur:own},
 seqDraw=(o,own,draw)=>(t,w,h)=>{const L=sq(o.act);if(!L||L.length<2)return draw(t,w,h);let s=0;for(let i=0;i<L.length;i++){const d=sqDur(o,own,L[i]);if(t<s+d||i===L.length-1){const old=O.opt[o.act];O.opt[o.act]=L[i];try{draw(t-s,w,h)}finally{O.opt[o.act]=old}return}s+=d}};
 function acts(c,o){const mem={},now=()=>opt(o.act),by=()=>o.by[now()]||{},g=(k,get,set)=>Object.defineProperty(c,k,{get,set:set||(()=>{}),enumerable:true,configurable:true}),own={dur:c.dur,parts:c.parts,box:c.box,spec:c.spec};c.act=o.act;
- c.opts=c.opts.map(q=>q.k===o.act&&q.type==='seg'?Object.assign({},q,{type:'mseq'}):q);
+ c.opts=c.opts.map(q=>q.k===o.act&&q.type==='seg'?Object.assign({},q,{type:'mseq'}):q);c.segKey=o.act;c.segDur=code=>sqDur(o,own.dur,code);
  ['parts','box'].forEach(k=>g(k,()=>sq(o.act)&&sq(o.act).length>1&&k==='parts'?null:(k in by()?by()[k]:own[k])));g('dur',()=>{const L=sq(o.act);if(L&&L.length>1)return L.reduce((a,code)=>a+sqDur(o,own.dur,code),0);return 'dur' in by()?by().dur:own.dur});g('stretch',()=>!!by().str);g('spec',()=>{const s=by().sp;if(!s)return own.spec;const p=s.split('|');return{el:p[0],steps:p[1],enter:p[2],hold:'',exit:p[3]}});
  /* 훑어 얻은 값(머무는 자리·스크롤)은 동작마다 따로 */
  ['hold','live','roll','str','loop'].forEach(k=>g(k,()=>(mem[now()]||{})[k],v=>{(mem[now()]=mem[now()]||{})[k]=v}));

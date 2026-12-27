@@ -294,6 +294,7 @@ function seqFix(key,by,dur,draw){var L=function(){var r=(K.O.opt||{})[key];retur
   var fn=function(t,w,h){var l=L();if(!l||l.length<2)return draw(t,w,h);var s=0;for(var i=0;i<l.length;i++){var d=dOf(l[i]);if(t<s+d||i===l.length-1){var OO=K.O.opt,old=OO[key];OO[key]=l[i];try{draw(t-s,w,h)}finally{OO[key]=old}return}s+=d}};
   return{draw:fn,L:L,dOf:dOf}}
 function D(f,no,id,name,box,dur,spec,draw,o){spec=spec.split('|');o=o||{};var qk=o.act||o.seqKey,qb=o.by||o.seqBy,sq=qk&&qb?seqFix(qk,qb,dur,draw):null;if(sq)draw=sq.draw;clips.push({f:f,no:no,id:id,name:name,box:box,dur:dur,own:o.own,full:o.full,spec:{el:spec[0],steps:spec[1],enter:spec[2],hold:spec[3],exit:spec[4]},draw:draw});
+  if(sq){clips[clips.length-1].segKey=qk;clips[clips.length-1].segDur=sq.dOf}
   if(sq)Object.defineProperty(clips[clips.length-1],'dur',{get:function(){var l=sq.L();if(l&&l.length>1)return l.reduce(function(a,k){return a+sq.dOf(k)},0);return dur},enumerable:true,configurable:true})}
 var OUT=.3;
 function total(c,exit,x){return c.dur+(x||0)+(exit!==false&&!c.own?OUT:0)}
@@ -356,7 +357,7 @@ K.acts=function(key,names,by){reg=0;var c=K.clips[K.clips.length-1],first=names[
 K.seqPlay=function(c,key,durOf){var base=c.draw,D=Object.getOwnPropertyDescriptor(c,'dur'),prev=D&&D.get,ownV=c.dur;
   var codes=function(){var r=(K.O.opt||{})[key];return r==null?null:String(r).split(',')};
   c.draw=function(t,w,h){var L=codes();if(!L||L.length<2)return base(t,w,h);var s=0;for(var i=0;i<L.length;i++){var d=durOf(L[i]);if(t<s+d||i===L.length-1){var O=K.O.opt,old=O[key];O[key]=L[i];try{base(t-s,w,h)}finally{O[key]=old}return}s+=d}};
-  var get0=prev||function(){return ownV};
+  c.segKey=key;c.segDur=durOf;var get0=prev||function(){return ownV};
   Object.defineProperty(c,'dur',{get:function(){var L=codes();if(L&&L.length>1)return L.reduce(function(a,k){return a+durOf(k)},0);return get0()},set:function(){},enumerable:true,configurable:true})};
 /* 옛 저장 값 잇기: mv={옛 id:[합친 id,열쇠,값]}, rn=[[옛 id,옛 이름,새 이름]], order=합치기 전 모션 순서. app 은 저장 열쇠 */
 K.moved=function(app,mv,rn,order){var M=K.MOVE=K.MOVE||{},ids=Object.keys(mv);rn.forEach(function(r){if(ids.indexOf(r[0])<0)ids.push(r[0])});
