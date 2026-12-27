@@ -16,7 +16,7 @@ function form(box,c){var f=c.form,d=H.sec(box,f.n),m=f.more,pic=function(k,n){if
   if(M!=='p')d.append(btn('문구 처음으로 되돌리기',function(){f.l.forEach(function(e){if(e[0]==='text')delete H.set.edit[e[1]]});K.mark();H.keep();H.edit();H.list()},'ghost wide'))}
 /* ── 살핀 결과에서 부분 나누기 ── */
 function split(c,u){var q=K.base(48,96,c),w=q.w,h=q.h,V={},ph=w<500;u=only(c,u);u=plain(u);
-  Object.keys(u.t).forEach(function(k){V[k]=O.edit[k]!=null?O.edit[k]:u.t[k]});u.raw.concat(u.emo).forEach(function(k){V['~'+k]=k});var ks=Object.keys(V).filter(function(k){return V[k].trim()}),kn=ks.filter(function(k){return !u.tk[k]});
+  Object.keys(u.t).forEach(function(k){V[k]=O.edit[k]!=null?O.edit[k]:u.t[k]});u.raw.concat(u.emo).forEach(function(k){V['~'+k]=k});var ks=Object.keys(V).filter(function(k){return V[k].trim()||u.keep[k]}),kn=ks.filter(function(k){return !u.tk[k]});
   var fr=u.F.map(function(d){return d.map(function(e){var b=e.b;if(b[2]<4||b[0]>w-4||b[3]<4||b[1]>h-4)return null;if(e.p)return e.p.indexOf('tk_')?{k:['p:'+e.p],b:b,z:e.z}:null;
       if(b[0]<-6||b[2]>w+6)return null;if(e.tk&&e.tk.length)return{k:e.tk,b:b,z:e.z};var s=e.s.trim(),m=kn.filter(function(k){var v=V[k].trim();return v===s});if(!m.length){m=kn.filter(function(k){var v=V[k].trim(),i=s.indexOf(v);return v.length>1&&i>=0&&!(/\d/.test(v[0])&&/[\d,.]/.test(s[i-1]||''))||s.length>1&&v.length>s.length&&v.indexOf(s)>=0});m=m.filter(function(k){return !m.some(function(j){return j!==k&&V[j].length>V[k].length&&V[j].indexOf(V[k].trim())>=0})})}return m.length?{k:m,b:b,z:e.z}:null}).filter(Boolean)});
   /* 장면 고르기: 아직 안 나온 칸이 많이 보이고 멈춰 있는 순간부터 */
@@ -26,7 +26,7 @@ function split(c,u){var q=K.base(48,96,c),w=q.w,h=q.h,V={},ph=w<500;u=only(c,u);
     G.forEach(function(g){g.e.sort(function(a,b){var y=(a.b[1]+a.b[3]-b.b[1]-b.b[3])/2;return Math.abs(y)<9?a.b[0]-b.b[0]:y});g.e.forEach(function(e){e.k.forEach(function(k){done[k]=1})})});
     S.push({t:c.dur*best/36,g:G,w:w,h:h})}
   S.sort(function(a,b){return a.t-b.t});/* 한 번도 그려지지 않은 글자는 칸을 만들지 않음 */
-  var sn=Object.keys(u.r),rest=ks.filter(function(k){var v=V[k].trim();return !done[k]&&sn.some(function(s){return s.indexOf(v)>=0||s.length>2&&v.indexOf(s)>=0})}),rp=Object.keys(u.p).filter(function(k){return k.indexOf('tk_')&&!done['p:'+k]});return{S:S,V:V,rest:rest,rp:rp}}
+  var sn=Object.keys(u.r),rest=ks.filter(function(k){var v=V[k].trim();if(u.keep[k]&&!v)return !done[k];return v&&!done[k]&&!u.dup[v]&&sn.some(function(s){return s.indexOf(v)>=0||s.length>2&&v.indexOf(s)>=0})}),rp=Object.keys(u.p).filter(function(k){return k.indexOf('tk_')&&!done['p:'+k]});return{S:S,V:V,rest:rest,rp:rp}}
 /* 채팅방 묶음 머리: 고정 켜기·끄기, 단톡방 켜기·끄기(단톡이면 최소 3명) */
 function roomTg(box,rid){var st=window.KCR.state(rid),row=el('div','acts');function set(k,on){O.edit[k]=on?'1':'0';K.mark();H.keep();H.edit()}
   row.append(btn(st.pin?'고정 끄기':'고정 켜기',function(){set('kt-'+rid+'-pin',!st.pin)},'ghost'),btn(st.grp?'단톡방 끄기 (개인톡으로)':'단톡방 켜기 (최소 3명)',function(){set('kt-'+rid+'-grp',!st.grp)},'ghost'));box.append(row)}
