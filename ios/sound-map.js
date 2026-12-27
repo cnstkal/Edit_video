@@ -8,7 +8,7 @@ function put(ids,f){var g=typeof f==='function'?function(o,m){return only(f(o,m)
 function at(s){var a=[].slice.call(arguments,1);return a.map(function(t){return[s,t]})}
 /* 카카오톡 */
 put('ka-push',function(o){var m=o('jn_pu');return m==='push-lock'?at(KT,.45,1.6):m==='push-open'?at(KT,.4):m==='push-call'?[[V,.4,2.1],['call-connect',2.1]]:at(KT,.45)});
-put('ka-app-badge',function(o,m){return(m.badge||[.5]).map(function(t){return[KT,t]})});put('ka-chats-open',function(o){var n=o('ar')==='0'?0:+(o('ar')||1),l=[];for(var i=0;i<n;i++)l.push([KT,1.7+i*.7]);return l});
+put('ka-app-badge',function(o,m){return(m.badge||[.5]).map(function(t){return[KT,t]})});put('ka-chats-open',function(o){if(String(o('jn_cl')||'').split(',')[0])return[];var n=o('ar')==='0'?0:+(o('ar')||1),l=[];for(var i=0;i<n;i++)l.push([KT,1.7+i*.7]);return l});
 put('ka-call-start',function(o){var m=o('jn_cs');return m==='voice-answer'?[[V,0,2],[o('an')==='x'?'hang-up':'call-connect',2]]:m==='face-connect'?[[V,0,1.8],['call-connect',1.8]]:m==='call-end'?(o('ce')==='m'?[[V,0,1]]:at('hang-up',1)):[[V,1.5,3.3],['call-connect',3.3]]});
 put('ka-msg-capture',at('iphone-screenshot',3.1));
 /* 사운드클라우드 */
