@@ -7,7 +7,8 @@ const KN=[['x','메시지','말'],['q','답장','말'],['m','@이름 부르기',
  GR=()=>opt('rg')==='g',ed=s=>O.edit[s]!=null?O.edit[s]:s,isT=r=>r.k==='x'||r.k==='q'||r.k==='m',isM=r=>/^(x|q|m|p|v|d|f|vo|map|con|cal)$/.test(r.k),R=(id,k,w,x,o)=>Object.assign({id,k,w},x!=null?{x:ed(x)}:{},o);
 /* 처음 대화. L 을 쓰면 수정 탭에 같은 글 칸이 또 생기므로 L2 로 */
 const L2=(a,b)=>O.lang==='en'?b:a,DD=()=>L2('2026년 12월 24일 목요일','Thursday, December 24, 2026'),def=(g=GR())=>(g?[R('g0','day',0,DD(),{st:1}),R('g1','x',1,L2('이번 주말에 다들 뭐 해?','Any plans this weekend?'),{st:1}),R('g2','x',2,L2('나는 토요일에 시간 돼','I’m free on Saturday'),{st:1}),R('g3','x',2,L2('캠핑 갈 사람?','Anyone for camping?')),R('g4','x',0,L2('나 갈래!','I’m in!')),R('g5','x',3,L2('저도 갈게요','Me too')),R('g6','rd',0)]:[R('t0','day',0,DD(),{st:1}),R('t1','x',1,L2('오늘 저녁에 시간 돼?','Are you free tonight?'),{st:1}),R('t2','x',1,L2('역 앞에 새로 생긴 파스타집 가자','Let’s try the new pasta place'),{st:1}),R('t3','x',0,L2('좋아! 몇 시에 볼까?','Sure! What time?'),{st:1}),R('t4','x',1,L2('7시 어때?','How about 7?')),R('t5','x',0,L2('좋아 7시에 봐!','Great, see you at 7!')),R('t6','rd',0),R('t7','x',1,L2('이따 봐~','See you~'))]);
-const rows=()=>Array.isArray((O.opt||{}).talk)?O.opt.talk:def(),who=r=>r.w?(GR()?r.w:1):0;
+let SRC='talk';
+const rows=()=>Array.isArray((O.opt||{})[SRC])?O.opt[SRC]:SRC==='tl'?[]:def(),who=r=>r.w?(GR()?r.w:1):0;
 /* ── 시간표 ── */
 const mem={},GAP={'':1,f:.6,s:1.700},mm=v=>{v=String(v).split(':');return v[0]*60+ +v[1]};
 function plan(){const A0=rows(),key=JSON.stringify([A0,GR(),opt('tst'),opt('tty'),opt('tgp'),opt('ttm'),opt('rn'),O.lang]);if(mem.k===key)return mem.v;
@@ -64,6 +65,11 @@ const from=g=>K.quiet(()=>(g?GK():TK())).map((m,i)=>{const id=(g?'gk':'tk')+i;if
 KK.TKR={isG,gsel,pics,dps:r=>{const h0=[...String(r.id)].reduce((s,c)=>s+c.charCodeAt(0),0);return[0,1,2].map(i=>DP[(i+(r.id.length>2?h0:0))%10])},KN,rows,def,isT,isM,GR,ids,still,from};
 V(3,'ka-room-talk','채팅하기',6,'말풍선, 답장, 사진·파일·투표, 날짜, 읽음 1, 입력창과 키보드|더한 순서대로 하나씩 오고 감. 내 글은 키보드로 치고 보내고, 상대가 읽으면 1이 사라짐|대화방|나눈 대화',2,draw,{parts:[.6,5],opts:[Object.assign(seg('rg','대화방',[['','1:1'],['g','그룹']]),{re:1}),{k:'talk',n:'채팅 연출 (위에서부터 차례대로)',type:'ui',ui:(v,save,h)=>KK.TKR.ui(v,save,h)},seg('tap','대화가 나타나는 방식',[['','올라오며 (기존 방식)'],['c','하드 컷 (바로)']]),seg('tty','내가 글 보낼 때',[['','치는 모습 보이기'],['x','바로 보내기']]),seg('tgp','사이 간격',[['f','짧게'],['','보통'],['s','길게']]),{k:'ttm',n:'처음 시각',type:'time',v:'18:10'},{k:'rn',n:'대화방 인원',type:'range',min:3,max:100,v:4,int:1,unit:'명'}]});
 const c=last();K.talk.vary(c,plan);c.shown=()=>c.opts.filter(q=>q.k!=='rn'||GR());
+/* 편집 탭: 빈 대화방에서 장면을 하나씩 쌓아 만드는 영상. 채팅하기와 같은 그리기를 쓰고 줄만 따로(O.opt.tl) 둠 */
+const tlOf=f=>x=>{const p=SRC;SRC='tl';try{return f(x)}finally{SRC=p}},o0=k=>c.opts.find(q=>q.k===k);
+V(3,'ka-room-edit','내가 만드는 영상',6,'편집 탭에서 쌓은 장면|빈 대화방에서 시작해 더한 순서대로 나옴|대화방|나눈 대화',2,tlOf(draw),{parts:[.6,5],opts:[Object.assign({},o0('rg'),{mk:1}),{k:'tl',n:'장면 (위에서부터 차례대로)',mk:1,type:'ui',ui:(v,save,h)=>KK.TKR.ui(v,save,h,null,()=>[],1)}].concat(c.opts.filter(q=>q.k!=='rg'&&q.k!=='talk'))});
+const e2=last();K.talk.vary(e2,()=>tlOf(plan)());e2.hide=1;e2.shown=()=>e2.opts.filter(q=>q.k!=='rn'||GR());
+e2.mine=tlOf(s=>c.mine(s));
 /* 줄에 적은 글은 문구 칸에 또 나오지 않게 함 */
 c.mine=s=>{const z=x=>String(x||'').replace(/\s/g,''),v=z(s),l=[];rows().forEach(r=>['x','q','l','sz','dt','pl','len'].forEach(k=>r[k]&&l.push(z(r[k]))));return!!v&&l.some(x=>x.indexOf(v)>=0||v.length>1&&x.indexOf(v.slice(0,-1))>=0)};
 })();
