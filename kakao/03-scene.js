@@ -39,6 +39,6 @@ function draw(t,P,room,txt,g){const N=A.notif,n=g?1:0,V=P.V;let v=null;for(const
     slide(S(t,b+.1,.5,1),()=>list(press(t,b-.1)),room);tp(190,CY0+CH*n+34,t,b);return}
   if(v.k==='home'){if(v.from==='home')return home();const k=c01(S(t,a+.4,.45,1));if(k<.001)return scr(v.from);home();if(k<.999)G({s:1-.8*k,x:196,y:560,a:1-k},()=>clip(0,0,393,852,55,()=>scr(v.from)));tp(196,838,t,a+.35);return}
   if(v.k==='prof'){const b=a+2.200,k=S(t,a+.5,.45,1)-S(t,b,.42,1);const m=P.X.filter(e=>e.w&&e.m&&e.m.ry!=null&&e.at<=t).pop(),who=m&&g?m.w:1;room();
-    if(k>.002){G(K.go(c01(k),852,'dy'),()=>prof(who,{px:press(t,b-.13)}));I.bar(k>.95?W:null)}tp(30,m?Math.max(130,m.m.ry+10):600,t,a+.4);tp(38,80,t,b-.050);return}}
+    if(k>.002){/* 늘 아래에서 서서히 올라오고 닫을 때 내려감(사용자 요청: 하드 컷 아님) */G({dy:852*(1-c01(k))},()=>clip(0,0,393,852,55,()=>prof(who,{px:press(t,b-.13)})));I.bar(k>.95?W:null)}tp(30,m?Math.max(130,m.m.ry+10):600,t,a+.4);tp(38,80,t,b-.050);return}}
 A.TKS={KN,is,isMsg,inRoom,noti,start,step,draw};
 })();
