@@ -27,13 +27,16 @@ function split(c,u){var q=K.base(48,96,c),w=q.w,h=q.h,V={},ph=w<500;u=only(c,u);
     S.push({t:c.dur*best/36,g:G,w:w,h:h})}
   S.sort(function(a,b){return a.t-b.t});/* 한 번도 그려지지 않은 글자는 칸을 만들지 않음 */
   var sn=Object.keys(u.r),rest=ks.filter(function(k){var v=V[k].trim();return !done[k]&&sn.some(function(s){return s.indexOf(v)>=0||s.length>2&&v.indexOf(s)>=0})}),rp=Object.keys(u.p).filter(function(k){return k.indexOf('tk_')&&!done['p:'+k]});return{S:S,V:V,rest:rest,rp:rp}}
+/* 채팅방 묶음 머리: 고정 켜기·끄기, 단톡방 켜기·끄기(단톡이면 최소 3명) */
+function roomTg(box,rid){var st=window.KCR.state(rid),row=el('div','acts');function set(k,on){O.edit[k]=on?'1':'0';K.mark();H.keep();H.edit()}
+  row.append(btn(st.pin?'고정 끄기':'고정 켜기',function(){set('kt-'+rid+'-pin',!st.pin)},'ghost'),btn(st.grp?'단톡방 끄기 (개인톡으로)':'단톡방 켜기 (최소 3명)',function(){set('kt-'+rid+'-grp',!st.grp)},'ghost'));box.append(row)}
 /* 가까이 있는 작은 조각끼리 한 칸으로 묶음(사용자 요청: 너무 잘게 쪼개지 않기). K.zone 으로 이름 붙인 자리는 멀어도 묶고 다른 자리와는 안 섞음 */
 function join(G,ph){for(;;){var A=null,m=1e9;for(var i=0;i<G.length;i++)for(var j=i+1;j<G.length;j++){var a=G[i],b=G[j];if(a.big||b.big||a.z!==b.z)continue;var gx=Math.max(0,Math.max(a.b[0],b.b[0])-Math.min(a.b[2],b.b[2])),gy=Math.max(0,Math.max(a.b[1],b.b[1])-Math.min(a.b[3],b.b[3])),W=Math.max(a.b[2],b.b[2])-Math.min(a.b[0],b.b[0]),H=Math.max(a.b[3],b.b[3])-Math.min(a.b[1],b.b[1]),d=gx+gy;
       if(!a.z&&(ph?gy>80||H>330:gx>150||gy>90||W>640||H>420))continue;if(!a.z&&a.e.length+b.e.length>18)continue;if(d<m){m=d;A=[i,j]}}
     if(!A)return G;var p=G[A[0]],q=G[A[1]];p.b=[Math.min(p.b[0],q.b[0]),Math.min(p.b[1],q.b[1]),Math.max(p.b[2],q.b[2]),Math.max(p.b[3],q.b[3])];p.e=p.e.concat(q.e);G.splice(A[1],1)}}
 /* 장면 하나를 그려 둠 */
 function shot(c,s,ctx){var W=s.w<500?786:Math.min(1800,s.w*(innerWidth<900?1.15:1.6)),cv=el('canvas');cv.width=W;cv.height=Math.max(60,Math.round(W*s.h/s.w));ctx(function(){var k=O.bare;O.bare=true;try{K.render(cv.getContext('2d'),c,s.t,{exit:false});s.q=K.base(cv.width,cv.height,c)}finally{O.bare=k}});return cv}
-function area(s,g){var p=s.w<500,x0=p?0:Math.max(0,g.b[0]-60),x1=p?s.w:Math.min(s.w,g.b[2]+60),v=p?10:20,y0=Math.max(0,g.b[1]-v),y1=Math.min(s.h,g.b[3]+v);return[x0,y0,x1,y1]}
+function area(s,g){var p=s.w<500,x0=p?Math.max(0,g.b[0]-30):Math.max(0,g.b[0]-60),x1=p?Math.min(s.w,g.b[2]+30):Math.min(s.w,g.b[2]+60),v=p?10:20,y0=Math.max(0,g.b[1]-v),y1=Math.min(s.h,g.b[3]+v);return[x0,y0,x1,y1]}
 function crop(cv,s,r,to){var q=s.q,k=q.s,w=Math.max(2,(r[2]-r[0])*k),h=Math.max(2,(r[3]-r[1])*k);to.width=w;to.height=h;to.getContext('2d').drawImage(cv,q.e+r[0]*k,q.f+r[1]*k,w,h,0,0,w,h)}
 /* 텍스트·이미지 탭 중 보고 있는 쪽 칸만 남김. 복사할 때 쓰게 원래 칸은 g.all 에 둠 */
 function half(P){P.S.forEach(function(s){s.g.forEach(function(g){g.all=[];g.e.forEach(function(e){e.k.forEach(function(k){if(g.all.indexOf(k)<0)g.all.push(k)})});if(M)g.e=g.e.filter(function(e){return(e.k[0].slice(0,2)==='p:')===(M==='p')})});s.g=s.g.filter(function(g){if(!g.e.length)return false;if(!g.big){g.b=[1e9,1e9,0,0];g.e.forEach(function(e){var b=e.b;g.b=[Math.max(0,Math.min(g.b[0],b[0])),Math.max(0,Math.min(g.b[1],b[1])),Math.min(s.w,Math.max(g.b[2],b[2])),Math.min(s.h,Math.max(g.b[3],b[3]))]})}return true})});P.S=P.S.filter(function(s){return s.g.length});if(M==='t')P.rp=[];if(M==='p')P.rest=[];return P}
@@ -42,7 +45,7 @@ function places(box,u,c,mk,ctx){var P=half(ctx(function(){return split(c,u)})),n
   var had={},In={},wait=[],get=function(k){return k[0]==='~'?k.slice(1):u.t[k]};if(!one)pics=[];
   P.S.forEach(function(s,si){if(!s.g.length)return;var cv,L=[],to=box,mine={},draw=function(){if(!box.isConnected)return;cv=shot(c,s,ctx);L.forEach(function(f){f(cv)});cv.width=cv.height=1};pics.push(function(ch){if(!ch||Object.keys(ch).some(function(k){return mine[k]}))draw()});wait.push(draw);
     s.g.forEach(function(g,gi){var keys=[];g.e.forEach(function(e){e.k.forEach(function(k){mine[k]=1;if(!had[k]&&keys.indexOf(k)<0)keys.push(k)})});if(!keys.length)return;keys.forEach(function(k){had[k]=1});if(n===7){hid=el('details','more');hid.append(el('summary','','다른 부분 더 보기'));box.append(hid)}to=hid||box;n++;if(!gi&&P.S.length>1)to.append(el('h4','plh',si?s.t.toFixed(1)+'초쯤 나오는 화면':'처음 나오는 화면'));
-      var d=el('div','plc'),w=el('div','plv'),im=el('canvas'),r=area(s,g),F=el('div','texts'),num={},j=0,I={};w.append(im);im.width=(r[2]-r[0])*2;im.height=(r[3]-r[1])*2;if(g.z)d.append(el('b','plt',g.z.split('|')[0]));L.push(function(v){crop(v,s,r,im)});im.style.maxHeight=(s.w<500&&r[3]-r[1]>320?340:300)+'px';
+      var d=el('div','plc'),w=el('div','plv'),im=el('canvas'),r=area(s,g),F=el('div','texts'),num={},j=0,I={};w.append(im);im.width=(r[2]-r[0])*2;im.height=(r[3]-r[1])*2;if(g.z)d.append(el('b','plt',g.z.split('|')[0]));if(g.z&&g.z.indexOf('|kcz-')>0&&window.KCR)roomTg(d,g.z.split('|kcz-')[1]);L.push(function(v){crop(v,s,r,im)});im.style.maxHeight=(s.w<500&&r[3]-r[1]>320?340:300)+'px';
       keys.forEach(function(k){num[k]=++j;var f=el('div','plf');
         if(k.slice(0,2)==='p:'){var pk=k.slice(2);f.classList.add('ph');H.photos(f,[pk],{p:u.p,solo:1});I[k]=f.querySelector('label')}
         else{var i=mk(k,get(k));I[k]=i;f.append(i);if(i.value.length>8)f.classList.add('w');if(cnt[k]>1)f.append(el('small','','여러 곳이 같이 바뀌어요'))}F.append(f)});
