@@ -2,7 +2,7 @@
 (function(){
 const {O,clamp,lerp,E,S,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,wrap,slot,cover}=K,{mid}=FID,A=KK,{YL,BD,DK,PH0,ki,ib,sq,US,nm,face,av,badge,chips,nav,hd,top,sec,btn,rad,sw,rows,bgc,cbg,fil,sb,LN,card,bg}=A,{W,c01,lb,lp,lt,lu,pic,movie,tl,tm,cut}=IG,{ink}=PH,PI=Math.PI,C=()=>K.c(),one=()=>1;
 /* ── 친구 ── */
-const frow=(i,y,o)=>{o=o||{};const s=o.sb==null?US()[i%10][1]:o.sb;if(o.p>0)lu(()=>G({a:.06*o.p},()=>rr(0,y,393,66,0,ink())));av(i,39,y+33,24,{dot:o.dot});tl(o.n||nm(i),75,y+(s?30:39),16,500);if(s)tl(s,75,y+50,13.500,400,sb(),'left',290);if(o.rad!=null)rad(359,y+33,o.rad)};
+const frow=(i,y,o)=>{o=o||{};const s=o.sb==null?US()[i%10][1]:o.sb;if(o.p>0)lu(()=>G({a:.06*o.p},()=>rr(0,y,393,66,0,ink())));av(i,39,y+33,24,{dot:o.dot});(s?tl(o.n||nm(i),75,y+30,16,500):tm(o.n||nm(i),75,y+33,16,500));if(s)tl(s,75,y+50,13.500,400,sb(),'left',290);if(o.rad!=null)rad(359,y+33,o.rad)};
 const FAV=[1,3],ALL=[8,9,6,2,7,5,4,1,3];
 /* o: sc 스크롤, fo{f} 접기(1 펼침), ap, pr{이름:눌림}, r{친구번호:옵션} */
 const friends=o=>{o=o||{};const ap=o.ap||one,sc=o.sc||0,fo=Object.assign({f:1,s:0,a:1},o.fo),pr=o.pr||{},R=o.r||{},pos={};bg();let y=154-sc;
