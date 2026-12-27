@@ -61,7 +61,7 @@ function acts(c,o){const mem={},now=()=>opt(o.act),by=()=>o.by[now()]||{},g=(k,g
  ['parts','box'].forEach(k=>g(k,()=>sq(o.act)&&sq(o.act).length>1&&k==='parts'?null:(k in by()?by()[k]:own[k])));g('dur',()=>{const L=sq(o.act);if(L&&L.length>1)return L.reduce((a,code)=>a+sqDur(o,own.dur,code),0);return 'dur' in by()?by().dur:own.dur});g('stretch',()=>!!by().str);g('spec',()=>{const s=by().sp;if(!s)return own.spec;const p=s.split('|');return{el:p[0],steps:p[1],enter:p[2],hold:'',exit:p[3]}});
  /* 훑어 얻은 값(머무는 자리·스크롤)은 동작마다 따로 */
  ['hold','live','roll','str','loop'].forEach(k=>g(k,()=>(mem[now()]||{})[k],v=>{(mem[now()]=mem[now()]||{})[k]=v}));
- c.shown=()=>c.opts.filter(q=>!q.on||q.on.includes(now()||'-'))}
+ c.shown=()=>{const L=String(now()||'').split(',').map(a=>a||'-');return c.opts.filter(q=>!q.on||q.on.some(a=>L.includes(a)))}}
 const ask=(t,o,a,b,n)=>{lu(()=>rr(-2,-2,397,860,0,`rgba(0,0,0,${.32*(E(t,a,.22)-E(t,b,.22))})`));PO.run(t,o,a,b,n)};
 window.IG={on,ask,bar,O,W,RD,BL,GR,YL,Z,KT,c01,opt,lb,lp,lt,lu,seg,F,V,DIR,NVO,bgc,LN,fil,shc,sb,lk,bg,q,p2,vb,US,un,nm,face,ring,av,pic,movie,tl,tm,para,cnt,roll,btn,ib,sw,heart,big,nav,dim,sheet,sh,list,top,toast,spin,push,ty,kb,cut,tp,IOe,TI};
 })();
