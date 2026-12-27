@@ -115,7 +115,7 @@ function opts(box,kd){function ch(soft){keep();sync();fit();info();lens();SEQ.he
     box.append(w)})}
 /* 편집 탭: a~b 초에 나오는 화면 가운데 tabs 에 든 화면의 글·사진 칸만 */
 function sceneBox(box,a,b,tabs){box.append(el('p','none','이 장면 화면을 불러오는 중…'));setTimeout(function(){if(!box.isConnected)return;var c=cur,u=K.scan(c,{a:a,b:b});box.innerHTML='';EDT.places(box,u,c,function(k,v){return word(k,v,'문구')},function(f){return f()});
-  [].slice.call(box.querySelectorAll('[data-tab]')).forEach(function(e){if(tabs.indexOf(e.dataset.tab)<0)e.remove()});[].slice.call(box.querySelectorAll('h4,:scope>p.none')).forEach(function(e){e.remove()});
+  [].slice.call(box.querySelectorAll('[data-tab]')).forEach(function(e){if(tabs&&tabs.indexOf(e.dataset.tab)<0)e.remove()});[].slice.call(box.querySelectorAll('h4,:scope>p.none')).forEach(function(e){e.remove()});
   [].slice.call(box.querySelectorAll('details.more')).forEach(function(d){if(!d.querySelector('input,label,canvas'))d.remove()});
   if(!box.querySelector('.plc'))box.append(el('p','none','이 장면 화면에서 따로 바꿀 것은 없어요.'));else box.prepend(el('p','none','이 장면에 나오는 것 (여러 장면에 나오면 함께 바뀌어요)'))},30)}
 function sec(box,n,k){var d=el('section','sec');d.append(el('h3','',n));if(k)d.append(el('p','none',k));box.append(d);return d}
