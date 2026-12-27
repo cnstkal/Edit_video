@@ -1,0 +1,29 @@
+/* 처음 자료. 사람·글·숫자는 모두 지어낸 것 */
+(function(){
+const n=Date.now(),M=6e4,H=60*M,D=24*H,day=(o,h=0,m=0)=>{const d=new Date();d.setDate(d.getDate()+o);d.setHours(h,m,0,0);return d.getTime()},im=k=>'../blind/img/'+k+'.jpg';
+const w=(w,z)=>({k:'w',w,z,id:'w-'+w+z}),a=l=>l.split(' ').map(a=>({k:'a',a,id:a}));
+window.IPD={im,day,
+def:()=>({v:1,set:{dark:0,auto:0,wifi:1,net:'집 와이파이',bt:1,air:0,cell:1,data:1,hot:0,focus:'',br:.86,vol:.55,ring:1,rot:1,low:0,torch:0,mir:0,rm:0,txt:1,bold:0,sug:1,caps:1,kb:'ko',name:'하늘',nick:'하늘의 아이폰',cc:0,h24:0,snd:1,bat:82,pass:0,tint:''},
+ wall:{h:'dawn',l:'dawn'},lock:{font:0,col:'#ffffff',wg:['wthr','cal','bat'],btn:['torch','cam']},
+ pages:[[w('wthr','s'),w('cal','s'),...a('ftime cal photos cam remind clock maps wthr'),w('photos','m')],[w('music','m'),...a('store set health files calc'),{k:'f',id:'f1',n:'유용한 도구',l:['calc2']}]].map((p,i)=>i?p.filter(x=>x.k!=='f').concat({k:'f',id:'f1',n:'일상',l:['notes','contacts']},w('remind','s'),w('health','s')):p),
+ dock:['phone','web','msg','music'],inst:[],gone:[],
+ cc:[['conn',2,2],['media',2,2],['focus',2,1],['bright',1,2],['vol',1,2],['rot',1,1],['mir',1,1],['torch',1,1],['timer',1,1],['calc',1,1],['cam',1,1],['dark',1,1],['ring',1,1],['low',1,1]],
+ ct:[['c1','김서윤','010-0000-0121','#7d8cf0','서윤'],['c2','박지호','010-0000-0142','#f08a5d',''],['c3','엄마','010-0000-0163','#e86a92',''],['c4','이도현','010-0000-0184','#4fb38a',''],['c5','최유나','010-0000-0205','#b07ae0',''],['c6','정민재','010-0000-0226','#3f9ad6',''],['c7','한소희 치과','02-000-0247','#6d7a8c',''],['c8','동네 책방','02-000-0268','#c79a3a','']].map(([id,n,t,c],i)=>({id,n,t,c,fv:i<3?1:0,em:'',nt:''})),
+ calls:[{id:'l1',c:'c1',k:'in',t:n-52*M,d:184,v:0},{id:'l2',c:'c3',k:'miss',t:n-4*H,d:0,v:0},{id:'l3',c:'c2',k:'out',t:n-D-2*H,d:62,v:0},{id:'l4',c:'c1',k:'out',t:n-D-5*H,d:1260,v:1},{id:'l5',c:'c7',k:'in',t:n-2*D,d:48,v:0},{id:'l6',c:'c5',k:'miss',t:n-3*D,d:0,v:1}],
+ chat:[{id:'m1',c:'c1',un:1,pin:1,ms:[['i','내일 전시 몇 시에 볼까?',n-3*H],['o','두 시 어때? 끝나고 근처에서 커피 마시자',n-3*H+4*M],['i','좋아! 입구에서 만나',n-22*M]]},{id:'m2',c:'c3',un:1,pin:0,ms:[['i','저녁은 먹었니',n-5*H],['i','반찬 보냈으니 냉장고에 넣어 두렴',n-4*H]]},{id:'m3',c:'c2',un:0,pin:0,ms:[['o','회의 자료 보냈어요',n-D],['i','확인했습니다. 고마워요!',n-D+9*M]]},{id:'m4',c:'c5',un:0,pin:0,ms:[['i','지난번 그 책 제목이 뭐였지?',n-2*D],['o','골목의 온도',n-2*D+3*M],['i','맞다 고마워 ㅎㅎ',n-2*D+5*M]]},{id:'m5',c:'c8',un:0,pin:0,ms:[['i','주문하신 책이 도착했습니다. 영업시간은 저녁 8시까지예요.',n-4*D]]}].map(r=>({...r,ms:r.ms.map((m,i)=>({id:r.id+i,me:m[0]==='o'?1:0,t:m[1],at:m[2]}))})),
+ notes:[{id:'n1',f:'메모',pin:1,at:n-2*H,b:'주말 장보기\n[ ] 두부\n[x] 대파\n[ ] 달걀 한 판\n[ ] 원두'},{id:'n2',f:'메모',pin:0,at:n-D,b:'읽고 싶은 책\n골목의 온도\n느린 산책자의 지도\n겨울 식물 기록'},{id:'n3',f:'일',pin:0,at:n-3*D,b:'회의 정리\n첫 화면은 책 여섯 권만 보여 주기\n글자 크기를 한 단계 키우기\n다음 회의는 목요일 오후 3시'}],nf:['메모','일'],
+ rem:[{id:'r1',l:'할 일',t:'도서관 책 반납',due:day(0,18),d:0,fl:0,nt:''},{id:'r2',l:'할 일',t:'화분에 물 주기',due:day(0,20,30),d:0,fl:1,nt:'거실 큰 화분만'},{id:'r3',l:'장보기',t:'원두 200g',due:0,d:0,fl:0,nt:''},{id:'r4',l:'할 일',t:'치과 예약 확인',due:day(2,10),d:0,fl:0,nt:''},{id:'r5',l:'할 일',t:'택배 보내기',due:day(-1,15),d:1,fl:0,nt:''}],rl:[['할 일','#0a84ff'],['장보기','#ff9500']],
+ ev:[{id:'e1',t:'전시 관람',a:day(1,14),b:day(1,16),p:'성산 미술관',c:'#ff3b30'},{id:'e2',t:'팀 회의',a:day(0,15),b:day(0,16),p:'회의실 2',c:'#0a84ff'},{id:'e3',t:'저녁 약속',a:day(0,19),b:day(0,21),p:'골목식당',c:'#34c759'},{id:'e4',t:'치과',a:day(3,11),b:day(3,11,40),p:'한소희 치과',c:'#af52de'},{id:'e5',t:'독서 모임',a:day(6,19,30),b:day(6,21),p:'동네 책방',c:'#ff9500'}],
+ ph:['i_air','herb','tulip','van','mug','stair','succ','book','shelf','tower','clock','pens'].map((k,i)=>({id:'p'+i,src:im(k),at:n-i*17*H,fv:i===2||i===4?1:0,al:i%3===1?'여행':'',v:''})).concat([1,3,5].map((k,i)=>({id:'pv'+k,src:'../tiktok/v/v'+k+'.jpg',mv:'../tiktok/v/v'+k+'.mp4',at:n-(9+i*2)*D,fv:0,al:''}))),albs:['여행'],
+ bm:[['동네 신문','news.example'],['날씨와 하루','sky.example'],['느린 부엌','kitchen.example'],['걷기 지도','walk.example']],tabs:[{id:'t1',u:'',h:[]}],tab:'t1',hist:[],
+ pl:[{id:'pl1',n:'아침에 듣기',l:[1,4,6]},{id:'pl2',n:'집중할 때',l:[2,5,8,11]}],lk:[2],mu:{i:1,l:[1,2,3,4,5,6,7,8,9,10,11,12],sh:0,rp:0},
+ cities:['seoul','jeju','london'],ct2:['seoul','london','newyork','sydney'],al:[{id:'a1',h:7,m:0,on:1,n:'일어나기',r:[1,2,3,4,5]},{id:'a2',h:9,m:30,on:0,n:'알람',r:[]}],tm:{e:0,d:300,p:0},sw:{a:0,s:0,l:[]},
+ ch:[],fl:[{id:'d1',p:'',k:'dir',n:'다운로드'},{id:'d2',p:'',k:'dir',n:'문서'},{id:'d3',p:'d2',k:'txt',n:'여행 준비물.txt',b:'여권\n충전기\n상비약\n얇은 겉옷',at:n-2*D},{id:'d4',p:'d2',k:'txt',n:'독서 기록.txt',b:'골목의 온도 - 겨울에 다시 읽기\n느린 산책자의 지도 - 3장까지',at:n-4*D},{id:'d5',p:'d1',k:'img',n:'공항.jpg',src:im('i_air'),at:n-D}],
+ hl:{st:[6240,8120,4310,9870,7420,11020,5380],sl:[7.2,6.5,7.8,6.1,7.4,8.2,7],w:62.4,hr:68,wt:3,md:{b:'A형',al:'없음',em:'엄마'},fv:['st','sl','hr','wt']},
+ nt:[{id:'q1',a:'msg',t:'김서윤',b:'좋아! 입구에서 만나',at:n-22*M,v:'m1'},{id:'q2',a:'msg',t:'엄마',b:'반찬 보냈으니 냉장고에 넣어 두렴',at:n-4*H,v:'m2'},{id:'q3',a:'remind',t:'도서관 책 반납',b:'오늘 오후 6:00',at:n-5*H},{id:'q4',a:'phone',t:'엄마',b:'부재중 전화',at:n-4*H}],nset:{},rec:['maps','notes'],nv:{},emo:[]}),
+/* 노래: soundcloud/a 의 직접 만든 소리. 이름은 지어낸 것 */
+SG:[0,['새벽 첫차','한서아',164],['창문을 열면','오후네시',152],['느린 신호','미도리안',171],['골목의 온도','한서아',148],['종이배','오후네시',160],['여름의 끝','푸른단지',155],['밤 산책','미도리안',166],['책장 사이','푸른단지',150],['달의 뒷면','한서아',158],['작은 방','오후네시',149],['빗소리','미도리안',163],['다시 봄','푸른단지',157]],
+SGC:[0,['#f7a072','#c74b7b'],['#7bc6cc','#3d6fa8'],['#4a4e8f','#1d1b3a'],['#f5cf6b','#e2784d'],['#cfe1b9','#5f9d7d'],['#5bb6e8','#f2c879'],['#2b3a67','#8e5ea2'],['#d9b99b','#8a5a44'],['#23263f','#7f8ec9'],['#f3a6b2','#b0567f'],['#5b7a8c','#22343f'],['#a8d98a','#f2a9bc']],
+/* 도시 [이름, 시차, 지금 기온, 최고, 최저, 날씨] */
+CT:{seoul:['서울',9,4,6,-3,'pc'],busan:['부산',9,9,11,3,'sun'],jeju:['제주',9,11,13,8,'cl'],london:['런던',0,8,9,4,'ra'],newyork:['뉴욕',-5,2,5,-2,'sn'],sydney:['시드니',11,24,27,19,'sun'],paris:['파리',1,7,9,3,'cl'],tokyo:['도쿄',9,10,13,4,'sun']}};
+})();
