@@ -1,3 +1,5 @@
+/* 수정 칸 빈 자리 회색 글: 이 칸에 쓴 글이 어디에 나오는지 */
+window.KHINT=function(k){k=String(k);if(/^kc-.*-n$/.test(k))return'채팅방 이름(단톡방 이름)';if(/^kc-.*-u$/.test(k))return'안 읽은 메시지 수(빨간 숫자)';if(/^kc-.*-g$/.test(k))return'단톡 인원 수';if(/^kc-.*-m$/.test(k))return'마지막 메시지 줄';if(/^kc-.*-t$/.test(k))return'마지막 시각';if(/^kf-.*-n$/.test(k)||/^kfv-.*-n$/.test(k))return'친구 이름';if(/^kbio/.test(k)||/^kfvb/.test(k))return'상태메시지(이름 아래 회색 글)';return''};
 /* 여러 파일이 같이 쓰는 카카오톡 화면: 친구, 채팅 목록, 지금(오픈채팅), 프로필, 통화, 아래 판, 보낸 자료 카드 */
 (function(){
 const {O,clamp,lerp,E,S,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,wrap,slot,cover}=K,{mid}=FID,A=KK,{YL,BD,DK,PH0,ki,ib,sq,US,nm,face,av,badge,chips,nav,hd,top,sec,btn,rad,sw,rows,bgc,cbg,fil,sb,LN,card,bg}=A,{W,c01,lb,lp,lt,lu,pic,movie,tl,tm,cut}=IG,{ink}=PH,PI=Math.PI,C=()=>K.c(),one=()=>1;
