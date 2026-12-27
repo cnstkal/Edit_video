@@ -25,7 +25,7 @@ function split(c,u){var q=K.base(48,96,c),w=q.w,h=q.h,V={},ph=w<500;u=only(c,u);
     G=join(G,ph);G=G.filter(function(g){return g.e.some(function(e){return e.k.some(function(k){return !done[k]})})}).sort(function(a,b){return a.b[1]-b.b[1]||a.b[0]-b.b[0]});
     G.forEach(function(g){g.e.sort(function(a,b){var y=(a.b[1]+a.b[3]-b.b[1]-b.b[3])/2;return Math.abs(y)<9?a.b[0]-b.b[0]:y});g.e.forEach(function(e){e.k.forEach(function(k){done[k]=1})})});
     S.push({pk:best===37?u.peek.dy:0,t:best===37?u.peek.t:u.rg?u.rg.a+(u.rg.b-u.rg.a-.001)*best/36:c.dur*best/36,g:G,w:w,h:h})}
-  S.sort(function(a,b){return!a.pk-!b.pk?(a.pk?1:-1):a.t-b.t});/* 한 번도 그려지지 않은 글자는 칸을 만들지 않음 */
+  S.sort(function(a,b){if(c.id==='ka-friends-open'&&!!a.pk!==!!b.pk)return a.pk?-1:1;return!a.pk-!b.pk?(a.pk?1:-1):a.t-b.t});/* 한 번도 그려지지 않은 글자는 칸을 만들지 않음 */
   var sn=Object.keys(u.r),rest=ks.filter(function(k){var v=V[k].trim();if(u.keep[k]&&!v)return !done[k];return v&&!done[k]&&!(u.dup[v]&&!u.tk[k])&&sn.some(function(s){return s.indexOf(v)>=0||s.length>2&&v.indexOf(s)>=0})}),rp=Object.keys(u.p).filter(function(k){return k.indexOf('tk_')&&!done['p:'+k]});return{S:S,V:V,rest:rest,rp:rp}}
 /* 채팅방 묶음 머리: 고정 켜기·끄기, 단톡방 켜기·끄기(단톡이면 최소 3명) */
 function roomTg(box,rid){var st=window.KCR.state(rid),row=el('div','acts');function set(k,on){O.edit[k]=on?'1':'0';K.mark();H.keep();H.edit()}
