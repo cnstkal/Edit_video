@@ -4,6 +4,8 @@ Object.keys(D).forEach(a=>{const c=K.clips.find(c=>c.id===P+D[a]);M[P+a]=()=>[c.
 K.clips.forEach(c=>c.act&&c.opts.find(q=>q.k===c.act).l.forEach(e=>{if(e[0])M[P+e[0]]=()=>[c.id,{[c.act]:e[0]}]}));
 /* 고른 동작이 옛 id 로 저장된 것 */
 try{const k='edit-video-kakao',s=localStorage.getItem(k),n=s&&s.replace(/("jn_\w+":")(ig|ka)-/g,'$1');if(n&&n!==s)localStorage.setItem(k,n)}catch(e){}
+/* 전의 '어디서 시작할까요' 값은 맨 앞 장면 줄로 */
+try{const k='edit-video-kakao',s=JSON.parse(localStorage.getItem(k)||'null'),o=s&&s.opt;if(o&&o.tst!=null){if(o.tst)o.talk=[{id:'s0',k:o.tst==='n'?'sn_noti':'sn_in',w:0}].concat(o.talk||KK.TKR.def(o.rg==='g'));delete o.tst;localStorage.setItem(k,JSON.stringify(s))}}catch(e){}
 /* 합치거나 뺀 모션의 옛 id */
 const T=(k,l)=>l.split(' ').forEach(i=>M['ka-'+i]=k),t=o=>()=>['ka-room-talk',o||{}],ro=(k,o)=>t({talk:[Object.assign({id:'m1',k,w:0},o)]});
 T(t(),'room-history room-send room-receive room-read room-burst room-date room-keyboard msg-reply photo-preview emoticon-send');T(t({rg:'g'}),'group-open group-mention');
