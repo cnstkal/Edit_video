@@ -8,7 +8,8 @@ const KN=[['x','메시지','말'],['q','답장','말'],['m','@이름 부르기',
 /* 처음 대화. L 을 쓰면 수정 탭에 같은 글 칸이 또 생기므로 L2 로 */
 const L2=(a,b)=>O.lang==='en'?b:a,DD=()=>L2('2026년 12월 24일 목요일','Thursday, December 24, 2026'),def=(g=GR())=>(g?[R('g0','day',0,DD(),{st:1}),R('g1','x',1,L2('이번 주말에 다들 뭐 해?','Any plans this weekend?'),{st:1}),R('g2','x',2,L2('나는 토요일에 시간 돼','I’m free on Saturday'),{st:1}),R('g3','x',2,L2('캠핑 갈 사람?','Anyone for camping?')),R('g4','x',0,L2('나 갈래!','I’m in!')),R('g5','x',3,L2('저도 갈게요','Me too')),R('g6','rd',0)]:[R('t0','day',0,DD(),{st:1}),R('t1','x',1,L2('오늘 저녁에 시간 돼?','Are you free tonight?'),{st:1}),R('t2','x',1,L2('역 앞에 새로 생긴 파스타집 가자','Let’s try the new pasta place'),{st:1}),R('t3','x',0,L2('좋아! 몇 시에 볼까?','Sure! What time?'),{st:1}),R('t4','x',1,L2('7시 어때?','How about 7?')),R('t5','x',0,L2('좋아 7시에 봐!','Great, see you at 7!')),R('t6','rd',0),R('t7','x',1,L2('이따 봐~','See you~'))]);
 let SRC='talk';
-const rows=()=>Array.isArray((O.opt||{})[SRC])?O.opt[SRC]:SRC==='tl'?[]:def(),who=r=>r.w?(GR()?r.w:1):0;
+/* tl: 화면 고치기에서 손본 채팅방 대화(sc_room)가 있으면 영상의 방에도 처음부터 깔림 */
+const rows=()=>{const o=O.opt||{},a=o[SRC];return SRC==='tl'?(Array.isArray(o.sc_room)?o.sc_room:[]).concat(Array.isArray(a)?a:[]):Array.isArray(a)?a:def()},who=r=>r.w?(GR()?r.w:1):0;
 /* ── 시간표 ── */
 const mem={},GAP={'':1,f:.6,s:1.700},mm=v=>{v=String(v).split(':');return v[0]*60+ +v[1]};
 function plan(){const A0=rows(),key=JSON.stringify([A0,GR(),opt('tst'),opt('tty'),opt('tgp'),opt('ttm'),opt('rn'),O.lang]);if(mem.k===key)return mem.v;
@@ -70,6 +71,12 @@ const tlOf=f=>x=>{const p=SRC;SRC='tl';try{return f(x)}finally{SRC=p}},o0=k=>c.o
 V(3,'ka-room-edit','내가 만드는 영상',6,'편집 탭에서 쌓은 장면|빈 대화방에서 시작해 더한 순서대로 나옴|대화방|나눈 대화',2,tlOf(draw),{parts:[.6,5],opts:[o0('rg'),{k:'tl',n:'장면 (위에서부터 차례대로)',mk:1,type:'ui',ui:(v,save,h)=>KK.TKR.ui(v,save,h,null,()=>[],1)}].concat(c.opts.filter(q=>q.k!=='rg'&&q.k!=='talk'))});
 const e2=last();K.talk.vary(e2,()=>tlOf(plan)());e2.hide=1;e2.shown=()=>e2.opts.filter(q=>q.k!=='rn'||GR());
 e2.mine=tlOf(s=>c.mine(s));e2.scenes=()=>KK.TKR.scenes();e2.sel=v=>KK.TKR.sel(v);e2.form2=(save,photos)=>KK.TKR.ui(O.opt.tl,save,{photos},null,()=>[],2);
+/* 화면 고치기(수정 탭): 대표 화면 하나를 멈춘 그림으로 보여 줌. 어느 화면인지는 O.opt.scr */
+const SAT={sn_noti:.45,sn_prof:.5,sn_home:.95};
+const shown_=()=>{const k=O.opt.scr||'sn_in';if(k==='sn_in')return Array.isArray(O.opt.sc_room)?O.opt.sc_room:from(GR());const q=KK.TKR.screens.find(q=>q[0]===k)||KK.TKR.screens[0];return[Object.assign({id:'s0',k:q[2]},q[3])]};
+const onScr=f=>x=>{const p=SRC,o=O.opt;SRC='sc_now';o.sc_now=shown_();try{return f(x)}finally{SRC=p;delete o.sc_now}};
+V(3,'ka-screen','화면 고치기',1,'대표 화면|고른 화면 그대로|대화방|나눈 대화',2,onScr(()=>{const P=plan(),r=rows()[0],room=(O.opt.scr||'sn_in')==='sn_in';if(room)return draw(P.dur);const a=P.SP[0]?P.SP[0][1]:0;draw(a+Math.max(P.dur-.9-a,.6)*(SAT[r.k]||.7))}),{opts:[o0('rg')]});
+const e3=last();e3.hide=1;e3.screen=1;e3.mine=onScr(s=>c.mine(s));
 /* 편집 탭의 한 줄이 화면에 나오는 구간 [시작, 끝] */
 KK.TKR.span=id=>{const p=tlOf(plan)(),i=p.SP.findIndex(q=>q[0]===id);return i<0?null:[p.SP[i][1],p.SP[i+1]?p.SP[i+1][1]:p.dur]};
 /* 줄에 적은 글은 문구 칸에 또 나오지 않게 함 */

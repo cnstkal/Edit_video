@@ -39,7 +39,7 @@ var side=document.querySelector('.side'),PANE={},TAB=el('nav','tabs st');
   if(A.tl)PANE.seq=el('div','pane');PANE.list.append($('chips'),$('list'));PANE.edit.append(E0);rest.forEach(function(r){r.open=r===rest[0]||r.open;PANE.set.append(r)});od.remove();side.append(TAB,PANE.list,PANE.seq,PANE.edit,PANE.set);if(A.tl)side.append(PANE.make)})();
 function tab(k,q){if(A.tl&&k==='seq')k='make';if(!PANE[k])k='list';set.tab=k;Object.keys(PANE).forEach(function(n){PANE[n].hidden=n!==k});[].forEach.call(TAB.children,function(b){b.setAttribute('aria-pressed',b.dataset.t===k)});document.body.classList.toggle('sqon',k==='seq');if(!q){if(k==='make'){var c=K.clips.find(function(c){return c.id===A.tl});if(cur!==c)pick(c);else tlPane()}if(k==='edit')fill();keep();fit()}}
 /* 편집 탭: 장면을 쌓는 타임라인. 편집용 모션(A.tl)의 mk 칸만 냄 */
-function tlPane(){var b=PANE.make,y=scrollY;b.innerHTML='';opts(sec(b,'편집','장면을 순서대로 쌓기만 해요. 글·사진·설정은 수정 탭에서 번호를 골라 고쳐요.'),'m');scrollTo(0,y)}
+function tlPane(){var b=PANE.make,y=scrollY;b.innerHTML='';opts(sec(b,'편집','수정 탭에서 저장한 화면을 눌러 순서대로 이어 붙여요.'),'m');scrollTo(0,y)}
 /* 미리보기 속 글자를 누르면 그 글자 칸으로 */
 $('cv').style.cursor='pointer';
 $('cv').addEventListener('click',function(e){if(busy)return;var r=this.getBoundingClientRect();if(SEQ.on()){SEQ.hitc((e.clientX-r.left)/r.width*this.width,(e.clientY-r.top)/r.height*this.height,this);return}now();var X=(e.clientX-r.left)/r.width*this.width,Y=(e.clientY-r.top)/r.height*this.height,s=span(cur),T=(s.b-s.a)/spd(cur),t=s.a+Math.min(T,pz!=null?pz:(performance.now()-t0)/1000)*spd(cur),g=8,h=K.hits(cur,view,t,{exit:s.ex,x:s.x}).filter(function(q){return X>q[1]-g&&X<q[3]+g&&Y>q[2]-g&&Y<q[4]+g}).pop();tab('edit');if(!h)return;half('t');
@@ -130,9 +130,24 @@ var lzy=null;
 function fill(){var u=lzy,box=$('edit');if(!u)return;lzy=null;last=u;box.innerHTML='';var one=!!A.one,g=el('div','seg ets'),m=one?null:set.et==='p'?'p':'t';
   /* A.one(카카오톡): 텍스트·이미지를 나누지 않고 글과 사진을 한 목록에 같이 보여 줌 */
   if(!one){[['t','텍스트'],['p','이미지']].forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===m);b.onclick=function(e){e.stopPropagation();if(!busy)half(p[0])};g.append(b)});box.append(g)}
-  if(cur.scenes&&nums(box))return;
+  if(A.tl&&screens(box))return;
+  if(cur.scenes){var v=el('details','more'),n=el('div');v.append(el('summary','','영상에 쌓은 장면 하나씩 고치기'),n);if(cur.sel()!=null)v.open=true;if(cur.scenes().length){box.append(v);nums(n)}return}
   if(u.trs||u.kb&&hasKb||OP(cur).some(function(q){return !q.mk&&inEd(q)})){var d=sec(box,'연출');opts(d,m);cues(d,u)}
   EDT.edit(box,u,cur,m)}
+/* 수정 탭 맨 위: 대표 화면 그림을 골라 고침(A.tl). 화면을 고쳤으면 참 */
+function screens(box){var sc=K.clips.find(function(c){return c.id==='ka-screen'}),on=cur===sc?set.opt.scr||'sn_in':'';
+  function go(k){if(busy)return;set.opt.scr=k;pz=null;if(cur!==sc)pick(sc);else{keep();edit()}$('stage').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  var P=KK.TKR.picker(on,go);box.append(el('p','none','① 고칠 화면을 누르고 ② 아래에서 고친 뒤 ③ 저장을 누르세요.'),P);
+  if(!on)return false;
+  if(on==='sn_in')box.append(KK.TKR.roomUI(function(x,soft){if(x==null)delete set.opt.sc_room;else set.opt.sc_room=x;keep();sync();list();if(soft!==1){lzy=last;fill()}}));
+  var z=el('div','tks');box.append(z);sceneBox(z,0,1,null);
+  /* 저장: 편집 탭에서 이어 붙일 화면으로 올림. 글·사진은 이 브라우저에 남음 */
+  var had=(set.opt.saved||{})[on],s=el('button','main',had?'저장됨 ✓ (고치면 바로 반영돼요)':'이 화면 저장');s.type='button';s.style.cssText='position:sticky;bottom:10px;z-index:5;width:100%;min-height:52px;margin-top:12px;font-size:16px';
+  s.onclick=function(){(set.opt.saved=set.opt.saved||{})[on]=1;keep();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+    var ok=false;try{ok=!!(JSON.parse(localStorage.getItem(A.key)).opt.saved||{})[on]}catch(e){}
+    if(!ok){s.textContent='저장하지 못했어요. 저장 공간을 확인해 주세요.';return}
+    KK.TKR.fresh();var n=KK.TKR.picker(on,go);P.replaceWith(n);P=n;s.textContent='저장했어요 ✓ 편집 탭에서 이어 붙이세요'};
+  box.append(s);return true}
 /* 편집 탭에서 쌓은 영상: 번호를 고르면 그 장면에 나오는 것만. 골랐으면 참 */
 function nums(box){var l=cur.scenes(),c=cur,now=l.find(function(s){return s.id===c.sel()}),bar=el('div','tkn2');if(!l.length)return false;
   [null].concat(l).forEach(function(s){var b=el('button','',s?String(s.n):'전체');b.type='button';b.setAttribute('aria-pressed',s===(now||null));if(s)b.setAttribute('aria-label',s.n+'번 '+s.label);b.onclick=function(e){e.stopPropagation();if(busy)return;c.sel(s?s.id:null);if(s){pz=s.at;SK.sync()}lzy=lzy||last;fill()};bar.append(b)});box.prepend(bar);
