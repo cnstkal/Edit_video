@@ -7,7 +7,7 @@ const seg=(k,n,l)=>({k,n,type:'seg',v:'',l}),LY=seg('ly','저장할 레이어',[
 const F=(f,id,name,box,dur,sp,rl,draw,o)=>{o=o||{};sp=sp.split('|');K.D(f,K.clips.length+1,id,name,box,dur,[sp[0],sp[1],sp[2],'',sp[3]].join('|'),(t,w,h)=>{SF.setDK(0);draw(t,w,h)},o);const c=K.clips[K.clips.length-1];c.rl=rl;c.src='';c.parts=o.parts||null;c.ond=0;c.opts=(o.opts||[]).concat(box===Z?[LY]:[]);if(o.act)acts(c,o)};
 let bc=null;
 /* dk 1 이면 위 상태 막대가 흰색(스토리·릴스) */
-const V=(f,id,n,d,sp,rl,fn,o)=>F(f,id,n,Z,d,sp,rl,t=>{bc=o&&o.dk?W:null;scr(()=>{fn(t);if(bc!=='x')lu(()=>PH.bar(bc||ink()))},{bar:0})},o),bar=c=>bc=c||ink(),DIR=(a,b)=>seg('dir','동작',[['',a],['x',b]]);
+const V=(f,id,n,d,sp,rl,fn,o)=>F(f,id,n,Z,d,sp,rl,t=>{bc=o&&o.dk?W:null;scr(()=>{fn(t);if(bc!=='x')lu(()=>K.zone('부가 숫자·시간|kx',()=>PH.bar(bc||ink())))},{bar:0})},o),bar=c=>bc=c||ink(),DIR=(a,b)=>seg('dir','동작',[['',a],['x',b]]);
 const bgc=()=>O.dark?'#0b0f14':'#ffffff',LN=()=>O.dark?'rgba(255,255,255,.13)':'rgba(0,0,0,.09)',fil=()=>O.dark?'#25292e':'#efefef',shc=()=>O.dark?'#1f2328':'#ffffff',sb=()=>O.dark?'#a8a8a8':'#737373',lk=()=>O.dark?'#e0f1ff':'#00376b';
 const bg=()=>lb(()=>rr(-2,-2,397,860,0,bgc()));
 /* ── 아이콘 ── 24칸 기준 */

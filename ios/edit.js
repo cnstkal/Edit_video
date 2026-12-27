@@ -42,7 +42,9 @@ function crop(cv,s,r,to){var q=s.q,k=q.s,w=Math.max(2,(r[2]-r[0])*k),h=Math.max(
 function half(P){P.S.forEach(function(s){s.g.forEach(function(g){g.all=[];g.e.forEach(function(e){e.k.forEach(function(k){if(g.all.indexOf(k)<0)g.all.push(k)})});if(M)g.e=g.e.filter(function(e){return(e.k[0].slice(0,2)==='p:')===(M==='p')})});s.g=s.g.filter(function(g){if(!g.e.length)return false;if(!g.big){g.b=[1e9,1e9,0,0];g.e.forEach(function(e){var b=e.b;g.b=[Math.max(0,Math.min(g.b[0],b[0])),Math.max(0,Math.min(g.b[1],b[1])),Math.min(s.w,Math.max(g.b[2],b[2])),Math.min(s.h,Math.max(g.b[3],b[3]))]})}return true})});P.S=P.S.filter(function(s){return s.g.length});if(M==='t')P.rp=[];if(M==='p')P.rest=[];return P}
 /* 부분마다 그림 + 칸. mk(열쇠,기본 글자) 가 글 칸을 만든다 */
 function places(box,u,c,mk,ctx){var P=half(ctx(function(){return split(c,u)})),n=0,hid=null,cnt={},one=box.querySelector('.plc');P.S.forEach(function(s){var o={};s.g.forEach(function(g){g.e.forEach(function(e){e.k.forEach(function(k){o[k]=(o[k]||0)+1})})});Object.keys(o).forEach(function(k){cnt[k]=Math.max(cnt[k]||0,o[k])})});
-  var had={},In={},wait=[],get=function(k){return k[0]==='~'?k.slice(1):u.t[k]};if(!one)pics=[];
+  var had={},In={},wait=[],get=function(k){return k[0]==='~'?k.slice(1):u.t[k]};
+  /* 부가 항목(z 가 '부가 …')은 장면마다 흩어 그리지 않고 한 상자에 모아 글 칸만 보여 줌 */
+  var XK=[];P.S.forEach(function(s){s.g=s.g.filter(function(g){if(!g.z||g.z.indexOf('부가 ')!==0)return true;g.e.forEach(function(e){e.k.forEach(function(k){if(k[0]!=='p'&&XK.indexOf(k)<0)XK.push(k)})});return false})});if(!one)pics=[];
   P.S.forEach(function(s,si){if(!s.g.length)return;var cv,L=[],to=box,mine={},draw=function(){if(!box.isConnected)return;cv=shot(c,s,ctx);L.forEach(function(f){f(cv)});cv.width=cv.height=1};pics.push(function(ch){if(!ch||Object.keys(ch).some(function(k){return mine[k]}))draw()});wait.push(draw);
     s.g.forEach(function(g,gi){var keys=[];g.e.forEach(function(e){e.k.forEach(function(k){mine[k]=1;if(!had[k]&&keys.indexOf(k)<0)keys.push(k)})});if(!keys.length)return;keys.forEach(function(k){had[k]=1});if(n===7){hid=el('details','more');hid.append(el('summary','','다른 부분 더 보기'));box.append(hid)}to=hid||box;n++;if(!gi&&P.S.length>1)to.append(el('h4','plh',s.pk?'아래로 내리면 보이는 화면':si?s.t.toFixed(1)+'초쯤 나오는 화면':'처음 나오는 화면'));
       var d=el('div','plc'),w=el('div','plv'),im=el('canvas'),r=area(s,g),F=el('div','texts'),num={},j=0,I={};w.append(im);im.width=(r[2]-r[0])*2;im.height=(r[3]-r[1])*2;if(g.z)d.append(el('b','plt',g.z.split('|')[0]));if(g.z&&g.z.indexOf('|kcz-')>0&&window.KCR)roomTg(d,g.z.split('|kcz-')[1]);L.push(function(v){crop(v,s,r,im)});im.style.maxHeight=(s.w<500&&r[3]-r[1]>320?340:300)+'px';
@@ -55,6 +57,7 @@ function places(box,u,c,mk,ctx){var P=half(ctx(function(){return split(c,u)})),n
       d.append(w,F);to.append(d)})});
   /* 그림은 한 장씩 쉬어 가며 그림: 탭을 눌렀을 때 화면이 멈추지 않게 */
   (function go(){var f=wait.shift();if(!f)return;setTimeout(function(){f();go()},wait.first?30:0);wait.first=1})();
+  if(XK.length){var xb=el('div','plc');xb.append(el('b','plt','부가 숫자·시간 '+XK.length+'개'));var xg=el('div','texts');XK.forEach(function(k){xg.append(mk(k,get(k)))});xb.append(xg);box.append(xb);n++}
   if(P.rest.length+P.rp.length){var o=el('details','more'),g=el('div','texts');o.append(el('summary','','잠깐 나오거나 가려진 것 '+(P.rest.length+P.rp.length)+'개'));P.rest.forEach(function(k){g.append(mk(k,get(k)))});o.append(g);if(P.rp.length)H.photos(o,P.rp,{p:u.p,solo:1});box.append(o)}
   if(!n&&!P.rest.length&&!P.rp.length)box.append(el('p','none','이 모션에는 바꿀 '+(M==='t'?'글자가':M==='p'?'사진이':'글자나 사진이')+' 없어요.'));return P}
 /* 목록 항목 더하고 빼기 */
