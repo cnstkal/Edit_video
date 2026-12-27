@@ -6,7 +6,7 @@ KK.TKS.KN.push(['sn_react','공감 누르기','말풍선에 할 일'],['sn_del',
  ['sn_plus','+ 판 열고 닫기','장면'],['sn_call','통화하기','통화'],['sn_drawer','서랍 열고 닫기','서랍'],['sn_media','사진·동영상 모아보기','서랍'],['sn_set','채팅방 설정','서랍'],['sn_invite','대화상대 초대 (그룹)','서랍']);
 const M=()=>A.msgx,mine=e=>!e.w,mm=v=>{v=Math.max(0,v);const s=String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.floor(v%60)).padStart(2,'0');return K.F(s,s)};
 /* 길게 누르기 → 메뉴의 한 줄 */
-const hold=(c,b,row,o)=>{const e=c.e.tg,rows=mine(e)?M().MN():M().YN(),i=row==='trash'?rows.length-1:row==='pen'?2:row==='noti'?1:null;const h=M().hold(c.t,c.a+.2,b,c.l,c.n,Object.assign({rows,c:c.copt()},i!=null?{pr:i}:{},o));if(i!=null){const p=h.row(i);tp(p[0],p[1],c.t,b-.050)}return h};
+const hold=(c,b,row,o)=>{const e=c.e.tg,rows=mine(e)?M().MN():M().YN(),i=row==='trash'||row==='pen'||row==='noti'?row:null;const h=M().hold(c.t,c.a+.2,b,c.l,c.n,Object.assign({rows,c:c.copt()},i!=null?{pr:i}:{},o));if(i!=null){const p=h.row(i);tp(p[0],p[1],c.t,b-.050)}return h};
 const open=(c,at,o,shut)=>{const k=S(c.t,at+.1,.42,1)-(shut?S(c.t,shut,.38,1):0);drawer(k,Object.assign({g:c.g},o));tp(354,80,c.t,at);return k};
 const callT=r=>{const d=Math.max(1,+r.d||3),c=r.no?1e6:r.in?1.700:2.600;return{c,end:r.no?(r.in?2.600:4.200):c+d}};
 const PN={f:'file',map:'map',con:'con',cal:'cal',d:'voice'},FULL=k=>/^(f|con|cal|d)$/.test(k);
