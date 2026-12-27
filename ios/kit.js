@@ -40,9 +40,11 @@ function T(s){return L(s,s)}
 /* 고정 문구: 수정 탭에 칸을 만들지 않는다 */
 function F(ko,en){var d=O.lang==='en'?en:ko;if(used)used.fix[d]=1;return d}
 /* 자리마다 따로 바꾸는 문구: 기본 글자가 같아도 key 가 다르면 따로 고쳐진다 */
-function tk(k,s){var b=O.edit[s]!=null?O.edit[s]||' ':s,e=O.edit[k];if(e!=null){e=e===''?' ':e;val[e]=1}else e=b;if(used&&b.trim()){used.t[k]=b;used.tk[k]=1;used.tq.push([k,e])}return e}
+function tk(k,s){var b=O.edit[s]!=null?O.edit[s]||' ':s,e=O.edit[k];if(e!=null){e=e===''?' ':e;val[e]=1}else e=b;if(used&&b.trim()){used.dup[b]=1;used.t[k]=b;used.tk[k]=1;used.tq.push([k,e])}return e}
 /* 비워도 수정 칸이 남는 한 줄 문구(상태 메시지). 비었으면 '' 를 돌려주고, 살필 때는 그 자리(a,b,w,h)를 칸 자리로 적는다 */
 function ek(k,s,a,b,w,h){var d=s.trim()?s:'',e=O.edit[k],v=e!=null?e.trim()&&e:d;if(e!=null&&v)val[v]=1;if(used){used.t[k]=d;used.tk[k]=1;used.keep[k]=1;if(d)used.dup[d]=1;if(v)used.tq.push([k,v]);else mk({s:'',tk:[k]},qd(a,b,w,h))}return v||''}
+/* 긴 목록: 지금 내릴 거리를 돌려준다. 살필 때 need(아래에 가려진 길이)를 적어 두면 그만큼 내린 화면을 한 장 더 살펴 그 줄에도 그림과 칸이 생긴다 */
+function peek(need){if(need>0&&used&&!O.peek){used.pk[used.f]=Math.max(need,used.pk[used.f]||0)}return O.peek||0}
 /* 더하고 빼고 순서를 바꿀 수 있는 목록. d 기본 번호들, o {n 이름, t(번호) 제목, mk(번호) 새 항목 자료 만들기} */
 O.lst={};
 function list(k,d,o){var l=O.lst[k];if(used)used.l[k]={d:d,o:o};if(!l)return d;l.forEach(function(i){if(typeof i==='string')o.mk(i)});return l}
@@ -111,11 +113,14 @@ function cover(im,a,b,w,h){if(want)got(a,b,w,h);var s=Math.max(w/im.width,h/im.h
 function put(im,a,b,s,r){if(im.alpha){var k=s/Math.max(im.width,im.height);x.drawImage(im,a-im.width*k/2,b-im.height*k/2,im.width*k,im.height*k)}else clip(a-s/2,b-s/2,s,s,s*r,function(){cover(im,a-s/2,b-s/2,s,s)})}
 /* 이 모션에 쓰이는 문구와 사진 자리 모으기 */
 /* 한 장면씩 살피며 글자·사진·색을 모음. scanA는 화면이 멈추지 않게 잘게 나눠서 함 */
-function sc0(c){c.roll=0;var v=document.createElement('canvas').getContext('2d',{willReadFrequently:true});v.canvas.width=48;v.canvas.height=96;return{c:c,v:v,i:0,F:[],r:{t:{},p:{},r:{},c:{},l:{},F:[],tk:{},tq:[],keep:{},dup:{},fix:{},f:0,q:base(48,96,c)}}}
-function sc1(q){used=q.r;q.r.f=q.i;q.r.d=[];q.r.tq=[];ga=1;cl=[];want=null;rawOn=colOn=false;try{render(q.v,q.c,q.c.dur*q.i/36,{exit:false})}finally{q.r.F.push(q.r.d);used=null;mark()}q.F.push(q.v.getImageData(0,0,48,96).data);return ++q.i>36}
-function sc2(q){tidy(q.r);var mi=q.c.mine;if(mi){var nm=function(s){return !mi(s)};q.r.raw=q.r.raw.filter(nm);q.r.emo=q.r.emo.filter(nm);Object.keys(q.r.p).forEach(function(k){if(/^nv/.test(k))delete q.r.p[k]})}still(q.c,q.F,q.v);return q.r}
-function scan(c){var q=sc0(c);while(!sc1(q));return sc2(q)}
-function scanA(c,cb){var q=sc0(c),off=false;(function go(){if(off)return;var n=performance.now();do{if(sc1(q)){cb(sc2(q));return}}while(performance.now()-n<7);setTimeout(go,4)})();return function(){off=true}}
+function sc0(c){c.roll=0;var v=document.createElement('canvas').getContext('2d',{willReadFrequently:true});v.canvas.width=48;v.canvas.height=96;return{c:c,v:v,i:0,F:[],r:{t:{},p:{},r:{},c:{},l:{},F:[],tk:{},tq:[],pk:{},keep:{},dup:{},fix:{},f:0,q:base(48,96,c)}}}
+function sc1(q){if(q.i>36)return pk1(q);used=q.r;q.r.f=q.i;q.r.d=[];q.r.tq=[];ga=1;cl=[];want=null;rawOn=colOn=false;try{var g=q.r.rg;render(q.v,q.c,g?g.a+(g.b-g.a-.001)*q.i/36:q.c.dur*q.i/36,{exit:false})}finally{q.r.F.push(q.r.d);used=null;mark()}q.F.push(q.v.getImageData(0,0,48,96).data);return ++q.i>36&&!Object.keys(q.r.pk).length}
+/* 내려서 살피기: 내려 달라고 한 장면 가운데 따로 고치는 글자가 가장 많이 보인 것. 머무는 자리 셈(q.F)에는 넣지 않는다 */
+function pk1(q){var F=q.r.F,best=null,bs=-1,n=function(i){return F[i].filter(function(o){return o.tk}).length};Object.keys(q.r.pk).forEach(function(i){if(n(i)>=bs){bs=n(i);best=+i}});
+  var g=q.r.rg,t=g?g.a+(g.b-g.a-.001)*best/36:q.c.dur*best/36,dy=q.r.pk[best];used=q.r;q.r.f=37;q.r.d=[];q.r.tq=[];ga=1;cl=[];want=null;rawOn=colOn=false;O.peek=dy;try{render(q.v,q.c,t,{exit:false})}finally{O.peek=0;F.push(q.r.d);used=null;mark()}q.r.peek={t:t,dy:dy};return true}
+function sc2(q){tidy(q.r);var mi=q.c.mine;if(mi){var nm=function(s){return !mi(s)};q.r.raw=q.r.raw.filter(nm);q.r.emo=q.r.emo.filter(nm);Object.keys(q.r.p).forEach(function(k){if(/^nv/.test(k))delete q.r.p[k]})}if(!q.r.rg)still(q.c,q.F,q.v);return q.r}
+function scan(c,rg){var q=sc0(c);q.r.rg=rg||null;while(!sc1(q));return sc2(q)}
+function scanA(c,cb,rg){var q=sc0(c),off=false;q.r.rg=rg||null;(function go(){if(off)return;var n=performance.now();do{if(sc1(q)){cb(sc2(q));return}}while(performance.now()-n<7);setTimeout(go,4)})();return function(){off=true}}
 /* 화면이 열릴 때 하나씩 올라오는 등장 효과. f 움직임(S·E), a 시작, g 차례만큼 늦는 시간. 끄면 처음부터 놓여 있음 */
 function en(f,t,a,g){if(used)used.en=1;return O.still?(t>=a-.35?1:0):f.apply(null,[t,a+g].concat([].slice.call(arguments,4)))}
 function dif(a,b){var s=0,i;for(i=0;i<a.length;i+=4){var p=a[i+3]/255,q=b[i+3]/255;s+=Math.abs(a[i]*p-b[i]*q)+Math.abs(a[i+1]*p-b[i+1]*q)+Math.abs(a[i+2]*p-b[i+2]*q)+Math.abs(a[i+3]-b[i+3])}return s/a.length/255}
@@ -328,7 +333,7 @@ function quiet(f){var a=act;act=false;try{return f()}finally{act=a}}
 /* 소리용: 그리기 코드가 K.at('이름',초)로 알려 주는 시각과, 모션 안 시각 a 가 늘린 영상(xx초 더 긴)에서 나타나는 시각들 */
 function when(c,xx,a){if(!xx||c.free)return[a];var T=c.dur+xx;if(c.loop){var m=Math.max(1,Math.round(T/c.dur)),r=[];for(var j=0;j<m;j++)r.push((a/c.dur+j)*T/m);return r}if((STR[c.oid?c.oid():c.id]||c.stretch))return[a*T/c.dur];return[c.hold!=null&&a>c.hold?a+xx:a]}
 window.K={ts:ts,go:go,bk:bk,kby:function(y,d){if(!O.nokb)return y;d=d||286;sunk=[y,d];return y+d},kbon:function(){if(used)used.kb=1;return !O.nokb},base:base,mouse:mouse,en:en,still:function(){if(used)used.en=1;return O.still},scanA:scanA,at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,zone:zone,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,F:F,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
-clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,tk:tk,ek:ek,list:list,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
+clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,tk:tk,ek:ek,peek:peek,list:list,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
 })();
 /* 비슷한 모션을 코드에서 하나로 합칠 때 쓰는 도구. 그리기 함수는 모션 파일 안의 switch 하나다.
    K.one(열쇠, [옛 id…], [설정 객체…]): 합친 모션의 설정. 고른 동작의 값을 그때그때 읽고, 고르기 칸은 모두 모은다.

@@ -22,7 +22,7 @@ var SUF={'1':'-intro','2':'-hold','3':'-outro'};
 /* 연출 여러 개: 재생바에 고른 순서대로 번호 구간을 보여 주고, 하나를 고르면 그 구간만 재생·저장 */
 function segList(c){var k=c.segKey;if(!k||!c.segDur)return null;var raw=(K.O.opt||{})[k];if(raw==null)return null;var codes=String(raw).split(',');if(codes.length<2)return null;var q=(c.opts||[]).filter(function(x){return x.k===k})[0],l=(q&&q.l)||[],a=0;return codes.map(function(code){var d=c.segDur(code),hit=l.filter(function(p){return p[0]===code})[0],r={code:code,name:hit?hit[1]:code,a:a,b:a+d,d:d};a+=d;return r})}
 function segSel(c){var L=segList(c),n=set.sg&&set.sg[c.id];if(!L||!n)return null;return L[+n-1]||null}
-function segBar(c){var box=$('segs'),L=segList(c);if(!box){box=el('div','f');box.id='segs';var sp=el('span','','연출 구간'),g=el('div','seg');g.id='segg';box.append(sp,g);PT.parentNode.insertBefore(box,PT)}box.hidden=!L;if(!L)return;var g=$('segg'),n=(set.sg&&set.sg[c.id])||'';g.innerHTML='';var all=el('button','','전체');all.type='button';all.setAttribute('aria-pressed',String(!n));all.onclick=function(){if(set.sg)delete set.sg[c.id];keep();info()};g.append(all);L.forEach(function(s,i){var b=el('button','',(i+1)+'. '+s.name+' '+s.d.toFixed(1)+'초');b.type='button';b.setAttribute('aria-pressed',String(String(n)===String(i+1)));b.onclick=function(){set.sg=set.sg||{};set.sg[c.id]=i+1;keep();info()};g.append(b)})}
+function segBar(c){var box=$('segs'),L=segList(c);if(!box){box=el('div','f');box.id='segs';var sp=el('span','','연출 구간'),g=el('div','seg');g.id='segg';box.append(sp,g);PT.parentNode.insertBefore(box,PT)}box.hidden=!L;if(!L)return;var g=$('segg'),n=(set.sg&&set.sg[c.id])||'';g.innerHTML='';var all=el('button','','전체');all.type='button';all.setAttribute('aria-pressed',String(!n));all.onclick=function(){if(set.sg)delete set.sg[c.id];keep();info();t0=0;soon()};g.append(all);L.forEach(function(s,i){var b=el('button','',(i+1)+'. '+s.name+' '+s.d.toFixed(1)+'초');b.type='button';b.setAttribute('aria-pressed',String(String(n)===String(i+1)));b.onclick=function(){set.sg=set.sg||{};set.sg[c.id]=i+1;keep();info();t0=0;soon()};g.append(b)})}
 function span(c){var sg=segSel(c);if(sg)return{a:sg.a,b:sg.b,ex:false,s:'',x:0};var p=c.parts,q=$('part')&&p?set.part:'',ex=q==='3'&&!c.own&&c.dur-p[1]<.2||set.exit&&q!=='1'&&q!=='2',z=xt(c),T=K.total(c,ex,z),y=c.hold==null&&!c.roll?0:z;return q==='1'?{a:0,b:p[0],ex:false,x:z}:q==='2'?{a:p[0],b:p[1]+z,ex:false,x:z}:{a:q==='3'?p[1]+y:0,b:T,ex:ex,s:q,x:z}}
 /* 속도. 모션마다 따로 기억함 */
 function spd0(c){return set.sp[c.id]||1}
@@ -89,7 +89,8 @@ function more(box,all,n,w){if(all.length<=n+1)return;var r=[].slice.call(all,n),
 /* 색은 고칠 수 없음: 색을 고르는 옵션은 숨기고 늘 원래 색(사용자 요청) */
 /* 화면에 내지 않는 옵션: 색, 저장할 레이어(사용자 요청) */
 function CLO(q){return/(^|[^검])색|저장할 레이어/.test(q.n)}
-function OP(c){return(c.shown?c.shown():c.opts||[]).filter(function(q){return!CLO(q)})}
+/* 연출 구간을 골랐으면 그 구간 동작의 칸만 */
+function OP(c){var sg=segSel(c);return(c.shown?c.shown():c.opts||[]).filter(function(q){return!CLO(q)&&!(sg&&q.on&&q.on.indexOf(sg.code||'-')<0)})}
 /* 수정 탭에 내는 고르기: 전용 칸과, A.ed 를 켠 앱(카카오톡)의 모든 고르기 */
 function inEd(q){return q.type==='ui'||!!A.ed||!!cur.act}
 /* 연출: 화면 전환 방법과 키보드 표시. 모든 앱 공통이고 그 모션에 있는 것만 보임. ios/kit.js 의 ts·go·bk·kbon 이 적용 */
@@ -114,9 +115,9 @@ function sec(box,n,k){var d=el('section','sec');d.append(el('h3','',n));if(k)d.a
 function word(k,v,name){var i=el('input');i.dataset.w=1;i.dataset.k=k;i.value=set.edit[k]!=null?set.edit[k]:v;i.setAttribute('aria-label',v+' '+name);i.placeholder='(비움)';i.oninput=function(){if(i.value===v)delete set.edit[k];else set.edit[k]=i.value;K.mark();keep();later();EDT.same(i)};return i}
 /* 모션을 바꾸면 화면부터 바꾸고 수정 칸은 뒤에서 채움. 급하면 now()로 바로 채움 */
 var wt=null;
-function soon(){if(wt)wt();lzy=null;$('edit').innerHTML='';vids={};bl.hidden=rl.hidden=false;lens();var id=setTimeout(function(){wt=K.scanA(cur,function(u){wt=null;edit(u)})},60);wt=function(){clearTimeout(id)}}
+function soon(){if(wt)wt();lzy=null;$('edit').innerHTML='';vids={};bl.hidden=rl.hidden=false;lens();var id=setTimeout(function(){wt=K.scanA(cur,function(u){wt=null;edit(u)},segSel(cur))},60);wt=function(){clearTimeout(id)}}
 function now(){if(wt)edit()}
-function edit(u){if(wt){wt();wt=null}u=u||K.scan(cur);var box=$('edit'),ps=Object.keys(u.p),d;vids={};ps.forEach(function(k){vids[k]=1});bl.hidden=!u.bar;rl.hidden=!u.en;lens();info();box.innerHTML='';motion();lzy=u;if(set.tab==='edit')fill()}
+function edit(u){if(wt){wt();wt=null}u=u||K.scan(cur,segSel(cur));var box=$('edit'),ps=Object.keys(u.p),d;vids={};ps.forEach(function(k){vids[k]=1});bl.hidden=!u.bar;rl.hidden=!u.en;lens();info();box.innerHTML='';motion();lzy=u;if(set.tab==='edit')fill()}
 /* 수정 칸은 큰 그림을 여러 장 그리므로 수정 탭이 열려 있을 때만 채움(폰에서 미리보기가 늦거나 비는 것을 막음) */
 var lzy=null;
 function fill(){var u=lzy,box=$('edit');if(!u)return;lzy=null;last=u;box.innerHTML='';var one=!!A.one,g=el('div','seg ets'),m=one?null:set.et==='p'?'p':'t';
