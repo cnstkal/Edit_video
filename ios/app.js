@@ -2,6 +2,8 @@
 (function(){
 var $=function(i){return document.getElementById(i)},el=function(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},O=K.O,A=window.APP;
 var set={size:'1080x1920',fps:'60',dark:'',lang:'ko',side:'gray',exit:false,v2:1,touch:false,sug:true,edit:{},tab:'list',id:'',part:'',opt:{},sp:{},len:{},nobar:false,sound:false,snd:{}},store={};
+/* 브라우저가 사이트 데이터(사진·설정)를 임의로 지우지 않도록 요청 */
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 try{store=JSON.parse(localStorage.getItem(A.key)||'{}');if(!store.v2)store.exit=false;store.v2=1;Object.assign(set,store)}catch(e){}
 /* 합쳐진 모션: 이어서 목록과 마지막에 보던 모션을 새 것으로 옮김 */
 (function(M){var one=function(q){for(var n=0;q&&n<5;n++){var f=M[q.id],r=f&&f(q.o||{});if(!r)return;['len','snd'].forEach(function(k){var z=set[k]||{};if(z[q.id]!=null&&z[r[0]]==null)z[r[0]]=z[q.id]});q.id=r[0];q.o=Object.assign({},q.o,r[1])}};if(!M)return;(Array.isArray(set.seq)?set.seq:[]).forEach(one);var m={id:set.id,o:{}};one(m);if(m.id!==set.id){set.id=m.id;set.opt=Object.assign({},set.opt,m.o)}})(K.MOVE);
@@ -110,8 +112,9 @@ function now(){if(wt)edit()}
 function edit(u){if(wt){wt();wt=null}u=u||K.scan(cur);var box=$('edit'),ps=Object.keys(u.p),d;vids={};ps.forEach(function(k){vids[k]=1});bl.hidden=!u.bar;rl.hidden=!u.en;lens();info();box.innerHTML='';motion();lzy=u;if(set.tab==='edit')fill()}
 /* 수정 칸은 큰 그림을 여러 장 그리므로 수정 탭이 열려 있을 때만 채움(폰에서 미리보기가 늦거나 비는 것을 막음) */
 var lzy=null;
-function fill(){var u=lzy,box=$('edit');if(!u)return;lzy=null;last=u;box.innerHTML='';var g=el('div','seg ets'),m=set.et==='p'?'p':'t';
-  [['t','텍스트'],['p','이미지']].forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===m);b.onclick=function(e){e.stopPropagation();if(!busy)half(p[0])};g.append(b)});box.append(g);
+function fill(){var u=lzy,box=$('edit');if(!u)return;lzy=null;last=u;box.innerHTML='';var one=!!A.one,g=el('div','seg ets'),m=one?null:set.et==='p'?'p':'t';
+  /* A.one(카카오톡): 텍스트·이미지를 나누지 않고 글과 사진을 한 목록에 같이 보여 줌 */
+  if(!one){[['t','텍스트'],['p','이미지']].forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===m);b.onclick=function(e){e.stopPropagation();if(!busy)half(p[0])};g.append(b)});box.append(g)}
   if(u.trs||u.kb&&hasKb||OP(cur).some(inEd)){var d=sec(box,'연출');opts(d,m);cues(d,u)}
   EDT.edit(box,u,cur,m)}
 /* 수정 탭 안의 텍스트·이미지 바꾸기 */

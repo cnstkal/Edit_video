@@ -58,7 +58,7 @@ function places(box,u,c,mk,ctx){var P=half(ctx(function(){return split(c,u)})),n
 function lists(box,u){Object.keys(u.l).forEach(function(k){var o=u.l[k].o,l=(H.set.lst[k]||u.l[k].d).slice(),d=H.sec(box,o.n+' 목록','순서를 바꾸거나 새 '+o.n+'을 더하면 화면 목록에 그대로 나와요. 내용은 아래 그림에서 고쳐요.'),go=function(){H.set.lst[k]=l;H.keep();H.edit();H.list()};
   l.forEach(function(i,n){var r=el('div','lsr'),t=o.t(i),up=btn('↑',function(){l.splice(n-1,0,l.splice(n,1)[0]);go()}),x=btn('빼기',function(){l.splice(n,1);go()});up.disabled=!n;x.disabled=l.length<2;up.setAttribute('aria-label',t+' 위로');x.setAttribute('aria-label',t+' 빼기');r.append(el('b','',(n+1)+'. '+t),up,x);d.append(r)});
   var a=el('div','acts');a.append(btn('새 '+o.n+' 추가',function(){var m=(H.set.lsn||0)+1;H.set.lsn=m;l.unshift('n'+m);go()},'main'));if(H.set.lst[k])a.append(btn('처음 목록으로',function(){delete H.set.lst[k];H.keep();H.edit();H.list()}));d.append(a)})}
-function edit(box,u,c,m){M=m||null;if(c.form){form(box,c);return}if(M!=='p')lists(box,u);var d=H.sec(box,M==='p'?'이미지':'텍스트','그림은 바뀌는 자리를 보여 줘요. 아래 칸에서 고쳐요.');
+function edit(box,u,c,m){M=m||null;if(c.form){form(box,c);return}if(M!=='p')lists(box,u);var d=H.sec(box,M==='p'?'이미지':M==='t'?'텍스트':'문구·사진','그림은 바뀌는 자리를 보여 줘요. 아래 칸에서 고쳐요.');
   var P=places(d,u,c,function(k,v){return H.word(k,v,'문구')},function(f){return f()});
   if(M!=='t')H.many(d,Object.keys(u.p).filter(function(k){return k.indexOf('tk_')}));
   if(M!=='p'&&Object.keys(P.V).length)d.append(btn('문구 처음으로 되돌리기',function(){Object.keys(P.V).forEach(function(k){delete H.set.edit[k]});K.mark();H.keep();H.edit();H.list()},'ghost wide'));}
