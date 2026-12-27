@@ -7,6 +7,7 @@ const hold=(t,a,b,l,n,o)=>{o=o||{};const k=S(t,a+.35,.36,.96)-S(t,b,.26,1),m=l[n
 /* 내(me) 또는 상대의 마지막 말 자리 */
 const at=(l,me)=>{for(let i=l.length-1;i>0;i--)if(l[i][0].s!=null&&!!l[i][0].me===me)return i;return l.length-1};
 V(4,'ka-msg-hold','메시지 길게 누르기 메뉴·공감',3.600,'말풍선, 공감 줄, 메뉴|말풍선을 길게 누르면 뒤가 어두워지고 위에는 공감, 아래에는 메뉴가 펼쳐짐 → 공감을 누르면 말풍선 아래에 이모지와 숫자가 붙음 (메뉴만 열고 닫을 수도 있음)|대화방|공감이 붙은 말풍선',2,t=>{const y=opt('bd')==='y',x=opt('rx'),no=x==='n',n=no?-1:+(x||0),a=.5,b=no?2.600:1.800,l=al(),i=at(l,!y);if(!no&&t>b+.1){l[i][0].rx=RX[n];l[i][0].rk=S(t,b+.1,.36,.72)}const h=hold(t,a,b,l,i,{rows:y?YN():MN(),r:n}),p=no?[40,180]:h.rx(n);tp(p[0],p[1],t,b-.050)},{parts:[.4,2.800],opts:[seg('bd','누구 말',[['','내 말풍선'],['y','상대 말풍선']]),seg('rx','남길 공감',RX.map((e,i)=>[i?String(i):'',e]).concat([['n','없음 (메뉴만)']]))]});
+A.msgx={hold,MN,YN,RX,dlg:(...x)=>dlg(...x)};
 /* 삭제: dw 누구 말, dl 범위(m 나에게만 = 흔적 없이 사라짐), dm 여러 개 골라 지우기 */
 const DM=()=>opt('dm')==='s',mine=()=>opt('dl')==='m'||!DM()&&opt('dw')==='y';
 const gone=(t,l,i,at,me)=>{const x=c01(S(t,at,.4,1));if(me)l[i][1]=1-x;else if(t>at)l[i][0]={me:1,del:1,tm:l[i][0].tm}};

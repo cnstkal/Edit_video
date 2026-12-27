@@ -3,6 +3,7 @@
 (function(){
 const {O,lerp,S,T,G,clip,rr,press}=K,A=KK,I=IG,{W,c01,lb,tp}=I,{chats,prof,CY0,CH,nm}=A;
 const KN=[['sn_noti','알림 누르고 들어오기','장면'],['sn_list','채팅 목록으로','장면'],['sn_in','방 들어가기','장면'],['sn_home','홈 화면으로','장면'],['sn_prof','프로필 보기','장면']],is=r=>String(r.k).indexOf('sn_')===0;
+/* 말풍선에 하는 일·서랍·통화는 03-act.js(A.TKS.ext)가 더함 */
 const isMsg=r=>/^(x|q|m|p|v|d|f|vo|map|con|cal)$/.test(r.k)&&(!/^[xqm]$/.test(r.k)||!!String(r.x||'').trim()),inRoom=r=>isMsg(r)||/^(day|nw|in|out|sys|rd|ku|kd)$/.test(r.k);
 /* 알림에 뜨는 줄: 그 뒤에 내가 말하기 전 상대가 처음 새로 보내는 것. 없으면 그 앞 상대의 마지막 것 */
 function noti(l,i){for(const r of l.slice(i+1)){if(!isMsg(r)||r.st)continue;if(r.w)return r;break}
@@ -16,10 +17,11 @@ function step(st,r,l,i){const s=st.scr;
   else if(r.k==='sn_list')add(st,'list',s==='list'?1.200:1.700,'list');
   else if(r.k==='sn_in'){if(s==='room')return;add(st,'in',s==='home'?2.300:1.300,'room')}
   else if(r.k==='sn_home')add(st,'home',1.300,'home');
+  else if(A.TKS.ext[r.k]){if(s!=='room')add(st,'in',s==='home'?2.300:1.300,'room');const q=A.TKS.ext[r.k].len(r);add(st,'x',q[0],'room',{r,done:q[1]})}
   else if(r.k==='sn_prof'){if(s!=='room')add(st,'in',s==='home'?2.300:1.300,'room');add(st,'prof',3,'room')}}
 const slide=(k,L,R)=>{const u=c01(k);if(u<.999)G({dx:-110*u},()=>{L();lb(()=>G({a:.12*u},()=>rr(-2,-2,397,860,0,'#000')))});if(u>.001)G({dx:393*(1-u)},()=>clip(0,0,393,852,0,R))};
 /* 화면 그리기. P 시간표, room() 대화방 그리기, txt(줄) 그 줄의 한 줄 글 */
-function draw(t,P,room,txt,g){const N=A.notif,n=g?1:0,V=P.V;let v=null;for(const q of V)if(t>=q.a)v=q;
+function draw(t,P,room,txt,g,cx){const N=A.notif,n=g?1:0,V=P.V;let v=null;for(const q of V)if(t>=q.a)v=q;
   const home=()=>{N.home();I.bar(W)};
   /* 목록의 그 방 줄에는 지금까지의 마지막 말이 보임 */
   const list=p=>{const last=P.X.filter(e=>e.at!=null&&e.at<=t&&isMsg(e.r)).pop(),seen=P.V.some(q=>q.to==='room'&&q.a<=t)||P.from==='room',o={p:p||0};if(last)o.s=txt(last.r);if(seen)o.bk=0;chats({r:{[n]:o}})};
@@ -27,6 +29,7 @@ function draw(t,P,room,txt,g){const N=A.notif,n=g?1:0,V=P.V;let v=null;for(const
   if(!v)return scr(P.from);
   const u=t-v.a,a=v.a;
   if(u>=v.d)return scr(v.to);
+  if(v.k==='x'){const e=v.e,n=e.tg?cx.n(e.tg):null;if(e.tg&&n==null)return room();return A.TKS.ext[v.r.k].draw({t,a,u,len:v.d,r:v.r,e,g,P,room:cx.R,l:cx.l,n,copt:cx.copt})}
   if(v.k==='noti'){const b=a+1.700,k=S(t,b,.48,1),c=c01(k),q=S(t,a+.4,.5,.86),r=v.n,w=r&&g?r.w:1,body=r?txt(r):K.F('새 메시지','New message');
     const e=g?[[1,2,3],K.L('대학교 친구들','College friends'),nm(w)+': '+body]:[1,nm(1),body];
     if(c<.999)scr(v.from);
