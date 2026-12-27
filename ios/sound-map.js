@@ -37,8 +37,10 @@ put('screenshot-preview',function(o,m){return at.apply(0,['iphone-screenshot'].c
 /* 다른 앱 */
 put('calendar-notification yt_noti_banner',at(N,.5));put('calendar-notification-banner',at(N,.2));
 /* 네이버 */
-put('nv-push',at(N,.45));put('nv-asset-push',at(N,.2));put('nv-noti-new',at(N,.85));
-put('nv-pay-result',function(o){return at(o('m')==='x'?'error':P,.35)});put('nv-order-done nv-asset-done',at(P,.35));
+put('nv-noti-new',function(o){var a=o('jn_noti-new');return a==='push'?at(N,.45):a===''?at(N,.85):[]});
+put('nv-asset-card',function(o){var a=o('jn_asset-card');return a==='asset-push'?at(N,.2):a==='asset-done'?at(P,.35):[]});
+put('nv-pay-password',function(o){var a=o('jn_pay-password');return a==='pay-result'?at(o('m')==='x'?'error':P,.35):[]});
+put('nv-order-in',function(o){var a=o('jn_order-in');return a==='order-done'?at(P,.35):[]});
 /* 비리얼 */
 put('br-time-push',at(N,.45));put('br-push',at(N,.45));put('br-push-hold',at(N,.1));put('br-asset-push',at(N,.2));
 /* 페이스북 */
