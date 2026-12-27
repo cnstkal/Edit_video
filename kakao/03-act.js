@@ -3,12 +3,13 @@
 (function(){
 const {O,lerp,E,S,IO,L,T,G,clip,rr,cir,press,touch,tw,cover,slot}=K,A=KK,I=IG,{W,KT,c01,lb,lp,lu,push,ty,kb,tp,tl,tm,pic}=I,{ink}=PH,{YL,DK,ki,ib,nm,av,bgc,fil,sb,LN,card,bg,top,rows,rad,frow,btn,drawer,call,CD,chat}=A;
 KK.TKS.KN.push(['sn_react','공감 누르기','말풍선에 할 일'],['sn_del','삭제하기','말풍선에 할 일'],['sn_edit','수정하기','말풍선에 할 일'],['sn_pin','공지로 등록','말풍선에 할 일'],['sn_cap','대화 캡처','말풍선에 할 일'],
- ['sn_call','통화하기','통화'],['sn_drawer','서랍 열고 닫기','서랍'],['sn_media','사진·동영상 모아보기','서랍'],['sn_set','채팅방 설정','서랍'],['sn_invite','대화상대 초대 (그룹)','서랍']);
-const M=()=>A.msgx,mine=e=>!e.w,mm=v=>{v=Math.max(0,v);return String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.floor(v%60)).padStart(2,'0')};
+ ['sn_plus','+ 판 열고 닫기','장면'],['sn_call','통화하기','통화'],['sn_drawer','서랍 열고 닫기','서랍'],['sn_media','사진·동영상 모아보기','서랍'],['sn_set','채팅방 설정','서랍'],['sn_invite','대화상대 초대 (그룹)','서랍']);
+const M=()=>A.msgx,mine=e=>!e.w,mm=v=>{v=Math.max(0,v);const s=String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.floor(v%60)).padStart(2,'0');return K.F(s,s)};
 /* 길게 누르기 → 메뉴의 한 줄 */
 const hold=(c,b,row,o)=>{const e=c.e.tg,rows=mine(e)?M().MN():M().YN(),i=row==='trash'?rows.length-1:row==='pen'?2:row==='noti'?1:null;const h=M().hold(c.t,c.a+.2,b,c.l,c.n,Object.assign({rows,c:c.copt()},i!=null?{pr:i}:{},o));if(i!=null){const p=h.row(i);tp(p[0],p[1],c.t,b-.050)}return h};
 const open=(c,at,o,shut)=>{const k=S(c.t,at+.1,.42,1)-(shut?S(c.t,shut,.38,1):0);drawer(k,Object.assign({g:c.g},o));tp(354,80,c.t,at);return k};
-const callT=r=>{const d=Math.max(1,+r.d||3),c=r.in?1.700:2.600;return{c,end:c+d}};
+const callT=r=>{const d=Math.max(1,+r.d||3),c=r.no?1e6:r.in?1.700:2.600;return{c,end:r.no?(r.in?2.600:4.200):c+d}};
+const PN={f:'file',map:'map',con:'con',cal:'cal',d:'voice'},FULL=k=>/^(f|con|cal|d)$/.test(k);
 const X={
 sn_react:{need:'msg',len:()=>[2.500,1.600],draw:c=>{const i=+c.r.e||0;if(c.u<1.900){const h=hold(c,c.a+1.500,null,{r:i}),p=h.rx(i);tp(p[0],p[1],c.t,c.a+1.450)}else c.room()}},
 sn_del:{need:'msg',len:()=>[3.500,2.800],draw:c=>{const me=mine(c.e.tg),only=!me,self=only||!!c.r.self;if(c.u<1.600)hold(c,c.a+1.200,'trash');else c.room();M().dlg(c.t,c.a+1.350,c.a+2,c.a+2.700,self,only)}},
@@ -30,11 +31,15 @@ sn_set:{len:()=>[4,4],draw:c=>{const {t,a}=c,b=a+1.200,s=a+2.100,d=a+3,k=S(t,b+.
   tp(354,80,t,a+.25);tp(366,798,t,b-.050);tp(349,339,t,s-.050);tp(29,80,t,d);tp(30,420,t,a+3.550)}},
 sn_invite:{len:()=>[4.600,3.900],draw:c=>{const {t,a}=c,b=a+1.200,s=[a+2,a+2.400],d=a+3.200,k=S(t,b+.05,.45,1)-S(t,d+.05,.42,1);c.room();if(t<d+.1)open(c,a+.3,{p:{inv:press(t,b-.13)},n:c.P.cn(t)});
   if(k>.002)G(K.go(c01(k),852,'dy'),()=>{bg();const n=s.filter(v=>t>v).length;top(L('대화상대 초대','Invite people'),{x:1,r:(n?n+' ':'')+L('확인','OK'),ro:n?1:0});tl(L('친구','Friends'),16,136,13.500,700);[9,8,6,5,7,4].forEach((u,i)=>frow(u,146+i*66,{rad:i<2?S(t,s[i],.3,.8):0}))});tp(103,474,t,b-.050);s.forEach((v,i)=>tp(359,179+i*66,t,v-.050));tp(352,80,t,d-.050)}},
+/* + 판. r.to 가 있으면 그 줄(내가 보내는 사진·파일…)을 판에서 골라 보냄 */
+sn_plus:{len:r=>{const z=r.to;if(!z)return[3.600,3.600];const d=z.k==='p'||z.k==='v'?1.500+.3*Math.min(3,z.k==='p'?+z.n||1:1)+.55:FULL(z.k)?2.300:1.500;return[d+.25,d+.1]},draw:c=>{const {t,a,r}=c,z=r.to,o={},pl={plus:press(t,a+.17)};let d;
+  if(!z){d=a+3;o.ex=c01(S(t,a+1.300,.5,1))}else{d=a+c.len-.25;if(z.k==='p'||z.k==='v'){const n=Math.min(3,z.k==='p'?+z.n||1:1);o.im=[0,1,2].map(i=>i<n?'tk_'+z.id+(i?'_'+i:''):0);o.dp=KK.TKR.dps(z);o.sel=[...Array(n)].map((_,i)=>S(t,a+1.400+i*.3,.3,.75));o.ps=press(t,d-.13);for(let i=0;i<n;i++)tp(A.tileX(i)+85,491,t,a+1.350+i*.3);tp(360,450,t,d-.050)}else{const f=FULL(z.k);o.ex=f?c01(S(t,a+1.100,.5,1)):0;o.pr=[PN[z.k],press(t,d-.13)];tp(120,A.rowY(PN[z.k],f?1:0),t,d-.050)}}
+  if(o.ex>0||!z||FULL(z.k)){const s=a+1.050;touch(196,lerp(700,420,E(t,s+.05,.4)),IO(t,s-.05,s+.4,.12))}
+  c.room({p:pl});A.plus(S(t,a+.35,.45,1)-S(t,d+.02,.4,1),o);tp(35,799,t,a+.25);if(!z)tp(196,60,t,d-.050)}},
 sn_call:{len:r=>{const q=callT(r);return[q.end+1.400,q.end+.5]},draw:c=>{const {t,a,r}=c,v=r.v==='v',inc=!!r.in,q=callT(r),cn=a+q.c,end=a+q.end,out=c01(S(t,end+.15,.4,1)),b=a+1.400;
-  if(!inc){const s=S(t,a+.4,.42,1)-S(t,b,.35,1);if(t<b+.6){c.room(c.g?{}:{hp:{call:press(t,a+.17)}});A.pick(t,a+.4,b,v,s);if(!c.g)tp(318,80,t,a+.25);tp(v?273:120,684,t,b-.050)}else c.room()}else c.room();
+  if(!inc){const s=S(t,a+.4,.42,1)-S(t,b,.35,1);if(t<b+.6){c.room(c.g?{}:{hp:{call:press(t,a+.17)}});A.pick(t,a+.4,b,v,s);if(!c.g)tp(318,80,t,a+.25);tp(196,v?770:688,t,b-.050)}else c.room()}else c.room();
   const k=inc?c01(S(t,a+.2,.4,1)):c01(S(t,b+.1,.45,1)),on=t>cn;if(k<=.002||out>=.999)return;
-  G({a:c01(k*1.500)*(1-out),dy:(1-k)*40},()=>{const ring=inc&&!on;call(t,{st:on?t>end?K.F('통화 종료','Call ended'):mm(t-cn):inc?v?L('페이스톡 해요','FaceTalk'):L('보이스톡 해요','VoiceTalk'):v?L('페이스톡 연결 중','Connecting FaceTalk…'):L('보이스톡 연결 중','Connecting VoiceTalk…'),pulse:1-c01(E(t,cn-.1,.3)),v:v?S(t,cn,.5,1):0,bt:on?(v?[['cam',L('카메라 끄기','Camera off')],['mic',L('내 소리 끄기','Mute')],['flip',L('카메라 전환','Flip')],['end','']]:null):ring?[]:[['spk',L('스피커','Speaker')],['mic',L('내 소리 끄기','Mute')],['end','']],p:{end:press(t,end-.13)},over:v?()=>{const u=S(t,cn,.5,1);if(u>.01)G({a:c01(u)},()=>lp(()=>{const im=slot('kme','페이스톡 내 화면');clip(269,112,108,152,18,()=>im?cover(im,269,112,108,152):K.pic(3,269,112,108,152,0))}))}:null});
-   if(ring)[[100,'#f0452d',L('거절','Decline')],[293,YL,L('받기','Accept')]].forEach((e,i)=>{G({s:1-.07*(i?press(t,cn-.13):0),x:e[0],y:700},()=>lu(()=>{cir(e[0],700,36,e[1]);if(!i)G({r:2.360,x:e[0],y:700},()=>K.ic('call',e[0],700,36,W));else ki('call',e[0],700,35,DK,{f:DK})}));tm(e[2],e[0],758,14.500,500,W)})});
-  I.bar(k>.5&&out<.5?W:null);if(inc)tp(293,700,t,cn-.050);tp(v?325.500:196,722,t,end-.050)}}};
+  G({a:c01(k*1.500)*(1-out),dy:(1-k)*40},()=>{const w=c01(E(t,cn,.25));call(t,{st:on?t>end?K.F('통화 종료','Call ended'):mm(t-cn):r.no&&t>end&&!inc?K.F('통화 종료','Call ended'):inc?v?K.F('페이스톡','FaceTalk'):K.F('보이스톡','VoiceTalk'):K.F('연결 중','Connecting'),dots:1-c01(E(t,cn-.1,.3)),v:v?S(t,cn,.5,1):0,ui:inc?w:1,bt:inc&&!on?0:1,ring:inc?[1-w,0,press(t,cn-.13)]:null,fc:v&&!inc,p:{end:press(t,end-.13)},over:()=>{if(v&&on)A.self(t,1,{a:c01(S(t,cn,.5,1))})}})});
+  I.bar(k>.5&&out<.5?W:null);if(inc&&!r.no)tp(271.500,772,t,cn-.050);if(!inc||!r.no)tp(196.500,778.500,t,end-.050)}}};
 A.TKS.ext=X;
 })();

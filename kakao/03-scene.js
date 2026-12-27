@@ -29,7 +29,7 @@ function draw(t,P,room,txt,g,cx){const N=A.notif,n=g?1:0,V=P.V;let v=null;for(co
   if(!v)return scr(P.from);
   const u=t-v.a,a=v.a;
   if(u>=v.d)return scr(v.to);
-  if(v.k==='x'){const e=v.e,n=e.tg?cx.n(e.tg):null;if(e.tg&&n==null)return room();return A.TKS.ext[v.r.k].draw({t,a,u,len:v.d,r:v.r,e,g,P,room:cx.R,l:cx.l,n,copt:cx.copt})}
+  if(v.k==='x'){const e=v.e||{},n=e.tg?cx.n(e.tg):null;if(e.tg&&n==null)return room();return A.TKS.ext[v.r.k].draw({t,a,u,len:v.d,r:v.r,e,g,P,room:cx.R,l:cx.l,n,copt:cx.copt})}
   if(v.k==='noti'){const b=a+1.700,k=S(t,b,.48,1),c=c01(k),q=S(t,a+.4,.5,.86),r=v.n,w=r&&g?r.w:1,body=r?txt(r):K.F('새 메시지','New message');
     const e=g?[[1,2,3],K.L('대학교 친구들','College friends'),nm(w)+': '+body]:[1,nm(1),body];
     if(c<.999)scr(v.from);
