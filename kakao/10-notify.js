@@ -1,8 +1,10 @@
 /* 10 알림 */
 (function(){
 const {O,clamp,lerp,E,S,IO,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,press,touch}=K,{mid}=FID,A=KK,I=IG,{W,Z,KT,c01,opt,lb,lp,lt,lu,seg,on,V,F,DIR,push,ty,kb,tp,IOe,tl,tm,cut,pic,movie,sh,list,spin}=I,{ink}=PH,{YL,BD,DK,CY,PH0,ki,ib,US,nm,face,av,badge,chips,nav,TX,hd,top,sec,btn,toast,rad,sw,rows,menu,mb,mh,chat,comp,TK,GK,al,bgc,cbg,fil,sb,LN,card,bg,frow,friends,CL,CY0,CH,crow,FD,chats,OL,now,prof,CD,emo,atx,att,album,call,cbt,drawer,sfield,mark}=A;
-/* 앱 아이콘: 노란 바탕에 말풍선 */
-const appi=(x,y,s)=>lp(()=>{const im=K.slot('kicon','카카오톡 앱 아이콘');clip(x-s/2,y-s/2,s,s,s*.24,()=>{if(im)return K.cover(im,x-s/2,y-s/2,s,s);rr(x-s/2,y-s/2,s,s,0,'#fee500');ki('talk',x,y+s*.01,s*.72,'#3a2424')})});A.appi=appi;
+/* 앱 아이콘: 노란 바탕에 갈색 말풍선, 그 안에 노란 TALK */
+const BUB=new Path2D('M50 19C29.5 19 13 32 13 48c0 10.3 6.9 19.4 17.3 24.5L26.8 85.2c-.4 1.4 1.2 2.5 2.4 1.7L44.4 76.8c1.8.2 3.7.3 5.6.3 20.5 0 37-13 37-29S70.5 19 50 19Z'),TALK=new Path2D('M22.5 40h12v4h-4v12h-4V44h-4zM40 40h5l5 16h-4.3l-.9-3.2h-4.6l-.9 3.2H35zM41.2 49.2h2.6l-1.3-4.8zM52 40h4.2v12H62v4H52zM64 40h4.2v6.3l4.2-6.3h4.9L72 47.5l5.6 8.5h-4.9l-4.5-7.2V56H64z');
+const logo=(x,y,s)=>{const g=K.c();g.save();g.translate(x-s/2,y-s/2);g.scale(s/100,s/100);g.fillStyle='#3c1e1e';g.fill(BUB);g.fillStyle='#fee500';g.fill(TALK,'evenodd');g.restore()};
+const appi=(x,y,s)=>lp(()=>{const im=K.slot('kicon','카카오톡 앱 아이콘');clip(x-s/2,y-s/2,s,s,s*.24,()=>{if(im)return K.cover(im,x-s/2,y-s/2,s,s);rr(x-s/2,y-s/2,s,s,0,'#fee500');logo(x,y,s)})});A.appi=appi;
 const NT=k=>k==='g'?[[1,2,3],L('대학교 친구들','College friends'),nm(3)+': '+L('저도 갈게요','Me too')]:k==='p'?[1,nm(1),L('사진을 보냈습니다.','Sent a photo.')]:k==='f'?[2,nm(2),L('파일: 회의 자료.pdf','File: Meeting.pdf')]:k==='c'?[1,nm(1),L('보이스톡 해요','VoiceTalk')]:k==='m'?[1,nm(1),L('보이스톡 부재중','Missed VoiceTalk')]:[1,nm(1),L('7시 어때?','How about 7?')],NO=(o)=>seg('nt','알림',[['','새 메시지'],['g','그룹 채팅'],['p','사진'],['f','파일'],['m','부재중 전화']].concat(o||[]));
 /* 알림 카드. ex 펼침(답장 버튼), rp 답장 칸 */
 const card_=(y,e,o)=>{o=o||{};KS.v='알림';const h=74+(o.eh||0);lb(()=>PH.plate(14,y,365,h,25,{op:o.op}));av(e[0],48,y+37,20,{bg:O.dark?'#3a3b40':'#f3f3f6'});appi(64,y+53,17);tl(e[1],82,y+32,16,600,null,'left',220);tl(e[2],82,y+53,15,400,null,'left',e[3]?220:270);const s=L('지금','now');tl(s,363-tw(s,13,400),y+31,13,400,PH.sub());if(o.fn)o.fn(y+74);return h};

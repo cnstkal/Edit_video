@@ -104,7 +104,7 @@ function opts(box,kd){function ch(soft){keep();sync();fit();info();lens();SEQ.he
   OP(cur).forEach(function(q){if(kd==='m'?!q.mk:q.mk||kd&&(kd==='s')===inEd(q))return;var v=set.opt[q.k];if(v==null||v===''&&q.type!=='seg')v=q.v;var w=el('div','f opt1');w.append(el('span','',q.n));
     if(q.type==='time'){var i=el('input');i.type='time';i.value=v;i.setAttribute('aria-label',q.n);i.onchange=function(){if(i.value){set.opt[q.k]=i.value;ch()}};w.append(i)}
     else if(q.type==='range'){var r=el('input'),n=el('input'),d=el('div','rg'),u=Math.log(q.max/q.min),put=function(x){x=Math.min(q.max,Math.max(q.min,x));set.opt[q.k]=+x.toFixed(q.int?0:2);ch();return set.opt[q.k]};r.type='range';r.min=0;r.max=1000;r.value=Math.log(v/q.min)/u*1000;n.type='number';n.min=q.min;n.max=q.max;n.step=q.int?1:.01;n.value=v;r.setAttribute('aria-label',q.n);n.setAttribute('aria-label',q.n+' ('+q.unit+')');r.oninput=function(){n.value=put(q.min*Math.exp(u*r.value/1000))};n.onchange=function(){if(+n.value>0){n.value=put(+n.value);r.value=Math.log(n.value/q.min)/u*1000}};d.append(r,n,el('b','',q.unit));w.append(d)}
-    else if(q.type==='ui')w.append(q.ui(v,function(x,soft){if(x==null)delete set.opt[q.k];else set.opt[q.k]=x;ch(soft?1:0)},{photos:photos,m:kd==='m'?null:kd}));
+    else if(q.type==='ui')w.append(q.ui(v,function(x,soft){if(x==null)delete set.opt[q.k];else set.opt[q.k]=x;ch(soft?1:0)},{photos:photos,m:kd==='m'?null:kd,seek:kd==='m'?function(t){pz=t;SK.sync()}:null}));
     else if(q.type==='own'){/* 직접 만드는 값: q.make(지금 값, 끝나면 부를 함수) */
       var h=el('div','acts'),mk=el('button',v?'ghost':'main',v?q.redo:q.go);mk.type='button';mk.onclick=function(){if(busy)return;q.make(set.opt[q.k],function(x){if(x)set.opt[q.k]=x;else delete set.opt[q.k];delete set.len[cur.id];sync();pick(cur);list()})};h.append(mk);
       if(v){var rm=el('button','ghost','지우기');rm.type='button';rm.onclick=function(){if(busy||!confirm(q.ask))return;delete set.opt[q.k];delete set.len[cur.id];sync();pick(cur);list()};h.append(rm)}w.append(h)}
@@ -113,6 +113,11 @@ function opts(box,kd){function ch(soft){keep();sync();fit();info();lens();SEQ.he
       q.l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.onclick=function(e){e.stopPropagation();if(busy)return;var s=sel(),j=s.indexOf(p[0]);if(j>=0)s.splice(j,1);else s.push(p[0]);set.opt[q.k]=s.join(',');paint();ch();/* 고르기에 따라 칸이 달라지는 것은 다시 그림 */if(q.re){var y=scrollY;pick(cur);list();scrollTo(0,y)}};g.append(b)});paint();w.append(g,el('p','none','여러 개를 누르면 번호 순서대로 이어서 보여요. 다시 누르면 빠져요.'))}
     else{var g=el('div','seg wrap');q.l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===v);b.onclick=function(e){e.stopPropagation();if(busy)return;set.opt[q.k]=p[0];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});ch();/* 합친 모션에서 다른 것을 고르면 수정 칸도 새로 */if(q.re){var y=scrollY;pick(cur);list();scrollTo(0,y)}};g.append(b)});w.append(g)}
     box.append(w)})}
+/* 편집 탭: a~b 초에 나오는 화면 가운데 tabs 에 든 화면의 글·사진 칸만 */
+function sceneBox(box,a,b,tabs){box.append(el('p','none','이 장면 화면을 불러오는 중…'));setTimeout(function(){if(!box.isConnected)return;var c=cur,u=K.scan(c,{a:a,b:b});box.innerHTML='';EDT.places(box,u,c,function(k,v){return word(k,v,'문구')},function(f){return f()});
+  [].slice.call(box.querySelectorAll('[data-tab]')).forEach(function(e){if(tabs.indexOf(e.dataset.tab)<0)e.remove()});[].slice.call(box.querySelectorAll('h4,:scope>p.none')).forEach(function(e){e.remove()});
+  [].slice.call(box.querySelectorAll('details.more')).forEach(function(d){if(!d.querySelector('input,label,canvas'))d.remove()});
+  if(!box.querySelector('.plc'))box.append(el('p','none','이 장면 화면에서 따로 바꿀 것은 없어요.'));else box.prepend(el('p','none','이 장면에 나오는 것 (여러 장면에 나오면 함께 바뀌어요)'))},30)}
 function sec(box,n,k){var d=el('section','sec');d.append(el('h3','',n));if(k)d.append(el('p','none',k));box.append(d);return d}
 function word(k,v,name){var i=el('input');i.dataset.w=1;i.dataset.k=k;i.value=set.edit[k]!=null?set.edit[k]:v;i.setAttribute('aria-label',v+' '+name);i.placeholder=(window.KHINT&&KHINT(k))||name;i.oninput=function(){if(i.value===v)delete set.edit[k];else set.edit[k]=i.value;K.mark();keep();later();EDT.same(i)};return i}
 /* 모션을 바꾸면 화면부터 바꾸고 수정 칸은 뒤에서 채움. 급하면 now()로 바로 채움 */
@@ -125,8 +130,13 @@ var lzy=null;
 function fill(){var u=lzy,box=$('edit');if(!u)return;lzy=null;last=u;box.innerHTML='';var one=!!A.one,g=el('div','seg ets'),m=one?null:set.et==='p'?'p':'t';
   /* A.one(카카오톡): 텍스트·이미지를 나누지 않고 글과 사진을 한 목록에 같이 보여 줌 */
   if(!one){[['t','텍스트'],['p','이미지']].forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===m);b.onclick=function(e){e.stopPropagation();if(!busy)half(p[0])};g.append(b)});box.append(g)}
+  if(cur.scenes&&nums(box))return;
   if(u.trs||u.kb&&hasKb||OP(cur).some(function(q){return !q.mk&&inEd(q)})){var d=sec(box,'연출');opts(d,m);cues(d,u)}
   EDT.edit(box,u,cur,m)}
+/* 편집 탭에서 쌓은 영상: 번호를 고르면 그 장면에 나오는 것만. 골랐으면 참 */
+function nums(box){var l=cur.scenes(),c=cur,now=l.find(function(s){return s.id===c.sel()}),bar=el('div','tkn2');if(!l.length)return false;
+  [null].concat(l).forEach(function(s){var b=el('button','',s?String(s.n):'전체');b.type='button';b.setAttribute('aria-pressed',s===(now||null));if(s)b.setAttribute('aria-label',s.n+'번 '+s.label);b.onclick=function(e){e.stopPropagation();if(busy)return;c.sel(s?s.id:null);if(s){pz=s.at;SK.sync()}lzy=lzy||last;fill()};bar.append(b)});box.prepend(bar);
+  if(!now)return false;box.append(el('p','none',now.n+'번 · '+now.label+(now.msg?' — 보낼 글은 편집 탭의 카드에서 고쳐요.':'')));var z=el('div','tks');box.append(z);sceneBox(z,now.a,now.b,now.tabs);return true}
 /* 수정 탭 안의 텍스트·이미지 바꾸기 */
 var last=null;
 function half(m){if((set.et==='p'?'p':'t')===m)return;set.et=m;keep();if(last){lzy=lzy||last;fill()}}

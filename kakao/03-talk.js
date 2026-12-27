@@ -13,8 +13,8 @@ const rows=()=>Array.isArray((O.opt||{})[SRC])?O.opt[SRC]:SRC==='tl'?[]:def(),wh
 const mem={},GAP={'':1,f:.6,s:1.700},mm=v=>{v=String(v).split(':');return v[0]*60+ +v[1]};
 function plan(){const A0=rows(),key=JSON.stringify([A0,GR(),opt('tst'),opt('tty'),opt('tgp'),opt('ttm'),opt('rn'),O.lang]);if(mem.k===key)return mem.v;
  const g=GAP[opt('tgp')]||1,typ=opt('tty')!=='x',Q=A0.filter(r=>!isT(r)||String(r.x||'').trim()),X=[],U=[],Z=KK.TKS,from=Z.start(Q),st={scr:from,t:0,V:[]},pre=new Map();const last_=(need,r)=>X.slice().reverse().find(e=>isM(e.r)&&!e.gone&&(need==='edit'?isT(e.r)&&!e.w:need==='text'?isT(e.r):r.k==='sn_del'?!e.w===(r.who!=='u'):r.k==='sn_react'?!e.w===(r.who==='me'):true));let t=from==='room'?.6:.3,up=0,hold=0,clk=mm(opt('ttm','')||'18:10'),pw=null,n=GR()?Math.round(+opt('rn')||4):2;const t0=t,N=[[-9,n]],qt={0:'',1:''};
- const key_=(a,v,tapd)=>U.push([a,v,tapd]);
- Q.forEach((r,i)=>{const x=Z.ext[r.k],tg=x&&x.need?last_(x.need,r):null;if(x&&x.need&&!tg||r.k==='sn_invite'&&!GR())return;if(Z.is(r)||!r.st&&st.scr!=='room'&&Z.inRoom(r)){if((st.scr!=='room'||r.k!=='sn_in')&&up&&Z.is(r)&&r.k!=='sn_prof'){key_(t,-1,1);up=0;hold=0;t+=.6*g}st.t=t;Z.step(st,Z.is(r)?r:{k:'sn_in'},Q,i);t=st.t;const v=st.V[st.V.length-1];if(v&&v.n&&!v.n.st)pre.set(v.n,v.a);if(x){const e={r,w:0,tg,at:v.a+v.done,clk:clk%1440};if(r.k==='sn_call'){const w=r.in?1:0;X.push({r:Object.assign({},r,{k:'sn_call0'}),w,at:v.a+(r.in?.8:2),clk:clk%1440})}v.e=e;X.push(e);if(r.k==='sn_del')tg.gone=1;
+ const SP=[],key_=(a,v,tapd)=>U.push([a,v,tapd]);
+ Q.forEach((r,i)=>{SP.push([r.id,t]);const x=Z.ext[r.k],tg=x&&x.need?last_(x.need,r):null;if(x&&x.need&&!tg||r.k==='sn_invite'&&!GR())return;if(Z.is(r)||!r.st&&st.scr!=='room'&&Z.inRoom(r)){if((st.scr!=='room'||r.k!=='sn_in')&&up&&Z.is(r)&&r.k!=='sn_prof'){key_(t,-1,1);up=0;hold=0;t+=.6*g}st.t=t;Z.step(st,Z.is(r)?r:{k:'sn_in'},Q,i);t=st.t;const v=st.V[st.V.length-1];if(v&&v.n&&!v.n.st)pre.set(v.n,v.a);if(x){const e={r,w:0,tg,at:v.a+v.done,clk:clk%1440};if(r.k==='sn_call'){const w=r.in?1:0;X.push({r:Object.assign({},r,{k:'sn_call0'}),w,at:v.a+(r.in?.8:2),clk:clk%1440})}v.e=e;X.push(e);if(r.k==='sn_del')tg.gone=1;
     if(r.k==='sn_invite'){n+=2;N.push([e.at,n])}if(r.k==='sn_call')e.w=r.in?1:0}if(Z.is(r))return}
   if(r.pl&&!r.st&&!who(r)&&/^(p|v|f|map|con|cal|d)$/.test(r.k)){if(up){key_(t,-1,1);up=0;hold=0;t+=.6*g}st.t=t;Z.step(st,{k:'sn_plus',to:r},Q,i);t=st.t}
   const e={r,w:who(r)},me=isM(r)&&!e.w,nx=Q.slice(i+1).find(z=>z.k!=='rd'&&z.k!=='wt');X.push(e);if(r.tm)clk=mm(r.tm);else if(isM(r)&&pw!=null&&pw!==e.w)clk++;if(isM(r))pw=e.w;e.clk=clk%1440;if(r.k==='q')e.q=String(r.q||'').trim()||qt[e.w?0:1];if(isT(r))qt[e.w?1:0]=(r.k==='m'?'@'+nm(+r.to||2)+' ':'')+r.x;
@@ -24,7 +24,7 @@ function plan(){const A0=rows(),key=JSON.stringify([A0,GR(),opt('tst'),opt('tty'
   if(r.k==='in'||r.k==='out'){n=Math.max(1,n+(r.k==='in'?1:-1)*Math.max(1,String(r.x||'').split(/[,，]/).filter(s=>s.trim()).length));N.push([e.at,n])}});
  /* 읽음 숫자: [시각, 남은 사람] */
  const cn=v=>N.reduce((s,q)=>v>=q[0]?q[1]:s,N[0][1]);X.forEach((e,i)=>{if(!isM(e.r)||e.w)return;let left=e.r.r1===0?0:Math.max(1,cn(e.at)-1);const ev=[[-9,left]],sn={};X.slice(i+1).forEach(z=>{if(!left)return;if(z.r.k==='rd')while(left)ev.push([z.at+(ev.length-1)*.22,--left]);else if(isM(z.r)&&z.w&&!sn[z.w]){sn[z.w]=1;ev.push([Math.max(-9,z.at-.35),--left])}});e.rd=ev});
- const L1=X.filter(e=>e.at>0),z=Math.max(t0+.8,t-.4);mem.k=key;return mem.v={X,U,N,cn,V:st.V,from,dur:z+.9,parts:[t0,z],t0:L1.length?Math.min(...L1.map(e=>e.at)):t0}}
+ const L1=X.filter(e=>e.at>0),z=Math.max(t0+.8,t-.4);mem.k=key;return mem.v={X,U,N,SP,cn,V:st.V,from,dur:z+.9,parts:[t0,z],t0:L1.length?Math.min(...L1.map(e=>e.at)):t0}}
 /* ── 내용 ── */
 const clkS=c=>{const h=Math.floor(c/60),m=String(c%60).padStart(2,'0'),z=h%12||12;return K.F((h<12?'오전 ':'오후 ')+z+':'+m,z+':'+m+(h<12?' AM':' PM'))},isG=r=>!!(r.pl&&!r.w&&!r.st&&(r.k==='p'||r.k==='v')),gsel=r=>{const a=(Array.isArray(r.sel)?r.sel:[...Array(r.k==='p'?Math.max(1,Math.min(10,+r.n||1)):1)].map((_,i)=>i+1)).filter(i=>i>=1&&i<=KGAL).sort((a,b)=>a-b).slice(0,r.k==='v'?1:10);return a.length?a:[1]},ids=r=>isG(r)?gsel(r).map(i=>'kgal'+i):[...Array(r.k==='p'?Math.max(1,Math.min(10,+r.n||1)):1)].map((_,i)=>'tk_'+r.id+(i?'_'+i:'')),DP=[5,0,3,7,2,1,8,4,6,0];
 function pics(r,up,t){const l=ids(r),gl=isG(r)?gsel(r):null,im=l.map((k,i)=>slot(k,gl?'사진첩 '+gl[i]:r.k==='v'?'동영상':'사진'+(l.length>1?' '+(i+1):''))),v=r.k==='v',h0=[...String(r.id)].reduce((s,c)=>s+c.charCodeAt(0),0),one=(i,x,y,w,h)=>lp(()=>im[i]?cover(im[i],x,y,w,h):K.quiet(()=>gl?KGP(K.c(),gl[i],x,y,w,h):v?I.movie(0,x,y,w,h,0,t):K.pic(DP[(i+(r.id.length>2?h0:0))%10],x,y,w,h,0)));let w,h,cells;
@@ -69,7 +69,9 @@ const c=last();K.talk.vary(c,plan);c.shown=()=>c.opts.filter(q=>q.k!=='rn'||GR()
 const tlOf=f=>x=>{const p=SRC;SRC='tl';try{return f(x)}finally{SRC=p}},o0=k=>c.opts.find(q=>q.k===k);
 V(3,'ka-room-edit','내가 만드는 영상',6,'편집 탭에서 쌓은 장면|빈 대화방에서 시작해 더한 순서대로 나옴|대화방|나눈 대화',2,tlOf(draw),{parts:[.6,5],opts:[Object.assign({},o0('rg'),{mk:1}),{k:'tl',n:'장면 (위에서부터 차례대로)',mk:1,type:'ui',ui:(v,save,h)=>KK.TKR.ui(v,save,h,null,()=>[],1)}].concat(c.opts.filter(q=>q.k!=='rg'&&q.k!=='talk'))});
 const e2=last();K.talk.vary(e2,()=>tlOf(plan)());e2.hide=1;e2.shown=()=>e2.opts.filter(q=>q.k!=='rn'||GR());
-e2.mine=tlOf(s=>c.mine(s));
+e2.mine=tlOf(s=>c.mine(s));e2.scenes=()=>KK.TKR.scenes();e2.sel=v=>KK.TKR.sel(v);
+/* 편집 탭의 한 줄이 화면에 나오는 구간 [시작, 끝] */
+KK.TKR.span=id=>{const p=tlOf(plan)(),i=p.SP.findIndex(q=>q[0]===id);return i<0?null:[p.SP[i][1],p.SP[i+1]?p.SP[i+1][1]:p.dur]};
 /* 줄에 적은 글은 문구 칸에 또 나오지 않게 함 */
 c.mine=s=>{const z=x=>String(x||'').replace(/\s/g,''),v=z(s),l=[];rows().forEach(r=>['x','q','l','sz','dt','pl','len'].forEach(k=>r[k]&&l.push(z(r[k]))));return!!v&&l.some(x=>x.indexOf(v)>=0||v.length>1&&x.indexOf(v.slice(0,-1))>=0)};
 })();
