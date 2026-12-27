@@ -67,9 +67,9 @@ V(3,'ka-room-talk','채팅하기',6,'말풍선, 답장, 사진·파일·투표, 
 const c=last();K.talk.vary(c,plan);c.shown=()=>c.opts.filter(q=>q.k!=='rn'||GR());
 /* 편집 탭: 빈 대화방에서 장면을 하나씩 쌓아 만드는 영상. 채팅하기와 같은 그리기를 쓰고 줄만 따로(O.opt.tl) 둠 */
 const tlOf=f=>x=>{const p=SRC;SRC='tl';try{return f(x)}finally{SRC=p}},o0=k=>c.opts.find(q=>q.k===k);
-V(3,'ka-room-edit','내가 만드는 영상',6,'편집 탭에서 쌓은 장면|빈 대화방에서 시작해 더한 순서대로 나옴|대화방|나눈 대화',2,tlOf(draw),{parts:[.6,5],opts:[Object.assign({},o0('rg'),{mk:1}),{k:'tl',n:'장면 (위에서부터 차례대로)',mk:1,type:'ui',ui:(v,save,h)=>KK.TKR.ui(v,save,h,null,()=>[],1)}].concat(c.opts.filter(q=>q.k!=='rg'&&q.k!=='talk'))});
+V(3,'ka-room-edit','내가 만드는 영상',6,'편집 탭에서 쌓은 장면|빈 대화방에서 시작해 더한 순서대로 나옴|대화방|나눈 대화',2,tlOf(draw),{parts:[.6,5],opts:[o0('rg'),{k:'tl',n:'장면 (위에서부터 차례대로)',mk:1,type:'ui',ui:(v,save,h)=>KK.TKR.ui(v,save,h,null,()=>[],1)}].concat(c.opts.filter(q=>q.k!=='rg'&&q.k!=='talk'))});
 const e2=last();K.talk.vary(e2,()=>tlOf(plan)());e2.hide=1;e2.shown=()=>e2.opts.filter(q=>q.k!=='rn'||GR());
-e2.mine=tlOf(s=>c.mine(s));e2.scenes=()=>KK.TKR.scenes();e2.sel=v=>KK.TKR.sel(v);
+e2.mine=tlOf(s=>c.mine(s));e2.scenes=()=>KK.TKR.scenes();e2.sel=v=>KK.TKR.sel(v);e2.form2=(save,photos)=>KK.TKR.ui(O.opt.tl,save,{photos},null,()=>[],2);
 /* 편집 탭의 한 줄이 화면에 나오는 구간 [시작, 끝] */
 KK.TKR.span=id=>{const p=tlOf(plan)(),i=p.SP.findIndex(q=>q[0]===id);return i<0?null:[p.SP[i][1],p.SP[i+1]?p.SP[i+1][1]:p.dur]};
 /* 줄에 적은 글은 문구 칸에 또 나오지 않게 함 */

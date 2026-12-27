@@ -39,7 +39,7 @@ var side=document.querySelector('.side'),PANE={},TAB=el('nav','tabs st');
   if(A.tl)PANE.seq=el('div','pane');PANE.list.append($('chips'),$('list'));PANE.edit.append(E0);rest.forEach(function(r){r.open=r===rest[0]||r.open;PANE.set.append(r)});od.remove();side.append(TAB,PANE.list,PANE.seq,PANE.edit,PANE.set);if(A.tl)side.append(PANE.make)})();
 function tab(k,q){if(A.tl&&k==='seq')k='make';if(!PANE[k])k='list';set.tab=k;Object.keys(PANE).forEach(function(n){PANE[n].hidden=n!==k});[].forEach.call(TAB.children,function(b){b.setAttribute('aria-pressed',b.dataset.t===k)});document.body.classList.toggle('sqon',k==='seq');if(!q){if(k==='make'){var c=K.clips.find(function(c){return c.id===A.tl});if(cur!==c)pick(c);else tlPane()}if(k==='edit')fill();keep();fit()}}
 /* 편집 탭: 장면을 쌓는 타임라인. 편집용 모션(A.tl)의 mk 칸만 냄 */
-function tlPane(){var b=PANE.make,y=scrollY;b.innerHTML='';opts(sec(b,'편집','빈 영상에 장면을 하나씩 쌓아요. 글자·사진은 수정 탭에서도 고칠 수 있어요.'),'m');scrollTo(0,y)}
+function tlPane(){var b=PANE.make,y=scrollY;b.innerHTML='';opts(sec(b,'편집','장면을 순서대로 쌓기만 해요. 글·사진·설정은 수정 탭에서 번호를 골라 고쳐요.'),'m');scrollTo(0,y)}
 /* 미리보기 속 글자를 누르면 그 글자 칸으로 */
 $('cv').style.cursor='pointer';
 $('cv').addEventListener('click',function(e){if(busy)return;var r=this.getBoundingClientRect();if(SEQ.on()){SEQ.hitc((e.clientX-r.left)/r.width*this.width,(e.clientY-r.top)/r.height*this.height,this);return}now();var X=(e.clientX-r.left)/r.width*this.width,Y=(e.clientY-r.top)/r.height*this.height,s=span(cur),T=(s.b-s.a)/spd(cur),t=s.a+Math.min(T,pz!=null?pz:(performance.now()-t0)/1000)*spd(cur),g=8,h=K.hits(cur,view,t,{exit:s.ex,x:s.x}).filter(function(q){return X>q[1]-g&&X<q[3]+g&&Y>q[2]-g&&Y<q[4]+g}).pop();tab('edit');if(!h)return;half('t');
@@ -136,7 +136,7 @@ function fill(){var u=lzy,box=$('edit');if(!u)return;lzy=null;last=u;box.innerHT
 /* 편집 탭에서 쌓은 영상: 번호를 고르면 그 장면에 나오는 것만. 골랐으면 참 */
 function nums(box){var l=cur.scenes(),c=cur,now=l.find(function(s){return s.id===c.sel()}),bar=el('div','tkn2');if(!l.length)return false;
   [null].concat(l).forEach(function(s){var b=el('button','',s?String(s.n):'전체');b.type='button';b.setAttribute('aria-pressed',s===(now||null));if(s)b.setAttribute('aria-label',s.n+'번 '+s.label);b.onclick=function(e){e.stopPropagation();if(busy)return;c.sel(s?s.id:null);if(s){pz=s.at;SK.sync()}lzy=lzy||last;fill()};bar.append(b)});box.prepend(bar);
-  if(!now)return false;box.append(el('p','none',now.n+'번 · '+now.label+(now.msg?' — 보낼 글은 편집 탭의 카드에서 고쳐요.':'')));var z=el('div','tks');box.append(z);sceneBox(z,now.a,now.b,now.tabs);return true}
+  if(!now){box.append(el('p','none','번호를 누르면 그 장면의 글과 설정을 고칠 수 있어요.'));return false}box.append(el('p','none',now.n+'번 · '+now.label));box.append(c.form2(function(x,soft){if(x==null)delete set.opt.tl;else set.opt.tl=x;keep();sync();fit();info();lens();if(soft!==1)again();later()},photos));var z=el('div','tks');box.append(z);sceneBox(z,now.a,now.b,now.tabs);return true}
 /* 수정 탭 안의 텍스트·이미지 바꾸기 */
 var last=null;
 function half(m){if((set.et==='p'?'p':'t')===m)return;set.et=m;keep();if(last){lzy=lzy||last;fill()}}
