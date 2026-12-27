@@ -4,7 +4,7 @@ var $=function(i){return document.getElementById(i)},el=function(t,c,s){var e=do
 var set={size:'1080x1920',fps:'60',dark:'',lang:'ko',side:'gray',exit:false,v2:1,touch:false,sug:true,edit:{},tab:'list',id:'',part:'',opt:{},sp:{},len:{},nobar:false,sound:false,snd:{}},store={};
 try{store=JSON.parse(localStorage.getItem(A.key)||'{}');if(!store.v2)store.exit=false;store.v2=1;Object.assign(set,store)}catch(e){}
 /* 합쳐진 모션: 이어서 목록과 마지막에 보던 모션을 새 것으로 옮김 */
-(function(M){var one=function(q){var f=q&&M[q.id],r=f&&f(q.o||{});if(r){q.id=r[0];q.o=Object.assign({},q.o,r[1])}};if(!M)return;(Array.isArray(set.seq)?set.seq:[]).forEach(one);var m={id:set.id};one(m);set.id=m.id})(K.MOVE);
+(function(M){var one=function(q){for(var n=0;q&&n<5;n++){var f=M[q.id],r=f&&f(q.o||{});if(!r)return;['len','snd'].forEach(function(k){var z=set[k]||{};if(z[q.id]!=null&&z[r[0]]==null)z[r[0]]=z[q.id]});q.id=r[0];q.o=Object.assign({},q.o,r[1])}};if(!M)return;(Array.isArray(set.seq)?set.seq:[]).forEach(one);var m={id:set.id,o:{}};one(m);if(m.id!==set.id){set.id=m.id;set.opt=Object.assign({},set.opt,m.o)}})(K.MOVE);
 var FD=$('fade'),PT=$('part'),cur=K.clips.find(function(c){return c.id===set.id})||K.clips[0],fold=cur.f,t0=0,ps=-1,busy=false,stop=false,view=$('cv').getContext('2d'),timer;
 function keep(){SEQ.dirty();try{localStorage.setItem(A.key,JSON.stringify(set))}catch(e){}}
 function sync(){if(set.nc!==2){set.nc=2;delete set.col;K.clips.forEach(function(c){(c.opts||[]).forEach(function(q){if(CLO(q)){delete set.opt[q.k];(set.seq||[]).forEach(function(i){if(i.id===c.id)delete i.o[q.k]})}})})}O.lang=set.lang;O.dark=!!set.dark;O.tbGray=set.side!=='blue';O.touch=set.touch;O.nosug=set.sug===false;O.still=rise()==='n';O.edit=set.edit;O.opt=set.opt;O.nobar=!!set.nobar;O.tr=set.tr||'';O.nokb=!!set.nokb;O.bare=shape('phone')==='n';O.fit='all';O.lst=set.lst=set.lst||{};delete set.add;K.mark();SEQ.pickup();SEQ.dirty()}
@@ -83,9 +83,9 @@ function more(box,all,n,w){if(all.length<=n+1)return;var r=[].slice.call(all,n),
 /* 색은 고칠 수 없음: 색을 고르는 옵션은 숨기고 늘 원래 색(사용자 요청) */
 /* 화면에 내지 않는 옵션: 색, 저장할 레이어(사용자 요청) */
 function CLO(q){return/(^|[^검])색|저장할 레이어/.test(q.n)}
-function OP(c){return(c.opts||[]).filter(function(q){return!CLO(q)})}
+function OP(c){return(c.shown?c.shown():c.opts||[]).filter(function(q){return!CLO(q)})}
 /* 수정 탭에 내는 고르기: 전용 칸과, A.ed 를 켠 앱(카카오톡)의 모든 고르기 */
-function inEd(q){return q.type==='ui'||!!A.ed}
+function inEd(q){return q.type==='ui'||!!A.ed||!!cur.joined}
 /* 연출: 화면 전환 방법과 키보드 표시. 모든 앱 공통이고 그 모션에 있는 것만 보임. ios/kit.js 의 ts·go·bk·kbon 이 적용 */
 function cues(box,u){var add=function(n,k,l){var w=el('div','f opt1'),g=el('div','seg wrap');w.append(el('span','',n));l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',(set[k]||'')===p[0]);b.onclick=function(e){e.stopPropagation();if(busy)return;if(p[0])set[k]=p[0];else delete set[k];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});sync();keep();if(SEQ.on())SEQ.tray();again();later()};g.append(b)});w.append(g);box.append(w)};
   if(!u||u.trs)add('화면 전환','tr',[['','하드 컷'],['f','페이드 인·아웃'],['m','앱 움직임']]);if(u&&u.kb&&hasKb)add('키보드','nokb',[['','표시'],['n','미표시']])}
@@ -99,7 +99,7 @@ function opts(box,kd){function ch(soft){keep();sync();fit();info();lens();SEQ.he
     else if(q.type==='own'){/* 직접 만드는 값: q.make(지금 값, 끝나면 부를 함수) */
       var h=el('div','acts'),mk=el('button',v?'ghost':'main',v?q.redo:q.go);mk.type='button';mk.onclick=function(){if(busy)return;q.make(set.opt[q.k],function(x){if(x)set.opt[q.k]=x;else delete set.opt[q.k];delete set.len[cur.id];sync();pick(cur);list()})};h.append(mk);
       if(v){var rm=el('button','ghost','지우기');rm.type='button';rm.onclick=function(){if(busy||!confirm(q.ask))return;delete set.opt[q.k];delete set.len[cur.id];sync();pick(cur);list()};h.append(rm)}w.append(h)}
-    else{var g=el('div','seg wrap');q.l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===v);b.onclick=function(e){e.stopPropagation();if(busy)return;set.opt[q.k]=p[0];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});ch()};g.append(b)});w.append(g)}
+    else{var g=el('div','seg wrap');q.l.forEach(function(p){var b=el('button','',p[1]);b.type='button';b.setAttribute('aria-pressed',p[0]===v);b.onclick=function(e){e.stopPropagation();if(busy)return;set.opt[q.k]=p[0];[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)});ch();/* 합친 모션에서 다른 것을 고르면 수정 칸도 새로 */if(q.re){var y=scrollY;pick(cur);list();scrollTo(0,y)}};g.append(b)});w.append(g)}
     box.append(w)})}
 function sec(box,n,k){var d=el('section','sec');d.append(el('h3','',n));if(k)d.append(el('p','none',k));box.append(d);return d}
 function word(k,v,name){var i=el('input');i.dataset.w=1;i.dataset.k=k;i.value=set.edit[k]!=null?set.edit[k]:v;i.setAttribute('aria-label',v+' '+name);i.placeholder='(비움)';i.oninput=function(){if(i.value===v)delete set.edit[k];else set.edit[k]=i.value;K.mark();keep();later();EDT.same(i)};return i}
