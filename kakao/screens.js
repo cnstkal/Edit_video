@@ -3,15 +3,17 @@
 const {O,clamp,lerp,E,S,L,T,G,clip,rr,cir,line,grad,shade,txt,tw,wrap,slot,cover}=K,{mid}=FID,A=KK,{YL,BD,DK,PH0,ki,ib,sq,US,nm,face,av,badge,chips,nav,hd,top,sec,btn,rad,sw,rows,bgc,cbg,fil,sb,LN,card,bg}=A,{W,c01,lb,lp,lt,lu,pic,movie,tl,tm,cut}=IG,{ink}=PH,PI=Math.PI,C=()=>K.c(),one=()=>1;
 /* ── 친구 ── */
 /* 친구 상태 메시지: 친구마다 입력칸이 늘 있고, 비우면 이름이 가운데로 */
-const bio=(u,x,y,w,h)=>K.ek('kbio'+u,US()[u%10][1],x,y,w,h);
-const frow=(i,y,o)=>{o=o||{};const s=o.sb==null?bio(i%10,75,y+39,44,15):o.sb;if(o.p>0)lu(()=>G({a:.06*o.p},()=>rr(0,y,393,66,0,ink())));av(i,39,y+33,24,{dot:o.dot});tl(o.n||nm(i),75,y+(s?30:39),16,500);if(s)tl(s,75,y+50,13.500,400,sb(),'left',290);if(o.rad!=null)rad(359,y+33,o.rad)};
+const bio=(u,x,y,w,h,k)=>K.ek(k||'kbio'+u,US()[u%10][1],x,y,w,h);
+/* 즐겨찾는 친구 줄: 줄마다 사진(kfv+번호)을 따로 넣음. 비면 기본 그림 */
+const fv=(u,x,y,r,key)=>lp(()=>{const im=slot(key,'프로필 사진: '+nm(u));if(im)clip(x-r,y-r,2*r,2*r,r,()=>cover(im,x-r,y-r,2*r,2*r));else av(u,x,y,r)});
+const frow=(i,y,o)=>{o=o||{};const s=o.sb==null?bio(i%10,75,y+39,44,15,o.bk):o.sb;if(o.p>0)lu(()=>G({a:.06*o.p},()=>rr(0,y,393,66,0,ink())));if(o.pk)fv(i,39,y+33,24,o.pk);else av(i,39,y+33,24,{dot:o.dot});tl(o.n||nm(i),75,y+(s?30:39),16,500);if(s)tl(s,75,y+50,13.500,400,sb(),'left',290);if(o.rad!=null)rad(359,y+33,o.rad)};
 const FAV=[1,3],ALL=[8,9,6,2,7,5,4,1,3];
 /* 친구 목록: 더하고 빼는 목록(kfr). 기본 친구는 'f번호', 새 친구는 'n번호'. 친구마다 이름을 따로 고침(kf-열쇠-n) */
 const frOf=id=>{const k=String(id),m=+k.replace(/\D/g,'')||0;return k[0]==='f'?m:(m%9)+1},FRL=()=>K.list('kfr',ALL.map(n=>'f'+n),{n:'친구',t:id=>nm(frOf(id)),mk:()=>{}});
 /* o: sc 스크롤, fo{f} 접기(1 펼침), ap, pr{이름:눌림}, r{친구번호:옵션} */
 const friends=o=>{o=o||{};const ap=o.ap||one,sc=o.sc||0,fo=Object.assign({f:1,s:0,a:1},o.fo),pr=o.pr||{},R=o.r||{},pos={};bg();let y=154-sc-K.peek();
  const list=(ids,h,f,fn)=>{const H=h*c01(f);if(H>1)clip(0,y,393,H,0,()=>G({a:c01(f*1.500-.3)},fn));y+=H},hdr=(k,s,n,f)=>{if(y>60&&y<800)G({a:c01(ap(2))},()=>{sec(s,y+24,{n,f});if(k==='a')lu(()=>{const a=K.F('가나다순','A–Z'),b=K.F('친구추가순','Newest'),wa=tw(a,13,600)+20,wb=tw(b,13,500)+20,X=349-wa-wb-6;rr(X,y+8,wa+wb+6,32,16,fil());shade(4,1,'rgba(0,0,0,.08)',()=>rr(X+3,y+11,wa,26,13,O.dark?'#4a4d52':W));lt(()=>{txt(a,X+3+wa/2,y+28.500,13,600,ink(),'center');txt(b,X+3+wa+wb/2,y+28.500,13,500,sb(),'center')})});if(k==='s')lb(()=>rr(16,y+48,361,.6,0,LN()))});pos[k]=y+24;y+=k==='s'?52:44};
- hdr('f',K.F('즐겨찾는 친구','Favorites'),T(String(FAV.length+(o.fadd!=null?1:0))),fo.f);list(0,66*(FAV.length+c01(o.fadd||0)),fo.f,()=>FAV.concat(o.fadd!=null?[o.fw||9]:[]).forEach((u,i)=>{const k=ap(3+i);G({a:c01(k),dy:(1-c01(k))*12},()=>frow(u,y+i*66,R[u]))}));
+ hdr('f',K.F('즐겨찾는 친구','Favorites'),T(String(FAV.length+(o.fadd!=null?1:0))),fo.f);list(0,66*(FAV.length+c01(o.fadd||0)),fo.f,()=>FAV.concat(o.fadd!=null?[o.fw||9]:[]).forEach((u,i)=>{const k=ap(3+i);G({a:c01(k),dy:(1-c01(k))*12},()=>K.zone(nm(u)+'|kfv-'+u,()=>frow(u,y+i*66,Object.assign({},R[u],{n:K.tk('kfv-'+u+'-n',nm(u)),pk:'kfv'+u,bk:'kfvb'+u}))))}));
  hdr('s',K.F('특별한 친구','Special friends'),T('1'),fo.s);
  const al=FRL();hdr('a',K.F('친구','Friends'),T(String(o.cnt||al.length)),1);al.forEach((id,i)=>{const u=frOf(id),g=(o.gone||{})[u]==null?1:1-c01(o.gone[u]);if(y>40&&y<790&&g>.01)G({a:c01(ap(7+i))*g},()=>clip(0,y,393,66*g,0,()=>K.zone(nm(u)+'|kfz-'+id,()=>frow(u,y,Object.assign({},R[u],{n:K.tk('kf-'+id+'-n',nm(u))})))));pos['r'+u]=y+33;y+=66*g});
  /* 아래 탭에 가린 친구도 수정 칸이 나오게 */if(o.nav!==0)K.peek(y-760);
