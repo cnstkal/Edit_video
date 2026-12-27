@@ -35,7 +35,7 @@ function fname(c){return SEQ.on()?(A.root||'motion').toLowerCase().replace(/_mot
 /* ── 탭 (모션 · 수정 · 설정) ── */
 var side=document.querySelector('.side'),PANE={},TAB=el('nav','tabs st');
 (function(){var od=side.querySelector('.ed'),rest=[].slice.call(side.querySelectorAll('.opt:not(.ed)')),E0=$('edit');TAB.setAttribute('aria-label','작업');
-  [['list','모션'],['seq','이어서'],['edit','수정'],['set','설정']].forEach(function(p){var b=el('button','',p[1]),d=PANE[p[0]]=el('div','pane');b.type='button';b.dataset.t=p[0];b.onclick=function(){tab(p[0])};TAB.append(b)});
+  [['list','모션'],['edit','수정'],['seq','이어서'],['set','설정']].forEach(function(p){var b=el('button','',p[1]),d=PANE[p[0]]=el('div','pane');b.type='button';b.dataset.t=p[0];b.onclick=function(){tab(p[0])};TAB.append(b)});
   PANE.list.append($('chips'),$('list'));PANE.edit.append(E0);rest.forEach(function(r){r.open=r===rest[0]||r.open;PANE.set.append(r)});od.remove();side.append(TAB,PANE.list,PANE.seq,PANE.edit,PANE.set)})();
 function tab(k,q){if(!PANE[k])k='list';set.tab=k;Object.keys(PANE).forEach(function(n){PANE[n].hidden=n!==k});[].forEach.call(TAB.children,function(b){b.setAttribute('aria-pressed',b.dataset.t===k)});document.body.classList.toggle('sqon',k==='seq');if(!q){if(k==='edit')fill();keep();fit()}}
 /* 미리보기 속 글자를 누르면 그 글자 칸으로 */
