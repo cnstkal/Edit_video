@@ -10,7 +10,7 @@ dock:['web','msg',{k:'f',id:'df1',n:'작업',l:['files','preview','calc','remind
 cc:[['conn',2,2],['media',2,2],['rot',1,1],['mir',1,1],['bright',1,2],['vol',1,2],['focus',2,1],['torch',1,1],['timer',1,1],['cam',1,1],['rec',1,1],['dark',1,1],['memo',1,1]],
 wins:[],rec:['notes','web','files'],
 /* 메모: sk 는 손글씨 획. 종이 kind(pp) */
-notes:[{id:'n0',f:'메모',pin:1,at:n-36e5,b:'주말 산책 계획\n성산 미술관에서 시작해 물결 공원까지 걷기\n[x] 지도에서 길 확인\n[ ] 카메라 충전\n[ ] 얇은 겉옷',sk:SK(),hs:300},...b.notes.map(x=>({...x,pin:0}))],
+notes:[{id:'n0',f:'메모',pin:1,at:n-36e5,b:'주말 산책 계획\n미술관에서 시작해 물결 공원까지 걷기\n[x] 지도에서 길 확인\n[ ] 카메라 충전\n[ ] 얇은 겉옷',sk:SK(),hs:404},...b.notes.map(x=>({...x,pin:0}))],
 fl:[{id:'d1',p:'',k:'dir',n:'다운로드'},{id:'d2',p:'',k:'dir',n:'문서',cl:'#5e9cf5'},{id:'d6',p:'',k:'dir',n:'디자인',cl:'#b57bee',em:'🎨'},{id:'d7',p:'',k:'dir',n:'여행',cl:'#f2a13c',em:'✈️'},{id:'d8',p:'',k:'dir',n:'영수증',cl:'#58b368'},{id:'d9',p:'',k:'pdf',n:'산책 안내서.pdf',d:'walk',at:n-3*D,tg:'#ff9500'},{id:'d10',p:'',k:'img',n:'튤립.jpg',src:im('tulip'),at:n-5*D},{id:'d11',p:'',k:'txt',n:'할 일 정리.txt',b:'월요일: 자료 모으기\n화요일: 초안 쓰기\n수요일: 다듬기',at:n-6*D,tg:'#0a84ff'},{id:'d3',p:'d2',k:'txt',n:'여행 준비물.txt',b:'여권\n충전기\n상비약\n얇은 겉옷',at:n-2*D},{id:'d4',p:'d2',k:'txt',n:'독서 기록.txt',b:'골목의 온도 - 겨울에 다시 읽기\n느린 산책자의 지도 - 3장까지',at:n-4*D},{id:'d12',p:'d2',k:'pdf',n:'회의 요약.pdf',d:'meet',at:n-D},{id:'d13',p:'d2',k:'pdf',n:'전시 신청서.pdf',d:'form',at:n-2*D,tg:'#ff3b30'},{id:'d5',p:'d1',k:'img',n:'공항.jpg',src:im('i_air'),at:n-D},{id:'d14',p:'d6',k:'img',n:'계단.jpg',src:im('stair'),at:n-8*D},{id:'d15',p:'d6',k:'img',n:'서재.jpg',src:im('shelf'),at:n-9*D},{id:'d16',p:'d7',k:'img',n:'해변 자동차.jpg',src:im('van'),at:n-7*D},{id:'d17',p:'d7',k:'img',n:'전망대.jpg',src:im('tower'),at:n-7*D}],
 tgs:[['#ff3b30','빨간색'],['#ff9500','주황색'],['#ffcc00','노란색'],['#34c759','초록색'],['#0a84ff','파란색'],['#af52de','보라색']],mk:{},sig:null,
 bk:{l:['b1','b2','b3','b4'],p:{b1:3},hl:[],fs:19,th:'w',done:{b3:1}},
@@ -19,7 +19,7 @@ jr:[{id:'y1',j:'일기',at:n-2*36e5,t:'늦은 아침의 산책',b:'구름이 낮
 cns:[{id:'cl1',n:'집',c:'#ff9500'},{id:'cl2',n:'업무',c:'#0a84ff'}],
 al2:0,ch2:[],mn:[{id:'q1',t:'여행 경비',b:'숙소 = 84000\n기차 = 23500 * 2\n식사 = 15000 * 4\n합계 = 숙소 + 기차 + 식사\n합계 / 2 ='}]}};
 /* 처음 메모에 들어 있는 손글씨: 물결 밑줄과 작은 산 그림 */
-function SK(){const L=[],p=(f,n,t,c,w)=>{const q=[];for(let i=0;i<=n;i++){const[x,y,z]=f(i/n);q.push(+x.toFixed(1),+y.toFixed(1),z==null?.6:z)}L.push({t,c,w,o:1,p:q})};
+function SK(){const L=[],p=(f,n,t,c,w)=>{const q=[];for(let i=0;i<=n;i++){const[x,y,z]=f(i/n);q.push(+x.toFixed(1),+(y+104).toFixed(1),z==null?.6:z)}L.push({t,c,w,o:1,p:q})};
 p(u=>[70+u*330,250+Math.sin(u*9)*4,.5+.3*Math.sin(u*6)],50,'pen','#1f6fe5',4);
 p(u=>[80+u*90,440-u*120],16,'pencil','#3a3a3c',5);p(u=>[170+u*60,320+u*80],14,'pencil','#3a3a3c',5);p(u=>[230+u*70,400-u*66],14,'pencil','#3a3a3c',5);p(u=>[300+u*90,334+u*108],16,'pencil','#3a3a3c',5);
 p(u=>[340+Math.cos(u*6.3)*26,300+Math.sin(u*6.3)*26],30,'pen','#ff9500',4);p(u=>[70+u*360,442+Math.sin(u*20)*5],60,'marker','#5ac8a8',18);return L}

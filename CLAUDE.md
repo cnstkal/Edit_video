@@ -280,6 +280,15 @@
 - `touch.js` 화면 찍기(`IP.shot`, 사진 앱에 저장)와 AssistiveTouch.
 - 통화·지도·날씨·건강·Safari 사이트는 지어낸 것이라 화면에 연습용·샘플이라고 적는다. 카메라가 없으면 '샘플 화면'이라고 적는다. 설정에서 바꾼 것은 폰 전체에 바로 적용된다.
 
+## 아이패드 (`ipad/`)
+- `index.html` 모션 앱(`m.js` 도구 IDMO, `m1.js` 01 창·멀티태스킹, `m2.js` 02 홈·03 Pencil, 저장 칸 `edit-video-ipad-m`), `live.html` 직접 써보기(빌드 없는 React 18 + htm, 저장 칸 `edit-video-ipad`). iPadOS 26 기준, 화면 1376×1032(가로가 기본, 돌리면 세로), 틀 밖에 Pencil과 Magic Keyboard.
+- **색깔 점(빨강·노랑·초록) 창 단추를 넣지 않는다(사용자 요청).** 창 위 가운데의 회색 점 셋이 최소화·전체 화면·닫기·자리 나누기 메뉴를 연다.
+- 뼈대는 `iphone/`의 `store.js`·`icon.js`·`ui.js`·`kb.js`·`lock.js`·`cc.js`와 `apps/`를 그대로 불러온다(전역 `IP`, `window.IPKEY`로 저장 칸만 다름). 그래서 `iphone/` 파일을 고치면 두 `live.html`의 `?v=`를 같이 올리고 둘 다 시험한다. 아이패드에만 필요한 것은 `ipad/`에서 덮어쓴다.
+- `wm.js` 창 셈(`IP.open`·`tile`·`fsw`·`minw`·`closew`·`expose`·`mode('stage')`), `wm-ui.js` 창 그리기·점 셋 메뉴, `bar.js` 위쪽 메뉴 막대, `dock.js`, `home.js`, `lock.js`, `wall.js` 여러 겹 풍경(3D 공간 배경, 모션도 같이 씀), `ink.js` Pencil 그리기·손글씨, `input.js` 단축키·끌어다 놓기(`IP.dg`, 받는 곳 `data-dz` + `IP.DZ`), `kbk.js` 화면 속 키보드, `mk.js` Magic Keyboard·포인터, `cap.js` 화면 찍기·기록, `xicon.js` 아이패드 앱 아이콘.
+- 앱은 `apps/`. 창 너비 갈래는 c(<620)·m(<900)·l이고 `IP.useWin().c`로 읽는다. 갈래가 바뀌면 `wm.js`의 `wcf`가 그 창을 다시 그린다. 옆 칸이 있는 창은 `IP.Sh`(세 칸이면 `nb`)로 만든다. iPhone용 앱은 정해진 크기 창으로만 뜬다.
+- 아이폰과 이름이 겹치면 화면이 깨진다: 클래스 `mkb`·`big`·`whr`를 새로 쓰지 않는다.
+- 잠금 화면 알림·폴더·위젯·제어 센터·통화·키보드 모션은 다른 앱에 있으니 여기에 만들지 않는다. 통화·지도·날씨·미러링은 연습용이라고 적고, SF Symbols·애플 원본 그림은 넣지 않는다.
+
 ## 안내 말풍선(토스트) 쓰지 않기
 - "추가했어요", "복사했어요"처럼 잠깐 떴다 사라지는 말풍선은 모든 앱의 모션과 직접 써보기에서 뺐다. 새 앱에도 넣지 않는다. 직접 써보기에서 눌러도 안 되는 까닭만 `toast()`가 확인 창으로 보여 준다(`WHY`에 걸리는 문구만).
 
