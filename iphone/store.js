@@ -1,6 +1,6 @@
 /* 저장(S)·화면 상태(U)·다시 그리기. 저장 칸 edit-video-iphone, 큰 사진과 동영상은 IndexedDB edit-video-iphone-f */
 (function(){
-const{useState,useEffect,useRef}=React,html=htm.bind(React.createElement),KEY='edit-video-iphone',D=IPD.def();
+const{useState,useEffect,useRef}=React,html=htm.bind(React.createElement),KEY=window.IPKEY||'edit-video-iphone',D=IPD.def();
 let s0=null;try{s0=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 const S=s0&&s0.v===1?{...D,...s0,set:{...D.set,...s0.set}}:D;S.set.torch=0;
 const U={app:'',run:[],lock:1,sw:0,cc:0,nc:0,sp:0,ed:0,page:0,fo:'',ban:null,kb:0,call:null,al:null,mn:null,off:0,hud:0,gal:0,lcu:0,sheet:null,ph:{}};
@@ -20,7 +20,7 @@ ago:t=>{const k=IP.dk(t),n=Date.now();return k===IP.dk(n)?IP.ap(t):k===IP.dk(n-8
 mmss:s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600);return(h?h+':':'')+(h?IP.p2(Math.floor(s/60)%60):Math.floor(s/60))+':'+IP.p2(s%60)},
 ct:id=>S.ct.find(c=>c.id===id)||{id,n:id||'알 수 없음',t:'',c:'#8e8e93'}};
 /* 사진·동영상 파일 */
-let db;const open=()=>db||(db=new Promise((r,j)=>{const q=indexedDB.open('edit-video-iphone-f',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)})),tx=(m,f)=>open().then(d=>new Promise((r,j)=>{const t=d.transaction('f',m),q=f(t.objectStore('f'));t.oncomplete=()=>r(q.result);t.onerror=()=>j(t.error)}));
+let db;const open=()=>db||(db=new Promise((r,j)=>{const q=indexedDB.open(KEY+'-f',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)})),tx=(m,f)=>open().then(d=>new Promise((r,j)=>{const t=d.transaction('f',m),q=f(t.objectStore('f'));t.oncomplete=()=>r(q.result);t.onerror=()=>j(t.error)}));
 const UR={};IP.db={put:(k,b)=>tx('readwrite',s=>s.put(b,k)),del:k=>{if(UR[k])URL.revokeObjectURL(UR[k]);delete UR[k];return tx('readwrite',s=>s.delete(k))},url:async k=>UR[k]||(UR[k]=URL.createObjectURL(await tx('readonly',s=>s.get(k)))),clear:()=>tx('readwrite',s=>s.clear())};
 /* src 가 db:열쇠 이면 저장해 둔 파일 */
 IP.src=k=>UR[k]||'';IP.useSrc=k=>{const isdb=/^db:/.test(k||''),[u,f]=useState(isdb?UR[k.slice(3)]||'':k);useEffect(()=>{let on=1;if(isdb)IP.db.url(k.slice(3)).then(x=>on&&f(x)).catch(()=>{});else f(k);return()=>{on=0}},[k]);return u};
