@@ -40,7 +40,10 @@ function list(k,d,o){var l=O.lst[k];if(used)used.l[k]={d:d,o:o};if(!l)return d;l
 /* ── 살필 때 글자·사진이 놓인 자리 적기(수정 탭의 '여기' 그림용). ga 묶음 투명도, cl 자르는 칸들, want 자리를 기다리는 사진 ── */
 var ga=1,cl=[],want=null,fresh=false;
 function qd(a,b,w,h){var m=x.getTransform(),P=[[a,b],[a+w,b],[a,b+h],[a+w,b+h]].map(function(q){return[m.a*q[0]+m.c*q[1]+m.e,m.b*q[0]+m.d*q[1]+m.f]}),X=P.map(function(p){return p[0]}),Y=P.map(function(p){return p[1]});return[Math.min.apply(0,X),Math.min.apply(0,Y),Math.max.apply(0,X),Math.max.apply(0,Y)]}
-function mk(o,b){var c=cl[cl.length-1],q=used.q,r=[(b[0]-q.e)/q.s,(b[1]-q.f)/q.s,(b[2]-q.e)/q.s,(b[3]-q.f)/q.s];if(ga*x.globalAlpha<.55)return;if(c){var X=(b[0]+b[2])/2,Y=(b[1]+b[3])/2;if(o.p){b=[Math.max(b[0],c[0]),Math.max(b[1],c[1]),Math.min(b[2],c[2]),Math.min(b[3],c[3])];if(b[2]-b[0]<.5||b[3]-b[1]<.5)return;r=[(b[0]-q.e)/q.s,(b[1]-q.f)/q.s,(b[2]-q.e)/q.s,(b[3]-q.f)/q.s]}else if(X<c[0]||X>c[2]||Y<c[1]||Y>c[3])return}o.b=r;used.d.push(o)}
+function mk(o,b){var c=cl[cl.length-1],q=used.q,r=[(b[0]-q.e)/q.s,(b[1]-q.f)/q.s,(b[2]-q.e)/q.s,(b[3]-q.f)/q.s];if(ga*x.globalAlpha<.55)return;if(c){var X=(b[0]+b[2])/2,Y=(b[1]+b[3])/2;if(o.p){b=[Math.max(b[0],c[0]),Math.max(b[1],c[1]),Math.min(b[2],c[2]),Math.min(b[3],c[3])];if(b[2]-b[0]<.5||b[3]-b[1]<.5)return;r=[(b[0]-q.e)/q.s,(b[1]-q.f)/q.s,(b[2]-q.e)/q.s,(b[3]-q.f)/q.s]}else if(X<c[0]||X>c[2]||Y<c[1]||Y>c[3])return}o.b=r;if(zn)o.z=zn;used.d.push(o)}
+/* 수정 탭에서 한 칸으로 묶을 자리. n '제목|열쇠' (같은 이름끼리만 묶임) */
+var zn=null;
+function zone(n,f){var a=zn;zn=n;try{return f()}finally{zn=a}}
 function base1(){var k=want;want=null;mk({p:k},cl[cl.length-1])}
 function got(a,b,w,h,in1){if(!used){want=null;return}if(fresh&&!in1){var c=cl[cl.length-1],r=qd(a,b,w,h);if((r[2]-r[0])*(r[3]-r[1])>.5*(c[2]-c[0])*(c[3]-c[1])){base1();return}}var k=want;want=null;mk({p:k},qd(a,b,w,h))}
 /* 불투명한 큰 판이 덮으면 밑에 있던 것은 안 보이는 것으로 */
@@ -309,6 +312,6 @@ function render(ctx,c,t,o){
 function quiet(f){var a=act;act=false;try{return f()}finally{act=a}}
 /* 소리용: 그리기 코드가 K.at('이름',초)로 알려 주는 시각과, 모션 안 시각 a 가 늘린 영상(xx초 더 긴)에서 나타나는 시각들 */
 function when(c,xx,a){if(!xx||c.free)return[a];var T=c.dur+xx;if(c.loop){var m=Math.max(1,Math.round(T/c.dur)),r=[];for(var j=0;j<m;j++)r.push((a/c.dur+j)*T/m);return r}if(STR[c.id])return[a*T/c.dur];return[c.hold!=null&&a>c.hold?a+xx:a]}
-window.K={base:base,mouse:mouse,en:en,still:function(){if(used)used.en=1;return O.still},scanA:scanA,at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,F:F,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
+window.K={base:base,mouse:mouse,en:en,still:function(){if(used)used.en=1;return O.still},scanA:scanA,at:function(k,v){if(window.K.marks)window.K.marks[k]=v},when:when,quiet:quiet,zone:zone,mark:mark,hits:hits,len:function(){return LEN},flwPath:flwPath,APPLE:APPLE,EMF:EMF,T:T,F:F,slot:slot,roll:roll,sbar:sbar,cover:cover,scan:scan,fitw:fitw,O:O,clips:clips,FOLD:FOLD,D:D,render:render,total:total,c:function(){return x},on:function(c,f){var o=x;x=c;try{f(c)}finally{x=o}},soft:false,
 clamp:clamp,lerp:lerp,E:E,Lin:Lin,S:S,IO:IO,rnd:rnd,P:P,L:L,tk:tk,list:list,G:G,fade:fade,clip:clip,rr:rr,cir:cir,line:line,grad:grad,shade:shade,glass:glass,txt:txt,tw:tw,wrap:wrap,setf:setf,bub:bub,blue:blue,msg:msg,stack:stack,ic:ic,TB:TB,tap:tap,tapc:tapc,badge:badge,tapbar:tapbar,menu:menu,msgMenu:msgMenu,field:field,sendBtn:sendBtn,type:type,touch:touch,press:press,pic:pic,flw:flw,face:face,avatar:avatar,wave:wave};
 })();
