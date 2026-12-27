@@ -6,7 +6,7 @@ const {O,lerp,E,S,IO,L,T,G,clip,rr,cir,shade,txt,tw,press,touch,cover,slot}=K,A=
 const KN=[['x','메시지','말'],['q','답장','말'],['m','@이름 부르기','말'],['p','사진','보내기'],['v','동영상','보내기'],['d','음성','보내기'],['f','파일','보내기'],['vo','투표','보내기'],['map','위치','보내기'],['con','연락처','보내기'],['cal','일정','보내기'],['day','날짜','구분·안내'],['nw','여기까지 읽음','구분·안내'],['in','들어옴·초대','구분·안내'],['out','나감','구분·안내'],['sys','안내 글','구분·안내'],['rd','읽음 (1 사라짐)','움직임'],['ku','키보드 올리기','움직임'],['kd','키보드 내리기','움직임'],['wt','잠깐 쉬기','움직임']],
  GR=()=>opt('rg')==='g',ed=s=>O.edit[s]!=null?O.edit[s]:s,isT=r=>r.k==='x'||r.k==='q'||r.k==='m',isM=r=>/^(x|q|m|p|v|d|f|vo|map|con|cal)$/.test(r.k),R=(id,k,w,x,o)=>Object.assign({id,k,w},x!=null?{x:ed(x)}:{},o);
 /* 처음 대화. L 을 쓰면 수정 탭에 같은 글 칸이 또 생기므로 L2 로 */
-const L2=(a,b)=>O.lang==='en'?b:a,DD=()=>L2('2026년 12월 24일 목요일','Thursday, December 24, 2026'),def=()=>(GR()?[R('g0','day',0,DD(),{st:1}),R('g1','x',1,L2('이번 주말에 다들 뭐 해?','Any plans this weekend?'),{st:1}),R('g2','x',2,L2('나는 토요일에 시간 돼','I’m free on Saturday'),{st:1}),R('g3','x',2,L2('캠핑 갈 사람?','Anyone for camping?')),R('g4','x',0,L2('나 갈래!','I’m in!')),R('g5','x',3,L2('저도 갈게요','Me too')),R('g6','rd',0)]:[R('t0','day',0,DD(),{st:1}),R('t1','x',1,L2('오늘 저녁에 시간 돼?','Are you free tonight?'),{st:1}),R('t2','x',1,L2('역 앞에 새로 생긴 파스타집 가자','Let’s try the new pasta place'),{st:1}),R('t3','x',0,L2('좋아! 몇 시에 볼까?','Sure! What time?'),{st:1}),R('t4','x',1,L2('7시 어때?','How about 7?')),R('t5','x',0,L2('좋아 7시에 봐!','Great, see you at 7!')),R('t6','rd',0),R('t7','x',1,L2('이따 봐~','See you~'))]);
+const L2=(a,b)=>O.lang==='en'?b:a,DD=()=>L2('2026년 12월 24일 목요일','Thursday, December 24, 2026'),def=(g=GR())=>(g?[R('g0','day',0,DD(),{st:1}),R('g1','x',1,L2('이번 주말에 다들 뭐 해?','Any plans this weekend?'),{st:1}),R('g2','x',2,L2('나는 토요일에 시간 돼','I’m free on Saturday'),{st:1}),R('g3','x',2,L2('캠핑 갈 사람?','Anyone for camping?')),R('g4','x',0,L2('나 갈래!','I’m in!')),R('g5','x',3,L2('저도 갈게요','Me too')),R('g6','rd',0)]:[R('t0','day',0,DD(),{st:1}),R('t1','x',1,L2('오늘 저녁에 시간 돼?','Are you free tonight?'),{st:1}),R('t2','x',1,L2('역 앞에 새로 생긴 파스타집 가자','Let’s try the new pasta place'),{st:1}),R('t3','x',0,L2('좋아! 몇 시에 볼까?','Sure! What time?'),{st:1}),R('t4','x',1,L2('7시 어때?','How about 7?')),R('t5','x',0,L2('좋아 7시에 봐!','Great, see you at 7!')),R('t6','rd',0),R('t7','x',1,L2('이따 봐~','See you~'))]);
 const rows=()=>Array.isArray((O.opt||{}).talk)?O.opt.talk:def(),who=r=>r.w?(GR()?r.w:1):0;
 /* ── 시간표 ── */
 const mem={},GAP={'':1,f:.6,s:1.700},mm=v=>{v=String(v).split(':');return v[0]*60+ +v[1]};
@@ -44,7 +44,16 @@ function draw(t){const P=plan(),X=P.X,l=[],map=[];let up=0,s='',ps=0,on=0,sk=0,y
  P.U.forEach(q=>{if(q[2])q[1]>0?tp(160,799,t,q[0]-.050):tp(100,260,t,q[0]-.050)});
  X.forEach(e=>{const m=e.m;if(e.send!=null)tp(357,KT-31,t,e.send-.050);if(e.pk!=null)tp(160,KT-54-87,t,e.pk-.050);if(e.sw!=null&&e.of&&e.of.m)touch(190+d*1.500,e.of.m.y+18,IO(t,e.sw-.1,e.sw+.4,.12));if(!m)return;if(e.play)tp(m.x+22,m.y+22,t,e.play-.050);if(e.r.k==='vo'&&e.t1){tp(m.x+110,m.y+82,t,e.t1-.050);tp(m.x+120,m.y+m.h-30,t,e.t2-.050)}if(e.r.k==='cal'&&e.t1)tp(m.x+64,m.y+138,t,e.t1-.050)});
  K.at('talk',X.filter(e=>e.at>0&&isM(e.r)).map(e=>[e.w?'a':'me',e.at]))}
-KK.TKR={KN,rows,def,isT,isM,GR,ids};
+/* 다른 대화방 모션도 같은 편집 칸으로 고친 대화를 그대로 보여 줌. 1:1 은 talk, 단톡은 gtalk. 고친 적이 없으면 null */
+const still=g=>{const a=(O.opt||{})[g?'gtalk':'talk'];if(!Array.isArray(a)||!a.length)return null;let clk=1090,pw=null;const out=[],qt={0:'',1:''};
+ a.forEach(r=>{const w=r.w?(g?r.w:1):0;if(r.tm)clk=mm(r.tm);else if(isM(r)&&pw!=null&&pw!==w)clk++;if(isM(r))pw=w;
+  if(r.k==='day')out.push([{day:K.F(r.x,r.x)}]);else if(r.k==='nw')out.push([{nw:1}]);else if(r.k==='sys')out.push([{sys:K.F(r.x,r.x)}]);
+  else if(r.k==='in'||r.k==='out'){const n=list(r.x);out.push([{sys:r.k==='out'?K.F(sir(n)+'이 나갔습니다.',n.join(', ')+' left.'):K.F(sir(n)+'이 들어왔습니다.',n.join(', ')+' joined.')}])}
+  else if(isM(r)&&(!isT(r)||String(r.x||'').trim())){const e={r,w,clk:clk%1440,at:-9,q:String(r.q||'').trim()||qt[w?0:1],qw:g?1:0};if(isT(r))qt[w?1:0]=r.x;out.push([msg(e,99)])}});
+ return out.length?out:null};
+/* 고치기 전 편집 칸에 보이는 줄: 그 화면의 기본 대화 */
+const from=g=>K.quiet(()=>(g?GK():TK())).map((m,i)=>{const id=(g?'gk':'tk')+i;if(m.day)return{id,k:'day',w:0,x:m.day,st:1};if(m.sys)return{id,k:'sys',w:0,x:m.sys,st:1};const h=/(\d+):(\d+)/.exec(m.tm||''),pm=/오후|PM/.test(m.tm||''),o={id,k:'x',w:m.me?0:(m.u||1),x:m.s||'',st:1};if(h)o.tm=String(+h[1]%12+(pm?12:0)).padStart(2,'0')+':'+h[2];return o}).filter(r=>r.k!=='x'||r.x);
+KK.TKR={KN,rows,def,isT,isM,GR,ids,still,from};
 V(3,'ka-room-talk','채팅하기',6,'말풍선, 답장, 사진·파일·투표, 날짜, 읽음 1, 입력창과 키보드|더한 순서대로 하나씩 오고 감. 내 글은 키보드로 치고 보내고, 상대가 읽으면 1이 사라짐|대화방|나눈 대화',2,draw,{parts:[.6,5],opts:[Object.assign(seg('rg','대화방',[['','1:1'],['g','그룹']]),{re:1}),{k:'talk',n:'채팅 연출 (위에서부터 차례대로)',type:'ui',ui:(v,save,h)=>KK.TKR.ui(v,save,h)},seg('tap','대화가 나타나는 방식',[['','올라오며 (기존 방식)'],['c','하드 컷 (바로)']]),seg('tty','내가 글 보낼 때',[['','치는 모습 보이기'],['x','바로 보내기']]),seg('tst','시작',[['','대화방에서'],['l','채팅 목록에서 들어가며']]),seg('tgp','사이 간격',[['f','짧게'],['','보통'],['s','길게']]),{k:'ttm',n:'처음 시각',type:'time',v:'18:10'},{k:'rn',n:'대화방 인원',type:'range',min:3,max:100,v:4,int:1,unit:'명'}]});
 const c=last();K.talk.vary(c,plan);c.shown=()=>c.opts.filter(q=>q.k!=='rn'||GR());
 /* 줄에 적은 글은 문구 칸에 또 나오지 않게 함 */

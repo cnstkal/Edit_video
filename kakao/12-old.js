@@ -15,3 +15,9 @@ try{const k='edit-video-kakao',s=localStorage.getItem(k),n=s&&s.replace(/("jn_cl
 /* 대화방이 나오는 모션에 배경 고르기 */
 const B=['ka-room-','ka-msg-','ka-drawer','ka-notice','ka-photo-','ka-video-','ka-voice-message','ka-attach','ka-group-'];K.clips.forEach(c=>{if(c.f<3||c.f>5)return;const o=c.opts,add=l=>l.some(q=>q.k==='cbg')?l:l.concat([KK.bgOpt]);c.opts=add(o);const s=c.shown;c.shown=()=>add(s?s():o)});
 })();
+/* 대화방이 나오는 모션은 채팅하기와 같은 줄 편집 칸을 씀 */
+(function(){const Q=KK.TKR,ed=(g,n)=>({k:g?'gtalk':'talk',n,type:'ui',ui:(v,save,h)=>Q.ui(v,save,h,g,()=>Q.from(g))}),
+ ONE=['ka-room-open','ka-room-attach','ka-media-view','ka-msg-hold','ka-msg-delete','ka-msg-edit','ka-msg-capture','ka-drawer','ka-call-start','ka-voice','ka-face','ka-search','ka-push'],GRP=['ka-drawer','ka-notice','ka-room-settings','ka-push'];
+ K.clips.forEach(c=>{const one=ONE.includes(c.id),g=GRP.includes(c.id);if(!one&&!g)return;const add=[];if(one)add.push(ed(false,g?'1:1 대화 (위에서부터 차례대로)':'대화 (위에서부터 차례대로)'));if(g)add.push(ed(true,'단톡 대화 (위에서부터 차례대로)'));
+  const o=c.opts,s=c.shown,m=c.mine;c.opts=o.concat(add);c.shown=()=>(s?s():o).filter(q=>q.k!=='talk'&&q.k!=='gtalk').concat(add);
+  c.mine=t=>{if(m&&m(t))return true;const z=x=>String(x||'').replace(/\s/g,''),v=z(t);if(!v)return false;return[0,1].some((grp,i)=>{if(i===0&&!one||i===1&&!g)return false;const r=(O=>Array.isArray(O)?O:Q.from(i===1))((K.O.opt||{})[i?'gtalk':'talk']);return r.some(x=>{const y=z(x.x);return y&&(y.includes(v)||v.length>1&&y.includes(v.slice(0,-1)))})})}})})();
