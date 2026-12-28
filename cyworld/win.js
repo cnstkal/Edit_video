@@ -2,7 +2,7 @@
 (function(){
 const X=IE,W=CW,D=CYD,{esc,$,$$}=X,WN=[];let Z=30;
 /* o: t 제목(또는 함수) w h, d() 내용, f(칸) 붙은 뒤, x() 닫힐 때 */
-W.open=(k,o)=>{let w=WN.find(w=>w.k===k);if(!w){w={k,o,e:document.createElement('section')};w.e.className='cw w-'+k;w.e.setAttribute('role','dialog');w.e.innerHTML='<div class="ti"><b></b><button data-a="cwx|'+k+'" class="x" aria-label="닫기"><u></u></button></div><div class="cb"></div>';document.body.append(w.e);const n=WN.length,W0=innerWidth,H0=innerHeight;w.e.style.width=o.w+6+'px';w.e.style.height=o.h+32+'px';w.e.style.left=Math.max(4,(W0-o.w)/2+(k==='hp'?0:n*16))+'px';w.e.style.top=Math.max(4,(H0-o.h-32)/2+(k==='hp'?6:n*10))+'px';WN.push(w);drag(w);w.e.addEventListener('pointerdown',()=>up(w),true)}w.o=o;up(w);draw(w);return w};
+W.open=(k,o)=>{let w=WN.find(w=>w.k===k);if(!w){w={k,o,e:document.createElement('section')};w.e.className='cw w-'+k;w.e.setAttribute('role','dialog');w.e.innerHTML='<div class="ti"><b></b>'+(o.mm?'<button data-a="cwm|'+k+'" class="mn0" aria-label="최소화"><u></u></button><button class="mx0" disabled aria-label="최대화"><u></u></button>':'')+'<button data-a="cwx|'+k+'" class="x" aria-label="닫기"><u></u></button></div><div class="cb"></div>';document.body.append(w.e);const n=WN.length,W0=innerWidth,H0=innerHeight;w.e.style.width=o.w+6+'px';w.e.style.height=o.h+32+'px';w.e.style.left=Math.max(4,(W0-o.w)/2+(k==='hp'?0:n*16))+'px';w.e.style.top=Math.max(4,(H0-o.h-32)/2+(k==='hp'?6:n*10))+'px';WN.push(w);drag(w);w.e.addEventListener('pointerdown',()=>up(w),true)}w.o=o;up(w);draw(w);return w};
 const up=w=>{w.e.style.zIndex=++Z;if(Z>74){WN.sort((a,b)=>a.e.style.zIndex-b.e.style.zIndex).forEach((v,i)=>v.e.style.zIndex=30+i);Z=30+WN.length}};
 const draw=(w,keep)=>{const c=$('.cb',w.e),S=$$('[data-sc]',c).map(e=>[e.dataset.sc,e.scrollTop]);$('.ti b',w.e).textContent=(typeof w.o.t==='function'?w.o.t():w.o.t)+(w.o.ie===0?'':' - Microsoft Internet Explorer');c.innerHTML=w.o.d();if(keep)S.forEach(s=>{const e=$(`[data-sc="${s[0]}"]`,c);if(e)e.scrollTop=s[1]});w.o.f&&w.o.f(c,w)};
 const drag=w=>{const t=$('.ti',w.e);t.onpointerdown=e=>{if(e.target.closest('button'))return;const x=e.clientX-w.e.offsetLeft,y=e.clientY-w.e.offsetTop;t.setPointerCapture(e.pointerId);t.onpointermove=m=>{w.e.style.left=Math.max(60-w.e.offsetWidth,Math.min(innerWidth-60,m.clientX-x))+'px';w.e.style.top=Math.max(0,Math.min(innerHeight-28,m.clientY-y))+'px'};t.onpointerup=t.onpointercancel=()=>t.onpointermove=null}};
@@ -10,7 +10,7 @@ W.win=k=>WN.find(w=>w.k===k);W.close=k=>{const i=WN.findIndex(w=>w.k===k);if(i<0
 /* 다시 그리기. soft: 글 쓰는 중인 창은 건드리지 않는다(저절로 온 소식) */
 const busy=e=>$$('input,textarea',e).some(i=>!['checkbox','radio','hidden','file','range'].includes(i.type)&&i.value!==i.defaultValue)||e.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
 W.re=soft=>{WN.forEach(w=>{if(!(soft&&(w.o.hold||busy(w.e))))draw(w,1)});if(!(soft&&busy($('#ieP'))))X.paint()};W.one=k=>{const w=W.win(k);w&&draw(w,1)};
-X.A.cwx=k=>W.close(k);
+X.A.cwx=k=>W.close(k);X.A.cwm=k=>W.win(k).e.classList.toggle('mini');
 /* 조각 */
 W.b=(s,a,c)=>`<button type="button" class="bt ${c||''}" data-a="${a}">${s}</button>`;W.sb=(s,c)=>`<button class="bt ${c||''}">${s}</button>`;
 W.who=(u,c)=>{const h=W.h(u),i=X.S.in&&W.il(X.S.in,u);return h?`<a href="#" class="who ${c||''}" data-a="who|${u}">${esc(h.n)}</a>${i?`<i class="ilm">(${esc(i.nk)})</i>`:''}`:'떠난 사람'};
