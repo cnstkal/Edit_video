@@ -30,7 +30,7 @@ function Box(){const me=SP.me(),[cat,setC]=useState(SPD.CATS[0]),[line,setL]=use
 const won=n=>'₩'+n0(n);
 function Charge(){const S=SP.S();return html`<${Top} title="스타 충전"/><main><div class="card wallet"><span>보유 스타</span><b>⭐ ${n0(S.wallet[S.me])}</b></div>
   <div class="card list">${SPD.PACKS.map(([n,w])=>html`<div key=${n} class="pack"><b>⭐ ${n}스타</b><button class="btn red sm" onClick=${()=>SP.ask('⭐ '+n+'스타를 충전할까요?','연습용 가상 충전이에요. 실제로 '+won(w)+'이 결제되지 않아요.','충전하기',()=>{A.charge(n,w);SP.tell('충전했어요','⭐ '+n+'스타가 더해졌어요.')})}>${won(w)}</button></div>`)}</div>
-  <p class="hint">실제 결제 없이 가상 스타만 충전됩니다. 가격 표시는 앱스토어 앱 내 구입 표기예요.</p><button class="btn wide" onClick=${()=>SP.go('#/wallet')}>충전·후원 내역 보기</button></main>`}
+  <p class="hint">실제 결제 없이 가상 스타만 충전됩니다. 가격 표시는 앱스토어 앱 내 구입 표기예요. 기본 값은 1스타 = 100원이고 스토어에 따라 다를 수 있어요. 직접 충전하고 쓰지 않은 스타만 환불받을 수 있어요.</p><button class="btn wide" onClick=${()=>SP.go('#/wallet')}>충전·후원 내역 보기</button></main>`}
 const TX={charge:'스타 충전',gift:'스타 선물',recv:'선물 받음',member:'멤버십',ask:'스타 요청',refund:'스타 환불'};
 function Wallet(){const S=SP.S(),[f,setF]=useState('all'),l=S.tx.filter(t=>t.uid===S.me&&(f==='all'||(f==='charge'?t.type==='charge':f==='sent'?t.amt<0:t.amt>0&&t.type!=='charge'))).sort((a,b)=>b.t-a.t);
  return html`<${Top} title="후원 내역" right=${html`<button class="tb red" onClick=${()=>SP.go('#/charge')}>충전</button>`}/><main><div class="card wallet"><span>보유 스타</span><b>⭐ ${n0(S.wallet[S.me])}</b></div>

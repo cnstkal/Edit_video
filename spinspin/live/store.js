@@ -40,7 +40,7 @@ comment:(ref,text,anon,owner,go)=>set(s=>{const u=me(),nick=anon?'':u.nick;s.cm.
 uncomment:c=>set(s=>{s.cm=s.cm.filter(x=>x.id!==c)}),
 ask:o=>{if(blocked(o.to,S.me))return{err:'이 크리에이터에게는 질문을 보낼 수 없어요.'};if((S.wallet[S.me]||0)<o.star)return{err:'스타가 부족해요.'};return set(s=>{const q={id:id('q'),to:o.to,from:s.me,anon:o.anon?1:0,nick:o.anon?'':me().nick,text:o.text,pub:o.pub?1:0,star:o.star,t:Date.now(),status:'wait',likes:0};if(o.star)move(s,s.me,o.to,o.star,'ask',o.text,q.nick||'익명');s.q.unshift(q);noti(s,o.to,'question',o.star?o.star+'스타 질문이 도착했어요':o.anon?'새 익명 질문이 도착했어요':q.nick+'님의 질문',o.text,'#/studio');return{id:q.id}})},
 /* 지우기: 답변 전 스타 질문은 돌려줌 */
-delQ:i=>set(s=>{const q=s.q.find(x=>x.id===i);if(!q)return;if(q.status==='wait'&&q.star&&(s.wallet[q.to]||0)>=q.star){s.wallet[q.to]-=q.star;s.wallet[q.from]=(s.wallet[q.from]||0)+q.star;tx(s,q.from,{type:'refund',amt:q.star,from:q.to});tx(s,q.to,{type:'refund',amt:-q.star,to:q.from})}s.q=s.q.filter(x=>x.id!==i)}),
+delQ:i=>set(s=>{const q=s.q.find(x=>x.id===i);if(!q)return;if(q.status==='wait'&&q.star&&s.me===q.to&&(s.wallet[q.to]||0)>=q.star){s.wallet[q.to]-=q.star;s.wallet[q.from]=(s.wallet[q.from]||0)+q.star;tx(s,q.from,{type:'refund',amt:q.star,from:q.to});tx(s,q.to,{type:'refund',amt:-q.star,to:q.from})}s.q=s.q.filter(x=>x.id!==i)}),
 pubQ:(i,v)=>set(s=>{s.q.find(x=>x.id===i).pub=v?1:0}),
 answer:(i,a)=>set(s=>{const q=s.q.find(x=>x.id===i),first=q.status!=='done';q.status='done';q.a={text:a.text,img:a.img,vis:q.pub?a.vis:'private',t:q.a?q.a.t:Date.now()};if(first){noti(s,q.from,'answer',U(q.to).nick+'님이 내 질문에 답변했어요',a.text,'#/q/'+i)}}),
 vis:(i,v)=>set(s=>{s.q.find(x=>x.id===i).a.vis=v}),

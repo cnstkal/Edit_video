@@ -8,7 +8,7 @@ function Gift({c}){const S=SP.S(),u=SP.U(c),have=S.wallet[S.me]||0,[n,setN]=useS
   <label class="field">직접 입력<input type="number" inputmode="numeric" min="1" max="100000" value=${n} onInput=${e=>setN(e.target.value)}/></label>
   <label class="field">후원 메시지<input value=${msg} maxlength="100" placeholder="응원의 말을 남겨 주세요" onInput=${e=>setM(e.target.value)}/></label>
   <${Sw} on=${an} set=${setAn} label="익명으로 선물하기"/>
-  <button class="btn red wide" disabled=${amt<1} onClick=${send}>⭐ ${amt}스타 선물하기</button></div>`}
+  <button class="btn red wide" disabled=${amt<1} onClick=${send}>⭐ ${amt}스타 선물하기</button><p class="hint">선물한 스타는 취소할 수 없어요.</p></div>`}
 SP.gift=c=>SP.sheet(()=>html`<${Gift} c=${c}/>`,'sh');
 function join(u){const S=SP.S(),have=S.wallet[S.me]||0;if(have<u.price)return SP.ask('스타가 부족해요','멤버십은 '+u.price+'스타예요. 지금 '+have+'스타가 있어요.','충전하기',()=>SP.go('#/charge'));
  SP.ask(u.nick+' 멤버십에 가입할까요?','30일마다 ⭐ '+u.price+'스타가 자동으로 사용돼요. 언제든 해지할 수 있어요. (가상 결제)','가입하기',()=>{A.join(u.id)?SP.tell('멤버십에 가입했어요','전용 콘텐츠와 프라이빗 메시지가 열렸어요.'):SP.tell('가입할 수 없어요','이 크리에이터의 멤버십에는 가입할 수 없어요.')})}

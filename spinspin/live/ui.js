@@ -52,7 +52,7 @@ const Acts=({x,owner,path,text,more})=>{const me=SP.S().me,on=SP.has('likes',me,
  <span></span><button aria-label="더 보기" onClick=${stop(more)}><${Ic} n="more" z=${20} w=${3}/></button></div>`};
 /* 질문자 표시: 익명이면 누구에게도 이름이 안 보임 */
 const asker=q=>q.anon?'익명':q.nick;
-const delQ=q=>SP.ask('질문을 삭제할까요?',q.status==='wait'&&q.star?'답변 전이라 '+q.star+'스타를 돌려드려요.':'삭제하면 되돌릴 수 없어요.','삭제',()=>{A.delQ(q.id);if(location.hash==='#/q/'+q.id)SP.back()});
+const delQ=q=>SP.ask('질문을 삭제할까요?',q.status==='wait'&&q.star?(SP.S().me===q.to?'답변 전이라 질문자에게 '+q.star+'스타를 돌려줘요.':'스타 요청은 취소할 수 없어 '+q.star+'스타는 돌려받지 못해요.'):'삭제하면 되돌릴 수 없어요.','삭제',()=>{A.delQ(q.id);if(location.hash==='#/q/'+q.id)SP.back()});
 function qMenu(q){const me=SP.S().me,mine=q.from===me,owner=q.to===me,done=q.status==='done',path='#/q/'+q.id;
  SP.menu([done&&['link','답변 링크 복사',()=>copy(url(path)).then(()=>SP.tell('링크를 복사했어요',url(path)))],
  mine&&['lock',q.pub?'질문 비공개로 바꾸기':'질문 공개하기',()=>{A.pubQ(q.id,!q.pub)}],

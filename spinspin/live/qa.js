@@ -16,7 +16,7 @@ function Ask({id}){const S=SP.S(),u=S.users[id],[t,setT]=useState(''),[an,setAn]
   <div class="to2"><${Av} u=${u} z=${40}/><div><b>${u.box}</b><small>${an?'익명으로 보내요. 크리에이터에게도 내가 누구인지 보이지 않아요.':SP.me().nick+' 닉네임이 함께 보내져요.'}</small></div></div>
   <${Txt} v=${t} set=${setT} max=${500} ph="궁금한 것을 편하게 적어 주세요" rows=${8}/>
   <div class="card opts"><${Sw} on=${an} set=${setAn} label="익명 질문" note="닉네임과 프로필을 숨겨요"/><${Sw} on=${pub} set=${setPub} label="질문 공개" note=${pub?'답변이 달리면 다른 팬도 볼 수 있어요':'나와 크리에이터만 볼 수 있어요'}/>
-   <div class="starpick"><span>스타 요청 <small>보유 ⭐ ${n0(have)}</small></span><div>${[0,5,10,20,50].map(v=>html`<button key=${v} class=${'chip'+(star===v?' on':'')} aria-pressed=${star===v} onClick=${()=>setStar(v)}>${v?'⭐ '+v:'없음'}</button>`)}</div><small>스타를 붙인 질문은 크리에이터에게 먼저 보여요. 답변 전에 삭제되면 돌려받아요.</small></div></div>
+   <div class="starpick"><span>스타 요청 <small>보유 ⭐ ${n0(have)}</small></span><div>${[0,5,10,20,50].map(v=>html`<button key=${v} class=${'chip'+(star===v?' on':'')} aria-pressed=${star===v} onClick=${()=>setStar(v)}>${v?'⭐ '+v:'없음'}</button>`)}</div><small>스타를 붙인 질문은 크리에이터에게 먼저 보여요. 보낸 뒤에는 취소할 수 없고, 크리에이터가 답변 전에 지우면 돌려받아요.</small></div></div>
   <p class="hint">욕설·비방·개인정보를 담은 질문은 차단될 수 있어요.</p></main>`}
 function Answer({id}){const S=SP.S(),q=S.q.find(x=>x.id===id),ok=q&&q.to===S.me,a=ok&&q.a||{},[t,setT]=useState(a.text||''),[img,setImg]=useState(a.img||''),[kind,setK]=useState(a.img?'img':'plain'),[vis,setVis]=useState(a.vis||'all'),[more,setMore]=useState(false);
  if(!ok)return gone('답변할 수 있는 질문이 없어요');

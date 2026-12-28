@@ -16,10 +16,8 @@ function view(r){const[a,b,c]=r;switch(a){
  case'studio':return html`<${SC.Studio} tab=${b}/>`;case'history':return html`<${SC.History} kind=${b}/>`;
  case'edit':return html`<${SC.Edit}/>`;case'box':return html`<${SC.Box}/>`;case'charge':return html`<${SC.Charge}/>`;case'wallet':return html`<${SC.Wallet}/>`;case'members':return html`<${SC.Members}/>`;case'likes':return html`<${SC.Likes}/>`;case'follows':return html`<${SC.Follows}/>`;case'blocks':return html`<${SC.Blocks}/>`;case'noti-set':return html`<${SC.NotiSet}/>`;case'settings':return html`<${SC.Settings}/>`;case'login':return html`<${SC.Login}/>`;
  default:return html`<${SC.Home}/>`}}
-let warned=0;
 function App(){const S=SP.useS(),[r,setR]=useState(route);
  useEffect(()=>{const f=()=>setR(route());addEventListener('sproute',f);addEventListener('hashchange',f);return()=>{removeEventListener('sproute',f);removeEventListener('hashchange',f)}},[]);
- useEffect(()=>{if(SP.full()&&!warned){warned=1;SP.tell('저장 공간이 부족해요','새로 고치면 방금 바꾼 내용이 남지 않을 수 있어요.')}});
  const key=r.join('/');useEffect(()=>{const e=document.querySelector('#app .view');if(e)e.scrollTop=0},[key]);
  useEffect(()=>{document.documentElement.classList.toggle('dark',!!S.set.dark);document.querySelector('meta[name=theme-color]').content=S.set.dark?'#121214':'#ffffff'},[S.set.dark]);
  const a=r[0]||'home',login=S.out||a==='login',tab=a in OF?OF[a]:TABS.some(t=>t[0]===a)?a:'home',bare=login||BARE.includes(a),me=SP.me();
