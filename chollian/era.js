@@ -1,7 +1,7 @@
-/* 세 시대가 같이 쓰는 뼈대: 저장 값, 때(글에는 진짜 시각을 적고 보일 때 해만 그 시대로), 글·댓글·동호회·자료 다루기 */
+/* 뼈대: 저장 값, 때(글에는 진짜 시각을 적고 보일 때 해만 1998년으로), 글·댓글·동호회·자료 다루기 */
 (function(){
-const X=IE,D=CHD,C=window.CH={yr:1998,YR:{pc:1998,c2:1999,web:2003}},KEY='edit-video-chollian';
-X.S=X.load(KEY,D.def);X.save=()=>{try{localStorage.setItem(KEY,JSON.stringify(X.S))}catch(e){X.alert('저장할 자리가 모자라 이번에 바꾼 것은 남지 않습니다.')}};
+const X=IE,D=CHD,C=window.CH={yr:1998},KEY='edit-video-chollian';
+X.S=X.load(KEY,D.def);X.save=()=>{try{localStorage.setItem(KEY,JSON.stringify(X.S))}catch(e){window.TM&&TM.err&&TM.err('저장할 자리가 모자라 이번에 바꾼 것은 남지 않습니다.')}};
 const S=()=>X.S,sv=()=>X.save(),dt=X.dt,yr=t=>{const d=new Date(t);d.setFullYear(d.getFullYear()-new Date().getFullYear()+C.yr);return d};X.now=o=>new Date(Date.now()+(o||0));C.date=yr;X.dt=(t,f)=>dt(yr(t),f);
 const day=864e5,h=s=>{let v=7;for(const c of s)v=(v*31+c.charCodeAt(0))>>>0;return v};C.h=h;
 /* 게시판 열쇠: b:free 게시판, c:c0:fr 자유·mb 회원 전용·nt 공지 */

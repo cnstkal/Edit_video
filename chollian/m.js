@@ -1,7 +1,7 @@
-/* 천리안 모션 1: 단말기 그리기 도구(CLM)와 PC통신 01~03. 80칸×25줄, 한 칸 12px. 글은 큰 글자 색표시(C W Y G R K)면 고칠 수 있고 작은 글자면 고정 */
+/* 천리안 모션: 단말기 그리기 도구(CLM)와 PC통신 01~03. 80칸×25줄, 한 칸 12px. 글은 큰 글자 색표시(C W Y G R K)면 고칠 수 있고 작은 글자면 고정 */
 (function(){
 const {lerp,E,S,G,rr,cir,line,tw,clip}=K,I=IG,{c01,lb,lu,tl,opt,seg}=I,R=RMO,{T,bx,q,type,V}=R,M=window.CLM={},CO={c:'#5ff',w:'#fff',y:'#ff5',g:'#5f5',r:'#f77',k:'#8890b8',n:'#c8ccd8'};
-K.FOLD=['','01_Connect_Menu','02_Board_Mail','03_Chat_Files','04_Chollian2000','05_CHOL_Portal'];
+K.FOLD=['','01_Connect_Menu','02_Board_Mail','03_Chat_Files'];
 const wd=c=>{const o=c.codePointAt(0);return o>=0x2e80||(o>=0x25a0&&o<=0x25ff)?2:1},W=M.W=s=>{let n=0;for(const c of s)n+=wd(c);return n},P=M.P=(s,n)=>s+' '.repeat(Math.max(0,n-W(s))),PR=M.PR=(s,n)=>' '.repeat(Math.max(0,n-W(s)))+s,CT=M.CT=(s,n)=>' '.repeat(Math.max(0,((n||80)-W(s.replace(/~./g,'')))>>1))+s,hr=M.hr=(n,c)=>(c||'─').repeat(n||79);
 const CW=12,RH=27,X0=20,Y0=9,NF=f=>{const o=K.FT;K.FT='NeoDunggeunmo';try{return f()}finally{K.FT=o}};M.CW=CW;M.RH=RH;M.NF=NF;
 /* 한 줄: '~색' 으로 색을 바꾼다. 선과 막대 글자는 도형으로 그린다 */
