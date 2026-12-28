@@ -1,0 +1,6 @@
+스핀스핀 시뮬레이터 그림 출처
+
+사람 그림과 풍경은 ../fromm/p, 배경 무늬는 ../pinterest/p (둘 다 이 저장소에서 식으로 만든 것).
+강아지·고양이·빵·소품 사진은 ../commu/img (Open Images, CC BY 2.0). 원작자는 ../commu/CREDITS.txt.
+아이콘과 로고 선은 paths.js에 직접 그림. 크리에이터·질문·답변·게시물은 모두 지어낸 것.
+참고: App Store(id6596812627)·Google Play(com.spin200)의 공식 화면.
