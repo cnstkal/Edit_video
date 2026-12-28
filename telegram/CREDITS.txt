@@ -1,0 +1,7 @@
+텔레그램 시뮬레이터 그림 출처
+
+아이콘: Phosphor Icons (MIT, ../live/LICENSE-phosphor.txt).
+사람 그림과 음식·풍경은 ../fromm/p, 무늬·배경은 ../pinterest/p (이 저장소에서 식으로 만든 것), 음식 사진은 ../commu/img (출처 ../commu/CREDITS.txt).
+동영상 ../tiktok/v, 음원 ../soundcloud/a 는 이 저장소의 샘플.
+스티커·GIF·선물 그림과 지도·QR 은 live/art.js 에서 새로 그림. 사람·그룹·채널·글은 모두 지어낸 것.
+Telegram 은 Telegram FZ-LLC 의 상표이며 이 시뮬레이터는 실제 서비스와 연결되지 않는 연습용이다.
