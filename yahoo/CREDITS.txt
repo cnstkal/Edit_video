@@ -1,0 +1,7 @@
+사진은 다른 폴더의 것을 같이 쓴다. 출처와 이용 조건은 각 폴더의 CREDITS.txt 를 본다.
+- ../commu/img  -> commu/CREDITS.txt
+- ../blind/img  -> blind/CREDITS.txt
+- ../fruits/img -> fruits/CREDITS.txt
+- ../pinterest/p 는 식만 써서 만든 그림(pinterest/tools/bake.py)
+글꼴 Galmuri11 은 buddy/font/OFL.md (SIL OFL). 꾸러기 친구(보리·몽이·나비)와 아이콘은 새로 그린 것.
+기사·상품·사람·회사·사이트는 모두 지어낸 것이며 Yahoo와 관련이 없다.
