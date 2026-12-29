@@ -332,6 +332,15 @@
 - 도토리 충전과 로그인은 연습용이라 적고, 비밀번호는 확인하거나 저장하지 않는다. 사람과 글은 모두 지어낸 것, 음악은 `soundcloud/a`, 사진은 `commu/img`.
 - **미니홈피 창(1024×648)은 기사에 실린 2005~2007년 실제 캡처를 잰 것이다:** 창 제목 `http://minihp.cyworld.nate.com`, 상태 막대, 왼쪽 사진→TODAY IS→소개→HISTORY→이름→홈주인/나 파도타기, 영문 제목(Updated news·Mini Room·What friends say), 맨 오른쪽 CYWORLD HOME 칸(지수 다섯·노란 단추·재생기). 가운데 위의 떠 있는 재생기나 왼쪽 위 TODAY IS로 되돌리지 않는다. 직접 써보기(`hompy.js`·`live.css`)와 모션(`m.js`의 `M.hp`·`side`)을 같이 고친다. 나머지 화면은 추정(`CREDITS.txt`).
 
+## 하두리 (`haduri/`)
+- PC 창(IE6·XP), 2004년 웹캠 사이트. `index.html` 모션 앱(`m.js` 도구 HDMO·01·02, `m1.js` 03~06, 저장 칸 `edit-video-haduri-m`), `live.html` 직접 써보기(저장 칸 `edit-video-haduri`). 공용은 `live/ie.js`(IE)와 `live/retromo.js`(RMO), 글꼴은 Galmuri11.
+- **카드·둥근 모서리·그림자·그라데이션 같은 요즘 모양과 모바일 앱 모양으로 바꾸지 않는다(사용자 요청).** 표, 1px 줄, 파랑·하늘·흰색, 튀어나온 단추가 기준.
+- 사람 얼굴은 모두 `tools/face.glsl`(셰이더)·`cast.js`로 그린 가상 인물이다. 실존 인물 사진을 넣지 않는다. 고치면 `node haduri/tools/bake.js shots|loops|poses`로 다시 굽는다(`p/` 사진 42장, `c/사람.jpg` 움직임 32칸, `c/사람-자세.jpg` 8칸).
+- `cam.js`(HC)가 가상 웹캠·진짜 카메라·옛 화질·로고와 날짜 찍기를 맡고 모션과 직접 써보기가 같이 쓴다. `art.js`(HDA) 스티커·프레임·효과, `logo.js`(HDL) 로고·도트 아이콘, `data.js`(HDD) 자료.
+- `store.js`(전역 HD) 저장과 규칙, `shot.js` 촬영, `deco.js` 꾸미기(`IE.HP.paint`는 모션도 씀), `album.js`, `board.js`, `chat.js`(CT, 뜨는 창), `main.js` 메인·로그인·검색·친구·쪽지와 시작. 화면은 `IE.P.이름`(주소 `/이름`).
+- 볼 수 있는 사진은 꼭 `HD.can`·`HD.pics`·`HD.of`로 거른다(비공개·차단). 로그인은 연습용이라 비밀번호를 받지도 저장하지도 않는다. 채팅 상대는 준비된 말로 답하는 흉내다.
+- 이름 '하두리포토'와 사진 왼쪽 위 로고는 기사·실제 캠 사진에서 확인한 것. 사이트 배치와 메뉴는 당시 화면을 구하지 못한 추정(`CREDITS.txt`).
+
 ## 스핀스핀 (`spinspin/`)
 - 폰 앱(PC는 같은 화면 양옆에 메뉴·추천 칸). `index.html` 모션 앱(`m.js` 도구 SPMO·01, `m1.js` 02, `m2.js` 03·04, 저장 칸 `edit-video-spinspin-m`), `live.html` 직접 써보기(빌드 없는 React 18 + htm, `lib`은 `blind/lib`, 저장 칸 `edit-video-spinspin`, 올린 사진은 IndexedDB `edit-video-spinspin-f`). 로고·아이콘 `paths.js`(둘이 같이 씀).
 - `live/data.js` 지어낸 크리에이터·질문·게시물(`SPD`), `store.js` 저장과 모든 동작(`SP.A`, 읽기 권한 `seeQ`·`locked`·`canDm`), `ui.js` 카드·판·창(`UI`), `home.js`·`creator.js`·`qa.js`·`dm.js`·`my.js`·`studio.js` 화면(`SC`), `app.js` 주소 `#/…`와 탭. 클래스는 `live/live.css`.
