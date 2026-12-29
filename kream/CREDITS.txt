@@ -1,0 +1,160 @@
+KREAM 샘플 사진 출처
+
+1) 상품·스타일 사진: Open Images V7에 실린 Flickr 사진(CC BY 2.0). 크기를 줄이고 배경을 지우거나 얼굴이 나오지 않게 잘랐다.
+2) 직접 그린 그림: pk1 pk2 pk3 pks pkc(포켓몬 카드), lm1 lm2 lm3 nv1 nv2(지어낸 팬덤 굿즈), chx chr(크롬하츠)
+3) sph spt(슈프림): ../musinsa/img 의 CC0 옷 사진(p38a, p4a)에 글자를 얹은 것
+
+파일 | 제목 | 작가 | 주소 | 라이선스
+adt.webp | ../fruits/img/outer14.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+af1.webp | Nike Airforce 1 St Patricks Day Edition Trainers | mat Walker | https://www.flickr.com/photos/matski_98/121815448 | https://creativecommons.org/licenses/by/2.0/
+afb.webp | Nike AF1 Bespokes by Kevin Doohan (inside) | Kevin Doohan | https://www.flickr.com/photos/kdoohan/4844639942 | https://creativecommons.org/licenses/by/2.0/
+aj13.webp | Air Jordan 13 Retro | Maxim Pierre | https://www.flickr.com/photos/maximpierre/15783659106 | https://creativecommons.org/licenses/by/2.0/
+aj4.webp | Jordan Bred 4 | d_pham | https://www.flickr.com/photos/d_pham/13553039153 | https://creativecommons.org/licenses/by/2.0/
+aj5.webp | Nike Air Jordan 5 Raging Bull (3M) | Christian H. | https://www.flickr.com/photos/chrishimself/3546204553 | https://creativecommons.org/licenses/by/2.0/
+aj7.webp | Air Jordan DMP VII | Christian H. | https://www.flickr.com/photos/chrishimself/4191316378 | https://creativecommons.org/licenses/by/2.0/
+aj8.webp | Air Jordan VIII -White/Red | Wes C | https://www.flickr.com/photos/firepower23/8641569933 | https://creativecommons.org/licenses/by/2.0/
+am1.webp | AIR MAX 1's | thomas moore | https://www.flickr.com/photos/66095526@N04/7204009932 | https://creativecommons.org/licenses/by/2.0/
+am90.webp | Nike Air Max 90 Infrared | Christian H. | https://www.flickr.com/photos/chrishimself/4805905007 | https://creativecommons.org/licenses/by/2.0/
+am9b.webp | Nike Air Max 90 | Wes C | https://www.flickr.com/photos/firepower23/9776182083 | https://creativecommons.org/licenses/by/2.0/
+arc.webp | ../fruits/img/outer82.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+atl.webp | Atlas | Nike SB Front Wallet | bobbi vie | https://www.flickr.com/photos/bobbivie/4823697676 | https://creativecommons.org/licenses/by/2.0/
+bbc.webp | Open Images 00dc00c02f440064 |  |  | CC BY 2.0
+bbg.webp | CASIO Baby-G &quot;Puppy's&quot;(2005model) | MIKI Yoshihito | https://www.flickr.com/photos/mujitra/1426756987 | https://creativecommons.org/licenses/by/2.0/
+bnf.webp | ../fruits/img/hat3.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+bvw.webp | Bottega Veneta Woven Leather Wallet | MR PORTER | Wicker Paradise | https://www.flickr.com/photos/wicker-furniture/7371573870 | https://creativecommons.org/licenses/by/2.0/
+ccl.webp | Casio Calculator Watch CA-53W | Self_Same_Self | https://www.flickr.com/photos/32216821@N00/9309557327 | https://creativecommons.org/licenses/by/2.0/
+chs.webp | Coach Bag | slgckgc | https://www.flickr.com/photos/slgc/5378474897 | https://creativecommons.org/licenses/by/2.0/
+cht.webp | Coach Madison HANDBAG | m01229 | https://www.flickr.com/photos/39908901@N06/6882045494 | https://creativecommons.org/licenses/by/2.0/
+cmp.webp | Adidas Campus 80s BLUE Gruen Weiss a039 | John Mitchell | https://www.flickr.com/photos/johnny_d_mitchell/5270899473 | https://creativecommons.org/licenses/by/2.0/
+ctx.webp | ../fruits/img/cam1.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+ctz.webp | Nike sneakers | Kristin Kokkersvold | https://www.flickr.com/photos/kekka/308607931 | https://creativecommons.org/licenses/by/2.0/
+cvh.webp | Blue Converse | tiffany terry | https://www.flickr.com/photos/35168673@N03/6835879169 | https://creativecommons.org/licenses/by/2.0/
+cvl.webp | Converse | Freedom II Andres | https://www.flickr.com/photos/freedomiiphotography/9167435134/ | https://creativecommons.org/licenses/by/2.0/
+cvn.webp | Converse All Star | Peter Zoon | https://www.flickr.com/photos/peterzen/8624944125 | https://creativecommons.org/licenses/by/2.0/
+cvt.webp | Converse All Star | Robert  Sheie | https://www.flickr.com/photos/85546319@N04/14692792828 | https://creativecommons.org/licenses/by/2.0/
+dck.webp | Men's Zip Hoodie by Dickies (NA) | Spreadshirt | https://www.flickr.com/photos/spreadshirt/14568544784 | https://creativecommons.org/licenses/by/2.0/
+dkd.webp | Nike Denim Dunks | Matthew Romack | https://www.flickr.com/photos/stoichiometry/2468637244 | https://creativecommons.org/licenses/by/2.0/
+dkh.webp | Nike Dunk Varsity Red | Christian H. | https://www.flickr.com/photos/chrishimself/4267043347 | https://creativecommons.org/licenses/by/2.0/
+dkl.webp | Nike Dunk | Jhong Dizon | https://www.flickr.com/photos/japokskee/4253630260 | https://creativecommons.org/licenses/by/2.0/
+drc.webp | Vintage Nike Air DRC &quot;Rodman&quot; Shoes (1994) | Ankarino | https://www.flickr.com/photos/ankarino/2722369977 | https://creativecommons.org/licenses/by/2.0/
+fjb.webp | ../fruits/img/bag51.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+fly.webp | yay or nay??? #nike #flyknit #running #gym #workout #fitness #newshoes | Yanki01 | https://www.flickr.com/photos/yanki01/8480778818 | https://creativecommons.org/licenses/by/2.0/
+fr7.webp | New Nike Free 7.0's | Robert Nelson | https://www.flickr.com/photos/robertnelson/420147787 | https://creativecommons.org/licenses/by/2.0/
+fut.webp | Jordan future low top | niilante lamptey | https://www.flickr.com/photos/132258288@N03/19257223900 | https://creativecommons.org/licenses/by/2.0/
+gar.webp | 1/100 Arios Gundam | mechnine | https://www.flickr.com/photos/mechnine/9024557059 | https://creativecommons.org/licenses/by/2.0/
+gas.webp | 1/100 Gundam Astray Blue Frame | mechnine | https://www.flickr.com/photos/mechnine/4977678114 | https://creativecommons.org/licenses/by/2.0/
+gch.webp | 1/100 Gundam Cherudim | mechnine | https://www.flickr.com/photos/mechnine/4945519349 | https://creativecommons.org/licenses/by/2.0/
+gex.webp | 1/60 GN-001 Gundam Exia | mechnine | https://www.flickr.com/photos/mechnine/7247323970 | https://creativecommons.org/licenses/by/2.0/
+ggs.webp | Gundam G Reconguista: High Grade G-Serufu | Domenico | https://www.flickr.com/photos/32737303@N02/14302452927 | https://creativecommons.org/licenses/by/2.0/
+gnb.webp | ASICS Gel-Nimbus 15 Sneakers | Michael Bentley | https://www.flickr.com/photos/donhomer/12110787884/ | https://creativecommons.org/licenses/by/2.0/
+gsk.webp | 25th Anniversary G-shock DW-5025B | Alpesh Solanki | https://www.flickr.com/photos/pesh/2620408921 | https://creativecommons.org/licenses/by/2.0/
+gtr.webp | Asics | Kris | https://www.flickr.com/photos/52232708@N00/10753928 | https://creativecommons.org/licenses/by/2.0/
+gxr.webp | G-Shock GLX-5600 | Alpesh Solanki | https://www.flickr.com/photos/pesh/2621252950 | https://creativecommons.org/licenses/by/2.0/
+hua.webp | #sneakers #nike #air #huaraches #huarache #nikeairhuarache #basket #black #lizard #blacklizard #lizardblack #tripleblack | Lynahe | https://www.flickr.com/photos/lynahe/15175503519 | https://creativecommons.org/licenses/by/2.0/
+kjp.webp | Kiel James Patrick Atlantic Whalers Lanyard Hitch Rope Bracelet outdoor wicker is a favorite of ours! So is this find by cdkx. | Wicker Paradise | https://www.flickr.com/photos/wicker-furniture/8509936188 | https://creativecommons.org/licenses/by/2.0/
+kws.webp | Kaws Companion | Davide Costanzo | https://www.flickr.com/photos/badswan/15727140296 | https://creativecommons.org/licenses/by/2.0/
+lcp.webp | ../fruits/img/bag33.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+lgb.webp | LEGO Creator Bike Shop and Café 14 | bademeistAr | https://www.flickr.com/photos/124327550@N04/14365672848 | https://creativecommons.org/licenses/by/2.0/
+lgc.webp | Lego - Palace Cinema | Sarah_Ackerman | https://www.flickr.com/photos/sackerman519/16813195327 | https://creativecommons.org/licenses/by/2.0/
+lgd.webp | R2D2 Lego Model | ~DaSK~ | https://www.flickr.com/photos/8535665@N08/511760598 | https://creativecommons.org/licenses/by/2.0/
+lge.webp | LEGO Dimensions 71212 - The LEGO Movie Emmet Fun Pack | GiocoVisione | https://www.flickr.com/photos/130443893@N07/17097352962 | https://creativecommons.org/licenses/by/2.0/
+lgm.webp | Lego Mini Cooper | Grahford | https://www.flickr.com/photos/grahford/16200848356 | https://creativecommons.org/licenses/by/2.0/
+lgp.webp | LEGO Police Boat 4010 02 | bademeistAr | https://www.flickr.com/photos/124327550@N04/18380591501 | https://creativecommons.org/licenses/by/2.0/
+lgr.webp | Lego Robie House | Benjamin Lipsman | https://www.flickr.com/photos/blipsman/6746910167 | https://creativecommons.org/licenses/by/2.0/
+lgt.webp | Rear of Lego 9398-A vs. 9398-B Model | David Luders | https://www.flickr.com/photos/42988571@N08/7664466420 | https://creativecommons.org/licenses/by/2.0/
+m65.webp | Stussy vs Holden M65 field jacket | Ged Carroll | https://www.flickr.com/photos/renaissancechambara/8145982692 | https://creativecommons.org/licenses/by/2.0/
+mkh.webp | Michael Kors / Hoodie | Robert  Sheie | https://www.flickr.com/photos/85546319@N04/15602623330 | https://creativecommons.org/licenses/by/2.0/
+mkm.webp | Michael Kors Hamilton LG NS Tote Shopper 30S2GHMT3L Kalbsleder hellbraun / luggage (1) | SPERA.de Designerschuhe, Taschen und Accessoires | https://www.flickr.com/photos/spera-designerschuhe/16352049738 | https://creativecommons.org/licenses/by/2.0/
+mkt.webp | Michael Kors Jet Set Travel MD TZ Mult Funt Tote Shopper 30T5GTVT2B Kalbsleder hellbraun (luggage) (1) | SPERA.de Designerschuhe, Taschen und Accessoires | https://www.flickr.com/photos/spera-designerschuhe/18197413882 | https://creativecommons.org/licenses/by/2.0/
+mkw.webp | Michael Kors Jet Set Travel Tech Continental Geldbörse 32F92JSZ3L Kalbsleder hellbraun (luggage) (1) | SPERA.de Designerschuhe, Taschen und Accessoires | https://www.flickr.com/photos/spera-designerschuhe/18191979351 | https://creativecommons.org/licenses/by/2.0/
+mrt.webp | Red, White & Blue - Adidas Style! | Rob Stinnett | https://www.flickr.com/photos/rstinnett/6776668006/ | https://creativecommons.org/licenses/by/2.0/
+mtg.webp | Open Images 56a5492e2fe62268 |  |  | CC BY 2.0
+n10.webp | New Balance 1080v2 | AngryJulieMonday | https://www.flickr.com/photos/angryjuliemonday/7005168274 | https://creativecommons.org/licenses/by/2.0/
+n12.webp | New Balance 1225 Running Shoes | slgckgc | https://www.flickr.com/photos/slgc/4888570316 | https://creativecommons.org/licenses/by/2.0/
+n57.webp | New Balance 574 Classic. | MIKI Yoshihito | https://www.flickr.com/photos/mujitra/17079561049 | https://creativecommons.org/licenses/by/2.0/
+nmk.webp | Nendoroid Hatsune Miku: Cheering version | Charlie | https://www.flickr.com/photos/bakaotaku/5554903703 | https://creativecommons.org/licenses/by/2.0/
+nnk.webp | Nendoroid Super Sonico: Tiger Hoodie version | Charlie | https://www.flickr.com/photos/bakaotaku/7263383060 | https://creativecommons.org/licenses/by/2.0/
+npk.webp | ../fruits/img/pants68.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+nrl.webp | Nendoroid Rin-Len: Cheerful version | Charlie | https://www.flickr.com/photos/bakaotaku/6031885800 | https://creativecommons.org/licenses/by/2.0/
+ont.webp | asics | jim212jim | https://www.flickr.com/photos/syobosyobo/127515922 | https://creativecommons.org/licenses/by/2.0/
+pcl.webp | Puma Clyde leather sneaker | Stephen Michael Barnett | https://www.flickr.com/photos/httpwwwflickrcomphotostopend/3200674513 | https://creativecommons.org/licenses/by/2.0/
+pez.webp | Puma Easy Rider 78's - Retro Kicks! | Rob Stinnett | https://www.flickr.com/photos/rstinnett/6776667074 | https://creativecommons.org/licenses/by/2.0/
+plb.webp | ../fruits/img/pants50.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+plr.webp | ../fruits/img/cam28.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+pls.webp | Polo Sport RL Hoodie | Robert  Sheie | https://www.flickr.com/photos/85546319@N04/15697367165 | https://creativecommons.org/licenses/by/2.0/
+pmd.webp | Joyas #puma | Cristian Borquez | https://www.flickr.com/photos/seo2/7337978874 | https://creativecommons.org/licenses/by/2.0/
+pol.webp | ../fruits/img/cam29.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+prl.webp | Necklace F | Mercury Jane | https://www.flickr.com/photos/photokat/4934596745 | https://creativecommons.org/licenses/by/2.0/
+rpm.webp | Reebok Omnizone | Wes C | https://www.flickr.com/photos/firepower23/8585544522 | https://creativecommons.org/licenses/by/2.0/
+rsh.webp | Nike Roshe Run Red Velvet | SimplySannn | https://www.flickr.com/photos/xquisitephotography/12121455794 | https://creativecommons.org/licenses/by/2.0/
+rsp.webp | Nike | #photsynthesis freerun | Herb Real | https://www.flickr.com/photos/herbrealphotography/18908689325 | https://creativecommons.org/licenses/by/2.0/
+s1.jpg | Nike Air Max 90 | Wes C | https://www.flickr.com/photos/firepower23/9775912166 | https://creativecommons.org/licenses/by/2.0/
+s10.jpg | Rolex Submariner R Serie Ref. 5513 | Manuel Rebic | https://www.flickr.com/photos/mem0rex/8689000523 | https://creativecommons.org/licenses/by/2.0/
+s11.jpg | Muy contento con mi nuevo reloj: un Casio con calculadora vintage! | Rodrigo Galindez | https://www.flickr.com/photos/rodrigogalindez/9111870098 | https://creativecommons.org/licenses/by/2.0/
+s12.jpg | what I wore + outfit + fashion + maxi skirt + stripes + louis vuitton | Maegan Tintari | https://www.flickr.com/photos/lovemaegan/5410002808 | https://creativecommons.org/licenses/by/2.0/
+s13.jpg | black vintage suit+gucci bag | Maegan Tintari | https://www.flickr.com/photos/lovemaegan/5267542537 | https://creativecommons.org/licenses/by/2.0/
+s14.jpg | j brand jeans+lovestory+white blazer+louis vuitton bag -3 | Maegan Tintari | https://www.flickr.com/photos/lovemaegan/4545525023 | https://creativecommons.org/licenses/by/2.0/
+s15.jpg | Louis Vuitton Speedy wit a rabbit's foot charm | Maegan Tintari | https://www.flickr.com/photos/lovemaegan/5431919697 | https://creativecommons.org/licenses/by/2.0/
+s17.jpg | Wallet-and-dress-650x650 | Carrie A. | https://flickr.com/27353377@N04/14965224885 | https://creativecommons.org/licenses/by/2.0/
+s18.jpg | MT580 x Stussy x Mad Hectic | sling@flickr | https://www.flickr.com/photos/sling_flickr/348044614 | https://creativecommons.org/licenses/by/2.0/
+s19.jpg | Converse Allstars | TimothyJ | https://www.flickr.com/photos/tjc/2562275587 | https://creativecommons.org/licenses/by/2.0/
+s2.jpg | Onitsuka Tiger  fencing la | jim212jim | https://www.flickr.com/photos/syobosyobo/305401637 | https://creativecommons.org/licenses/by/2.0/
+s20.jpg | Confessions of a #jordan holic. #kicks  #retro  #tbt found a pair cleaning out my closet. #canvas #instalike #insatdaily #ballinonabudget #aloha           www.coreymount.com | Corey Trevor | https://www.flickr.com/photos/34164209@N06/8642195252 | https://creativecommons.org/licenses/by/2.0/
+s21.jpg | Adidas SR1 Classic | Wes C | https://www.flickr.com/photos/firepower23/8113871967 | https://creativecommons.org/licenses/by/2.0/
+s22.jpg | New kicks for only 19 bucks. I'll take it. #gap | Harry Heng | https://www.flickr.com/photos/harry525/8210676833 | https://creativecommons.org/licenses/by/2.0/
+s23.jpg | Everyone at @Foursquare wears their turf cleats to meetings!  aka - breaking in my new @nikefootball Bombas for tonight's Alphabet City SC match ⚽️ | dennis crowley | https://www.flickr.com/photos/dpstyles/13275213904 | https://creativecommons.org/licenses/by/2.0/
+s24.jpg | Converse All Star | Robert  Sheie | https://www.flickr.com/photos/85546319@N04/14692792828 | https://creativecommons.org/licenses/by/2.0/
+s25.jpg | Rolex Submariner 1680 Red Mark 1 | section215 | https://www.flickr.com/photos/babyknight/15646852533 | https://creativecommons.org/licenses/by/2.0/
+s26.jpg | Playing footsie with other dudes. #Puma #TheInfluencer | Vernon Chan | https://www.flickr.com/photos/vernieman/11041442815/ | https://creativecommons.org/licenses/by/2.0/
+s27.jpg | glitter sneakers DIY  with  studded toe - converse - target | Maegan Tintari | https://www.flickr.com/photos/lovemaegan/6232258560 | https://creativecommons.org/licenses/by/2.0/
+s3.jpg | New Balance 1225 Running Shoes with Team McGraw Shoelaces | slgckgc | https://www.flickr.com/photos/slgc/4965497567 | https://creativecommons.org/licenses/by/2.0/
+s4.jpg | Socks, sneakers, tights | Ben Husmann | https://www.flickr.com/photos/benhusmann/4820815139 | https://creativecommons.org/licenses/by/2.0/
+s5.jpg | Nikes On My Feet | Manny Valdes | https://www.flickr.com/photos/fettuccinealfredo/6971335577 | https://creativecommons.org/licenses/by/2.0/
+s6.jpg | LVC 501XX 1966 and Converse | Perry Goh | https://www.flickr.com/photos/perrygoh/15162049057 | https://creativecommons.org/licenses/by/2.0/
+s7.jpg | Converse + bokeh #iphoneography | Amaya Juan | https://www.flickr.com/photos/itz_johnnyrock/18125865979 | https://creativecommons.org/licenses/by/2.0/
+s8.jpg | Converse ftw | Rob Ellis | https://www.flickr.com/photos/robellisphotography/5842609283 | https://creativecommons.org/licenses/by/2.0/
+s9.jpg | Vans Sneaker | David Martyn Hunt | https://www.flickr.com/photos/davidchief/7424663234 | https://creativecommons.org/licenses/by/2.0/
+sk8.webp | Seiko Toyota 86 | Moto &quot;Club4AG&quot; Miwa | https://www.flickr.com/photos/moto_club4ag/8943035645 | https://creativecommons.org/licenses/by/2.0/
+slm.webp | Salomon XA Pro 3D Chassis US 9.5 | elginwx | https://www.flickr.com/photos/92239147@N00/526331394 | https://creativecommons.org/licenses/by/2.0/
+smo.webp | adidas Samoa (#1186) | regan76 | https://www.flickr.com/photos/j_regan/5608681232 | https://creativecommons.org/licenses/by/2.0/
+spg.webp | Superga 2750 Microfiber Sneaker Lederoptik weiß (1) | SPERA.de Designerschuhe, Taschen und Accessoires | https://www.flickr.com/photos/spera-designerschuhe/20548743488 | https://creativecommons.org/licenses/by/2.0/
+spz.webp | My first pair of Air Jordans since 1990! | Jon Rawlinson | https://www.flickr.com/photos/london/2867232358 | https://creativecommons.org/licenses/by/2.0/
+sr1.webp | Adidas SR1 Classic | Wes C | https://www.flickr.com/photos/firepower23/8114056232 | https://creativecommons.org/licenses/by/2.0/
+ssm.webp | Seiko Ti Samurai Blue 7S25-00D0 | Cristeen Quezon | https://www.flickr.com/photos/cristeenq/2769324731 | https://creativecommons.org/licenses/by/2.0/
+sst.webp | My new adidas | Dan Taylor-Watt | https://www.flickr.com/photos/dantaylor/19350962 | https://creativecommons.org/licenses/by/2.0/
+stk.webp | Supreme Stickers | Dale Martin | https://www.flickr.com/photos/50newhistory/5512629206 | https://creativecommons.org/licenses/by/2.0/
+stu.webp | Deadstock Nike v Stussy Aire Huarache Light unboxing | Ged Carroll | https://www.flickr.com/photos/renaissancechambara/2733111528 | https://creativecommons.org/licenses/by/2.0/
+tmb.webp | New blingy timberlands | Ian Hughes | https://www.flickr.com/photos/epredator/6286984611 | https://creativecommons.org/licenses/by/2.0/
+tnc.webp | Nike Tennis Classic White Green Silver | Magnus D | https://www.flickr.com/photos/magnus_d/4649858178 | https://creativecommons.org/licenses/by/2.0/
+tnf.webp | ../fruits/img/outer67.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+tsc.webp | Nike re-release of the 1990 Bo Jackson's I rocked freshman year of HS | dennis crowley | https://www.flickr.com/photos/dpstyles/3923557768 | https://creativecommons.org/licenses/by/2.0/
+u_box.webp | Louis Vuitton | Prayitno / Thank you for (9 millions +) views | https://www.flickr.com/photos/prayitnophotography/8731846299 | https://creativecommons.org/licenses/by/2.0/
+u_brk.webp | ingrid's birkin | Yvette Ilagan | https://www.flickr.com/photos/yri/743065578 | https://creativecommons.org/licenses/by/2.0/
+u_cch.webp | My NEWEST Coach purse | Shoshanah | https://www.flickr.com/photos/shoshanah/1542773959 | https://creativecommons.org/licenses/by/2.0/
+u_cdn.webp | Coach Denim Bag | m01229 | https://www.flickr.com/photos/39908901@N06/7009131803 | https://creativecommons.org/licenses/by/2.0/
+u_chn.webp | Op Gemini - Chanel handbag | HM Revenue &amp; Customs | https://www.flickr.com/photos/hmrcgovuk/12517679144 | https://creativecommons.org/licenses/by/2.0/
+u_clg.webp | Chanel Clogs | Lisa@28 | https://www.flickr.com/photos/106088054@N02/12126079835 | https://creativecommons.org/licenses/by/2.0/
+u_day.webp | Rolex Daytona Cosmograph - 6265 | Charlie J | https://www.flickr.com/photos/char1iej/3008469300 | https://creativecommons.org/licenses/by/2.0/
+u_dio.webp | Dior Silver Boston Bag Polochon | Queen Bee | https://www.flickr.com/photos/queenbeebh/6244399288 | https://creativecommons.org/licenses/by/2.0/
+u_dj.webp | Rolex | The National Crime Agency | https://www.flickr.com/photos/ncauk/14310722769 | https://creativecommons.org/licenses/by/2.0/
+u_exp.webp | ROLEX EXPLORER I | ColdSleeper | https://www.flickr.com/photos/13415311@N05/7026255257 | https://creativecommons.org/licenses/by/2.0/
+u_flt.webp | Op Gemini - Chanel shoes | HM Revenue &amp; Customs | https://www.flickr.com/photos/hmrcgovuk/12517677904 | https://creativecommons.org/licenses/by/2.0/
+u_lady.webp | ROLEX WATCHES PICS SHOW | foeoc kannilc | https://www.flickr.com/photos/foeock/7892741876 | https://creativecommons.org/licenses/by/2.0/
+u_lvc.webp | ../fruits/img/outer26.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+u_met.webp | Vuitton Bag, Ogilvy | Sandra Cohen-Rose and   Colin Rose | https://www.flickr.com/photos/73416633@N00/1444917781 | https://creativecommons.org/licenses/by/2.0/
+u_neo.webp | ChainMaille Necklace in Sterling Silver | The ChainMaille Lady Andersen | https://www.flickr.com/photos/thechainmaillelady/5033982803 | https://creativecommons.org/licenses/by/2.0/
+u_omg.webp | Omega Seamaster Planet Ocean | cloudzilla | https://www.flickr.com/photos/cloudzilla/10383653914 | https://creativecommons.org/licenses/by/2.0/
+u_oms.webp | Omega digital fondo negro malla acero | nilda barales | https://www.flickr.com/photos/nildawatches/2141125306 | https://creativecommons.org/licenses/by/2.0/
+u_owl.webp | Silver Owl Necklace | Annie Pilon | https://www.flickr.com/photos/anniehp/4340531899 | https://creativecommons.org/licenses/by/2.0/
+u_pen.webp | Cartier Diamond Pendant | Afshin Darian | https://www.flickr.com/photos/micronova/6170132653 | https://creativecommons.org/licenses/by/2.0/
+u_san.webp | CSDC03a-1 SANTOS CARTIER COMBINADO HOMBRE | nilda barales | https://www.flickr.com/photos/nildawatches/2175459144 | https://creativecommons.org/licenses/by/2.0/
+u_spd.webp | #louisvuitton #speedy #bandouliere #damierebene #gorgeous #LV | Janine | https://www.flickr.com/photos/geishabot/14525193404 | https://creativecommons.org/licenses/by/2.0/
+u_sub.webp | Rolex 1680 | Manuel Rebic | https://www.flickr.com/photos/mem0rex/8225903598 | https://creativecommons.org/licenses/by/2.0/
+u_tud.webp | Tudor Fastrider Ref.42000 | Manuel Rebic | https://www.flickr.com/photos/mem0rex/10043755656 | https://creativecommons.org/licenses/by/2.0/
+ugn.webp | ../fruits/img/shoe11.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+ugs.webp | Ugg Australia Evera Sneaker Lammfell gefüttert 1888 Veloursleder braun (chestnut) (2) | SPERA.de Designerschuhe, Taschen und Accessoires | https://www.flickr.com/photos/spera-designerschuhe/16320352996 | https://creativecommons.org/licenses/by/2.0/
+vcp.webp | ../fruits/img/hat13.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+vna.webp | Vans Authentic | yonolatengo | https://www.flickr.com/photos/yonolatengo/14702429792 | https://creativecommons.org/licenses/by/2.0/
+vne.webp | Vans Era | yonolatengo | https://www.flickr.com/photos/yonolatengo/8275332344 | https://creativecommons.org/licenses/by/2.0/
+wsh.webp | ../fruits/img/top20.jpg 과 같은 사진 | ../fruits/CREDITS.txt 참고 |  | 
+zx8.webp | Adidas Zx 8000 | yonolatengo | https://www.flickr.com/photos/yonolatengo/14973164359 | https://creativecommons.org/licenses/by/2.0/
