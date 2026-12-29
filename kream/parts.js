@@ -4,7 +4,7 @@ const html=KR.html=htm.bind(React.createElement),{useState,useEffect,useRef}=Rea
 KR.T={};KR.V={};KR.D={};
 const Ic=KR.Ic=({n,s=24,w=1.6,f,c})=>html`<svg class=${'ic '+(c||'')} width=${s} height=${s} viewBox='0 0 24 24' fill=${f?'currentColor':'none'} stroke='currentColor' strokeWidth=${w} strokeLinecap='round' strokeLinejoin='round'><path d=${KR.IC[n]}/></svg>`;
 KR.Logo=({h=17})=>html`<svg height=${h} width=${h*5.2} viewBox='0 0 104 20' fill='currentColor' aria-label='KREAM'><path fillRule='evenodd' d=${KR.LG}/></svg>`;
-KR.Bolt=()=>html`<span class='fs'><svg width='9' height='9' viewBox='4 1 16 22' fill='currentColor'><path d=${KR.BOLT}/></svg>빠른배송</span>`;
+KR.Bolt=()=>html`<span class='fst'><svg width='9' height='9' viewBox='4 1 16 22' fill='currentColor'><path d=${KR.BOLT}/></svg>빠른배송 <em>내일 도착 예정</em></span>`;
 /* 옮기기: 탭 5개 + 겹쳐 뜨는 화면(N.E) + 창(N.M) */
 const N=KR.N={tab:'home',seen:{home:1},E:[],M:[]};
 KR.go=(k,...a)=>{if(document.activeElement)document.activeElement.blur();N.M=[];N.E=N.E.concat([{k,a,i:KR.id()}]);history.pushState({n:N.E.length},'');KR.ping()};
@@ -22,7 +22,9 @@ KR.Im=({p,c,children,lz})=>html`<div class=${'im '+(c||'')+(/^(data|blob)/.test(
 KR.Av=({u,z=36,on})=>html`<span class='av' style=${{width:z,height:z,fontSize:z*.4,background:'hsl('+KR.hash(u.id)%360+' 14% 78%)'}} onClick=${on}>${u.p?html`<${KR.Pic} i=${u.p}/>`:u.n[0].toUpperCase()}</span>`;
 KR.Mark=({p,s=20})=>{const on=KR.S().sv.includes(p.id);return html`<button class='mk' aria-label='관심' onClick=${e=>{e.stopPropagation();on||p.u||p.sz.length<2?KR.fav(p.id):KR.open('savez',p)}}><${Ic} n='save' s=${s} f=${on} w=${1.5}/></button>`};
 KR.Pr=({p})=>KR.soon(p)?html`<b>${p.rel?KR.won(p.rel):'-'}</b><small>발매가</small>`:html`<b>${KR.won(KR.price(p))}</b><small>${p.u?'판매가':'즉시 구매가'}</small>`;
-KR.Card=({p,rk,s})=>html`<article class=${'cd '+(s||'')} onClick=${()=>KR.go(p.u?'used':'item',p.id)}><${KR.Im} p=${p}>${rk?html`<i class='rk'>${rk}</i>`:null}${!p.u&&p.vol&&s!=='sm'?html`<i class='tv'>거래 ${KR.k(KR.vol(p))}</i>`:null}${p.u?html`<i class='gr'>${p.g}</i>`:null}<${KR.Mark} p=${p}/><//><h4>${p.b}</h4><p>${p.k}</p>${KR.has(p,'f')&&!KR.soon(p)?html`<${KR.Bolt}/>`:KR.soon(p)?html`<span class='fs g'>${KR.md(p.at)} 발매</span>`:null}<div class='pr'><${KR.Pr} p=${p}/></div></article>`;
+/* 상품 칸: 흰 바탕 사진, 브랜드·이름 한 줄 옆에 북마크, 값, 거래·리뷰, 초록 빠른배송 */
+KR.rvs=p=>Math.round((KR.hash(p.id+'r')%60+12)/40*Math.sqrt(p.vol||9)*9);
+KR.Card=({p,rk,s})=>html`<article class=${'cd '+(s||'')} onClick=${()=>KR.go(p.u?'used':'item',p.id)}><${KR.Im} p=${p}>${rk?html`<i class='rk'>${rk}</i>`:null}<//><div class='nmk'><div><h4>${p.b}</h4><p>${p.k}</p></div><${KR.Mark} p=${p} s=${19}/></div><b class='prc'>${KR.soon(p)?(p.rel?KR.won(p.rel):'-'):KR.won(KR.price(p))}</b>${p.u?html`<small class='trd'>${KR.UG?KR.UG(p.g):p.g}</small><i class='ubd'>USED</i>`:html`${KR.soon(p)?html`<small class='trd'>발매가</small>`:p.vol?html`<small class='trd'>거래 ${KR.k(KR.vol(p))} · 리뷰 ${KR.k(KR.rvs(p))}</small>`:null}${KR.soon(p)?html`<span class='fst g'>${KR.md(p.at)} 발매</span>`:KR.has(p,'f')?html`<${KR.Bolt}/>`:null}`}</article>`;
 KR.Rail=({l,rk})=>html`<div class='rail'>${l.map((p,n)=>html`<${KR.Card} key=${p.id} p=${p} s='sm' rk=${rk?n+1:0}/>`)}</div>`;
 KR.Grid=({l,rk,st=12,k})=>{const[n,sn]=useState(st),r=useRef();useEffect(()=>sn(st),[k]);useEffect(()=>{const e=r.current;if(!e||n>=l.length)return;const o=new IntersectionObserver(a=>{if(a[0].isIntersecting)sn(x=>x+st)},{root:e.closest('.sc'),rootMargin:'500px'});o.observe(e);return()=>o.disconnect()},[n,l.length,k]);return html`<div class='grid'>${l.slice(0,n).map((p,j)=>html`<${KR.Card} key=${p.id} p=${p} rk=${rk?j+1:0}/>`)}</div>${n<l.length?html`<div ref=${r} style=${{height:40}}/>`:null}`};
 KR.Row=({p,on,r,children})=>html`<div class='row' onClick=${on||(()=>KR.go(p.u?'used':'item',p.id))}><${KR.Im} p=${p}/><div class='tx'><h4>${p.b}</h4><p>${p.k}</p>${children}</div>${r}</div>`;
