@@ -332,6 +332,14 @@
 - 도토리 충전과 로그인은 연습용이라 적고, 비밀번호는 확인하거나 저장하지 않는다. 사람과 글은 모두 지어낸 것, 음악은 `soundcloud/a`, 사진은 `commu/img`.
 - **미니홈피 창(1024×648)은 기사에 실린 2005~2007년 실제 캡처를 잰 것이다:** 창 제목 `http://minihp.cyworld.nate.com`, 상태 막대, 왼쪽 사진→TODAY IS→소개→HISTORY→이름→홈주인/나 파도타기, 영문 제목(Updated news·Mini Room·What friends say), 맨 오른쪽 CYWORLD HOME 칸(지수 다섯·노란 단추·재생기). 가운데 위의 떠 있는 재생기나 왼쪽 위 TODAY IS로 되돌리지 않는다. 직접 써보기(`hompy.js`·`live.css`)와 모션(`m.js`의 `M.hp`·`side`)을 같이 고친다. 나머지 화면은 추정(`CREDITS.txt`).
 
+## 옛 네이버 (`naverold/`)·다모임 (`damoim/`)
+- PC 창, 2003·2004·2005년을 위쪽에서 고른다(기본 2004). 둘 다 `index.html` 모션 앱, `live.html` 직접 써보기(저장 칸 `edit-video-naverold`·`edit-video-damoim`, 모션은 `-m`). 공용은 `live/ie.js`(IE)·`live/xp.js`(전역 `XP`: 바탕 화면·작업 표시줄·겹쳐 뜨는 창 `win`·게임 `game`)·`live/xp.css`·`live/retromo.js`(RMO), 게임은 `live/retrogames.js`의 `YG`. 글꼴은 Galmuri11.
+- **요즘 포털·SNS 모양(둥근 카드·그림자·넓은 여백)으로 바꾸지 않는다(사용자 요청).** 표, 작은 글자, 얇은 선, 작은 배너가 기준. 해마다 없던 기능은 그 해에 나오지 않게 한다. 못 본 화면을 봤다고 쓰지 않는다(본 것과 추정은 각 `CREDITS.txt`).
+- 로그인은 연습용이라 비밀번호를 확인하거나 저장하지 않고, 결제·캐시는 가상이라고 적는다. 사람·글·숫자는 모두 지어낸 것.
+- 네이버: `art.js` 그림(NVA, 다모임도 씀), `logo.js`(NVL), 자료 `data*.js`(OND). 첫 화면과 검색 결과는 실제 캡처를 잰 것이다.
+- 다모임: 전역 `DM`(공통 `dm.js`), 자료 `DMD`(`data.js` 회원·학교·옷, `data-post.js` 글·동호회·동영상; `D.PT`는 `dm.js`의 `Z.PI` 사진과 같은 차례의 설명이라 같이 고친다), 로고·아이콘 `logo.js`(DML), 아바타 `doll.js`(DOLL), 메신저 `MSG`(`chat.js`). 화면은 `home`·`school`·`board`·`club`·`style`·`mall`·`find`·`game`·`media`. 올린 동영상은 IndexedDB `edit-video-damoim-v`. 회원은 청소년이라 내용은 건전하게 둔다.
+- 다모임 모션: `m.js` 도구 DMMO·첫 화면·학교, `m1.js` 아이스타일·아바타, `m2.js` 메신저·채팅·동영상·바탕 화면.
+
 ## 하두리 (`haduri/`)
 - PC 창(IE6·XP), 2004년 웹캠 사이트. `index.html` 모션 앱(`m.js` 도구 HDMO·01·02, `m1.js` 03~06, 저장 칸 `edit-video-haduri-m`), `live.html` 직접 써보기(저장 칸 `edit-video-haduri`). 공용은 `live/ie.js`(IE)와 `live/retromo.js`(RMO), 글꼴은 Galmuri11.
 - **카드·둥근 모서리·그림자·그라데이션 같은 요즘 모양과 모바일 앱 모양으로 바꾸지 않는다(사용자 요청).** 표, 1px 줄, 파랑·하늘·흰색, 튀어나온 단추가 기준.
