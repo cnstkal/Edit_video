@@ -341,6 +341,14 @@
 - 볼 수 있는 사진은 꼭 `HD.can`·`HD.pics`·`HD.of`로 거른다(비공개·차단). 로그인은 연습용이라 비밀번호를 받지도 저장하지도 않는다. 채팅 상대는 준비된 말로 답하는 흉내다.
 - 이름 '하두리포토'와 사진 왼쪽 위 로고는 기사·실제 캠 사진에서 확인한 것. 사이트 배치와 메뉴는 당시 화면을 구하지 못한 추정(`CREDITS.txt`).
 
+## 2004년 컴퓨터 "마루 2004" (`pc2004/`)
+- 2004년 한국 가정집 PC. 화면은 1024×768 브라운관 한 대(폰에서는 줄여 보여 줌). `index.html` 모션 앱(`m.js` 도구 MRMO·01·02, `m1.js` 03~06, 저장 칸 `edit-video-pc2004-m`), `live.html` 직접 써보기(저장 칸 `edit-video-pc2004`, `?q=1`이면 켜지는 글을 건너뜀). 글꼴은 Galmuri11.
+- **이름·아이콘·배경·창 모양은 모두 새로 지은 것이다.** 마이크로소프트·네이버·MSN 등의 로고와 그림을 가져오지 않는다. 카드·큰 여백 같은 요즘 웹 모양으로도 바꾸지 않는다.
+- `art.js`(MRA) 아이콘·배경은 모션과 직접 써보기가 같이 쓴다. `core.js`(전역 `MR`) 저장·파일 `MR.fs`·소리, `wm.js` 창 `MR.open`·메뉴 `MR.menu`·물음 `MR.yes`·바탕 화면·작업 막대, `touch.js` 두 번 톡·길게 누르기, `apps1.js` 탐색기·전원·화면 보호기, `ctrl.js` 설정 모음, `apps2.js` 메모장·그림판·계산기·글벗, `apps3.js` 음악·동영상·압축, `msg.js` 솜사탕·콩콩, `web.js` 돛단배 브라우저·메일, `sites.js` 사이트들.
+- 여는 길은 `MR.go(앱,값)`·`MR.run(파일)`. 버디버디·싸이월드·하두리·야후는 그 앱의 `live.html`을 창 안에 연다.
+- 효과음은 요청서에 소리 설정이 있어 식으로 만든 것(`MR.beep`)이고 '사용자가 준 파일만' 규칙의 예외다. 모션에는 소리가 없다. 음악은 `soundcloud/a` 샘플이고 노래 파일 이름만 그 시절 것이다(샘플 음원이라고 적는다).
+- 메신저 답장·내려받기·인쇄·백신은 흉내다. 사람 사진은 `haduri/p`의 가상 인물, 나머지 사진은 `commu/img`(`CREDITS.txt`). 사진을 쓸 때는 파일을 열어 보고 글과 맞춘다.
+
 ## 스핀스핀 (`spinspin/`)
 - 폰 앱(PC는 같은 화면 양옆에 메뉴·추천 칸). `index.html` 모션 앱(`m.js` 도구 SPMO·01, `m1.js` 02, `m2.js` 03·04, 저장 칸 `edit-video-spinspin-m`), `live.html` 직접 써보기(빌드 없는 React 18 + htm, `lib`은 `blind/lib`, 저장 칸 `edit-video-spinspin`, 올린 사진은 IndexedDB `edit-video-spinspin-f`). 로고·아이콘 `paths.js`(둘이 같이 씀).
 - `live/data.js` 지어낸 크리에이터·질문·게시물(`SPD`), `store.js` 저장과 모든 동작(`SP.A`, 읽기 권한 `seeQ`·`locked`·`canDm`), `ui.js` 카드·판·창(`UI`), `home.js`·`creator.js`·`qa.js`·`dm.js`·`my.js`·`studio.js` 화면(`SC`), `app.js` 주소 `#/…`와 탭. 클래스는 `live/live.css`.
